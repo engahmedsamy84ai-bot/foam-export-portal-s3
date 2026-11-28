@@ -2974,7 +2974,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
         <div class="page-header">
           <div>
             <div class="page-title">Quotation</div>
-            <div class="page-sub">Choose a client, prepare the quotation, then print it or save it as PDF.</div>
+            <div class="page-sub">Choose a client, prepare the quotation, then preview/print it or save it as PDF.</div>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
             <img id="qtLogoPreview" alt="" style="height:38px;width:auto;max-width:160px;object-fit:contain;display:none;border-radius:6px">
@@ -3013,16 +3013,19 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
           </div>
           <div class="no-actions">
             <button class="qt-glass-btn" type="button" id="qtSaveBtn" onclick="saveQuotation()" title="Save to Google Sheets and Google Drive"><i class="ti ti-device-floppy"></i>Save</button>
-            <button class="qt-glass-btn" type="button" onclick="printQuotation()"><i class="ti ti-printer"></i>Print quotation</button>
+            <button class="qt-glass-btn" type="button" onclick="printQuotation()"><i class="ti ti-printer"></i>Print Preview</button>
             <button class="qt-glass-btn" type="button" id="qtPdfBtn" onclick="saveQuotationPdf()" title="Save and download the PDF to this computer"><i class="ti ti-download"></i>Quo PDF</button>
           </div>
         </div>
 
         <div class="card" style="margin-top:14px">
-          <div class="sec-title">Saved quotations</div>
-          <div class="tbl-wrap"><table>
+          <div class="sec-title">Saved Quotations <small id="qtSavedCount" style="font-weight:600;color:var(--ink-4)"></small></div>
+          <div id="qtSavedBox" style="max-height:190px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.55)">
+            <div style="padding:12px;font-size:12px;color:var(--ink-3)">No saved quotations yet.</div>
+          </div>
+          <div class="tbl-wrap" style="margin-top:10px"><table>
             <thead><tr><th>Quotation No.</th><th>Date</th><th>Client</th><th>Total</th><th>Actions</th></tr></thead>
-            <tbody id="qtSavedRows"><tr><td colspan="5">No saved quotations yet.</td></tr></tbody>
+            <tbody id="qtSavedRows"><tr><td colspan="5">Select a quotation from the list above.</td></tr></tbody>
           </table></div>
         </div>
       </div>
@@ -4365,10 +4368,10 @@ function quotationHtml(meta) {
   const logo = window.companyLogoDataUrl ? '<div class="logo-box"><img src="' + window.companyLogoDataUrl + '"></div>' : '';
   const rows = meta.items.map(it =>
     '<tr><td>' + it.desc + '</td><td>' + it.dim + '</td><td>' + it.qty + '</td><td>' + it.price.toFixed(2) + '</td><td>' + it.amount.toFixed(2) + '</td></tr>').join('');
-  return '<!doctype html><html><head><meta charset="utf-8"><title>' + meta.quoNo + '</title><style>' +
+  return '<!doctype html><html><head><meta charset="utf-8"><title>Quotation' + (meta.quoNo ? ' ' + meta.quoNo : '') + '</title><style>' +
     'body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;font-size:12px;margin:0;padding:28px}' +
-    '.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1d4ed8;padding-bottom:8px;min-height:90px}.logo-box{height:90px;display:flex;align-items:flex-end}.logo-box img{height:90px;width:auto;max-width:260px;object-fit:contain;display:block}' +
-    '.co{font-size:11px;line-height:1.5;text-align:right}.co b{font-size:15px;color:#0b2545}' +
+    '.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1d4ed8;padding-bottom:8px}.logo-box{display:flex;align-items:flex-start}.logo-box img{height:70px;width:auto;max-width:260px;object-fit:contain;display:block}' +
+    '.co{font-size:11px;line-height:1.5;text-align:right;margin-top:0}.co b{font-size:15px;color:#0b2545}' +
     'h1{color:#1d4ed8;font-size:20px;margin:18px 0 6px}' +
     '.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:10px 0;font-size:12px}' +
     'table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #334155;padding:6px;text-align:center}' +
@@ -4376,7 +4379,7 @@ function quotationHtml(meta) {
     '</style></head><body>' +
     '<div class="top"><div>' + logo + '</div><div class="co"><b>' + COMPANY_INFO.name + '</b><br>' +
     COMPANY_INFO.lines.join('<br>') + '<br>' + COMPANY_INFO.contact.join('<br>') + '</div></div>' +
-    '<h1>Quotation ' + meta.quoNo + '</h1>' +
+    '<h1>Quotation' + (meta.quoNo ? ' ' + meta.quoNo : '') + '</h1>' +
     '<div class="grid"><div>Client: <b>' + meta.client + '</b></div><div>Date: ' + meta.date + '</div>' +
     '<div>Contact: ' + meta.contact + '</div><div>Valid until: ' + meta.valid + '</div>' +
     '<div>Mobile: ' + meta.mobile + '</div><div>Currency: ' + meta.currency + '</div>' +
@@ -4392,7 +4395,7 @@ function currentQuoMeta(quoNo) {
   const items = quoItems();
   const total = items.reduce((s, x) => s + x.amount, 0);
   return {
-    quoNo: quoNo || 'QUO (preview)',
+    quoNo: quoNo || '',
     client: v('qtClient'), contact: v('qtContact'), mobile: v('qtMobile'), email: v('qtEmail'),
     country: v('qtCountry'), region: v('qtRegion'), address: v('qtAddress'),
     date: v('qtDate'), valid: v('qtValid'), currency: v('qtCur'),
@@ -4469,6 +4472,7 @@ function loadQuotationToForm(quoNo) {
   if (items.length) items.forEach(it => addQuoteRow(it.desc, it.dim, it.qty, it.price));
   else addQuoteRow();
 
+  window.quoSelected = q.quoNo;
   setQuoEditing(q.quoNo);
   const box = document.getElementById('qtClientList');
   if (box) box.style.display = 'none';
@@ -4496,6 +4500,7 @@ async function submitQuotation(downloadPdf) {
     });
     if (downloadPdf && res.base64) downloadPdfBase64(res.quoNo + '.pdf', res.base64, 'application/pdf');
     showToast((res.updated ? 'Updated ' : 'Saved as ') + res.quoNo + ' (Google Drive and Sheets).', 'success');
+    window.quoSelected = res.quoNo;
     await loadQuotations();
     setQuoEditing(res.quoNo);
   } catch (e) {
@@ -4508,18 +4513,42 @@ async function submitQuotation(downloadPdf) {
 function saveQuotation() { return submitQuotation(false); }
 function saveQuotationPdf() { return submitQuotation(true); }
 
+window.quoSelected = null;   // quotation picked in the Saved Quotations box
+
+function selectSavedQuotation(quoNo) {
+  window.quoSelected = quoNo;
+  renderQuoList();
+}
+
 function renderQuoList() {
+  const box = document.getElementById('qtSavedBox');
   const tb = document.getElementById('qtSavedRows');
-  if (!tb) return;
+  if (!box || !tb) return;
   const f = (document.getElementById('qtClient') ? document.getElementById('qtClient').value : '').trim().toLowerCase();
-  const list = (window.quoListCache || []).filter(q => !f || String(q.clientName).toLowerCase().includes(f) || q.quoNo === window.quoEditing);
-  tb.innerHTML = list.length ? list.map(q =>
-      '<tr style="cursor:pointer' + (q.quoNo === window.quoEditing ? ';background:rgba(29,78,216,.12)' : '') + '" title="Click to open and edit" onclick="loadQuotationToForm(\'' + q.quoNo + '\')">' +
-      '<td>' + q.quoNo + '</td><td>' + (q.quoDate || '') + '</td><td>' + q.clientName + '</td>' +
+  const all = window.quoListCache || [];
+  const list = all.filter(q => !f || String(q.clientName).toLowerCase().includes(f) || q.quoNo === window.quoEditing || q.quoNo === window.quoSelected);
+  const cnt = document.getElementById('qtSavedCount');
+  if (cnt) cnt.textContent = all.length ? '· ' + all.length : '';
+
+  // the box: a compact scrollable list of every quotation
+  box.innerHTML = list.length ? list.map(q => {
+    const on = q.quoNo === window.quoSelected;
+    return '<div onclick="selectSavedQuotation(\'' + q.quoNo + '\')" style="display:flex;gap:10px;align-items:center;padding:8px 12px;cursor:pointer;font-size:12px;border-bottom:1px solid var(--line);' +
+      (on ? 'background:rgba(29,78,216,.14);font-weight:800' : '') + '">' +
+      '<b style="min-width:112px;color:var(--royal)">' + q.quoNo + '</b>' +
+      '<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + q.clientName + '</span>' +
+      '<span style="color:var(--ink-3)">' + (q.quoDate || '') + '</span></div>';
+  }).join('') : '<div style="padding:12px;font-size:12px;color:var(--ink-3)">' + (f ? 'No quotations for this client.' : 'No saved quotations yet.') + '</div>';
+
+  // the row below: only the selected quotation, with its Edit / Download / Delete buttons
+  const q = all.find(x => x.quoNo === window.quoSelected);
+  tb.innerHTML = q
+    ? '<tr><td>' + q.quoNo + '</td><td>' + (q.quoDate || '') + '</td><td>' + q.clientName + '</td>' +
       '<td>' + q.currency + ' ' + Number(q.total || 0).toFixed(2) + '</td>' +
-      '<td><button class="btn-outline" type="button" onclick="event.stopPropagation();downloadSavedQuotation(\'' + q.quoNo + '\')" title="Download PDF"><i class="ti ti-download"></i></button> ' +
-      '<button class="btn-outline" type="button" onclick="event.stopPropagation();deleteSavedQuotation(\'' + q.quoNo + '\')" title="Delete" style="color:#e11d48"><i class="ti ti-trash"></i></button></td></tr>'
-    ).join('') : '<tr><td colspan="5">' + (f ? 'No quotations for this client.' : 'No saved quotations yet.') + '</td></tr>';
+      '<td><button class="btn-outline" type="button" onclick="loadQuotationToForm(\'' + q.quoNo + '\')" title="Edit"><i class="ti ti-edit"></i></button> ' +
+      '<button class="btn-outline" type="button" onclick="downloadSavedQuotation(\'' + q.quoNo + '\')" title="Download PDF"><i class="ti ti-download"></i></button> ' +
+      '<button class="btn-outline" type="button" onclick="deleteSavedQuotation(\'' + q.quoNo + '\')" title="Delete" style="color:#e11d48"><i class="ti ti-trash"></i></button></td></tr>'
+    : '<tr><td colspan="5">Select a quotation from the list above.</td></tr>';
 }
 
 async function loadQuotations() {
@@ -4547,6 +4576,7 @@ async function deleteSavedQuotation(quoNo) {
     await api('deleteQuotation', { quoNo: quoNo });
     showToast(quoNo + ' deleted.', 'success');
     if (window.quoEditing === quoNo) window.quoEditing = null;
+    if (window.quoSelected === quoNo) window.quoSelected = null;
     await loadQuotations();
     setQuoEditing(window.quoEditing);
   } catch (e) { showToast('Delete failed: ' + e.message, 'error'); }
