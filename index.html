@@ -3020,6 +3020,18 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 
         <div class="card" style="margin-top:14px">
           <div class="sec-title">Saved Quotations <small id="qtSavedCount" style="font-weight:600;color:var(--ink-4)"></small></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+            <input class="fi" id="qtSearchText" type="text" autocomplete="off" placeholder="Search by registered mobile, email or user name" style="flex:1;min-width:220px" onkeydown="if(event.key==='Enter'){event.preventDefault();runQuoSearch()}">
+            <select class="fi" id="qtSearchMonth" style="width:auto;min-width:130px" onchange="runQuoSearch()">
+              <option value="">All months</option>
+              <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+              <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+              <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+              <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+            </select>
+            <select class="fi" id="qtSearchYear" style="width:auto;min-width:100px" onchange="runQuoSearch()"><option value="">All years</option></select>
+            <button class="qt-glass-btn" type="button" onclick="runQuoSearch()"><i class="ti ti-search"></i>Search</button>
+          </div>
           <div id="qtSavedBox" style="max-height:190px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.55)">
             <div style="padding:12px;font-size:12px;color:var(--ink-3)">No saved quotations yet.</div>
           </div>
@@ -4365,19 +4377,22 @@ document.addEventListener('mousedown', e => {
 });
 
 function quotationHtml(meta) {
-  const logo = window.companyLogoDataUrl ? '<div class="logo-box"><img src="' + window.companyLogoDataUrl + '"></div>' : '';
+  // the logo is a faint watermark behind the text (it never covers the data)
+  const wm = window.companyWatermarkDataUrl
+    ? '<img class="wm" src="' + window.companyWatermarkDataUrl + '">'
+    : (window.companyLogoDataUrl ? '<img class="wm" style="opacity:.10" src="' + window.companyLogoDataUrl + '">' : '');
   const rows = meta.items.map(it =>
     '<tr><td>' + it.desc + '</td><td>' + it.dim + '</td><td>' + it.qty + '</td><td>' + it.price.toFixed(2) + '</td><td>' + it.amount.toFixed(2) + '</td></tr>').join('');
   return '<!doctype html><html><head><meta charset="utf-8"><title>Quotation' + (meta.quoNo ? ' ' + meta.quoNo : '') + '</title><style>' +
-    'body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;font-size:12px;margin:0;padding:28px}' +
-    '.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1d4ed8;padding-bottom:8px}.logo-box{display:flex;align-items:flex-start}.logo-box img{height:70px;width:auto;max-width:260px;object-fit:contain;display:block}' +
-    '.co{font-size:11px;line-height:1.5;text-align:right;margin-top:0}.co b{font-size:15px;color:#0b2545}' +
+    'body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;font-size:12px;margin:0;padding:28px;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+    '.top{border-bottom:3px solid #1d4ed8;padding-bottom:8px}.wm{position:fixed;top:50%;left:50%;width:380px;height:auto;transform:translate(-50%,-50%);z-index:-1}' +
+    '.co{font-size:11px;line-height:1.5;text-align:left}.co b{font-size:15px;color:#0b2545}' +
     'h1{color:#1d4ed8;font-size:20px;margin:18px 0 6px}' +
     '.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:10px 0;font-size:12px}' +
     'table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #334155;padding:6px;text-align:center}' +
     'th{background:#1d4ed8;color:#fff}.total{text-align:right;font-size:14px;margin-top:10px}' +
     '</style></head><body>' +
-    '<div class="top"><div>' + logo + '</div><div class="co"><b>' + COMPANY_INFO.name + '</b><br>' +
+    wm + '<div class="top"><div class="co"><b>' + COMPANY_INFO.name + '</b><br>' +
     COMPANY_INFO.lines.join('<br>') + '<br>' + COMPANY_INFO.contact.join('<br>') + '</div></div>' +
     '<h1>Quotation' + (meta.quoNo ? ' ' + meta.quoNo : '') + '</h1>' +
     '<div class="grid"><div>Client: <b>' + meta.client + '</b></div><div>Date: ' + meta.date + '</div>' +
@@ -4514,23 +4529,77 @@ function saveQuotation() { return submitQuotation(false); }
 function saveQuotationPdf() { return submitQuotation(true); }
 
 window.quoSelected = null;   // quotation picked in the Saved Quotations box
+window.quoFilter = { text: '', month: '', year: '' };
 
 function selectSavedQuotation(quoNo) {
   window.quoSelected = quoNo;
   renderQuoList();
 }
 
+function runQuoSearch() {
+  window.quoFilter = {
+    text: document.getElementById('qtSearchText').value.trim(),
+    month: document.getElementById('qtSearchMonth').value,
+    year: document.getElementById('qtSearchYear').value
+  };
+  renderQuoList();
+}
+
+function fillQuoYears() {
+  const sel = document.getElementById('qtSearchYear');
+  if (!sel) return;
+  const keep = sel.value;
+  const years = new Set([String(new Date().getFullYear())]);
+  (window.quoListCache || []).forEach(q => {
+    const y = toIsoDate(q.quoDate).slice(0, 4);
+    if (y) years.add(y);
+  });
+  sel.innerHTML = '<option value="">All years</option>' +
+    [...years].sort().reverse().map(y => '<option value="' + y + '">' + y + '</option>').join('');
+  sel.value = keep;
+}
+
+// mobile / email / user name registered for a quotation (quotation data + client record + user account)
+function quoSearchFields(q) {
+  let meta = {};
+  try { meta = JSON.parse(q.meta || '{}'); } catch (e) { meta = {}; }
+  const client = (typeof clientsList !== 'undefined' ? clientsList : []).find(c => String(c.name) === String(q.clientName)) || {};
+  const users = (typeof systemUsers !== 'undefined' ? systemUsers : []).filter(u =>
+    [q.createdBy, q.clientName].some(n => n && String(u.username).toLowerCase() === String(n).toLowerCase()));
+  const text = [q.quoNo, q.clientName, q.createdBy, meta.email, meta.contact, client.email, client.contact]
+    .concat(users.map(u => u.username), users.map(u => u.email)).join(' | ').toLowerCase();
+  const phones = [meta.mobile, client.mobile].concat(users.map(u => u.mobile)).map(p => String(p || '').replace(/\D/g, '')).filter(Boolean);
+  return { text: text, phones: phones };
+}
+
+function quoMatches(q) {
+  const f = window.quoFilter || {};
+  if (f.month || f.year) {
+    const iso = toIsoDate(q.quoDate);
+    if (f.year && iso.slice(0, 4) !== f.year) return false;
+    if (f.month && Number(iso.slice(5, 7)) !== Number(f.month)) return false;
+  }
+  const t = String(f.text || '').toLowerCase();
+  if (!t) return true;
+  const fields = quoSearchFields(q);
+  if (fields.text.includes(t)) return true;
+  const digits = t.replace(/\D/g, '');
+  return digits.length >= 3 && fields.phones.some(p => p.includes(digits));
+}
+
 function renderQuoList() {
   const box = document.getElementById('qtSavedBox');
   const tb = document.getElementById('qtSavedRows');
   if (!box || !tb) return;
-  const f = (document.getElementById('qtClient') ? document.getElementById('qtClient').value : '').trim().toLowerCase();
+  fillQuoYears();
   const all = window.quoListCache || [];
-  const list = all.filter(q => !f || String(q.clientName).toLowerCase().includes(f) || q.quoNo === window.quoEditing || q.quoNo === window.quoSelected);
+  const list = all.filter(quoMatches);
+  const f = window.quoFilter || {};
+  const filtered = !!(f.text || f.month || f.year);
   const cnt = document.getElementById('qtSavedCount');
-  if (cnt) cnt.textContent = all.length ? '· ' + all.length : '';
+  if (cnt) cnt.textContent = all.length ? '· ' + (filtered ? list.length + ' of ' + all.length : all.length) : '';
 
-  // the box: a compact scrollable list of every quotation
+  // the box: a compact scrollable list of the quotations
   box.innerHTML = list.length ? list.map(q => {
     const on = q.quoNo === window.quoSelected;
     return '<div onclick="selectSavedQuotation(\'' + q.quoNo + '\')" style="display:flex;gap:10px;align-items:center;padding:8px 12px;cursor:pointer;font-size:12px;border-bottom:1px solid var(--line);' +
@@ -4538,7 +4607,7 @@ function renderQuoList() {
       '<b style="min-width:112px;color:var(--royal)">' + q.quoNo + '</b>' +
       '<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + q.clientName + '</span>' +
       '<span style="color:var(--ink-3)">' + (q.quoDate || '') + '</span></div>';
-  }).join('') : '<div style="padding:12px;font-size:12px;color:var(--ink-3)">' + (f ? 'No quotations for this client.' : 'No saved quotations yet.') + '</div>';
+  }).join('') : '<div style="padding:12px;font-size:12px;color:var(--ink-3)">' + (filtered ? 'No quotations match your search.' : 'No saved quotations yet.') + '</div>';
 
   // the row below: only the selected quotation, with its Edit / Download / Delete buttons
   const q = all.find(x => x.quoNo === window.quoSelected);
@@ -4594,11 +4663,31 @@ async function uploadCompanyLogo(input) {
   input.value = '';
 }
 
+function buildWatermark(dataUrl) {
+  window.companyWatermarkDataUrl = '';
+  if (!dataUrl) return;
+  const img = new Image();
+  img.onload = () => {
+    try {
+      const sc = Math.min(1, 600 / img.width);
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * sc));
+      c.height = Math.max(1, Math.round(img.height * sc));
+      const ctx = c.getContext('2d');
+      ctx.globalAlpha = 0.12;
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      window.companyWatermarkDataUrl = c.toDataURL('image/png');
+    } catch (e) { window.companyWatermarkDataUrl = ''; }
+  };
+  img.src = dataUrl;
+}
+
 async function loadCompanyLogo() {
   try {
     const r = await api('getLogo', {});
     if (r.base64) {
       window.companyLogoDataUrl = 'data:' + r.mime + ';base64,' + r.base64;
+      buildWatermark(window.companyLogoDataUrl);
       const img = document.getElementById('qtLogoPreview');
       if (img) { img.src = window.companyLogoDataUrl; img.style.display = ''; }
     }
