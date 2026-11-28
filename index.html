@@ -183,21 +183,90 @@ html,body{
 @keyframes ledPulseGreen{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.75}}
 @keyframes ledPulseRed{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.65}}
 
-/* ── Order Request: sponge photos + moving strip in the top bar (between the company name and Online) ── */
-.tb-showcase{display:none;align-items:center;gap:8px;flex:1 1 auto;min-width:0;margin:0 6px}
-body.on-orderrequest .tb-showcase{display:flex}
+/* ── Order Request: sponge photos + moving strip (same look and size as before) shown in the top bar ── */
+.tb-showcase{display:none;flex:1 1 auto;min-width:0;margin:0 6px}
+body.on-orderrequest .tb-showcase{display:block}
+body.on-orderrequest .topbar{height:auto;min-height:62px;padding-top:8px;padding-bottom:8px}
 body.on-orderrequest .topbar-title{flex:0 0 auto}
-.tb-photo{flex:none;width:58px;height:40px;border-radius:10px;overflow:hidden;border:1px solid rgba(15,23,42,.12);box-shadow:0 3px 10px rgba(15,23,42,.14)}
-.tb-photo img{width:100%;height:100%;object-fit:cover;display:block;animation:slowPhotoPan 11s ease-in-out infinite alternate}
-.tb-photo:last-child img{animation-direction:alternate-reverse}
-.tb-strip{position:relative;flex:1;min-width:0;height:36px;overflow:hidden;border-radius:11px;background:linear-gradient(90deg,#0b2545,#1d4ed8 60%,#c8102e);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.tb-stream{display:flex;align-items:center;gap:30px;width:max-content;height:100%;padding-left:14px;animation:tbMarquee 24s linear infinite}
-.tb-item{display:inline-flex;align-items:center;gap:7px;color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
-.tb-sw{display:inline-block;width:11px;height:11px;border-radius:3px}
-@keyframes tbMarquee{to{transform:translate3d(-50%,0,0)}}
-@media (max-width:1180px){.tb-photo{display:none}}
-@media (max-width:760px){.tb-showcase{display:none!important}}
-@media (prefers-reduced-motion:reduce){.tb-stream,.tb-photo img{animation:none}}
+#tbShowcase{--primary:#002855;--glass-bg:rgba(255,255,255,.72);--glass-sub:rgba(255,255,255,.55);--glass-border:rgba(15,23,42,.12);--glass-shadow:0 18px 40px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.9);--text-main:#0f172a;--text-muted:#475569;--radius:20px;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--text-main);line-height:1.5}
+#tbShowcase *{margin:0;padding:0;box-sizing:border-box}
+#tbShowcase .glass-panel{
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius);
+    }
+#tbShowcase .foam-showcase-banner{
+      display: grid; grid-template-columns: 1.25fr 1fr;
+      gap: 1.4rem; padding: 1.25rem 1.5rem;
+      margin-bottom: 1.35rem; align-items: center; overflow: hidden;
+      width: 100%;
+    }
+@media (max-width: 900px){#tbShowcase .foam-showcase-banner{ grid-template-columns: 1fr; }}
+#tbShowcase .foam-motion-stage{
+      background: var(--glass-sub); border: 1px solid var(--glass-border);
+      border-radius: 16px; padding: 1rem 1.2rem;
+      position: relative; overflow: hidden;
+    }
+#tbShowcase .foam-motion-top{
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 0.65rem; font-size: 0.78rem; font-weight: 800;
+      color: var(--primary); letter-spacing: 0.4px;
+    }
+#tbShowcase .conveyor-track{
+      position: relative; height: 74px;
+      background: linear-gradient(90deg, rgba(0, 40, 85, 0.08), rgba(200, 16, 46, 0.08));
+      border-radius: 12px; border: 1px solid var(--glass-border);
+      overflow: hidden; display: flex; align-items: center;
+    }
+#tbShowcase .foam-stream{
+      display: flex; align-items: center; gap: 1.2rem;
+      will-change: transform; animation: conveyorMove 14s linear infinite;
+      padding-left: 1rem;
+    }
+@keyframes conveyorMove{
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+#tbShowcase .foam-roll-item{
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 0.95rem; border-radius: 10px;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      font-size: 0.8rem; font-weight: 700; color: var(--text-main);
+      white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+#tbShowcase .foam-swatch-yellow{ width: 14px; height: 14px; border-radius: 4px; background: #eab308; }
+#tbShowcase .foam-swatch-blue{ width: 14px; height: 14px; border-radius: 4px; background: #0284c7; }
+#tbShowcase .foam-swatch-mint{ width: 14px; height: 14px; border-radius: 4px; background: #10b981; }
+#tbShowcase .foam-swatch-red{ width: 14px; height: 14px; border-radius: 4px; background: #c8102e; }
+#tbShowcase .foam-visual-pair{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+#tbShowcase .foam-photo-frame{
+      position: relative; height: 112px; border-radius: 14px;
+      overflow: hidden; border: 1px solid var(--glass-border);
+    }
+#tbShowcase .foam-photo-frame img{
+      width: 100%; height: 100%; object-fit: cover;
+      will-change: transform; animation: slowPhotoPan 11s ease-in-out infinite alternate;
+    }
+#tbShowcase .foam-photo-frame:nth-child(2) img{ animation-direction: alternate-reverse; }
+@keyframes slowPhotoPan{
+      0% { transform: scale3d(1, 1, 1); }
+      100% { transform: scale3d(1.1, 1.1, 1); }
+    }
+#tbShowcase .foam-photo-caption{
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 0.35rem 0.65rem;
+      background: linear-gradient(transparent, rgba(2, 6, 23, 0.85));
+      font-size: 0.72rem; font-weight: 700; color: #ffffff;
+    }
+#tbShowcase .foam-showcase-banner{margin-bottom:0}
+@media (max-width:1100px){
+  body.on-orderrequest .topbar{flex-wrap:wrap}
+  body.on-orderrequest .tb-showcase{order:10;flex:1 1 100%;margin:6px 0 0}
+}
+@media (prefers-reduced-motion:reduce){#tbShowcase .foam-stream,#tbShowcase .foam-photo-frame img{animation:none}}
 
 /* ── Online light: glows when the server answers, blinks on / off ── */
 #appNetPill.online{animation:netPillGlow 2s ease-in-out infinite}
@@ -2473,17 +2542,38 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       <span class="sub-portal">Global Export Portal</span>
     </div>
 
-    <div class="tb-showcase" id="tbShowcase" aria-hidden="true">
-      <div class="tb-photo"><img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQwKiR0yDrNYJnT5vZySneePAaX1qfdpPEeW8ePnpLUYGST9B7EVx-3S4W6c8JTarB4kMu9VCZKL8TmVSA" alt="Polyurethane foam blocks stacked in warehouse"></div>
-      <div class="tb-strip">
-        <div class="tb-stream" id="tbStream">
-          <span class="tb-item"><i class="tb-sw" style="background:#eab308"></i>Polyurethane Foam Block</span>
-          <span class="tb-item"><i class="tb-sw" style="background:#38bdf8"></i>Rolled Foam Sheet</span>
-          <span class="tb-item"><i class="tb-sw" style="background:#34d399"></i>High-Resilience Foam Slab</span>
-          <span class="tb-item"><i class="tb-sw" style="background:#f87171"></i>Custom Cut Industrial Foam</span>
+    <div class="tb-showcase" id="tbShowcase">
+      <div class="foam-showcase-banner glass-panel">
+        <div class="foam-motion-stage">
+          <div class="foam-motion-top">
+            <span>🏭 FOAM INDUSTRIES PRODUCTION & EXPORT LINE</span>
+            <span>PU BLOCKS • ROLLS • SHEETS</span>
+          </div>
+          <div class="conveyor-track">
+            <div class="foam-stream">
+              <div class="foam-roll-item"><span class="foam-swatch-yellow"></span> Polyurethane Foam Block</div>
+              <div class="foam-roll-item"><span class="foam-swatch-blue"></span> Rolled Foam Sheet</div>
+              <div class="foam-roll-item"><span class="foam-swatch-mint"></span> High-Resilience Foam Slab</div>
+              <div class="foam-roll-item"><span class="foam-swatch-red"></span> Custom Cut Industrial Foam</div>
+              <div class="foam-roll-item"><span class="foam-swatch-yellow"></span> Polyurethane Foam Block</div>
+              <div class="foam-roll-item"><span class="foam-swatch-blue"></span> Rolled Foam Sheet</div>
+              <div class="foam-roll-item"><span class="foam-swatch-mint"></span> High-Resilience Foam Slab</div>
+              <div class="foam-roll-item"><span class="foam-swatch-red"></span> Custom Cut Industrial Foam</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="foam-visual-pair">
+          <div class="foam-photo-frame">
+            <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQwKiR0yDrNYJnT5vZySneePAaX1qfdpPEeW8ePnpLUYGST9B7EVx-3S4W6c8JTarB4kMu9VCZKL8TmVSA" alt="Polyurethane foam blocks stacked in warehouse" />
+            <div class="foam-photo-caption">Polyurethane Foam Blocks</div>
+          </div>
+          <div class="foam-photo-frame">
+            <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRdiUujT0MfZTXPHHi-dKrp8bNY8YXsc_otLHBpchLNvpRxVxQv--Zr7Bm3L78KgmbqQpDpa2pMmwu4LGY" alt="Rolled foam stock in warehouse" />
+            <div class="foam-photo-caption">Rolled Foam Stock</div>
+          </div>
         </div>
       </div>
-      <div class="tb-photo"><img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRdiUujT0MfZTXPHHi-dKrp8bNY8YXsc_otLHBpchLNvpRxVxQv--Zr7Bm3L78KgmbqQpDpa2pMmwu4LGY" alt="Rolled foam stock in warehouse"></div>
     </div>
 
     <div class="topbar-actions">
@@ -2997,20 +3087,14 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
         </div>
 
         <div class="quotation-toast" id="quotationToast">
-          <span id="quotationToastMsg">✅ Quotation request submitted successfully!</span>
-          <a href="shipmenttarcking.html">Track Shipment →</a>
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <strong style="font-size:0.78rem;letter-spacing:.4px">Last Request Order</strong>
+            <span id="quotationToastMsg">✅ Quotation request submitted successfully!</span>
+          </div>
         </div>
       </form>
     </div>
 
-        <div class="card" style="margin-top:14px">
-          <div class="sec-title">My Order Request</div>
-          <div class="tbl-wrap"><table>
-            <thead><tr><th>REQUEST NO.</th><th>REQUEST DATE</th><th>ORDER NO.</th><th>EDIT ORDER</th><th>DELETE ORDER</th></tr></thead>
-            <tbody id="orReqRows"><tr><td colspan="5">No requests yet.</td></tr></tbody>
-          </table></div>
-          <input type="file" id="orEditFile" style="display:none" accept=".pdf,.xls,.xlsx,.xlsm,.doc,.docx,.jpg,.jpeg,.png" onchange="onOrderEditFile(this)">
-        </div>
       </div>
 
       <div class="page" id="page-quotation">
@@ -7577,8 +7661,6 @@ generateClientReport(false);
       if (id === 'orderrequest') { prefillOrderRequest(); loadOrderRequests(); }
     };
     (function initTopbarShowcase() {
-      const s = document.getElementById('tbStream');
-      if (s && !s.dataset.dup) { s.innerHTML += s.innerHTML; s.dataset.dup = '1'; }   // twice, so the strip loops without a gap
       const pg = document.getElementById('page-orderrequest');
       if (pg && pg.classList.contains('active')) document.body.classList.add('on-orderrequest');
     })();
