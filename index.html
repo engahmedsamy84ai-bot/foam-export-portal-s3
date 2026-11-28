@@ -2983,6 +2983,10 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
           </div>
         </div>
         <div class="card">
+          <div id="qtEditBanner" style="display:none;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:9px 12px;border-radius:10px;background:rgba(29,78,216,.10);border:1px solid rgba(29,78,216,.30);font-size:12px;font-weight:700">
+            <i class="ti ti-edit"></i><span id="qtEditText"></span>
+            <button class="btn-outline" type="button" style="margin-left:auto;font-size:11px" onclick="newQuotationForm()"><i class="ti ti-file-plus"></i>New quotation</button>
+          </div>
           <div class="no-form">
             <div style="position:relative">
               <label>Client name</label>
@@ -3008,8 +3012,9 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
             <strong id="qtTotal" style="margin-left:auto">0.00</strong>
           </div>
           <div class="no-actions">
+            <button class="qt-glass-btn" type="button" id="qtSaveBtn" onclick="saveQuotation()" title="Save to Google Sheets and Google Drive"><i class="ti ti-device-floppy"></i>Save</button>
             <button class="qt-glass-btn" type="button" onclick="printQuotation()"><i class="ti ti-printer"></i>Print quotation</button>
-            <button class="qt-glass-btn" type="button" onclick="saveQuotationPdf()" title="Save PDF to this computer and Google Drive"><i class="ti ti-download"></i>Save PDF</button>
+            <button class="qt-glass-btn" type="button" id="qtPdfBtn" onclick="saveQuotationPdf()" title="Save and download the PDF to this computer"><i class="ti ti-download"></i>Quo PDF</button>
           </div>
         </div>
 
@@ -4287,11 +4292,15 @@ function downloadPdfBase64(name, base64, mime) {
   document.body.appendChild(a); a.click(); a.remove();
 }
 
+function escAttr(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 function addQuoteRow(desc, dim, qty, price) {
   const tb = document.getElementById('qtRows');
   const tr = document.createElement('tr');
-  tr.innerHTML = '<td><input class="fi" type="text" data-k="desc" value="' + (desc || '') + '"></td>' +
-    '<td><input class="fi" type="text" data-k="dim" placeholder="30*30*30" value="' + (dim || '') + '"></td>' +
+  tr.innerHTML = '<td><input class="fi" type="text" data-k="desc" value="' + escAttr(desc) + '"></td>' +
+    '<td><input class="fi" type="text" data-k="dim" placeholder="30*30*30" value="' + escAttr(dim) + '"></td>' +
     '<td><input class="fi" type="number" min="0" data-k="qty" value="' + (qty != null ? qty : 1) + '" oninput="recalcQuote()"></td>' +
     '<td><input class="fi" type="number" min="0" step="0.01" data-k="price" value="' + (price != null ? price : 0) + '" oninput="recalcQuote()"></td>' +
     '<td class="qt-amount">0.00</td>';
@@ -4398,34 +4407,118 @@ function printQuotation() {
   w.document.close();
 }
 
-async function saveQuotationPdf() {
-  const meta = currentQuoMeta();
+window.quoEditing = null;   // quotation number being edited (null = a new quotation)
+
+function setQuoEditing(quoNo) {
+  window.quoEditing = quoNo || null;
+  const b = document.getElementById('qtEditBanner');
+  if (b) {
+    b.style.display = quoNo ? 'flex' : 'none';
+    document.getElementById('qtEditText').textContent = quoNo
+      ? 'Editing ' + quoNo + ' — Save will replace the old version in Google Sheets, Drive and here.'
+      : '';
+  }
+  renderQuoList();
+}
+
+function newQuotationForm() {
+  ['qtClient', 'qtContact', 'qtMobile', 'qtEmail', 'qtCountry', 'qtRegion', 'qtAddress', 'qtValid'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('qtDate').valueAsDate = new Date();
+  document.getElementById('qtCur').value = 'USD';
+  document.getElementById('qtRows').innerHTML = '';
+  addQuoteRow();
+  setQuoEditing(null);
+}
+
+function toIsoDate(v) {
+  const t = String(v || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(t)) return t.slice(0, 10);
+  const m = /^(\d{1,2}) ([A-Za-z]{3}) (\d{4})$/.exec(t);
+  if (m) {
+    const i = MON3.findIndex(x => x.toLowerCase() === m[2].toLowerCase());
+    if (i >= 0) return m[3] + '-' + String(i + 1).padStart(2, '0') + '-' + m[1].padStart(2, '0');
+  }
+  return '';
+}
+
+// Click a saved quotation: its data is loaded in the form above, ready to edit
+function loadQuotationToForm(quoNo) {
+  const q = (window.quoListCache || []).find(x => String(x.quoNo) === String(quoNo));
+  if (!q) return;
+  let items = [], meta = {};
+  try { items = JSON.parse(q.items || '[]'); } catch (e) { items = []; }
+  try { meta = JSON.parse(q.meta || '{}'); } catch (e) { meta = {}; }
+  const known = (clientsList || []).find(c => String(c.name) === String(q.clientName)) || {};
+  const pick = k => (meta[k] != null && meta[k] !== '') ? meta[k] : (known[k] || '');
+  const set = (id, v) => { document.getElementById(id).value = v == null ? '' : v; };
+
+  set('qtClient', q.clientName);
+  set('qtContact', pick('contact'));
+  set('qtMobile', pick('mobile'));
+  set('qtEmail', pick('email'));
+  set('qtCountry', pick('country'));
+  set('qtRegion', pick('region'));
+  set('qtAddress', pick('address'));
+  set('qtDate', toIsoDate(q.quoDate));
+  set('qtValid', toIsoDate(q.validUntil));
+  set('qtCur', q.currency || 'USD');
+
+  document.getElementById('qtRows').innerHTML = '';
+  if (items.length) items.forEach(it => addQuoteRow(it.desc, it.dim, it.qty, it.price));
+  else addQuoteRow();
+
+  setQuoEditing(q.quoNo);
+  const box = document.getElementById('qtClientList');
+  if (box) box.style.display = 'none';
+  const page = document.getElementById('page-quotation');
+  if (page) page.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showToast(q.quoNo + ' loaded. Edit it, then press Save.', 'info');
+}
+
+// Saves the quotation (Google Sheets + Google Drive). If one is open for editing,
+// the same number is kept and the old version is replaced.
+async function submitQuotation(downloadPdf) {
+  const meta = currentQuoMeta(window.quoEditing || '');
   if (!meta.client) { showToast('Choose a client first.', 'error'); return; }
   if (!meta.items.length) { showToast('Add at least one item.', 'error'); return; }
+  const btns = [document.getElementById('qtSaveBtn'), document.getElementById('qtPdfBtn')];
+  btns.forEach(b => { if (b) b.disabled = true; });
   try {
     showToast('Saving quotation…', 'info');
     const res = await api('createQuotation', {
+      quoNo: window.quoEditing || '',
+      withPdf: !!downloadPdf,
       html: quotationHtml(meta), clientName: meta.client, quoDate: meta.date, validUntil: meta.valid,
-      currency: meta.currency, total: meta.total, items: meta.items
+      currency: meta.currency, total: meta.total, items: meta.items,
+      meta: { contact: meta.contact, mobile: meta.mobile, email: meta.email, country: meta.country, region: meta.region, address: meta.address }
     });
-    downloadPdfBase64(res.quoNo + '.pdf', res.base64, 'application/pdf');
-    showToast('Saved as ' + res.quoNo + ' (Google Drive and Sheets).', 'success');
+    if (downloadPdf && res.base64) downloadPdfBase64(res.quoNo + '.pdf', res.base64, 'application/pdf');
+    showToast((res.updated ? 'Updated ' : 'Saved as ') + res.quoNo + ' (Google Drive and Sheets).', 'success');
     await loadQuotations();
+    setQuoEditing(res.quoNo);
   } catch (e) {
     showToast('Could not save: ' + e.message, 'error');
+  } finally {
+    btns.forEach(b => { if (b) b.disabled = false; });
   }
 }
+
+function saveQuotation() { return submitQuotation(false); }
+function saveQuotationPdf() { return submitQuotation(true); }
 
 function renderQuoList() {
   const tb = document.getElementById('qtSavedRows');
   if (!tb) return;
   const f = (document.getElementById('qtClient') ? document.getElementById('qtClient').value : '').trim().toLowerCase();
-  const list = (window.quoListCache || []).filter(q => !f || String(q.clientName).toLowerCase().includes(f));
+  const list = (window.quoListCache || []).filter(q => !f || String(q.clientName).toLowerCase().includes(f) || q.quoNo === window.quoEditing);
   tb.innerHTML = list.length ? list.map(q =>
-      '<tr><td>' + q.quoNo + '</td><td>' + (q.quoDate || '') + '</td><td>' + q.clientName + '</td>' +
+      '<tr style="cursor:pointer' + (q.quoNo === window.quoEditing ? ';background:rgba(29,78,216,.12)' : '') + '" title="Click to open and edit" onclick="loadQuotationToForm(\'' + q.quoNo + '\')">' +
+      '<td>' + q.quoNo + '</td><td>' + (q.quoDate || '') + '</td><td>' + q.clientName + '</td>' +
       '<td>' + q.currency + ' ' + Number(q.total || 0).toFixed(2) + '</td>' +
-      '<td><button class="btn-outline" type="button" onclick="downloadSavedQuotation(\'' + q.quoNo + '\')" title="Download PDF"><i class="ti ti-download"></i></button> ' +
-      '<button class="btn-outline" type="button" onclick="deleteSavedQuotation(\'' + q.quoNo + '\')" title="Delete" style="color:#e11d48"><i class="ti ti-trash"></i></button></td></tr>'
+      '<td><button class="btn-outline" type="button" onclick="event.stopPropagation();downloadSavedQuotation(\'' + q.quoNo + '\')" title="Download PDF"><i class="ti ti-download"></i></button> ' +
+      '<button class="btn-outline" type="button" onclick="event.stopPropagation();deleteSavedQuotation(\'' + q.quoNo + '\')" title="Delete" style="color:#e11d48"><i class="ti ti-trash"></i></button></td></tr>'
     ).join('') : '<tr><td colspan="5">' + (f ? 'No quotations for this client.' : 'No saved quotations yet.') + '</td></tr>';
 }
 
@@ -4453,7 +4546,9 @@ async function deleteSavedQuotation(quoNo) {
   try {
     await api('deleteQuotation', { quoNo: quoNo });
     showToast(quoNo + ' deleted.', 'success');
+    if (window.quoEditing === quoNo) window.quoEditing = null;
     await loadQuotations();
+    setQuoEditing(window.quoEditing);
   } catch (e) { showToast('Delete failed: ' + e.message, 'error'); }
 }
 
