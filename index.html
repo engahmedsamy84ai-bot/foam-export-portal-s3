@@ -2726,7 +2726,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
                     <th>Order No.</th>
                     <th>Request date</th>
                     <th>Export date</th>
-                    <th>Size / Status</th>
+                    <th>Status</th>
                     <th>Foam KG</th>
                     <th>Plastic KG</th>
                   </tr>
@@ -3611,43 +3611,11 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       </div>
       <div style="grid-column:1 / -1"><label>Address</label><input class="fi" id="ecAddress" type="text"></div>
     </div>
-    <div class="mb-item" data-page="quotation" onclick="goPage('quotation')">
-      <i class="ti ti-file-invoice"></i>
-      <span>Quotation</span>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+      <button class="btn-outline" type="button" onclick="closeEditClient()">Cancel</button>
+      <button class="btn-blue" type="button" id="ecSaveBtn" onclick="saveEditClient()"><i class="ti ti-device-floppy"></i>Save client data</button>
     </div>
-    <div class="mb-item" data-page="orders" onclick="goPage('orders')">
-      <i class="ti ti-truck-delivery"></i>
-      <span>Orders</span>
-    </div>
-    <div class="mb-item" data-page="tracking" onclick="goPage('tracking')" style="display:none">
-      <i class="ti ti-truck"></i>
-      <span>Shipment Tracking</span>
-    </div>
-    <div class="mb-item" data-page="neworder" onclick="goPage('neworder')" style="display:none">
-      <i class="ti ti-file-plus"></i>
-      <span>New Order</span>
-    </div>
-    <div class="mb-item" data-page="production" onclick="goPage('production')">
-      <i class="ti ti-settings-automation"></i>
-      <span>Production</span>
-    </div>
-    <div class="mb-item" data-page="packing" onclick="goPage('packing')">
-      <i class="ti ti-clipboard-list"></i>
-      <span>Packing</span>
-    </div>
-    <div class="mb-item" data-page="messages" onclick="goPage('messages')">
-      <i class="ti ti-mail-bolt"></i>
-      <span>Messages</span>
-      <span class="mb-badge" id="mbMsgBadge">1</span>
-    </div>
-    <div class="mb-item" data-page="users" onclick="goPage('users')">
-      <i class="ti ti-shield-lock"></i>
-      <span>Users</span>
-    </div>
-  </nav>
-
-</div><!-- /appShell -->
-
+  </div>
 </div>
 
 <!-- ═══ MODAL: Permissions ═══ -->
@@ -5116,7 +5084,7 @@ function closeEditClient() {
   editClientIdx = null;
 }
 
-function saveEditClient() {
+async function saveEditClient() {
   const c = clientsList[editClientIdx];
   if (!c) return;
 
@@ -5126,29 +5094,56 @@ function saveEditClient() {
     showToast('The client name cannot be empty.', 'error');
     return;
   }
-  if (newName !== oldName) {
-    if (clientsList.some(x => x.name === newName)) {
-      showToast('A client named "' + newName + '" already exists.', 'error');
-      return;
-    }
-    c.name = newName;
-    packingOrders.forEach(o => { if (o.client === oldName) o.client = newName; });
-    if (isClientSelfAccount && clientSelfName === oldName) clientSelfName = newName;
-    if (activeReportState.clientName === oldName) activeReportState.clientName = newName;
+  if (newName !== oldName && clientsList.some(x => x.name === newName)) {
+    showToast('A client named "' + newName + '" already exists.', 'error');
+    return;
   }
 
-  c.country = document.getElementById('ecCountry').value.trim();
-  c.vat = document.getElementById('ecVat').value.trim();
-  c.mobile = document.getElementById('ecMobile').value.trim();
-  c.contact = document.getElementById('ecContact').value.trim();
-  c.email = document.getElementById('ecEmail').value.trim();
-  c.status = document.getElementById('ecStatus').value;
-  c.address = document.getElementById('ecAddress').value.trim();
-  closeEditClient();
-  renderAllTables();
-  updateDashboard();
-  persistData();
-  showToast(newName !== oldName ? 'Client renamed to ' + newName : 'Client updated: ' + c.name, 'success');
+  const updated = Object.assign({}, c, {
+    name: newName,
+    country: document.getElementById('ecCountry').value.trim(),
+    vat: document.getElementById('ecVat').value.trim(),
+    mobile: document.getElementById('ecMobile').value.trim(),
+    contact: document.getElementById('ecContact').value.trim(),
+    email: document.getElementById('ecEmail').value.trim(),
+    status: document.getElementById('ecStatus').value,
+    address: document.getElementById('ecAddress').value.trim()
+  });
+
+  const btn = document.getElementById('ecSaveBtn');
+  if (btn) btn.disabled = true;
+  setSyncStatus('saving', 'Saving client…');
+
+  try {
+    // Saves the client in Google Sheets and creates/updates the client file in Google Drive
+    const r = await api('saveClient', { record: updated, oldName: oldName });
+
+    if (newName !== oldName) {
+      packingOrders.forEach(o => { if (o.client === oldName) o.client = newName; });
+      if (isClientSelfAccount && clientSelfName === oldName) clientSelfName = newName;
+      if (activeReportState.clientName === oldName) activeReportState.clientName = newName;
+    }
+    Object.assign(c, updated);
+
+    // the server already has this client, so the background sync will not send it again
+    if (serverBaseline.Clients) {
+      serverBaseline.Clients.delete(String(oldName));
+      serverBaseline.Clients.set(String(c.name), JSON.stringify(c));
+    }
+
+    closeEditClient();
+    renderAllTables();
+    updateDashboard();
+    persistData();   // syncs the renamed client's orders, if any
+    setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+    showToast('Client saved in Google Sheets & Drive: ' + c.name, 'success');
+    if (r && r.fileUrl) console.log('Client file in Drive:', r.fileUrl);
+  } catch (err) {
+    setSyncStatus('error', 'Save failed: ' + err.message);
+    showToast('Save failed: ' + err.message, 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
 // ═══ PERMISSIONS ═══
@@ -5988,7 +5983,7 @@ function generateClientReport(logActivity = true) {
           <td class="doc-order">${o.ordNo}</td>
           <td>${fmtDate(o.reqDate)}</td>
           <td>${fmtDate(o.expDate)}</td>
-          <td><span class="size-b">${o.size}</span> · ${stg}</td>
+          <td><span class="size-b">${stg}</span></td>
           <td><strong>${Number(o.foamKg).toLocaleString()}</strong></td>
           <td><strong>${Number(o.plasticKg).toLocaleString()}</strong></td>
         </tr>
@@ -6037,7 +6032,7 @@ function exportSingleClientReportExcel() {
           <td style="padding:9px 12px;border:1px solid #cbd5e1;font-weight:700;color:#1d4ed8">${o.ordNo}</td>
           <td style="padding:9px 12px;border:1px solid #cbd5e1;color:#090d16">${fmtDate(o.reqDate)}</td>
           <td style="padding:9px 12px;border:1px solid #cbd5e1;color:#090d16">${fmtDate(o.expDate)}</td>
-          <td style="padding:9px 12px;border:1px solid #cbd5e1;color:#0369a1;font-weight:600">${o.size} (${syncOrderAutoStatus(o)})</td>
+          <td style="padding:9px 12px;border:1px solid #cbd5e1;color:#0369a1;font-weight:600">${syncOrderAutoStatus(o)}</td>
           <td style="padding:9px 12px;border:1px solid #cbd5e1;text-align:right;font-weight:700;color:#090d16">${Number(o.foamKg).toLocaleString()}</td>
           <td style="padding:9px 12px;border:1px solid #cbd5e1;text-align:right;font-weight:700;color:#090d16">${Number(o.plasticKg).toLocaleString()}</td>
         </tr>
@@ -6083,7 +6078,7 @@ function exportSingleClientReportExcel() {
           <th style="padding:10px 12px;border:1px solid #0f172a;text-align:left;font-size:11px;">Order No.</th>
           <th style="padding:10px 12px;border:1px solid #0f172a;text-align:left;font-size:11px;">Request Date</th>
           <th style="padding:10px 12px;border:1px solid #0f172a;text-align:left;font-size:11px;">Export Date</th>
-          <th style="padding:10px 12px;border:1px solid #0f172a;text-align:left;font-size:11px;">Size / Status</th>
+          <th style="padding:10px 12px;border:1px solid #0f172a;text-align:left;font-size:11px;">Status</th>
           <th style="padding:10px 12px;border:1px solid #0f172a;text-align:right;font-size:11px;">Foam KG</th>
           <th style="padding:10px 12px;border:1px solid #0f172a;text-align:right;font-size:11px;">Plastic KG</th>
         </tr>
