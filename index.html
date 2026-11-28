@@ -183,6 +183,31 @@ html,body{
 @keyframes ledPulseGreen{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.75}}
 @keyframes ledPulseRed{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.65}}
 
+/* ── Order Request: sponge photos + moving strip in the top bar (between the company name and Online) ── */
+.tb-showcase{display:none;align-items:center;gap:8px;flex:1 1 auto;min-width:0;margin:0 6px}
+body.on-orderrequest .tb-showcase{display:flex}
+body.on-orderrequest .topbar-title{flex:0 0 auto}
+.tb-photo{flex:none;width:58px;height:40px;border-radius:10px;overflow:hidden;border:1px solid rgba(15,23,42,.12);box-shadow:0 3px 10px rgba(15,23,42,.14)}
+.tb-photo img{width:100%;height:100%;object-fit:cover;display:block;animation:slowPhotoPan 11s ease-in-out infinite alternate}
+.tb-photo:last-child img{animation-direction:alternate-reverse}
+.tb-strip{position:relative;flex:1;min-width:0;height:36px;overflow:hidden;border-radius:11px;background:linear-gradient(90deg,#0b2545,#1d4ed8 60%,#c8102e);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.tb-stream{display:flex;align-items:center;gap:30px;width:max-content;height:100%;padding-left:14px;animation:tbMarquee 24s linear infinite}
+.tb-item{display:inline-flex;align-items:center;gap:7px;color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
+.tb-sw{display:inline-block;width:11px;height:11px;border-radius:3px}
+@keyframes tbMarquee{to{transform:translate3d(-50%,0,0)}}
+@media (max-width:1180px){.tb-photo{display:none}}
+@media (max-width:760px){.tb-showcase{display:none!important}}
+@media (prefers-reduced-motion:reduce){.tb-stream,.tb-photo img{animation:none}}
+
+/* ── Online light: glows when the server answers, blinks on / off ── */
+#appNetPill.online{animation:netPillGlow 2s ease-in-out infinite}
+#appNetPill.online .net-led{background:#22c55e;animation:netLedBlink 1.4s ease-in-out infinite}
+#appNetPill.offline .net-led{animation:netLedBlinkRed 1s steps(2,jump-none) infinite}
+@keyframes netLedBlink{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(34,197,94,.30),0 0 16px 4px #22c55e;transform:scale(1.1)}50%{opacity:.18;box-shadow:0 0 0 0 rgba(34,197,94,0),0 0 0 0 transparent;transform:scale(.85)}}
+@keyframes netLedBlinkRed{0%{opacity:1}100%{opacity:.2}}
+@keyframes netPillGlow{0%,100%{box-shadow:0 8px 22px rgba(15,23,42,.10),0 0 0 0 rgba(34,197,94,.0)}50%{box-shadow:0 8px 22px rgba(15,23,42,.10),0 0 14px 2px rgba(34,197,94,.45)}}
+@media (prefers-reduced-motion:reduce){#appNetPill.online,#appNetPill.online .net-led,#appNetPill.offline .net-led{animation:none}}
+
 .login-center-wrap{
   position:relative;
   z-index:2;
@@ -2448,9 +2473,22 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       <span class="sub-portal">Global Export Portal</span>
     </div>
 
+    <div class="tb-showcase" id="tbShowcase" aria-hidden="true">
+      <div class="tb-photo"><img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQwKiR0yDrNYJnT5vZySneePAaX1qfdpPEeW8ePnpLUYGST9B7EVx-3S4W6c8JTarB4kMu9VCZKL8TmVSA" alt="Polyurethane foam blocks stacked in warehouse"></div>
+      <div class="tb-strip">
+        <div class="tb-stream" id="tbStream">
+          <span class="tb-item"><i class="tb-sw" style="background:#eab308"></i>Polyurethane Foam Block</span>
+          <span class="tb-item"><i class="tb-sw" style="background:#38bdf8"></i>Rolled Foam Sheet</span>
+          <span class="tb-item"><i class="tb-sw" style="background:#34d399"></i>High-Resilience Foam Slab</span>
+          <span class="tb-item"><i class="tb-sw" style="background:#f87171"></i>Custom Cut Industrial Foam</span>
+        </div>
+      </div>
+      <div class="tb-photo"><img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRdiUujT0MfZTXPHHi-dKrp8bNY8YXsc_otLHBpchLNvpRxVxQv--Zr7Bm3L78KgmbqQpDpa2pMmwu4LGY" alt="Rolled foam stock in warehouse"></div>
+    </div>
+
     <div class="topbar-actions">
-      <div class="net-pill online" id="appNetPill" style="padding:5px 10px;font-size:11px">
-        <span class="net-led" style="width:8px;height:8px"></span>
+      <div class="net-pill online" id="appNetPill" style="padding:5px 12px;font-size:11px" title="Connected to the server">
+        <span class="net-led" style="width:10px;height:10px"></span>
         <span id="appNetLabel">Online</span>
       </div>
 
@@ -2814,38 +2852,6 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       <!-- ── QUOTATION ── -->
       <div class="page" id="page-orderrequest">
 <div id="pageOrderRequestInner">
-      <div class="foam-showcase-banner glass-panel">
-        <div class="foam-motion-stage">
-          <div class="foam-motion-top">
-            <span>🏭 FOAM INDUSTRIES PRODUCTION & EXPORT LINE</span>
-            <span>PU BLOCKS • ROLLS • SHEETS</span>
-          </div>
-          <div class="conveyor-track">
-            <div class="foam-stream">
-              <div class="foam-roll-item"><span class="foam-swatch-yellow"></span> Polyurethane Foam Block</div>
-              <div class="foam-roll-item"><span class="foam-swatch-blue"></span> Rolled Foam Sheet</div>
-              <div class="foam-roll-item"><span class="foam-swatch-mint"></span> High-Resilience Foam Slab</div>
-              <div class="foam-roll-item"><span class="foam-swatch-red"></span> Custom Cut Industrial Foam</div>
-              <div class="foam-roll-item"><span class="foam-swatch-yellow"></span> Polyurethane Foam Block</div>
-              <div class="foam-roll-item"><span class="foam-swatch-blue"></span> Rolled Foam Sheet</div>
-              <div class="foam-roll-item"><span class="foam-swatch-mint"></span> High-Resilience Foam Slab</div>
-              <div class="foam-roll-item"><span class="foam-swatch-red"></span> Custom Cut Industrial Foam</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="foam-visual-pair">
-          <div class="foam-photo-frame">
-            <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQwKiR0yDrNYJnT5vZySneePAaX1qfdpPEeW8ePnpLUYGST9B7EVx-3S4W6c8JTarB4kMu9VCZKL8TmVSA" alt="Polyurethane foam blocks stacked in warehouse" />
-            <div class="foam-photo-caption">Polyurethane Foam Blocks</div>
-          </div>
-          <div class="foam-photo-frame">
-            <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRdiUujT0MfZTXPHHi-dKrp8bNY8YXsc_otLHBpchLNvpRxVxQv--Zr7Bm3L78KgmbqQpDpa2pMmwu4LGY" alt="Rolled foam stock in warehouse" />
-            <div class="foam-photo-caption">Rolled Foam Stock</div>
-          </div>
-        </div>
-      </div>
-
       <form id="quotationForm">
         <div class="quotation-grid">
           <!-- Exporter -->
@@ -2998,11 +3004,12 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
     </div>
 
         <div class="card" style="margin-top:14px">
-          <div class="sec-title">My order requests</div>
+          <div class="sec-title">My Order Request</div>
           <div class="tbl-wrap"><table>
-            <thead><tr><th>Request No.</th><th>Date</th><th>Order No.</th><th>File</th></tr></thead>
-            <tbody id="orReqRows"><tr><td colspan="4">No requests yet.</td></tr></tbody>
+            <thead><tr><th>REQUEST NO.</th><th>REQUEST DATE</th><th>ORDER NO.</th><th>EDIT ORDER</th><th>DELETE ORDER</th></tr></thead>
+            <tbody id="orReqRows"><tr><td colspan="5">No requests yet.</td></tr></tbody>
           </table></div>
+          <input type="file" id="orEditFile" style="display:none" accept=".pdf,.xls,.xlsx,.xlsm,.doc,.docx,.jpg,.jpeg,.png" onchange="onOrderEditFile(this)">
         </div>
       </div>
 
@@ -6538,9 +6545,19 @@ async function api(action, payload = {}, needsSession = true) {
 
 function setSyncStatus(state, text) {
   const el = document.getElementById('syncStatus');
-  if (!el) return;
-  el.dataset.state = state;
-  el.textContent = text;
+  if (el) {
+    el.dataset.state = state;
+    el.textContent = text;
+  }
+  // the Online light follows the server: it glows while the server answers
+  const pill = document.getElementById('appNetPill');
+  const lbl = document.getElementById('appNetLabel');
+  if (pill && lbl && navigator.onLine) {
+    const down = (state === 'error' || state === 'offline');
+    pill.className = 'net-pill ' + (down ? 'offline' : 'online');
+    pill.title = down ? 'The server is not answering' : 'Connected to the server';
+    lbl.textContent = down ? 'Server offline' : 'Online';
+  }
 }
 
 function snapshot(list, key) {
@@ -7473,26 +7490,98 @@ generateClientReport(false);
     window.openCameraPicker = openCameraPicker;
     window.clearUploadedFile = clearUploadedFile;
     window.sendOrderViaWhatsApp = sendOrderViaWhatsApp;
+    // the number of a request (RORD-2026-007 -> 2026007) to find the latest one
+    function reqSeq(q) {
+      const m = /^RORD-(\d{4})-(\d+)$/i.exec(String(q.reqNo || '').trim());
+      return m ? (+m[1]) * 1000000 + (+m[2]) : 0;
+    }
+
+    // only the latest requested order is shown (not every previous order)
     async function loadOrderRequests() {
       const tb = document.getElementById('orReqRows');
       if (!tb) return;
       try {
         const r = await api('listOrderRequests', {});
-        const list = r.list || [];
-        tb.innerHTML = list.length ? list.map(q =>
-          '<tr><td>' + q.reqNo + '</td><td>' + (q.createdAt || '') + '</td><td>' + q.ordNo + '</td>' +
-          '<td><button class="btn-outline" type="button" onclick="downloadServerFile(\'' + q.ordNo + '\',\'order\',true)"><i class="ti ti-download"></i>' + q.fileName + '</button></td></tr>'
-        ).join('') : '<tr><td colspan="4">No requests yet.</td></tr>';
+        const list = (r.list || []).slice().sort((a, b) => reqSeq(b) - reqSeq(a));
+        const q = list[0];
+        if (!q) { tb.innerHTML = '<tr><td colspan="5">No requests yet.</td></tr>'; return; }
+        const ord = (packingOrders || []).find(o => String(o.ordNo) === String(q.ordNo));
+        const locked = (typeof isClientSelfAccount !== 'undefined' && isClientSelfAccount) && ord && normalizeStage(ord.status) !== 'Order Confirmed';
+        const lockTitle = locked ? 'This order is already in progress. Contact Foam Industries to change it.' : '';
+        tb.innerHTML = '<tr>' +
+          '<td><b>' + q.reqNo + '</b></td>' +
+          '<td>' + (q.createdAt || '') + '</td>' +
+          '<td><b>' + q.ordNo + '</b></td>' +
+          '<td><button class="btn-outline" type="button" ' + (locked ? 'disabled title="' + lockTitle + '"' : 'title="Replace the order file"') +
+            ' onclick="editMyOrderRequest(\'' + q.reqNo + '\')"><i class="ti ti-edit"></i>Edit</button></td>' +
+          '<td><button class="btn-outline" type="button" style="color:#e11d48;border-color:#fecdd3" ' + (locked ? 'disabled title="' + lockTitle + '"' : 'title="Delete this order"') +
+            ' onclick="deleteMyOrderRequest(\'' + q.reqNo + '\',\'' + q.ordNo + '\')"><i class="ti ti-trash"></i>Delete</button></td>' +
+          '</tr>';
       } catch (e) {
-        tb.innerHTML = '<tr><td colspan="4">' + e.message + '</td></tr>';
+        tb.innerHTML = '<tr><td colspan="5">' + e.message + '</td></tr>';
       }
     }
+
+    // EDIT ORDER: choose the corrected file; it replaces the old one in Google Drive, Google Sheets and on the site
+    window.orEditReqNo = null;
+    function editMyOrderRequest(reqNo) {
+      window.orEditReqNo = reqNo;
+      const input = document.getElementById('orEditFile');
+      input.value = '';
+      input.click();
+    }
+    async function onOrderEditFile(input) {
+      const file = input.files && input.files[0];
+      input.value = '';
+      const reqNo = window.orEditReqNo;
+      if (!file || !reqNo) return;
+      setSyncStatus('saving', 'Saving order…');
+      try {
+        const base64 = await blobToBase64(file);
+        const res = await api('updateClientOrder', { reqNo: reqNo, name: file.name, base64: base64 });
+        await queuedPull();
+        await loadOrderRequests();
+        setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+        showToast('Order ' + res.ordNo + ' updated (Google Drive and Sheets).', 'success');
+      } catch (err) {
+        setSyncStatus('error', 'Save failed: ' + err.message);
+        showToast('Could not update the order: ' + err.message, 'error');
+      }
+    }
+
+    // DELETE ORDER: removed from the site, Google Sheets and Google Drive
+    async function deleteMyOrderRequest(reqNo, ordNo) {
+      if (!confirm('Delete request ' + reqNo + ' and order ' + ordNo + '?\n\nIt is removed from the site, from Google Sheets and from Google Drive.')) return;
+      setSyncStatus('saving', 'Deleting order…');
+      try {
+        await api('deleteClientOrder', { reqNo: reqNo });
+        packingOrders = (packingOrders || []).filter(o => String(o.ordNo) !== String(ordNo));
+        if (serverBaseline.Orders) serverBaseline.Orders.delete(String(ordNo));
+        await queuedPull();
+        await loadOrderRequests();
+        setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+        showToast('Order ' + ordNo + ' deleted.', 'success');
+      } catch (err) {
+        setSyncStatus('error', 'Delete failed: ' + err.message);
+        showToast('Could not delete the order: ' + err.message, 'error');
+      }
+    }
+    window.editMyOrderRequest = editMyOrderRequest;
+    window.onOrderEditFile = onOrderEditFile;
+    window.deleteMyOrderRequest = deleteMyOrderRequest;
     window.loadOrderRequests = loadOrderRequests;
     const __goPageOR = window.goPage;
     window.goPage = function (id) {
       __goPageOR(id);
+      document.body.classList.toggle('on-orderrequest', id === 'orderrequest');
       if (id === 'orderrequest') { prefillOrderRequest(); loadOrderRequests(); }
     };
+    (function initTopbarShowcase() {
+      const s = document.getElementById('tbStream');
+      if (s && !s.dataset.dup) { s.innerHTML += s.innerHTML; s.dataset.dup = '1'; }   // twice, so the strip loops without a gap
+      const pg = document.getElementById('page-orderrequest');
+      if (pg && pg.classList.contains('active')) document.body.classList.add('on-orderrequest');
+    })();
 
 })();
 </script>
