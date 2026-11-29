@@ -2409,7 +2409,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 .admin-settings-head .sec-title i{font-size:16px;color:var(--royal)}
 .settings-sync-note{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--emerald)}
 .settings-sync-note i{font-size:14px}
-.admin-settings-grid{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px}
+.admin-settings-grid{display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:10px}
 .admin-setting-card{
   position:relative;overflow:hidden;
   background:rgba(255,255,255,0.88);
@@ -2442,7 +2442,29 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 .as-ico.blue{background:#dbeafe;color:var(--royal)}
 .as-ico.cyan{background:#e0f2fe;color:var(--cyan)}
 .as-ico.violet{background:#ede9fe;color:var(--violet)}
+.as-ico.amber{background:#fef3c7;color:var(--amber)}
 .as-ico.green{background:#d1fae5;color:var(--emerald)}
+
+/* ── Complete Shipment Details Page ── */
+#page-completeshipment .cs-form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}
+#page-completeshipment .cs-sec-divider{
+  grid-column:1 / -1;display:flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--navy);padding:6px 0 4px;border-bottom:1px solid var(--line);margin-top:4px;
+}
+#page-completeshipment .cs-sec-divider:first-child{margin-top:0}
+#page-completeshipment .cs-field label{display:block;font-size:10.5px;font-weight:700;color:var(--ink-3);margin-bottom:4px}
+#page-completeshipment .cs-field .fi{padding:7px 9px;font-size:12px;border-radius:8px;min-height:34px;font-variant-numeric:tabular-nums}
+#page-completeshipment .cs-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+#page-completeshipment .cs-badge-cord{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:10px;
+  background:rgba(217,119,6,0.12);border:1px solid rgba(217,119,6,0.3);
+  color:#b45309;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;
+}
+#page-completeshipment table th{white-space:nowrap}
+#page-completeshipment table td{vertical-align:middle;font-variant-numeric:tabular-nums}
+@media (max-width:1100px){#page-completeshipment .cs-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){#page-completeshipment .cs-form-grid{grid-template-columns:1fr}}
 .as-lbl{font-size:11px;font-weight:700;color:var(--ink-2);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .admin-setting-card .fi{
   padding:7px 9px;font-size:12px;border-radius:8px;min-height:34px;
@@ -2763,6 +2785,9 @@ tbody tr{transition:background-color .15s ease}
         </div>
         <div class="nav-item" data-page="packing" onclick="goPage('packing')">
           <div class="nav-item-left"><i class="ti ti-clipboard-list"></i><span>Packing list</span></div>
+        </div>
+        <div class="nav-item" data-page="completeshipment" onclick="goPage('completeshipment')">
+          <div class="nav-item-left"><span style="font-size:15px;line-height:1;flex-shrink:0">📦</span><span>Complete Shipment Details</span></div>
         </div>
         <div class="nav-item" data-page="messages" onclick="goPage('messages')">
           <div class="nav-item-left"><i class="ti ti-mail-bolt"></i><span>Messages</span></div>
@@ -3269,15 +3294,15 @@ tbody tr{transition:background-color .15s ease}
         <div class="page-header">
           <div>
             <div class="page-title">My Order</div>
-            <div class="page-sub">Your orders with request number, dates, quantities, packing list PDF and live status.</div>
+            <div class="page-sub">Your orders with Complete Shipment Details (CORD), B/L &amp; vessel info, quantities, PDF/Excel files and live status.</div>
           </div>
         </div>
         <div class="card">
           <div class="tbl-wrap"><table>
             <thead><tr>
-              <th>RORD NO.</th><th>ORD NO.</th><th>REQUEST DATE</th><th>EXPORT DATE</th>
-              <th>NO OF SHEETS</th><th>NO OF ROLLS</th><th>NET WEIGHT (KG)</th><th>GROSS WEIGHT (KG)</th>
-              <th>PACKING PDF</th><th>STATUS</th>
+              <th>RORD NO.</th><th>ORD NO.</th><th>CORD NO.</th><th>B/L &amp; VESSEL</th><th>REQUEST DATE</th><th>EXPORT / ETA</th>
+              <th>SHEETS / ROLLS</th><th>NET / GROSS (KG)</th>
+              <th>DOCUMENTS</th><th>STATUS</th>
             </tr></thead>
             <tbody id="myOrderBody"><tr><td colspan="10">No orders yet.</td></tr></tbody>
           </table></div>
@@ -3551,6 +3576,219 @@ tbody tr{transition:background-color .15s ease}
         </div>
       </div>
 
+      <!-- ── PAGE: COMPLETE SHIPMENT DETAILS ── -->
+      <div class="page" id="page-completeshipment">
+        <div class="page-header">
+          <div>
+            <div class="page-title">📦 Complete Shipment Details</div>
+            <div class="page-sub">Manage full client shipment records synced to Google Sheets, Google Drive (<code>Complete Shipment Details / Year / CORD-YYYY-NNN.pdf &amp; .xlsx</code>), and client tracking pages.</div>
+          </div>
+          <div class="header-btn-group">
+            <span class="cs-badge-cord" id="csNextCordChip"><i class="ti ti-hash"></i><span id="csNextCordLabel">CORD-2026-001</span></span>
+            <button class="btn-outline" type="button" data-write="orders" onclick="newCompleteShipmentForm()"><i class="ti ti-file-plus"></i>New Entry</button>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-top"><span class="kpi-label">Next Complete Order</span><div class="kpi-ico amber"><i class="ti ti-hash"></i></div></div>
+            <div class="kpi-val amber" style="font-size:19px" id="csNextCordKpi">CORD-2026-001</div>
+            <div class="kpi-unit">resets 001 each new year</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span class="kpi-label">Recorded Shipments</span><div class="kpi-ico blue"><i class="ti ti-package-export"></i></div></div>
+            <div class="kpi-val blue" id="csTotalCountKpi">0</div>
+            <div class="kpi-unit">synced in Sheets &amp; Drive</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span class="kpi-label">Active Year Folder</span><div class="kpi-ico cyan"><i class="ti ti-folder"></i></div></div>
+            <div class="kpi-val cyan" id="csYearFolderKpi">2026</div>
+            <div class="kpi-unit">Complete Shipment Details</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span class="kpi-label">Total Gross KG</span><div class="kpi-ico emerald"><i class="ti ti-scale"></i></div></div>
+            <div class="kpi-val emerald" id="csGrossKgKpi">0</div>
+            <div class="kpi-unit">across saved shipments</div>
+          </div>
+        </div>
+
+        <div class="card" id="csFormCard" style="margin-bottom:14px">
+          <div id="csEditBanner" style="display:none;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding:8px 12px;border-radius:10px;background:rgba(217,119,6,.10);border:1px solid rgba(217,119,6,.32);font-size:12px;font-weight:700">
+            <i class="ti ti-edit"></i><span id="csEditText"></span>
+            <button class="btn-outline" type="button" style="margin-left:auto;font-size:11px" onclick="newCompleteShipmentForm()"><i class="ti ti-file-plus"></i>New Complete Shipment</button>
+          </div>
+
+          <div class="cs-form-grid">
+            <div class="cs-sec-divider"><i class="ti ti-link"></i><span>1. Order &amp; Client Linking</span></div>
+            <div class="cs-field">
+              <label for="csOrderSelect">Auto-fill from Order</label>
+              <select class="fi" id="csOrderSelect" onchange="onCompleteOrderSelect(this.value)">
+                <option value="">— Select order to auto-fill —</option>
+              </select>
+            </div>
+            <div class="cs-field">
+              <label for="csCordNo">Complete Order No. (CORD)</label>
+              <input class="fi" id="csCordNo" type="text" placeholder="CORD-2026-001" style="font-weight:800;color:var(--royal)">
+            </div>
+            <div class="cs-field">
+              <label for="csYear">Year Folder (Drive)</label>
+              <input class="fi" id="csYear" type="number" min="2020" max="2099" value="2026" onchange="onCompleteYearChange(this.value)">
+            </div>
+            <div class="cs-field">
+              <label for="csClient">Consignee (Client) *</label>
+              <input class="fi" id="csClient" type="text" list="csClientSuggestions" placeholder="Client name">
+              <datalist id="csClientSuggestions"></datalist>
+            </div>
+            <div class="cs-field">
+              <label for="csOrdNo">Order No.</label>
+              <input class="fi" id="csOrdNo" type="text" placeholder="ORD-2026-001">
+            </div>
+            <div class="cs-field">
+              <label for="csReqNo">Request No.</label>
+              <input class="fi" id="csReqNo" type="text" placeholder="RORD-2026-001">
+            </div>
+            <div class="cs-field">
+              <label for="csExporter">Exporter</label>
+              <input class="fi" id="csExporter" type="text" value="Foam Industries Co. (Badr City, Egypt)">
+            </div>
+            <div class="cs-field">
+              <label for="csOrderFile">Attached Order File</label>
+              <input class="fi" id="csOrderFile" type="text" placeholder="order_file.pdf">
+            </div>
+
+            <div class="cs-sec-divider"><i class="ti ti-ship"></i><span>2. Shipping, B/L &amp; Container Details (Shown to Client)</span></div>
+            <div class="cs-field">
+              <label for="csDest">Destination Country / Port</label>
+              <input class="fi" id="csDest" type="text" placeholder="e.g. Hamburg Port, Germany">
+            </div>
+            <div class="cs-field">
+              <label for="csBlNo">Bill of Lading (B/L No.)</label>
+              <input class="fi" id="csBlNo" type="text" placeholder="e.g. MAEU-948271045">
+            </div>
+            <div class="cs-field">
+              <label for="csContainer">Container Number &amp; Type</label>
+              <input class="fi" id="csContainer" type="text" placeholder="e.g. MSKU-4829104 (1 × 40' High Cube)">
+            </div>
+            <div class="cs-field">
+              <label for="csVessel">Vessel / Voyage</label>
+              <input class="fi" id="csVessel" type="text" placeholder="e.g. MV OCEAN HORIZON / V.402E">
+            </div>
+            <div class="cs-field">
+              <label for="csCargoDesc">Cargo Description</label>
+              <input class="fi" id="csCargoDesc" type="text" value="Polyurethane Foam Blocks &amp; Rolled Sheets">
+            </div>
+            <div class="cs-field">
+              <label for="csIncoterms">Incoterms</label>
+              <input class="fi" id="csIncoterms" type="text" value="CIF — Cost, Insurance &amp; Freight">
+            </div>
+            <div class="cs-field">
+              <label for="csStatus">Shipment Stage</label>
+              <select class="fi" id="csStatus" onchange="syncCompleteStageProgress(this.value)">
+                <option value="Order Confirmed">15% Order Confirmed</option>
+                <option value="Foam Production">45% Foam Production</option>
+                <option value="Container Loading">68% Container Loading</option>
+                <option value="Sea Freight">88% Sea Freight</option>
+                <option value="Delivered">100% Delivered</option>
+              </select>
+            </div>
+            <div class="cs-field">
+              <label for="csProgress">Progress %</label>
+              <input class="fi" id="csProgress" type="number" min="0" max="100" value="15">
+            </div>
+
+            <div class="cs-sec-divider"><i class="ti ti-calendar-stats"></i><span>3. Dates, Quantities &amp; Weights</span></div>
+            <div class="cs-field">
+              <label for="csReqDate">Request Date</label>
+              <input class="fi" id="csReqDate" type="text" placeholder="dd MMM yyyy">
+            </div>
+            <div class="cs-field">
+              <label for="csExpDate">Export Date</label>
+              <input class="fi" id="csExpDate" type="text" placeholder="dd MMM yyyy">
+            </div>
+            <div class="cs-field">
+              <label for="csEta">Estimated Arrival (ETA)</label>
+              <input class="fi" id="csEta" type="text" placeholder="e.g. 18 Dec 2026">
+            </div>
+            <div class="cs-field">
+              <label for="csDeliveryDate">Delivery Date</label>
+              <input class="fi" id="csDeliveryDate" type="text" placeholder="dd MMM yyyy">
+            </div>
+            <div class="cs-field">
+              <label for="csSheets">No. of Sheets</label>
+              <input class="fi" id="csSheets" type="number" min="0" value="0">
+            </div>
+            <div class="cs-field">
+              <label for="csRolls">No. of Rolls</label>
+              <input class="fi" id="csRolls" type="number" min="0" value="0">
+            </div>
+            <div class="cs-field">
+              <label for="csFoamKg">Foam Net Weight (KG)</label>
+              <input class="fi" id="csFoamKg" type="number" min="0" step="0.01" value="0">
+            </div>
+            <div class="cs-field">
+              <label for="csPlasticKg">Plastic Weight (KG)</label>
+              <input class="fi" id="csPlasticKg" type="number" min="0" step="0.01" value="0">
+            </div>
+            <div class="cs-field">
+              <label for="csGrossKg">Gross Weight (KG)</label>
+              <input class="fi" id="csGrossKg" type="number" min="0" step="0.01" value="0">
+            </div>
+            <div class="cs-field" style="grid-column:span 3">
+              <label for="csNotes">Shipping / Customs Notes</label>
+              <input class="fi" id="csNotes" type="text" placeholder="Container seal no., customs remarks, tracking notes visible to client…">
+            </div>
+          </div>
+
+          <div class="cs-actions" data-write="orders">
+            <button class="btn-blue" type="button" id="csSaveBtn" onclick="saveCompleteShipmentEntry(false, false)"><i class="ti ti-cloud-upload"></i>Save &amp; Sync (Sheets + Drive PDF &amp; Excel)</button>
+            <button class="btn-outline" type="button" id="csSavePdfBtn" onclick="saveCompleteShipmentEntry(true, false)"><i class="ti ti-file-type-pdf"></i>Save &amp; Download PDF</button>
+            <button class="btn-outline" type="button" id="csSaveXlsxBtn" onclick="saveCompleteShipmentEntry(false, true)"><i class="ti ti-file-spreadsheet"></i>Save &amp; Download Excel</button>
+            <button class="btn-outline" type="button" style="margin-left:auto" onclick="newCompleteShipmentForm()"><i class="ti ti-refresh"></i>Reset Form</button>
+          </div>
+        </div>
+
+        <div class="sf-row">
+          <div class="search-box">
+            <i class="ti ti-search"></i>
+            <input type="text" id="csSearchInput" oninput="renderCompleteShipmentsTable()" placeholder="Search CORD No., Order No., Client, B/L No., or Vessel…">
+          </div>
+          <div class="sel-wrap">
+            <i class="ti ti-calendar"></i>
+            <select id="csYearFilter" onchange="renderCompleteShipmentsTable()">
+              <option value="ALL">All years</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <div class="tbl-head">
+            <span class="tbl-head-title" id="csTableCountTitle">Complete Shipments — 0 total</span>
+            <span style="font-size:11px;font-weight:700;color:var(--emerald);display:inline-flex;align-items:center;gap:5px"><i class="ti ti-brand-google-drive"></i>/FOAM_INDUSTRIES/Complete Shipment Details/&lt;Year&gt;</span>
+          </div>
+          <div class="tbl-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>CORD No.</th>
+                  <th>Year</th>
+                  <th>Order No.</th>
+                  <th>Client</th>
+                  <th>Destination</th>
+                  <th>B/L No.</th>
+                  <th>Vessel / Container</th>
+                  <th>Sheets / Rolls</th>
+                  <th>Net / Gross KG</th>
+                  <th>Stage</th>
+                  <th>Drive Files</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="csTableBody"><tr><td colspan="12">No complete shipment details saved yet.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
       <!-- ── PAGE 5: MESSAGES ── -->
       <div class="page" id="page-messages">
         <div class="page-header">
@@ -3742,21 +3980,27 @@ tbody tr{transition:background-color .15s ease}
       <div class="section-card glass-panel">
         <div class="section-card-header">
           <h3>📦 Complete Shipment Details</h3>
-          <span class="tag-badge" id="trackingRefBadge">BL No: #FI-EG-2026-884</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="tag-badge" id="trackingRefBadge">BL No: —</span>
+            <div id="trkCompleteFilesBox" style="display:none;align-items:center;gap:6px;flex-wrap:wrap"></div>
+          </div>
         </div>
 
         <div class="details-grid">
-          <div class="detail-item"><div class="detail-label">Order No.</div><div class="detail-value" id="trkOrderNo">FI-1002</div></div>
-          <div class="detail-item"><div class="detail-label">Exporter</div><div class="detail-value">Foam Industries Co. (Badr City, Egypt)</div></div>
+          <div class="detail-item"><div class="detail-label">Complete Shipment No.</div><div class="detail-value" id="trkCordNo">—</div></div>
+          <div class="detail-item"><div class="detail-label">Order No.</div><div class="detail-value" id="trkOrderNo">—</div></div>
+          <div class="detail-item"><div class="detail-label">Exporter</div><div class="detail-value" id="trkExporter">Foam Industries Co. (Badr City, Egypt)</div></div>
           <div class="detail-item"><div class="detail-label">Consignee (Client)</div><div class="detail-value" id="trkClientName">—</div></div>
-          <div class="detail-item"><div class="detail-label">Destination Country / Port</div><div class="detail-value" id="trkDestination">Hamburg Port, Germany</div></div>
-          <div class="detail-item"><div class="detail-label">Bill of Lading (B/L No.)</div><div class="detail-value" id="trkBlNo">MAEU-948271045</div></div>
-          <div class="detail-item"><div class="detail-label">Container Number & Type</div><div class="detail-value" id="trkContainer">MSKU-4829104 (1 × 40' High Cube)</div></div>
-          <div class="detail-item"><div class="detail-label">Vessel / Voyage</div><div class="detail-value" id="trkVessel">MV OCEAN HORIZON / V.402E</div></div>
-          <div class="detail-item"><div class="detail-label">Cargo Description</div><div class="detail-value">Polyurethane Foam Blocks & Rolled Sheets</div></div>
-          <div class="detail-item"><div class="detail-label">Incoterms</div><div class="detail-value">CIF — Cost, Insurance & Freight</div></div>
-          <div class="detail-item"><div class="detail-label">Attached Order File</div><div class="detail-value" id="trkOrderFile">Foam_Order_2026.pdf</div></div>
-          <div class="detail-item"><div class="detail-label">Estimated Arrival (ETA)</div><div class="detail-value" id="trkEta" style="color: var(--sky);">December 18, 2026</div></div>
+          <div class="detail-item"><div class="detail-label">Destination Country / Port</div><div class="detail-value" id="trkDestination">—</div></div>
+          <div class="detail-item"><div class="detail-label">Bill of Lading (B/L No.)</div><div class="detail-value" id="trkBlNo">—</div></div>
+          <div class="detail-item"><div class="detail-label">Container Number &amp; Type</div><div class="detail-value" id="trkContainer">—</div></div>
+          <div class="detail-item"><div class="detail-label">Vessel / Voyage</div><div class="detail-value" id="trkVessel">—</div></div>
+          <div class="detail-item"><div class="detail-label">Cargo Description</div><div class="detail-value" id="trkCargoDesc">Polyurethane Foam Blocks &amp; Rolled Sheets</div></div>
+          <div class="detail-item"><div class="detail-label">Incoterms</div><div class="detail-value" id="trkIncoterms">CIF — Cost, Insurance &amp; Freight</div></div>
+          <div class="detail-item"><div class="detail-label">Sheets / Rolls &amp; Weights</div><div class="detail-value" id="trkWeights">—</div></div>
+          <div class="detail-item"><div class="detail-label">Attached Order File</div><div class="detail-value" id="trkOrderFile">—</div></div>
+          <div class="detail-item"><div class="detail-label">Estimated Arrival (ETA)</div><div class="detail-value" id="trkEta" style="color: var(--sky);">—</div></div>
+          <div class="detail-item"><div class="detail-label">Shipping Notes</div><div class="detail-value" id="trkNotes">—</div></div>
         </div>
       </div>
     </div>
@@ -3873,6 +4117,15 @@ tbody tr{transition:background-color .15s ease}
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextQuotationNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
+            <div class="admin-setting-card" data-setting="nextCompleteOrderNo" style="--sc-accent:linear-gradient(90deg,#d97706,#ea580c)">
+              <div class="as-top">
+                <span class="as-ico amber"><i class="ti ti-package-export"></i></span>
+                <label class="as-lbl" for="setNextCompleteOrder">Next Complete Order No.</label>
+              </div>
+              <input class="fi" id="setNextCompleteOrder" type="text" placeholder="CORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextCompleteOrderNo',this.nextElementSibling);}">
+              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextCompleteOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
+            </div>
+
             <div class="admin-setting-card" data-setting="whatsapp" style="--sc-accent:linear-gradient(90deg,#059669,#10b981)">
               <div class="as-top">
                 <span class="as-ico green"><i class="ti ti-brand-whatsapp"></i></span>
@@ -3950,6 +4203,10 @@ tbody tr{transition:background-color .15s ease}
     <div class="mb-item" data-page="packing" onclick="goPage('packing')">
       <i class="ti ti-clipboard-list"></i>
       <span>Packing</span>
+    </div>
+    <div class="mb-item" data-page="completeshipment" onclick="goPage('completeshipment')">
+      <i class="ti ti-package-export"></i>
+      <span>Complete</span>
     </div>
     <div class="mb-item" data-page="messages" onclick="goPage('messages')">
       <i class="ti ti-mail-bolt"></i>
@@ -4201,6 +4458,7 @@ updateInternetStatusLED();
 // Initial Application Datasets
 let clientsList = [];
 let packingOrders = [];
+let completeShipmentsList = [];
 
 let systemUsers = [
   { username: 'admin', mobile: '+20 100 000 0000', title: 'System Admin', dash: 'Admin', clients: 'Admin', orders: 'Admin', production: 'Admin', packing: 'Admin', messages: 'Admin', users: 'Admin', isDefault: true },
@@ -6022,6 +6280,7 @@ function applyPermissions(me) {
     orders: hasPageRead('orders'),
     production: hasPageRead('production') || hasPageRead('orders') || hasPageRead('packing'),
     packing: hasPageRead('packing'),
+    completeshipment: !isClientSelfAccount && (hasPageRead('packing') || hasPageRead('orders')),
     messages: hasPageRead('messages'),
     users: hasPageRead('users'),
     neworder: isClientSelfAccount && !(myPerms && myPerms.admin),
@@ -6036,7 +6295,7 @@ function applyPermissions(me) {
     pageVisible.production = false;
   }
   if (isClientSelfAccount && !(myPerms && myPerms.admin)) {
-    ['dashboard', 'clients', 'orders', 'production', 'packing', 'messages', 'users', 'neworder'].forEach(k => { pageVisible[k] = false; });
+    ['dashboard', 'clients', 'orders', 'production', 'packing', 'completeshipment', 'messages', 'users', 'neworder'].forEach(k => { pageVisible[k] = false; });
     pageVisible.quotation = false;
     pageVisible.orderrequest = true;
     pageVisible.myorder = true;
@@ -6174,6 +6433,8 @@ function doLogout() {
   currentLoggedUser = '';
   isClientSelfAccount = false;
   clientSelfName = '';
+  completeShipmentsList = [];
+  window.csEditing = null;
   document.getElementById('appShell').style.display = 'none';
   document.getElementById('loginPage').style.display = 'flex';
   document.getElementById('loginUser').value = '';
@@ -6506,6 +6767,7 @@ function renderAllTables() {
 
   renderOrdersTable();
   renderPackingTable();
+  if (typeof renderCompleteShipmentsTable === 'function') renderCompleteShipmentsTable();
   renderMessagesFeed();
 
   const usersBody = document.getElementById('usersTableBody');
@@ -6687,21 +6949,35 @@ function renderMyOrder() {
   const tb = document.getElementById('myOrderBody');
   if (!tb) return;
   const list = getVisibleOrders().slice().sort((a, b) => String(b.ordNo).localeCompare(String(a.ordNo), undefined, { numeric: true }));
+  const csList = Array.isArray(completeShipmentsList) ? completeShipmentsList : [];
   tb.innerHTML = list.length ? list.map(o => {
     const rq = window.myReqMap[String(o.ordNo)] || {};
-    const stage = syncOrderAutoStatus(o);
+    const cs = csList.find(x => String(x.ordNo || '').toUpperCase() === String(o.ordNo || '').toUpperCase()) || null;
+    const stage = syncOrderAutoStatus((cs && cs.status) ? Object.assign({}, o, { status: cs.status }) : o);
     const ready = o.packingPdfLink || o.packingLink || o.packingXlsxLink || o.packingName || Number(o.sheets) > 0 || Number(o.rolls) > 0;
+    const sheets = (cs && cs.sheets) ? cs.sheets : (o.sheets || 0);
+    const rolls = (cs && cs.rolls) ? cs.rolls : (o.rolls || 0);
+    const foamKg = (cs && cs.foamKg) ? cs.foamKg : (o.foamKg || 0);
+    const grossKg = (cs && cs.grossKg) ? cs.grossKg : (o.grossKg || 0);
+    const blVessel = cs ? [cs.blNo, cs.vessel].filter(Boolean).join(' · ') || '—' : '—';
+    const expEta = [fmtDate((cs && cs.expDate) || o.expDate), cs && cs.eta ? 'ETA: ' + cs.eta : ''].filter(v => v && v !== '—').join(' / ') || '—';
+    let docBtns = '';
+    if (cs && cs.cordNo) {
+      docBtns += '<button class="btn-outline" type="button" onclick="downloadCompleteShipmentFile(\'' + cs.cordNo + '\',\'pdf\')" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-type-pdf"></i>CORD PDF</button> ';
+      if (cs.xlsxLink) docBtns += '<button class="btn-outline" type="button" onclick="downloadCompleteShipmentFile(\'' + cs.cordNo + '\',\'xlsx\')" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-spreadsheet"></i>CORD Excel</button> ';
+    }
+    docBtns += '<button class="btn-outline" type="button" ' + (ready ? '' : 'disabled title="The packing list is not ready yet"') +
+      ' onclick="reportPackingFile(\'' + o.ordNo + '\')" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-type-pdf"></i>Packing.pdf</button>';
     return '<tr>' +
-      '<td><b>' + (rq.reqNo || '—') + '</b></td>' +
+      '<td><b>' + (rq.reqNo || (cs && cs.reqNo) || '—') + '</b></td>' +
       '<td class="ord-no">' + o.ordNo + '</td>' +
-      '<td>' + (fmtDate(o.reqDate) || rq.createdAt || '—') + '</td>' +
-      '<td>' + (fmtDate(o.expDate) || '—') + '</td>' +
-      '<td><strong>' + Number(o.sheets || 0).toLocaleString() + '</strong></td>' +
-      '<td><strong>' + Number(o.rolls || 0).toLocaleString() + '</strong></td>' +
-      '<td><strong>' + Number(o.foamKg || 0).toLocaleString() + '</strong></td>' +
-      '<td><strong>' + Number(o.grossKg || 0).toLocaleString() + '</strong></td>' +
-      '<td><button class="btn-outline" type="button" ' + (ready ? '' : 'disabled title="The packing list is not ready yet"') +
-        ' onclick="reportPackingFile(\'' + o.ordNo + '\')" style="padding:4px 10px;font-size:11.5px"><i class="ti ti-file-type-pdf"></i>Packing.pdf</button></td>' +
+      '<td><strong style="color:var(--royal)">' + ((cs && cs.cordNo) || '—') + '</strong></td>' +
+      '<td style="font-size:11px">' + blVessel + '</td>' +
+      '<td>' + (fmtDate((cs && cs.reqDate) || o.reqDate) || rq.createdAt || '—') + '</td>' +
+      '<td>' + expEta + '</td>' +
+      '<td><strong>' + Number(sheets).toLocaleString() + '</strong> / <strong>' + Number(rolls).toLocaleString() + '</strong></td>' +
+      '<td><strong>' + Number(foamKg).toLocaleString() + '</strong> / <strong>' + Number(grossKg).toLocaleString() + '</strong></td>' +
+      '<td><div style="display:flex;gap:4px;flex-wrap:wrap">' + docBtns + '</div></td>' +
       '<td>' + statusAnimHtml(stage) + '</td></tr>';
   }).join('') : '<tr><td colspan="10">No orders yet.</td></tr>';
   runStatusCounters(tb);
@@ -7135,6 +7411,17 @@ function applyAdminSettingsToUI(settings) {
   }
   if (s.nextRorderNo) window.serverNextRorderNo = String(s.nextRorderNo);
   if (s.nextQuotationNo) window.serverNextQuotationNo = String(s.nextQuotationNo);
+  if (s.nextCompleteOrderNo) {
+    window.serverNextCompleteOrderNo = String(s.nextCompleteOrderNo);
+    const lbl = document.getElementById('csNextCordLabel');
+    const kpi = document.getElementById('csNextCordKpi');
+    if (lbl) lbl.textContent = window.serverNextCompleteOrderNo;
+    if (kpi) kpi.textContent = window.serverNextCompleteOrderNo;
+    const csInput = document.getElementById('csCordNo');
+    if (csInput && !window.csEditing && document.activeElement !== csInput) {
+      csInput.value = window.serverNextCompleteOrderNo;
+    }
+  }
 
   const sc = document.getElementById('adminSettingsCard');
   if (sc) sc.style.display = sessionIsAdmin ? '' : 'none';
@@ -7143,6 +7430,7 @@ function applyAdminSettingsToUI(settings) {
       setNextOrder: s.nextOrderNo || window.serverNextOrderNo || nextOrderNumber(),
       setNextRorder: s.nextRorderNo || window.serverNextRorderNo || '',
       setNextQuotation: s.nextQuotationNo || window.serverNextQuotationNo || '',
+      setNextCompleteOrder: s.nextCompleteOrderNo || window.serverNextCompleteOrderNo || nextCompleteOrderNumberClient(),
       setWhatsApp: s.whatsapp !== undefined ? String(s.whatsapp || '') : String(window.companyWhatsAppNumber || '')
     };
     Object.entries(map).forEach(([id, val]) => {
@@ -7164,6 +7452,7 @@ async function saveSingleAdminSetting(settingKey, btnEl) {
     nextOrderNo: { id: 'setNextOrder', label: 'Next Order Number' },
     nextRorderNo: { id: 'setNextRorder', label: 'Next Rorder Number' },
     nextQuotationNo: { id: 'setNextQuotation', label: 'Next Quotation Number' },
+    nextCompleteOrderNo: { id: 'setNextCompleteOrder', label: 'Next Complete Order No.' },
     whatsapp: { id: 'setWhatsApp', label: 'WhatsApp number' }
   };
   const cfg = fieldMap[settingKey];
@@ -7219,6 +7508,9 @@ async function pullFromServer() {
     syncOrderAutoStatus(copy);
     return copy;
   });
+  if (Array.isArray(r.data.CompleteShipments)) {
+    completeShipmentsList = r.data.CompleteShipments;
+  }
   if (Array.isArray(r.data.Users) && r.data.Users.length) {
     systemUsers = r.data.Users;
   }
@@ -7230,7 +7522,8 @@ async function pullFromServer() {
       whatsapp: r.whatsapp !== undefined ? String(r.whatsapp || '') : '',
       nextOrderNo: r.nextOrderNo || '',
       nextRorderNo: r.nextRorderNo || '',
-      nextQuotationNo: r.nextQuotationNo || ''
+      nextQuotationNo: r.nextQuotationNo || '',
+      nextCompleteOrderNo: r.nextCompleteOrderNo || ''
     },
     r.settings || {}
   );
@@ -7245,6 +7538,7 @@ async function saveAdminSettings() {
     nextOrderNo: document.getElementById('setNextOrder')?.value.trim() || '',
     nextRorderNo: document.getElementById('setNextRorder')?.value.trim() || '',
     nextQuotationNo: document.getElementById('setNextQuotation')?.value.trim() || '',
+    nextCompleteOrderNo: document.getElementById('setNextCompleteOrder')?.value.trim() || '',
     whatsapp: document.getElementById('setWhatsApp')?.value.trim() || ''
   };
   try {
@@ -7717,10 +8011,13 @@ updateDashboard();
 renderAllTables();
 generateClientReport(false);
 
-// Menu order: Quotation above Orders, Shipment Tracking below Packing list
+// Menu order: Quotation above Orders, Complete Shipment Details & Shipment Tracking below Packing list
 (function () {
   document.querySelectorAll('[data-page="packing"]').forEach(p => {
-    document.querySelectorAll('[data-page="tracking"]').forEach(t => { if (p.parentNode === t.parentNode) p.after(t); });
+    document.querySelectorAll('[data-page="completeshipment"]').forEach(c => { if (p.parentNode === c.parentNode) p.after(c); });
+  });
+  document.querySelectorAll('[data-page="completeshipment"]').forEach(c => {
+    document.querySelectorAll('[data-page="tracking"]').forEach(t => { if (c.parentNode === t.parentNode) c.after(t); });
   });
   document.querySelectorAll('[data-page="orders"]').forEach(o => {
     document.querySelectorAll('[data-page="quotation"],[data-page="orderrequest"]').forEach(q => { if (o.parentNode === q.parentNode) o.before(q); });
@@ -7729,6 +8026,537 @@ generateClientReport(false);
     document.querySelectorAll('[data-page="myorder"]').forEach(m => { if (m.parentNode === q.parentNode) q.after(m); });
   });
 })();
+
+// ═══ COMPLETE SHIPMENT DETAILS MODULE (CORD-YYYY-001 · Google Sheets + Drive PDF & Excel) ═══
+window.csEditing = null;
+
+function nextCompleteOrderNumberClient(yearOverride) {
+  const yr = String(yearOverride || new Date().getFullYear());
+  const list = Array.isArray(completeShipmentsList) ? completeShipmentsList : [];
+  let max = 0, width = 3;
+  const rx = /^CORD-(\d{4})-(\d+)$/i;
+  list.forEach(cs => {
+    const m = rx.exec(String(cs.cordNo || '').trim());
+    if (m && m[1] === yr && +m[2] > max) {
+      max = +m[2];
+      width = Math.max(width, m[2].length);
+    }
+  });
+  const srv = String(window.serverNextCompleteOrderNo || '').trim();
+  const sm = rx.exec(srv);
+  if (sm && sm[1] === yr) {
+    const chosen = Math.max(max + 1, +sm[2]);
+    return 'CORD-' + yr + '-' + String(chosen).padStart(Math.max(width, sm[2].length), '0');
+  }
+  return 'CORD-' + yr + '-' + String(max + 1).padStart(width, '0');
+}
+
+function onCompleteYearChange(yrVal) {
+  const yr = String(yrVal || new Date().getFullYear()).trim() || String(new Date().getFullYear());
+  const k = document.getElementById('csYearFolderKpi');
+  if (k) k.textContent = yr;
+  if (!window.csEditing) {
+    const nxt = nextCompleteOrderNumberClient(yr);
+    const inp = document.getElementById('csCordNo');
+    if (inp) inp.value = nxt;
+    const lbl = document.getElementById('csNextCordLabel');
+    const kpi = document.getElementById('csNextCordKpi');
+    if (lbl) lbl.textContent = nxt;
+    if (kpi) kpi.textContent = nxt;
+  }
+}
+
+function syncCompleteStageProgress(stageName) {
+  const p = stagePercent(stageName);
+  const el = document.getElementById('csProgress');
+  if (el) el.value = p;
+}
+
+function populateCompleteShipmentSelects() {
+  const ordSel = document.getElementById('csOrderSelect');
+  if (ordSel) {
+    const prev = ordSel.value;
+    const ords = getVisibleOrders().slice().sort((a, b) => String(b.ordNo).localeCompare(String(a.ordNo), undefined, { numeric: true }));
+    ordSel.innerHTML = '<option value="">— Select order to auto-fill —</option>' +
+      ords.map(o => `<option value="${o.ordNo}">${o.ordNo} — ${o.client || ''} (${o.dest || '—'})</option>`).join('');
+    if ([...ordSel.options].some(x => x.value === prev)) ordSel.value = prev;
+  }
+  const dl = document.getElementById('csClientSuggestions');
+  if (dl) {
+    dl.innerHTML = getVisibleClients().map(c => `<option value="${c.name}">`).join('');
+  }
+  const yrSel = document.getElementById('csYearFilter');
+  if (yrSel) {
+    const keep = yrSel.value || 'ALL';
+    const yrs = new Set([String(new Date().getFullYear())]);
+    (completeShipmentsList || []).forEach(cs => { if (cs.year) yrs.add(String(cs.year)); });
+    yrSel.innerHTML = '<option value="ALL">All years</option>' +
+      [...yrs].sort().reverse().map(y => `<option value="${y}">${y}</option>`).join('');
+    yrSel.value = [...yrSel.options].some(x => x.value === keep) ? keep : 'ALL';
+  }
+}
+
+function onCompleteOrderSelect(ordNo) {
+  if (!ordNo) return;
+  const o = packingOrders.find(x => String(x.ordNo).toUpperCase() === String(ordNo).toUpperCase());
+  if (!o) return;
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? '' : v; };
+  const rq = (window.myReqMap && window.myReqMap[String(o.ordNo)]) || null;
+  set('csOrdNo', o.ordNo || '');
+  set('csReqNo', (rq && rq.reqNo) || document.getElementById('csReqNo').value || '');
+  set('csClient', o.client || '');
+  set('csDest', o.dest || '');
+  set('csOrderFile', o.orderFile || '');
+  set('csReqDate', fmtDate(o.reqDate) === '—' ? (o.reqDate || '') : fmtDate(o.reqDate));
+  set('csExpDate', fmtDate(o.expDate) === '—' ? (o.expDate || '') : fmtDate(o.expDate));
+  set('csDeliveryDate', fmtDate(o.deliveryDate) === '—' ? (o.deliveryDate || '') : fmtDate(o.deliveryDate));
+  set('csEta', (fmtDate(o.deliveryDate) !== '—' ? fmtDate(o.deliveryDate) : (fmtDate(o.expDate) !== '—' ? fmtDate(o.expDate) : '')));
+  set('csSheets', Number(o.sheets) || 0);
+  set('csRolls', Number(o.rolls) || 0);
+  set('csFoamKg', Number(o.foamKg) || 0);
+  set('csPlasticKg', Number(o.plasticKg) || 0);
+  set('csGrossKg', Number(o.grossKg) || 0);
+  const st = normalizeStage(o.status || 'Order Confirmed');
+  set('csStatus', st);
+  set('csProgress', stagePercent(st));
+  const existingCs = (completeShipmentsList || []).find(cs => String(cs.ordNo || '').toUpperCase() === String(o.ordNo).toUpperCase());
+  if (existingCs) {
+    loadCompleteShipmentToForm(existingCs.cordNo);
+  }
+}
+
+function newCompleteShipmentForm() {
+  window.csEditing = null;
+  const yr = String(new Date().getFullYear());
+  const nxt = nextCompleteOrderNumberClient(yr);
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  set('csOrderSelect', '');
+  set('csCordNo', nxt);
+  set('csYear', yr);
+  set('csClient', '');
+  set('csOrdNo', '');
+  set('csReqNo', '');
+  set('csExporter', 'Foam Industries Co. (Badr City, Egypt)');
+  set('csOrderFile', '');
+  set('csDest', '');
+  set('csBlNo', '');
+  set('csContainer', '');
+  set('csVessel', '');
+  set('csCargoDesc', 'Polyurethane Foam Blocks & Rolled Sheets');
+  set('csIncoterms', 'CIF — Cost, Insurance & Freight');
+  set('csStatus', 'Order Confirmed');
+  set('csProgress', 15);
+  set('csReqDate', '');
+  set('csExpDate', '');
+  set('csEta', '');
+  set('csDeliveryDate', '');
+  set('csSheets', 0);
+  set('csRolls', 0);
+  set('csFoamKg', 0);
+  set('csPlasticKg', 0);
+  set('csGrossKg', 0);
+  set('csNotes', '');
+  const bn = document.getElementById('csEditBanner');
+  if (bn) bn.style.display = 'none';
+  const yKpi = document.getElementById('csYearFolderKpi');
+  if (yKpi) yKpi.textContent = yr;
+}
+
+function loadCompleteShipmentToForm(cordNo) {
+  const cs = (completeShipmentsList || []).find(x => String(x.cordNo).toUpperCase() === String(cordNo).toUpperCase());
+  if (!cs) return;
+  window.csEditing = cs.cordNo;
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? '' : v; };
+  set('csOrderSelect', cs.ordNo || '');
+  set('csCordNo', cs.cordNo || '');
+  set('csYear', cs.year || String(new Date().getFullYear()));
+  set('csClient', cs.client || '');
+  set('csOrdNo', cs.ordNo || '');
+  set('csReqNo', cs.reqNo || '');
+  set('csExporter', cs.exporter || 'Foam Industries Co. (Badr City, Egypt)');
+  set('csOrderFile', cs.orderFile || '');
+  set('csDest', cs.dest || '');
+  set('csBlNo', cs.blNo || '');
+  set('csContainer', cs.container || '');
+  set('csVessel', cs.vessel || '');
+  set('csCargoDesc', cs.cargoDesc || 'Polyurethane Foam Blocks & Rolled Sheets');
+  set('csIncoterms', cs.incoterms || 'CIF — Cost, Insurance & Freight');
+  set('csStatus', normalizeStage(cs.status || 'Order Confirmed'));
+  set('csProgress', cs.progress !== undefined ? cs.progress : stagePercent(cs.status));
+  set('csReqDate', cs.reqDate || '');
+  set('csExpDate', cs.expDate || '');
+  set('csEta', cs.eta || '');
+  set('csDeliveryDate', cs.deliveryDate || '');
+  set('csSheets', Number(cs.sheets) || 0);
+  set('csRolls', Number(cs.rolls) || 0);
+  set('csFoamKg', Number(cs.foamKg) || 0);
+  set('csPlasticKg', Number(cs.plasticKg) || 0);
+  set('csGrossKg', Number(cs.grossKg) || 0);
+  set('csNotes', cs.notes || '');
+  const bn = document.getElementById('csEditBanner');
+  const txt = document.getElementById('csEditText');
+  if (bn && txt) {
+    txt.textContent = 'Editing ' + cs.cordNo + (cs.ordNo ? ' (' + cs.ordNo + ')' : '') + ' — saving replaces the PDF & Excel in Drive.';
+    bn.style.display = 'flex';
+  }
+  const yKpi = document.getElementById('csYearFolderKpi');
+  if (yKpi) yKpi.textContent = cs.year || String(new Date().getFullYear());
+  document.getElementById('page-completeshipment')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function collectCompleteShipmentForm() {
+  const val = id => (document.getElementById(id)?.value || '').trim();
+  const num = id => Number(document.getElementById(id)?.value || 0) || 0;
+  const yr = val('csYear') || String(new Date().getFullYear());
+  return {
+    cordNo: window.csEditing || val('csCordNo') || 'CORD-PREVIEW',
+    year: yr,
+    ordNo: val('csOrdNo'),
+    reqNo: val('csReqNo'),
+    client: val('csClient'),
+    exporter: val('csExporter') || 'Foam Industries Co. (Badr City, Egypt)',
+    dest: val('csDest'),
+    blNo: val('csBlNo'),
+    container: val('csContainer'),
+    vessel: val('csVessel'),
+    cargoDesc: val('csCargoDesc') || 'Polyurethane Foam Blocks & Rolled Sheets',
+    incoterms: val('csIncoterms') || 'CIF — Cost, Insurance & Freight',
+    reqDate: val('csReqDate'),
+    expDate: val('csExpDate'),
+    eta: val('csEta'),
+    deliveryDate: val('csDeliveryDate'),
+    sheets: num('csSheets'),
+    rolls: num('csRolls'),
+    foamKg: num('csFoamKg'),
+    plasticKg: num('csPlasticKg'),
+    grossKg: num('csGrossKg'),
+    orderFile: val('csOrderFile'),
+    status: val('csStatus') || 'Order Confirmed',
+    progress: num('csProgress'),
+    notes: val('csNotes')
+  };
+}
+
+function buildCompleteShipmentHtml(rec) {
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const logoHtml = window.companyLogoDataUrl
+    ? '<img src="' + window.companyLogoDataUrl + '" style="height:56px;max-width:170px;object-fit:contain">'
+    : '<div style="font-size:20px;font-weight:900;color:#0A2240;letter-spacing:.5px">FOAM INDUSTRIES CO.</div>';
+  const rows1 = [
+    ['Complete Shipment No.', rec.cordNo || 'CORD-PREVIEW'],
+    ['Order No.', rec.ordNo || '—'],
+    ['Request No.', rec.reqNo || '—'],
+    ['Year Folder', rec.year || '—'],
+    ['Exporter', rec.exporter || 'Foam Industries Co. (Badr City, Egypt)'],
+    ['Consignee (Client)', rec.client || '—'],
+    ['Destination Country / Port', rec.dest || '—'],
+    ['Attached Order File', rec.orderFile || '—']
+  ];
+  const rows2 = [
+    ['Bill of Lading (B/L No.)', rec.blNo || '—'],
+    ['Container Number & Type', rec.container || '—'],
+    ['Vessel / Voyage', rec.vessel || '—'],
+    ['Cargo Description', rec.cargoDesc || '—'],
+    ['Incoterms', rec.incoterms || '—'],
+    ['Shipment Stage', (rec.progress || 0) + '% — ' + (rec.status || '')]
+  ];
+  const rows3 = [
+    ['Request Date', rec.reqDate || '—'],
+    ['Export Date', rec.expDate || '—'],
+    ['Estimated Arrival (ETA)', rec.eta || '—'],
+    ['Delivery Date', rec.deliveryDate || '—'],
+    ['No. of Sheets', Number(rec.sheets || 0).toLocaleString()],
+    ['No. of Rolls', Number(rec.rolls || 0).toLocaleString()],
+    ['Foam Net Weight (KG)', Number(rec.foamKg || 0).toLocaleString()],
+    ['Plastic Weight (KG)', Number(rec.plasticKg || 0).toLocaleString()],
+    ['Gross Weight (KG)', Number(rec.grossKg || 0).toLocaleString()]
+  ];
+  const mkTable = (title, list) =>
+    '<div class="sec">' + esc(title) + '</div><table>' +
+    list.map(r => '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('') +
+    '</table>';
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Complete Shipment Details ' + esc(rec.cordNo) + '</title>' +
+    '<style>@page{size:A4;margin:14mm}body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;font-size:11.5px;margin:0;padding:12px}' +
+    '.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0A2240;padding-bottom:10px;margin-bottom:12px}' +
+    '.ttl{text-align:right}.ttl h1{margin:0;font-size:18px;color:#0A2240}.ttl .code{display:inline-block;margin-top:4px;padding:3px 10px;background:#0A2240;color:#fff;border-radius:4px;font-weight:700;font-size:12px}' +
+    '.sec{background:#0A2240;color:#fff;padding:5px 10px;font-weight:700;font-size:11px;letter-spacing:.5px;margin-top:10px}' +
+    'table{width:100%;border-collapse:collapse;margin-bottom:6px}th,td{border:1px solid #cbd5e1;padding:6px 9px;text-align:left}th{width:34%;background:#f8fafc;color:#1e293b;font-weight:700}' +
+    '.notes{border:1px solid #cbd5e1;padding:8px 10px;background:#f8fafc;min-height:28px}.ftr{margin-top:14px;font-size:10px;color:#64748b;text-align:center}</style></head><body>' +
+    '<div class="hdr"><div>' + logoHtml + '<div style="font-size:10px;color:#475569;margin-top:3px">11829 Badr City, Cairo, Egypt · www.foamindustries-eg.com</div></div>' +
+    '<div class="ttl"><h1>COMPLETE SHIPMENT DETAILS</h1><div class="code">' + esc(rec.cordNo) + '</div></div></div>' +
+    mkTable('1. ORDER & PARTIES', rows1) +
+    mkTable('2. SHIPPING & LOGISTICS', rows2) +
+    mkTable('3. DATES, QUANTITIES & WEIGHTS', rows3) +
+    '<div class="sec">4. SHIPPING / CUSTOMS NOTES</div><div class="notes">' + esc(rec.notes || '—') + '</div>' +
+    '<div class="ftr">Foam Industries Co. · Complete Shipment Record · Generated automatically</div></body></html>';
+}
+
+async function buildCompleteShipmentXlsxBase64(rec) {
+  if (typeof JSZip === 'undefined') throw new Error('Excel builder (JSZip) is not loaded yet.');
+  const escXml = s => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  const colLetter = c => {
+    let s = '';
+    while (c > 0) { const m = (c - 1) % 26; s = String.fromCharCode(65 + m) + s; c = Math.floor((c - 1) / 26); }
+    return s;
+  };
+  const rows = [
+    { type: 'title', a: 'FOAM INDUSTRIES CO. — COMPLETE SHIPMENT DETAILS', b: rec.cordNo || '' },
+    { type: 'sec', a: '1. ORDER & PARTIES', b: '' },
+    { type: 'kv', a: 'Complete Shipment No. (CORD)', b: rec.cordNo || '' },
+    { type: 'kv', a: 'Year Folder', b: rec.year || '' },
+    { type: 'kv', a: 'Order No.', b: rec.ordNo || '—' },
+    { type: 'kv', a: 'Request No.', b: rec.reqNo || '—' },
+    { type: 'kv', a: 'Consignee (Client)', b: rec.client || '—' },
+    { type: 'kv', a: 'Exporter', b: rec.exporter || 'Foam Industries Co. (Badr City, Egypt)' },
+    { type: 'kv', a: 'Attached Order File', b: rec.orderFile || '—' },
+    { type: 'sec', a: '2. SHIPPING & LOGISTICS', b: '' },
+    { type: 'kv', a: 'Destination Country / Port', b: rec.dest || '—' },
+    { type: 'kv', a: 'Bill of Lading (B/L No.)', b: rec.blNo || '—' },
+    { type: 'kv', a: 'Container Number & Type', b: rec.container || '—' },
+    { type: 'kv', a: 'Vessel / Voyage', b: rec.vessel || '—' },
+    { type: 'kv', a: 'Cargo Description', b: rec.cargoDesc || '—' },
+    { type: 'kv', a: 'Incoterms', b: rec.incoterms || '—' },
+    { type: 'kv', a: 'Shipment Stage', b: (rec.progress || 0) + '% — ' + (rec.status || '') },
+    { type: 'sec', a: '3. DATES, QUANTITIES & WEIGHTS', b: '' },
+    { type: 'kv', a: 'Request Date', b: rec.reqDate || '—' },
+    { type: 'kv', a: 'Export Date', b: rec.expDate || '—' },
+    { type: 'kv', a: 'Estimated Arrival (ETA)', b: rec.eta || '—' },
+    { type: 'kv', a: 'Delivery Date', b: rec.deliveryDate || '—' },
+    { type: 'num', a: 'No. of Sheets', b: Number(rec.sheets) || 0 },
+    { type: 'num', a: 'No. of Rolls', b: Number(rec.rolls) || 0 },
+    { type: 'num', a: 'Foam Net Weight (KG)', b: Number(rec.foamKg) || 0 },
+    { type: 'num', a: 'Plastic Weight (KG)', b: Number(rec.plasticKg) || 0 },
+    { type: 'num', a: 'Gross Weight (KG)', b: Number(rec.grossKg) || 0 },
+    { type: 'sec', a: '4. SHIPPING / CUSTOMS NOTES', b: '' },
+    { type: 'kv', a: 'Notes', b: rec.notes || '—' }
+  ];
+
+  const rowXml = rows.map((r, idx) => {
+    const rn = idx + 1;
+    const styleA = r.type === 'title' ? 1 : (r.type === 'sec' ? 2 : 3);
+    const styleB = r.type === 'title' ? 1 : (r.type === 'sec' ? 2 : 4);
+    const cellA = `<c r="${colLetter(1)}${rn}" t="inlineStr" s="${styleA}"><is><t>${escXml(r.a)}</t></is></c>`;
+    const cellB = r.type === 'num'
+      ? `<c r="${colLetter(2)}${rn}" s="${styleB}"><v>${Number(r.b) || 0}</v></c>`
+      : `<c r="${colLetter(2)}${rn}" t="inlineStr" s="${styleB}"><is><t>${escXml(r.b)}</t></is></c>`;
+    return `<row r="${rn}" ht="${r.type === 'title' ? 26 : 20}" customHeight="1">${cellA}${cellB}</row>`;
+  }).join('');
+
+  const zip = new JSZip();
+  zip.file('[Content_Types].xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+    '</Types>');
+  zip.file('_rels/.rels',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+    '</Relationships>');
+  zip.file('xl/workbook.xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<sheets><sheet name="Complete Shipment" sheetId="1" r:id="rId1"/></sheets>' +
+    '</workbook>');
+  zip.file('xl/_rels/workbook.xml.rels',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+    '</Relationships>');
+  zip.file('xl/styles.xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="3">' +
+    '<font><sz val="11"/><color rgb="FF0F172A"/><name val="Calibri"/></font>' +
+    '<font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>' +
+    '<font><b/><sz val="11"/><color rgb="FF0A2240"/><name val="Calibri"/></font>' +
+    '</fonts>' +
+    '<fills count="4">' +
+    '<fill><patternFill patternType="none"/></fill>' +
+    '<fill><patternFill patternType="gray125"/></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF0A2240"/></patternFill></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFF1F5F9"/></patternFill></fill>' +
+    '</fills>' +
+    '<borders count="2">' +
+    '<border><left/><right/><top/><bottom/><diagonal/></border>' +
+    '<border><left style="thin"><color rgb="FFCBD5E1"/></left><right style="thin"><color rgb="FFCBD5E1"/></right><top style="thin"><color rgb="FFCBD5E1"/></top><bottom style="thin"><color rgb="FFCBD5E1"/></bottom><diagonal/></border>' +
+    '</borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="5">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment vertical="center"/></xf>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment vertical="center"/></xf>' +
+    '<xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment vertical="center"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1"><alignment vertical="center" wrapText="1"/></xf>' +
+    '</cellXfs>' +
+    '</styleSheet>');
+  zip.file('xl/worksheets/sheet1.xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<cols><col min="1" max="1" width="34" customWidth="1"/><col min="2" max="2" width="54" customWidth="1"/></cols>' +
+    '<sheetData>' + rowXml + '</sheetData>' +
+    '</worksheet>');
+  return await zip.generateAsync({ type: 'base64' });
+}
+
+async function saveCompleteShipmentEntry(downloadPdf, downloadXlsx) {
+  const rec = collectCompleteShipmentForm();
+  if (!rec.client) { showToast('Enter or select a Consignee (Client) first.', 'error'); return; }
+  const btns = ['csSaveBtn', 'csSavePdfBtn', 'csSaveXlsxBtn'].map(id => document.getElementById(id));
+  btns.forEach(b => { if (b) b.disabled = true; });
+  setSyncStatus('saving', 'Saving Complete Shipment Details…');
+  try {
+    showToast('Generating PDF & Excel and syncing to Google Sheets & Drive…', 'info');
+    const previewRec = Object.assign({}, rec, { cordNo: window.csEditing || rec.cordNo || nextCompleteOrderNumberClient(rec.year) });
+    const xlsxBase64 = await buildCompleteShipmentXlsxBase64(previewRec);
+    const html = buildCompleteShipmentHtml(previewRec);
+    const res = await api('saveCompleteShipment', Object.assign({}, previewRec, {
+      html: html,
+      xlsxBase64: xlsxBase64,
+      withPdf: !!downloadPdf,
+      withXlsx: !!downloadXlsx
+    }));
+    if (res.record) {
+      const idx = completeShipmentsList.findIndex(x => String(x.cordNo).toUpperCase() === String(res.cordNo).toUpperCase());
+      if (idx >= 0) completeShipmentsList[idx] = res.record;
+      else completeShipmentsList.unshift(res.record);
+      if (rec.ordNo) {
+        const ord = packingOrders.find(o => String(o.ordNo).toUpperCase() === String(rec.ordNo).toUpperCase());
+        if (ord) {
+          Object.assign(ord, {
+            dest: res.record.dest || ord.dest,
+            reqDate: res.record.reqDate || ord.reqDate,
+            expDate: res.record.expDate || ord.expDate,
+            deliveryDate: res.record.deliveryDate || ord.deliveryDate,
+            sheets: res.record.sheets || ord.sheets,
+            rolls: res.record.rolls || ord.rolls,
+            foamKg: res.record.foamKg || ord.foamKg,
+            plasticKg: res.record.plasticKg || ord.plasticKg,
+            grossKg: res.record.grossKg || ord.grossKg,
+            status: res.record.status || ord.status,
+            progress: res.record.progress || ord.progress
+          });
+        }
+      }
+    }
+    if (res.nextCompleteOrderNo) {
+      applyAdminSettingsToUI({ nextCompleteOrderNo: res.nextCompleteOrderNo });
+    }
+    if (downloadPdf && res.pdfBase64) downloadPdfBase64(res.cordNo + '.pdf', res.pdfBase64, 'application/pdf');
+    if (downloadXlsx && res.xlsxBase64) downloadPdfBase64(res.cordNo + '.xlsx', res.xlsxBase64, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    loadCompleteShipmentToForm(res.cordNo);
+    refreshUI();
+    setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+    showToast((res.updated ? 'Updated ' : 'Saved ') + res.cordNo + ' (Sheets + Drive PDF & Excel).', 'success');
+  } catch (e) {
+    setSyncStatus('error', 'Save failed: ' + e.message);
+    showToast('Save failed: ' + e.message, 'error');
+  } finally {
+    btns.forEach(b => { if (b) b.disabled = false; });
+  }
+}
+
+async function downloadCompleteShipmentFile(cordNo, kind) {
+  try {
+    showToast('Downloading ' + cordNo + '.' + (kind === 'xlsx' ? 'xlsx' : 'pdf') + '…', 'info');
+    const r = await api('downloadCompleteShipmentFile', { cordNo: cordNo, kind: kind || 'pdf' });
+    downloadPdfBase64(r.name, r.base64, r.mime || (kind === 'xlsx' ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'application/pdf'));
+  } catch (e) {
+    showToast('Download failed: ' + e.message, 'error');
+  }
+}
+
+async function deleteCompleteShipmentRecord(cordNo) {
+  if (!window.confirm('Delete ' + cordNo + ' from Google Sheets and Google Drive?')) return;
+  setSyncStatus('saving', 'Deleting ' + cordNo + '…');
+  try {
+    const res = await api('deleteCompleteShipment', { cordNo: cordNo });
+    completeShipmentsList = completeShipmentsList.filter(x => String(x.cordNo).toUpperCase() !== String(cordNo).toUpperCase());
+    if (window.csEditing && String(window.csEditing).toUpperCase() === String(cordNo).toUpperCase()) {
+      newCompleteShipmentForm();
+    }
+    if (res && res.nextCompleteOrderNo) {
+      applyAdminSettingsToUI({ nextCompleteOrderNo: res.nextCompleteOrderNo });
+    }
+    refreshUI();
+    setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+    showToast(cordNo + ' deleted.', 'success');
+  } catch (e) {
+    setSyncStatus('error', 'Delete failed: ' + e.message);
+    showToast('Delete failed: ' + e.message, 'error');
+  }
+}
+
+function renderCompleteShipmentsTable() {
+  populateCompleteShipmentSelects();
+  const list = (Array.isArray(completeShipmentsList) ? completeShipmentsList : []).slice();
+  const nxt = window.serverNextCompleteOrderNo || nextCompleteOrderNumberClient();
+  const k1 = document.getElementById('csNextCordKpi');
+  const k2 = document.getElementById('csTotalCountKpi');
+  const k4 = document.getElementById('csGrossKgKpi');
+  const lbl = document.getElementById('csNextCordLabel');
+  if (k1) k1.textContent = nxt;
+  if (lbl) lbl.textContent = nxt;
+  if (k2) k2.textContent = list.length.toLocaleString();
+  if (k4) k4.textContent = list.reduce((a, x) => a + (Number(x.grossKg) || 0), 0).toLocaleString();
+
+  const q = (document.getElementById('csSearchInput')?.value || '').trim().toLowerCase();
+  const yr = document.getElementById('csYearFilter')?.value || 'ALL';
+  const filtered = list.filter(cs => {
+    if (yr !== 'ALL' && String(cs.year) !== String(yr)) return false;
+    if (!q) return true;
+    return [cs.cordNo, cs.ordNo, cs.reqNo, cs.client, cs.dest, cs.blNo, cs.vessel, cs.container]
+      .some(v => String(v || '').toLowerCase().includes(q));
+  });
+
+  const title = document.getElementById('csTableCountTitle');
+  if (title) title.textContent = `Complete Shipments — ${filtered.length} shown (${list.length} total)`;
+
+  const tb = document.getElementById('csTableBody');
+  if (!tb) return;
+  const canEdit = !isClientSelfAccount && (hasPageWrite('packing') || hasPageWrite('orders'));
+  tb.innerHTML = filtered.length ? filtered.map(cs => {
+    const st = normalizeStage(cs.status || 'Order Confirmed');
+    return `<tr>
+      <td><strong style="color:var(--royal)">${cs.cordNo}</strong></td>
+      <td>${cs.year || '—'}</td>
+      <td class="ord-no">${cs.ordNo || '—'}</td>
+      <td>${cs.client || '—'}</td>
+      <td>${cs.dest || '—'}</td>
+      <td>${cs.blNo || '—'}</td>
+      <td>${[cs.vessel, cs.container].filter(Boolean).join(' · ') || '—'}</td>
+      <td>${Number(cs.sheets || 0).toLocaleString()} / ${Number(cs.rolls || 0).toLocaleString()}</td>
+      <td>${Number(cs.foamKg || 0).toLocaleString()} / <strong>${Number(cs.grossKg || 0).toLocaleString()}</strong></td>
+      <td>${statusAnimHtml(st)}</td>
+      <td><div style="display:flex;gap:4px;flex-wrap:wrap">
+        <button class="btn-outline" type="button" onclick="downloadCompleteShipmentFile('${cs.cordNo}','pdf')" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-type-pdf"></i>PDF</button>
+        ${cs.xlsxLink ? `<button class="btn-outline" type="button" onclick="downloadCompleteShipmentFile('${cs.cordNo}','xlsx')" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-spreadsheet"></i>Excel</button>` : ''}
+      </div></td>
+      <td>${canEdit ? `<div style="display:flex;gap:4px;flex-wrap:wrap">
+        <button class="icon-btn" type="button" onclick="loadCompleteShipmentToForm('${cs.cordNo}')" title="Edit"><i class="ti ti-edit"></i></button>
+        <button class="icon-btn del" type="button" onclick="deleteCompleteShipmentRecord('${cs.cordNo}')" title="Delete"><i class="ti ti-trash"></i></button>
+      </div>` : '—'}</td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="12">No complete shipment details recorded yet.</td></tr>';
+  runStatusCounters(tb);
+}
+
+window.onCompleteOrderSelect = onCompleteOrderSelect;
+window.onCompleteYearChange = onCompleteYearChange;
+window.syncCompleteStageProgress = syncCompleteStageProgress;
+window.newCompleteShipmentForm = newCompleteShipmentForm;
+window.loadCompleteShipmentToForm = loadCompleteShipmentToForm;
+window.saveCompleteShipmentEntry = saveCompleteShipmentEntry;
+window.downloadCompleteShipmentFile = downloadCompleteShipmentFile;
+window.deleteCompleteShipmentRecord = deleteCompleteShipmentRecord;
+window.renderCompleteShipmentsTable = renderCompleteShipmentsTable;
 
 (function () {
 
@@ -7740,19 +8568,59 @@ generateClientReport(false);
       let o;
       try { o = (await api('getShipment', { ordNo: q })).order; } catch (e) { return null; }
       if (!o) return null;
-      window.currentTrackOrd = o.ordNo;
+      window.currentTrackOrd = o.ordNo || o.cordNo;
       return {
-        orderNo: o.ordNo,
+        orderNo: o.ordNo || '—',
+        cordNo: o.cordNo || '—',
+        exporter: o.exporter || 'Foam Industries Co. (Badr City, Egypt)',
         progress: stagePercent(o.status),
         stage: normalizeStage(o.status),
         clientName: o.client || '—',
         destination: o.dest || '—',
-        blNo: '—',
-        container: (Number(o.sheets) || 0) + ' sheets / ' + (Number(o.rolls) || 0) + ' rolls',
-        vessel: '—',
+        blNo: o.blNo || '—',
+        container: o.container || ((Number(o.sheets) || 0) + ' sheets / ' + (Number(o.rolls) || 0) + ' rolls'),
+        vessel: o.vessel || '—',
+        cargoDesc: o.cargoDesc || 'Polyurethane Foam Blocks & Rolled Sheets',
+        incoterms: o.incoterms || 'CIF — Cost, Insurance & Freight',
+        weights: `${Number(o.sheets || 0).toLocaleString()} sheets / ${Number(o.rolls || 0).toLocaleString()} rolls · Net ${Number(o.foamKg || 0).toLocaleString()} KG · Gross ${Number(o.grossKg || 0).toLocaleString()} KG`,
         orderFile: o.orderFile || '—',
-        eta: fmtDate(o.deliveryDate) || fmtDate(o.expDate) || '—'
+        eta: (fmtDate(o.eta || o.deliveryDate || o.expDate)) || '—',
+        notes: o.notes || '—',
+        pdfLink: o.pdfLink || '',
+        xlsxLink: o.xlsxLink || ''
       };
+    }
+
+    function applyTrackingDetailsToDOM(order) {
+      if (!order) return;
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v || '—'; };
+      setTxt('trkCordNo', order.cordNo);
+      setTxt('trkOrderNo', order.orderNo);
+      setTxt('trkExporter', order.exporter);
+      setTxt('trkClientName', order.clientName);
+      setTxt('trkDestination', order.destination);
+      setTxt('trkBlNo', order.blNo);
+      setTxt('trkContainer', order.container);
+      setTxt('trkVessel', order.vessel);
+      setTxt('trkCargoDesc', order.cargoDesc);
+      setTxt('trkIncoterms', order.incoterms);
+      setTxt('trkWeights', order.weights);
+      setTxt('trkOrderFile', order.orderFile);
+      setTxt('trkEta', order.eta);
+      setTxt('trkNotes', order.notes);
+      setTxt('trackingRefBadge', (order.cordNo && order.cordNo !== '—' ? order.cordNo + ' · ' : '') + 'BL No: ' + (order.blNo || '—'));
+      const filesBox = document.getElementById('trkCompleteFilesBox');
+      if (filesBox) {
+        if (order.cordNo && order.cordNo !== '—') {
+          filesBox.style.display = 'inline-flex';
+          filesBox.innerHTML =
+            '<button class="btn-outline" type="button" onclick="downloadCompleteShipmentFile(\'' + order.cordNo + '\',\'pdf\')" style="padding:4px 9px;font-size:11px"><i class="ti ti-file-type-pdf"></i>CORD PDF</button>' +
+            (order.xlsxLink ? '<button class="btn-outline" type="button" onclick="downloadCompleteShipmentFile(\'' + order.cordNo + '\',\'xlsx\')" style="padding:4px 9px;font-size:11px"><i class="ti ti-file-spreadsheet"></i>CORD Excel</button>' : '');
+        } else {
+          filesBox.style.display = 'none';
+          filesBox.innerHTML = '';
+        }
+      }
     }
 
     async function searchOrder() {
@@ -7762,7 +8630,7 @@ generateClientReport(false);
 
       if (!q) {
         alertBox.className = 'order-search-alert bad';
-        alertBox.textContent = '⚠️ Please enter an Order No.';
+        alertBox.textContent = '⚠️ Please enter an Order No. or CORD No.';
         alertBox.style.display = 'block';
         return;
       }
@@ -7776,19 +8644,10 @@ generateClientReport(false);
       }
 
       alertBox.className = 'order-search-alert ok';
-      alertBox.textContent = `✅ Order "${order.orderNo}" loaded successfully.`;
+      alertBox.textContent = `✅ Shipment "${order.cordNo !== '—' ? order.cordNo + ' / ' : ''}${order.orderNo}" loaded successfully.`;
       alertBox.style.display = 'block';
 
-      document.getElementById('trkOrderNo').textContent = order.orderNo;
-      document.getElementById('trkClientName').textContent = order.clientName;
-      document.getElementById('trkDestination').textContent = order.destination;
-      document.getElementById('trkBlNo').textContent = order.blNo;
-      document.getElementById('trkContainer').textContent = order.container;
-      document.getElementById('trkVessel').textContent = order.vessel;
-      document.getElementById('trkOrderFile').textContent = order.orderFile;
-      document.getElementById('trkEta').textContent = order.eta;
-      document.getElementById('trackingRefBadge').textContent = 'BL No: #' + order.blNo;
-
+      applyTrackingDetailsToDOM(order);
       applyStage(order.stage);
     }
 
@@ -7967,17 +8826,20 @@ generateClientReport(false);
 
     // ---- automatic update: the page reads the order again every 15 seconds ----
     async function refreshTracking() {
-      if (!window.currentTrackOrd) return;
+      if (!window.currentTrackOrd) {
+        const vis = getVisibleOrders();
+        const latestCs = (Array.isArray(completeShipmentsList) && completeShipmentsList[0]) || null;
+        const autoOrd = (latestCs && (latestCs.ordNo || latestCs.cordNo)) || (vis[0] && vis[0].ordNo) || '';
+        if (!autoOrd) return;
+        const inp = document.getElementById('orderSearchInput');
+        if (inp && !inp.value.trim()) inp.value = autoOrd;
+        window.currentTrackOrd = autoOrd;
+      }
       try {
         const o = await findShipment(window.currentTrackOrd);
         if (!o) return;
         applyStage(o.stage);
-        document.getElementById('trkOrderNo').textContent = o.orderNo;
-        document.getElementById('trkClientName').textContent = o.clientName;
-        document.getElementById('trkDestination').textContent = o.destination;
-        document.getElementById('trkContainer').textContent = o.container;
-        document.getElementById('trkEta').textContent = o.eta;
-        document.getElementById('trkOrderFile').textContent = o.orderFile;
+        applyTrackingDetailsToDOM(o);
       } catch (e) { /* keep the last view */ }
     }
     setInterval(() => {
@@ -7988,6 +8850,13 @@ generateClientReport(false);
     window.goPage = function (id) {
       __goPageBase(id);
       if (id === 'tracking') refreshTracking();
+      if (id === 'completeshipment') {
+        renderCompleteShipmentsTable();
+        if (!window.csEditing) {
+          const inp = document.getElementById('csCordNo');
+          if (inp && !inp.value) inp.value = window.serverNextCompleteOrderNo || nextCompleteOrderNumberClient();
+        }
+      }
     };
     window.refreshTracking = refreshTracking;
 })();
