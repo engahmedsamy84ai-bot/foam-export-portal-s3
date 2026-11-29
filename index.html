@@ -6,7 +6,7 @@
 <title>Foam Industries — Global Export Portal (S3)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -32,7 +32,7 @@
   --violet:#7c3aed;
   --violet-bg:#ede9fe;
   --navy:#0A2240;
-  --sidebar:244px;
+  --sidebar:268px;
 }
 
 html,body{
@@ -567,22 +567,24 @@ html,body{
   flex-direction:column;
   overflow-y:auto;
 }
-.nav{padding:14px 12px;flex:1}
+.nav{padding:12px 10px;flex:1;display:flex;flex-direction:column}
 .nav-section-lbl{
   font-size:10px;
   font-weight:800;
   text-transform:uppercase;
   letter-spacing:.08em;
   color:var(--ink-4);
-  padding:0 12px 8px;
+  padding:0 10px 8px;
 }
 .nav-item{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:8px 11px;
+  width:100%;
+  min-height:42px;
+  padding:7px 10px;
   border-radius:12px;
-  font-size:12.5px;
+  font-size:12px;
   font-weight:600;
   color:var(--ink-2);
   cursor:pointer;
@@ -592,29 +594,31 @@ html,body{
 .nav-item-left{
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:9px;
+  flex:1;
   min-width:0;
 }
 .nav-item-left > span:last-child{
   white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
+  overflow:visible;
+  line-height:1.25;
+  letter-spacing:-0.01em;
 }
 .nav-ico{
-  width:29px;
-  height:29px;
+  width:28px;
+  height:28px;
   border-radius:9px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
   flex-shrink:0;
-  font-size:16px;
+  font-size:15.5px;
   border:1px solid rgba(255,255,255,0.72);
   box-shadow:0 3px 8px rgba(15,23,42,0.08);
   transition:transform .22s cubic-bezier(0.34,1.56,0.64,1), box-shadow .22s ease, filter .22s ease;
   will-change:transform;
 }
-.nav-ico i{font-size:16px;line-height:1;display:block}
+.nav-ico i{font-size:15.5px;line-height:1;display:block}
 .nav-item:hover{
   background:rgba(255,255,255,0.92);
   color:var(--ink);
@@ -695,54 +699,191 @@ html,body{
 .kpi-ico,.as-ico,.pl-icon,.msg-ico{transition:transform .22s cubic-bezier(0.34,1.56,0.64,1), box-shadow .22s ease}
 .kpi:hover .kpi-ico,.pl-item:hover .pl-icon,.msg-card:hover .msg-ico{transform:scale(1.1) rotate(-5deg)}
 
+@keyframes driveFloat{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+  50%{transform:translate3d(0,-2px,0) rotate(-4deg)}
+}
+@keyframes driveShimmer{
+  0%{transform:translateX(-100%)}
+  100%{transform:translateX(220%)}
+}
+@keyframes syncBeaconOk{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(52,211,153,0.65)}
+  50%{transform:scale(1.18);box-shadow:0 0 0 5px rgba(52,211,153,0)}
+}
+@keyframes syncBeaconSaving{
+  0%,100%{transform:scale(0.92);opacity:.75}
+  50%{transform:scale(1.25);opacity:1}
+}
 .drive-box{
-  margin:10px 12px;
-  padding:12px;
-  border-radius:14px;
-  background:rgba(255,255,255,0.92);
-  border:1px solid rgba(15,23,42,0.08);
-  box-shadow:0 4px 12px rgba(15,23,42,0.04);
+  position:relative;
+  overflow:hidden;
+  margin:10px 10px 12px;
+  padding:13px 12px 12px;
+  border-radius:16px;
+  background:linear-gradient(145deg, #091d3a 0%, #0f2c56 58%, #0c3b64 100%);
+  border:1px solid rgba(56,189,248,0.28);
+  box-shadow:0 14px 28px rgba(9,29,58,0.24), inset 0 1px 0 rgba(255,255,255,0.16);
+  transition:border-color .25s ease, box-shadow .25s ease, transform .22s ease;
+}
+.drive-box::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  width:46%;
+  height:2.5px;
+  background:linear-gradient(90deg, transparent, #38bdf8, #34d399, transparent);
+  animation:driveShimmer 3.6s ease-in-out infinite;
+  pointer-events:none;
+}
+.drive-box[data-state="ok"]{
+  border-color:rgba(52,211,153,0.42);
+  box-shadow:0 14px 28px rgba(9,29,58,0.24), 0 0 18px rgba(16,185,129,0.14), inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.drive-box[data-state="saving"]{
+  border-color:rgba(56,189,248,0.55);
+  box-shadow:0 14px 28px rgba(9,29,58,0.26), 0 0 18px rgba(56,189,248,0.22), inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.drive-box[data-state="error"],.drive-box[data-state="offline"]{
+  border-color:rgba(251,113,133,0.45);
 }
 .drive-box-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  font-size:11px;
-  font-weight:700;
-  color:var(--ink);
-  margin-bottom:4px;
+  gap:8px;
+  font-family:'Outfit','Plus Jakarta Sans',sans-serif;
+  font-size:12.5px;
+  font-weight:800;
+  letter-spacing:0.015em;
+  color:#f8fafc;
+  margin-bottom:7px;
 }
-.drive-box-head i{color:var(--emerald);font-size:15px}
+.drive-ico-badge{
+  width:28px;
+  height:28px;
+  border-radius:9px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg, rgba(16,185,129,0.26), rgba(56,189,248,0.26));
+  border:1px solid rgba(110,231,183,0.4);
+  box-shadow:0 4px 12px rgba(16,185,129,0.25);
+  flex-shrink:0;
+}
+.drive-box-head i{
+  color:#6ee7b7;
+  font-size:16px;
+  display:block;
+  animation:driveFloat 3s ease-in-out infinite;
+}
 .drive-path{
-  font-size:10px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:9.8px;
   font-weight:600;
-  color:var(--ink-4);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  margin-bottom:9px;
+  color:#7dd3fc;
+  background:rgba(14,165,233,0.14);
+  border:1px solid rgba(56,189,248,0.26);
+  border-radius:9px;
+  padding:6px 8px;
+  line-height:1.42;
+  white-space:normal;
+  word-break:break-word;
+  margin-bottom:8px;
 }
-.sync-status{margin:8px 0 10px;font-size:11.5px;font-weight:600;color:var(--ink-4);line-height:1.45}
-.sync-status[data-state="ok"]{color:var(--emerald)}
-.sync-status[data-state="saving"]{color:var(--royal)}
-.sync-status[data-state="error"],.sync-status[data-state="offline"]{color:var(--coral)}
-.btn-sync-now{
-  width:100%;
-  padding:8px 10px;
-  border-radius:8px;
-  border:1px solid rgba(5,150,105,0.25);
-  background:#ecfdf5;
-  color:#065f46;
+.sync-status{
+  margin:0 0 9px;
+  padding:6px 9px;
+  border-radius:9px;
+  font-family:'JetBrains Mono','Outfit',sans-serif;
+  font-variant-numeric:tabular-nums;
   font-size:11px;
   font-weight:700;
+  color:#cbd5e1;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  line-height:1.35;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  transition:all .24s ease;
+}
+.sync-status::before{
+  content:'';
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  flex-shrink:0;
+  background:#94a3b8;
+}
+.sync-status[data-state="ok"]{
+  color:#6ee7b7;
+  background:rgba(16,185,129,0.16);
+  border-color:rgba(52,211,153,0.4);
+}
+.sync-status[data-state="ok"]::before{
+  background:#34d399;
+  animation:syncBeaconOk 1.9s ease-in-out infinite;
+}
+.sync-status[data-state="saving"]{
+  color:#7dd3fc;
+  background:rgba(56,189,248,0.18);
+  border-color:rgba(56,189,248,0.44);
+}
+.sync-status[data-state="saving"]::before{
+  background:#38bdf8;
+  animation:syncBeaconSaving 0.9s ease-in-out infinite;
+}
+.sync-status[data-state="error"],.sync-status[data-state="offline"]{
+  color:#fda4af;
+  background:rgba(244,63,94,0.18);
+  border-color:rgba(251,113,133,0.4);
+}
+.sync-status[data-state="error"]::before,.sync-status[data-state="offline"]::before{
+  background:#fb7185;
+}
+.btn-sync-now{
+  position:relative;
+  overflow:hidden;
+  width:100%;
+  padding:9px 11px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.22);
+  background:linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+  color:#ffffff;
+  font-family:'Outfit','Plus Jakarta Sans',sans-serif;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:0.02em;
   cursor:pointer;
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:6px;
-  transition:all .15s;
+  gap:7px;
+  box-shadow:0 8px 18px rgba(16,185,129,0.28);
+  transition:transform .2s cubic-bezier(0.16,1,0.3,1), box-shadow .2s ease, filter .2s ease;
 }
-.btn-sync-now:hover{background:#d1fae5}
+.btn-sync-now::after{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-75%;
+  width:50%;
+  height:100%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.34), transparent);
+  transform:skewX(-20deg);
+  transition:left .48s ease;
+}
+.btn-sync-now:hover{
+  transform:translateY(-1px);
+  box-shadow:0 12px 24px rgba(6,182,212,0.34);
+  filter:brightness(1.06);
+}
+.btn-sync-now:hover::after{left:135%}
+.btn-sync-now i{font-size:14.5px;transition:transform .45s ease}
+.btn-sync-now:hover i{transform:rotate(180deg)}
+.btn-sync-now i.is-syncing{animation:navIcoSpin 1s linear infinite}
 
 .nav-footer{
   padding:12px 16px;
@@ -1548,7 +1689,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
     position:fixed;
     inset:0 auto 0 0;
     z-index:60;
-    width:255px;
+    width:274px;
     box-shadow:14px 0 36px rgba(15,23,42,0.22);
   }
   .menu-btn{display:flex!important}
@@ -1935,42 +2076,61 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       position: relative; overflow: hidden; width: 100%;
     }
 #page-tracking .order-search-row{
-      display: flex; align-items: flex-end; gap: 0.6rem;
-      flex-wrap: wrap; margin-bottom: 0.6rem;
+      display: flex; flex-direction: column; justify-content: center; gap: 0.55rem;
+      min-height: 158px;
+      padding: 1.15rem 1.25rem 1.35rem;
+      margin-bottom: 0.95rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.86) 0%, rgba(224,242,254,0.62) 100%);
+      border: 1px solid rgba(2,132,199,0.22);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 8px 22px rgba(2,132,199,0.07);
     }
-#page-tracking .order-search-row .order-label{ font-size: 0.72rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.25rem; display: block; }
+#page-tracking .order-search-row .order-label{
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem; font-weight: 800; color: var(--primary);
+      margin-bottom: 0.45rem; display: inline-flex; align-items: center; gap: 7px;
+      letter-spacing: 0.015em;
+    }
+#page-tracking .trk-label-ico{
+      font-size: 1rem; color: var(--sky);
+      animation: navIcoSpin 9s linear infinite;
+    }
 #page-tracking .order-search-input-wrap{
       position: relative; flex: 1; min-width: 200px;
     }
 #page-tracking .order-search-input-wrap input{
-      width: 100%; padding: 0.48rem 2.7rem 0.48rem 0.8rem;
-      border: 1.5px solid var(--glass-border); border-radius: 10px;
-      font-family: inherit; font-size: 0.82rem; font-weight: 700;
-      color: var(--text-main); background: var(--input-bg);
-      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%; min-height: 50px;
+      padding: 0.78rem 3.3rem 0.78rem 1rem;
+      border: 1.5px solid rgba(2,132,199,0.26); border-radius: 12px;
+      font-family: 'JetBrains Mono', 'Plus Jakarta Sans', monospace;
+      font-size: 0.94rem; font-weight: 700; letter-spacing: 0.02em;
+      color: var(--text-main); background: rgba(255,255,255,0.94);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
     }
 #page-tracking .order-search-input-wrap input:focus{
       outline: none; border-color: var(--laser-2);
-      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.22);
+      box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.22);
     }
 #page-tracking .order-search-btn{
-      position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
-      width: 32px; height: 32px; border-radius: 8px;
+      position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+      width: 40px; height: 40px; border-radius: 9px;
       background: linear-gradient(135deg, #002855, #0284c7);
       color: #fff; border: none; cursor: pointer;
       display: grid; place-items: center;
       transition: transform 0.2s, box-shadow 0.2s;
     }
+#page-tracking .order-search-btn svg{ transition: transform 0.22s ease; }
 #page-tracking .order-search-btn:hover{ transform: translateY(-50%) scale(1.06); box-shadow: 0 8px 18px rgba(2, 132, 199, 0.4); }
+#page-tracking .order-search-btn:hover svg{ transform: scale(1.12) rotate(-8deg); }
 #page-tracking .order-search-hint{
-      font-size: 0.68rem; color: var(--text-muted);
-      font-weight: 600; margin-top: 0.25rem;
+      font-size: 0.75rem; color: var(--text-muted);
+      font-weight: 600; margin-top: 0.5rem;
     }
 #page-tracking .order-search-hint b{ color: var(--sky); }
 #page-tracking .order-search-alert{
-      font-size: 0.72rem; font-weight: 700;
-      padding: 0.4rem 0.7rem; border-radius: 8px;
-      margin-top: 0.4rem; display: none;
+      font-size: 0.75rem; font-weight: 700;
+      padding: 0.48rem 0.75rem; border-radius: 8px;
+      margin-top: 0.45rem; display: none;
     }
 #page-tracking .order-search-alert.ok{ background: rgba(16, 185, 129, 0.15); color: #059669; border: 1px solid rgba(16, 185, 129, 0.38); }
 #page-tracking .order-search-alert.bad{ background: rgba(239, 68, 68, 0.15); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.38); }
@@ -2644,13 +2804,65 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   from{opacity:0;transform:translate3d(0,8px,0)}
   to{opacity:1;transform:translate3d(0,0,0)}
 }
+@keyframes icoFloatTilt{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+  50%{transform:translate3d(0,-2px,0) rotate(-6deg)}
+}
+@keyframes icoFloatTiltAlt{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+  50%{transform:translate3d(0,-2px,0) rotate(6deg)}
+}
+@keyframes icoDropBounce{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,2px,0)}
+}
 .page.active{animation:portalPageIn .24s cubic-bezier(0.16,1,0.3,1) both}
 .nav-item:active,.btn-blue:active,.btn-outline:active,.btn-primary:active,.mb-item:active{transform:scale(.98)}
 .card,.msg-card,.pl-item{transition:transform .2s ease, box-shadow .2s ease}
 tbody tr{transition:background-color .15s ease}
-.page-title{font-size:clamp(16px, 2vw, 20px)}
+.page-title{font-family:'Outfit','Plus Jakarta Sans',sans-serif;font-size:clamp(16px, 2vw, 20px)}
 .page-sub{font-size:clamp(11px, 1.1vw, 12.5px)}
 .content,.page,.card{max-width:100%;min-width:0}
+
+/* Animated Action & File Icons */
+.btn-blue i,.btn-outline i,.btn-primary i,.qt-glass-btn i,.icon-btn i,.search-box i{
+  display:inline-block;
+  transition:transform .22s cubic-bezier(0.34,1.56,0.64,1);
+}
+.btn-blue:hover i,.btn-outline:hover i,.btn-primary:hover i,.qt-glass-btn:hover i{transform:scale(1.14) translateY(-1px)}
+.icon-btn:hover i{transform:scale(1.16) rotate(-6deg)}
+.icon-btn.del:hover i{transform:scale(1.16) rotate(8deg)}
+.btn-outline:hover .ti-refresh,.btn-blue:hover .ti-refresh{transform:rotate(180deg)}
+.btn-outline:hover .ti-file-download,.btn-outline:hover .ti-download{animation:icoDropBounce .65s ease-in-out infinite}
+.ico-anim-pdf{color:#e11d48;animation:icoFloatTilt 2.7s ease-in-out infinite}
+.ico-anim-xlsx{color:#059669;animation:icoFloatTiltAlt 2.9s ease-in-out infinite}
+.ico-anim-cloud{animation:navIcoFloat 2.4s ease-in-out infinite}
+.btn-pdf-anim{
+  border-color:rgba(225,29,72,0.28) !important;
+  background:linear-gradient(135deg, rgba(255,241,242,0.92), rgba(255,255,255,0.96)) !important;
+  color:#be123c !important;
+  font-weight:700;
+}
+.btn-pdf-anim:hover{
+  background:linear-gradient(135deg, #e11d48, #fb7185) !important;
+  color:#ffffff !important;
+  border-color:transparent !important;
+  box-shadow:0 8px 18px rgba(225,29,72,0.26);
+}
+.btn-pdf-anim:hover .ico-anim-pdf{color:#ffffff;transform:scale(1.16) translateY(-1px)}
+.btn-xlsx-anim{
+  border-color:rgba(5,150,105,0.28) !important;
+  background:linear-gradient(135deg, rgba(236,253,245,0.92), rgba(255,255,255,0.96)) !important;
+  color:#047857 !important;
+  font-weight:700;
+}
+.btn-xlsx-anim:hover{
+  background:linear-gradient(135deg, #059669, #10b981) !important;
+  color:#ffffff !important;
+  border-color:transparent !important;
+  box-shadow:0 8px 18px rgba(5,150,105,0.26);
+}
+.btn-xlsx-anim:hover .ico-anim-xlsx{color:#ffffff;transform:scale(1.16) translateY(-1px)}
 
 /* Mobile bottom nav overflow safety for all pages */
 .mobile-bottom-nav{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;gap:2px}
@@ -2684,6 +2896,8 @@ tbody tr{transition:background-color .15s ease}
   #page-orderrequest .submit-note-text{min-height:auto}
   #page-orderrequest .action-buttons-group{width:100%}
   #page-orderrequest .action-buttons-group .btn{flex:1;min-height:40px;height:40px}
+  #page-tracking .order-search-row{min-height:140px;padding:0.95rem 0.95rem 1.1rem}
+  #page-tracking .order-search-input-wrap input{min-height:46px;font-size:0.86rem}
   .btn-blue,.btn-outline,.qt-glass-btn{min-height:38px}
   .modal-box{padding:15px;border-radius:14px;max-height:92dvh}
 }
@@ -2703,7 +2917,7 @@ tbody tr{transition:background-color .15s ease}
 #addUserModal .perm-table td{padding:6.5px 8px;font-size:11.5px}
 
 @media (prefers-reduced-motion:reduce){
-  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i{animation:none !important;transition:none !important}
+  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i,.drive-box::before,.drive-box-head i,.sync-status::before,.ico-anim-pdf,.ico-anim-xlsx,.ico-anim-cloud,#page-tracking .trk-label-ico,.btn-sync-now i{animation:none !important;transition:none !important}
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -2941,10 +3155,10 @@ tbody tr{transition:background-color .15s ease}
         </div>
       </nav>
 
-      <div class="drive-box">
+      <div class="drive-box" data-state="offline">
         <div class="drive-box-head">
           <span>Google Drive Backup</span>
-          <i class="ti ti-brand-google-drive"></i>
+          <span class="drive-ico-badge"><i class="ti ti-brand-google-drive"></i></span>
         </div>
         <div class="drive-path">/FOAM_INDUSTRIES/Production · Packing · Orders</div>
         <div class="sync-status" id="syncStatus" data-state="offline">Not connected</div>
@@ -3216,8 +3430,8 @@ tbody tr{transition:background-color .15s ease}
           </div>
 
           <div class="rep-actions-bar" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-            <button class="btn-outline" type="button" style="font-size:11px" onclick="printClientReport()"><i class="ti ti-file-type-pdf"></i>Download PDF</button>
-            <button class="btn-outline" type="button" style="font-size:11px" onclick="exportSingleClientReportExcel()"><i class="ti ti-file-spreadsheet"></i>Download Excel</button>
+            <button class="btn-outline btn-pdf-anim" type="button" style="font-size:11px" onclick="printClientReport()"><i class="ti ti-file-type-pdf ico-anim-pdf"></i><span>Download PDF</span></button>
+            <button class="btn-outline btn-xlsx-anim" type="button" style="font-size:11px" onclick="exportSingleClientReportExcel()"><i class="ti ti-file-spreadsheet ico-anim-xlsx"></i><span>Download Excel</span></button>
           </div>
         </div>
 
@@ -3891,10 +4105,10 @@ tbody tr{transition:background-color .15s ease}
           </div>
 
           <div class="cs-actions" data-write="orders">
-            <button class="btn-blue" type="button" id="csSaveBtn" onclick="saveCompleteShipmentEntry(false, false)"><i class="ti ti-cloud-upload"></i>Save &amp; Sync (Sheets + Drive PDF &amp; Excel)</button>
-            <button class="btn-outline" type="button" id="csSavePdfBtn" onclick="saveCompleteShipmentEntry(true, false)"><i class="ti ti-file-type-pdf"></i>Save &amp; Download PDF</button>
-            <button class="btn-outline" type="button" id="csSaveXlsxBtn" onclick="saveCompleteShipmentEntry(false, true)"><i class="ti ti-file-spreadsheet"></i>Save &amp; Download Excel</button>
-            <button class="btn-outline" type="button" style="margin-left:auto" onclick="newCompleteShipmentForm()"><i class="ti ti-refresh"></i>Reset Form</button>
+            <button class="btn-blue" type="button" id="csSaveBtn" onclick="saveCompleteShipmentEntry(false, false)"><i class="ti ti-cloud-upload ico-anim-cloud"></i><span>Save &amp; Sync (Sheets + Drive PDF &amp; Excel)</span></button>
+            <button class="btn-outline btn-pdf-anim" type="button" id="csSavePdfBtn" onclick="saveCompleteShipmentEntry(true, false)"><i class="ti ti-file-type-pdf ico-anim-pdf"></i><span>Download PDF</span></button>
+            <button class="btn-outline btn-xlsx-anim" type="button" id="csSaveXlsxBtn" onclick="saveCompleteShipmentEntry(false, true)"><i class="ti ti-file-spreadsheet ico-anim-xlsx"></i><span>Download Excel</span></button>
+            <button class="btn-outline" type="button" style="margin-left:auto" onclick="newCompleteShipmentForm()"><i class="ti ti-refresh"></i><span>Reset Form</span></button>
           </div>
         </div>
 
@@ -3980,7 +4194,7 @@ tbody tr{transition:background-color .15s ease}
         <!-- Order No. Search -->
         <div class="order-search-row">
           <div style="flex: 1; min-width: 240px;">
-            <label class="order-label" for="orderSearchInput">Order No.</label>
+            <label class="order-label" for="orderSearchInput"><i class="ti ti-radar-2 trk-label-ico"></i><span>Order No.</span></label>
             <div class="order-search-input-wrap">
               <input
                 type="text"
@@ -6677,9 +6891,10 @@ function toggleSidebar() {
 
 function syncDriveNow() {
   const ico = document.getElementById('syncSpinIco');
-  ico.style.transition = 'transform 0.6s ease';
-  ico.style.transform = 'rotate(360deg)';
-  setTimeout(() => { ico.style.transform = 'rotate(0deg)'; }, 600);
+  if (ico) {
+    ico.classList.add('is-syncing');
+    setTimeout(() => { ico.classList.remove('is-syncing'); }, 900);
+  }
   if (!sessionToken) {
     showToast('Please log in first.', 'error');
     return;
@@ -7520,7 +7735,11 @@ function setSyncStatus(state, text) {
   if (el) {
     el.dataset.state = state;
     el.textContent = text;
+    const box = el.closest('.drive-box');
+    if (box) box.dataset.state = state;
   }
+  const spinIco = document.getElementById('syncSpinIco');
+  if (spinIco) spinIco.classList.toggle('is-syncing', state === 'saving');
   // the Online light follows the server: it glows while the server answers
   const pill = document.getElementById('appNetPill');
   const lbl = document.getElementById('appNetLabel');
@@ -8708,8 +8927,8 @@ function renderCompleteShipmentsTable() {
       <td>${Number(cs.foamKg || 0).toLocaleString()} / <strong>${Number(cs.grossKg || 0).toLocaleString()}</strong></td>
       <td>${statusAnimHtml(st)}</td>
       <td><div style="display:flex;gap:4px;flex-wrap:wrap">
-        <button class="btn-outline" type="button" onclick="downloadCompleteShipmentFile('${cs.cordNo}','pdf')" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-type-pdf"></i>PDF</button>
-        ${cs.xlsxLink ? `<button class="btn-outline" type="button" onclick="downloadCompleteShipmentFile('${cs.cordNo}','xlsx')" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-spreadsheet"></i>Excel</button>` : ''}
+        <button class="btn-outline btn-pdf-anim" type="button" onclick="downloadCompleteShipmentFile('${cs.cordNo}','pdf')" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-type-pdf ico-anim-pdf"></i>PDF</button>
+        ${cs.xlsxLink ? `<button class="btn-outline btn-xlsx-anim" type="button" onclick="downloadCompleteShipmentFile('${cs.cordNo}','xlsx')" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-spreadsheet ico-anim-xlsx"></i>Excel</button>` : ''}
       </div></td>
       <td>${canEdit ? `<div style="display:flex;gap:4px;flex-wrap:wrap">
         <button class="icon-btn" type="button" onclick="loadCompleteShipmentToForm('${cs.cordNo}')" title="Edit"><i class="ti ti-edit"></i></button>
