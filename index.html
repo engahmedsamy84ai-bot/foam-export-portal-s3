@@ -261,7 +261,11 @@ body.on-orderrequest .topbar-title{flex:0 0 auto}
       background: linear-gradient(transparent, rgba(2, 6, 23, 0.85));
       font-size: 0.72rem; font-weight: 700; color: #ffffff;
     }
-#tbShowcase .foam-showcase-banner{margin-bottom:0}
+#tbShowcase .foam-showcase-banner{margin-bottom:0;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:stretch}
+#tbShowcase .foam-motion-stage{display:flex;flex-direction:column;justify-content:center}
+#tbShowcase .foam-visual-pair{height:100%}
+#tbShowcase .foam-photo-frame{height:100%;min-height:112px}
+body.on-orderrequest .tb-showcase{margin:0 18px}
 @media (max-width:1100px){
   body.on-orderrequest .topbar{flex-wrap:wrap}
   body.on-orderrequest .tb-showcase{order:10;flex:1 1 100%;margin:6px 0 0}
@@ -1744,6 +1748,13 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-tracking .tbl-wrap{background:rgba(255,255,255,.4) !important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.5)}
 #page-tracking .fi{background:rgba(255,255,255,.6) !important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 
+/* ── My Order page (same glass look as Shipment Tracking) ── */
+#page-myorder .card{background:rgba(255,255,255,.55) !important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.6) !important;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.12)}
+#page-myorder .page-header{background:rgba(255,255,255,.35) !important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.55);border-radius:16px;padding:12px 16px}
+#page-myorder .tbl-wrap{background:rgba(255,255,255,.4) !important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.5);overflow-x:auto}
+#page-myorder table th{white-space:nowrap}
+#page-myorder table td{vertical-align:middle}
+
 /* ===== Shipment Tracking (page styles, scoped) ===== */
 #page-tracking{
       --primary: #002855;
@@ -2130,9 +2141,9 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   border-color:transparent !important;color:#ffffff !important;box-shadow:0 8px 20px rgba(29,78,216,.28) !important}
 .mb-item.active[data-page="tracking"] i,.nav-item.active[data-page="tracking"] i{color:#ffffff !important}
 /* Order Request button: blue when open */
-.nav-item.active[data-page="orderrequest"],.mb-item.active[data-page="orderrequest"]{background:linear-gradient(135deg, var(--royal), var(--cyan)) !important;border-color:transparent !important;color:#ffffff !important;box-shadow:0 8px 20px rgba(29,78,216,.28) !important}
-.mb-item.active[data-page="orderrequest"] i,.nav-item.active[data-page="orderrequest"] i{color:#ffffff !important}
-.nav-item[data-page="orderrequest"],.mb-item[data-page="orderrequest"]{background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);border-radius:14px;box-shadow:0 8px 24px rgba(15,23,42,.10)}
+.nav-item.active[data-page="orderrequest"],.mb-item.active[data-page="orderrequest"],.nav-item.active[data-page="myorder"],.mb-item.active[data-page="myorder"]{background:linear-gradient(135deg, var(--royal), var(--cyan)) !important;border-color:transparent !important;color:#ffffff !important;box-shadow:0 8px 20px rgba(29,78,216,.28) !important}
+.mb-item.active[data-page="orderrequest"] i,.nav-item.active[data-page="orderrequest"] i,.mb-item.active[data-page="myorder"] i,.nav-item.active[data-page="myorder"] i{color:#ffffff !important}
+.nav-item[data-page="orderrequest"],.mb-item[data-page="orderrequest"],.nav-item[data-page="myorder"],.mb-item[data-page="myorder"]{background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);border-radius:14px;box-shadow:0 8px 24px rgba(15,23,42,.10)}
 /* ===== Order Request page (scoped) ===== */
 #page-orderrequest{
       --primary: #002855;
@@ -2608,6 +2619,9 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
         </div>
         <div class="nav-item" data-page="orderrequest" onclick="goPage('orderrequest')">
           <div class="nav-item-left"><i class="ti ti-clipboard-text"></i><span>Order Request</span></div>
+        </div>
+        <div class="nav-item" data-page="myorder" onclick="goPage('myorder')" style="display:none">
+          <div class="nav-item-left"><i class="ti ti-package"></i><span>My Order</span></div>
         </div>
         <div class="nav-item" data-page="quotation" onclick="goPage('quotation')">
           <div class="nav-item-left"><i class="ti ti-file-invoice"></i><span>Quotation</span></div>
@@ -3095,6 +3109,25 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       </form>
     </div>
 
+      </div>
+
+      <div class="page" id="page-myorder">
+        <div class="page-header">
+          <div>
+            <div class="page-title">My Order</div>
+            <div class="page-sub">Your orders with request number, dates, quantities, packing list PDF and live status.</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap"><table>
+            <thead><tr>
+              <th>RORD NO.</th><th>ORD NO.</th><th>REQUEST DATE</th><th>EXPORT DATE</th>
+              <th>NO OF SHEETS</th><th>NO OF ROLLS</th><th>NET WEIGHT (KG)</th><th>GROSS WEIGHT (KG)</th>
+              <th>PACKING PDF</th><th>STATUS</th>
+            </tr></thead>
+            <tbody id="myOrderBody"><tr><td colspan="10">No orders yet.</td></tr></tbody>
+          </table></div>
+        </div>
       </div>
 
       <div class="page" id="page-quotation">
@@ -3698,6 +3731,10 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
     <div class="mb-item" data-page="orderrequest" onclick="goPage('orderrequest')">
       <i class="ti ti-clipboard-text"></i>
       <span>Order Request</span>
+    </div>
+    <div class="mb-item" data-page="myorder" onclick="goPage('myorder')" style="display:none">
+      <i class="ti ti-package"></i>
+      <span>My Order</span>
     </div>
     <div class="mb-item" data-page="orders" onclick="goPage('orders')">
       <i class="ti ti-truck-delivery"></i>
@@ -4462,7 +4499,7 @@ function replayStatusAnim(box) {
 const __goPageStatus = window.goPage;
 window.goPage = function (id) {
   __goPageStatus(id);
-  if (['clients', 'production', 'packing'].includes(id)) {
+  if (['clients', 'production', 'packing', 'myorder'].includes(id)) {
     const page = document.getElementById('page-' + id);
     if (page) page.querySelectorAll('.st-anim, .pg').forEach(replayStatusAnim);
   }
@@ -5650,6 +5687,7 @@ function applyPermissions(me) {
     neworder: isClientSelfAccount && !(myPerms && myPerms.admin),
     quotation: !isClientSelfAccount || !!(myPerms && myPerms.admin),
     orderrequest: isClientSelfAccount && !(myPerms && myPerms.admin),
+    myorder: isClientSelfAccount && !(myPerms && myPerms.admin),
     tracking: true
   };
   if (isClientSelfAccount && !(myPerms && myPerms.admin)) {
@@ -5661,6 +5699,7 @@ function applyPermissions(me) {
     ['dashboard', 'clients', 'orders', 'production', 'packing', 'messages', 'users', 'neworder'].forEach(k => { pageVisible[k] = false; });
     pageVisible.quotation = false;
     pageVisible.orderrequest = true;
+    pageVisible.myorder = true;
     pageVisible.tracking = true;
   }
   Object.entries(pageVisible).forEach(([page, show]) => {
@@ -6265,6 +6304,44 @@ function renderPackingTable() {
   `;
   }).join('');
   runStatusCounters(tbody);
+  const mo = document.getElementById('page-myorder');
+  if (mo && mo.classList.contains('active')) renderMyOrder();
+}
+
+// ═══ MY ORDER PAGE ═══
+window.myReqMap = {};
+
+async function loadMyReqMap() {
+  try {
+    const r = await api('listOrderRequests', {});
+    const m = {};
+    (r.list || []).forEach(q => { m[String(q.ordNo)] = q; });
+    window.myReqMap = m;
+  } catch (e) { /* the page still works without the request numbers */ }
+}
+
+function renderMyOrder() {
+  const tb = document.getElementById('myOrderBody');
+  if (!tb) return;
+  const list = getVisibleOrders().slice().sort((a, b) => String(b.ordNo).localeCompare(String(a.ordNo), undefined, { numeric: true }));
+  tb.innerHTML = list.length ? list.map(o => {
+    const rq = window.myReqMap[String(o.ordNo)] || {};
+    const stage = syncOrderAutoStatus(o);
+    const ready = o.packingPdfLink || o.packingLink || o.packingXlsxLink || o.packingName || Number(o.sheets) > 0 || Number(o.rolls) > 0;
+    return '<tr>' +
+      '<td><b>' + (rq.reqNo || '—') + '</b></td>' +
+      '<td class="ord-no">' + o.ordNo + '</td>' +
+      '<td>' + (fmtDate(o.reqDate) || rq.createdAt || '—') + '</td>' +
+      '<td>' + (fmtDate(o.expDate) || '—') + '</td>' +
+      '<td><strong>' + Number(o.sheets || 0).toLocaleString() + '</strong></td>' +
+      '<td><strong>' + Number(o.rolls || 0).toLocaleString() + '</strong></td>' +
+      '<td><strong>' + Number(o.foamKg || 0).toLocaleString() + '</strong></td>' +
+      '<td><strong>' + Number(o.grossKg || 0).toLocaleString() + '</strong></td>' +
+      '<td><button class="btn-outline" type="button" ' + (ready ? '' : 'disabled title="The packing list is not ready yet"') +
+        ' onclick="reportPackingFile(\'' + o.ordNo + '\')" style="padding:4px 10px;font-size:11.5px"><i class="ti ti-file-type-pdf"></i>Packing.pdf</button></td>' +
+      '<td>' + statusAnimHtml(stage) + '</td></tr>';
+  }).join('') : '<tr><td colspan="10">No orders yet.</td></tr>';
+  runStatusCounters(tb);
 }
 
 // Client Report Generator
@@ -7187,6 +7264,9 @@ generateClientReport(false);
   document.querySelectorAll('[data-page="orders"]').forEach(o => {
     document.querySelectorAll('[data-page="quotation"],[data-page="orderrequest"]').forEach(q => { if (o.parentNode === q.parentNode) o.before(q); });
   });
+  document.querySelectorAll('[data-page="orderrequest"]').forEach(q => {
+    document.querySelectorAll('[data-page="myorder"]').forEach(m => { if (m.parentNode === q.parentNode) q.after(m); });
+  });
 })();
 
 (function () {
@@ -7658,6 +7738,7 @@ generateClientReport(false);
     window.goPage = function (id) {
       __goPageOR(id);
       document.body.classList.toggle('on-orderrequest', id === 'orderrequest');
+      if (id === 'myorder') { renderMyOrder(); loadMyReqMap().then(renderMyOrder); }
       if (id === 'orderrequest') { prefillOrderRequest(); loadOrderRequests(); }
     };
     (function initTopbarShowcase() {
