@@ -4890,6 +4890,7 @@ async function submitQuotation(downloadPdf) {
   if (!meta.items.length) { showToast('Add at least one item.', 'error'); return; }
   const btns = [document.getElementById('qtSaveBtn'), document.getElementById('qtPdfBtn')];
   btns.forEach(b => { if (b) b.disabled = true; });
+  setSyncStatus('saving', 'Saving quotation…');
   try {
     showToast('Saving quotation…', 'info');
     const res = await api('createQuotation', {
@@ -4900,11 +4901,20 @@ async function submitQuotation(downloadPdf) {
       meta: { contact: meta.contact, mobile: meta.mobile, email: meta.email, country: meta.country, region: meta.region, address: meta.address }
     });
     if (downloadPdf && res.base64) downloadPdfBase64(res.quoNo + '.pdf', res.base64, 'application/pdf');
-    showToast((res.updated ? 'Updated ' : 'Saved as ') + res.quoNo + ' (Google Drive and Sheets).', 'success');
-    await loadQuotations();
-    await pullFromServer().catch(() => {});
+    if (res.record) {
+      const cache = window.quoListCache || [];
+      const idx = cache.findIndex(q => String(q.quoNo) === String(res.quoNo));
+      if (idx >= 0) cache[idx] = res.record;
+      else cache.unshift(res.record);
+      window.quoListCache = cache;
+      window.quoSelected = res.quoNo;
+    }
+    if (res.nextQuotationNo) applyAdminSettingsToUI({ nextQuotationNo: res.nextQuotationNo });
     setQuoEditing(res.quoNo);
+    setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+    showToast((res.updated ? 'Updated ' : 'Saved as ') + res.quoNo + ' (Google Drive and Sheets).', 'success');
   } catch (e) {
+    setSyncStatus('error', 'Save failed: ' + e.message);
     showToast('Could not save: ' + e.message, 'error');
   } finally {
     btns.forEach(b => { if (b) b.disabled = false; });
@@ -5035,14 +5045,20 @@ async function downloadSavedQuotation(quoNo) {
 
 async function deleteSavedQuotation(quoNo) {
   if (!window.confirm('Delete ' + quoNo + ' from the sheet and Google Drive?')) return;
+  setSyncStatus('saving', 'Deleting quotation…');
   try {
-    await api('deleteQuotation', { quoNo: quoNo });
-    showToast(quoNo + ' deleted.', 'success');
+    const res = await api('deleteQuotation', { quoNo: quoNo });
+    window.quoListCache = (window.quoListCache || []).filter(q => String(q.quoNo) !== String(quoNo));
     if (window.quoEditing === quoNo) window.quoEditing = null;
     if (window.quoSelected === quoNo) window.quoSelected = null;
-    await loadQuotations();
+    if (res && res.nextQuotationNo) applyAdminSettingsToUI({ nextQuotationNo: res.nextQuotationNo });
     setQuoEditing(window.quoEditing);
-  } catch (e) { showToast('Delete failed: ' + e.message, 'error'); }
+    setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+    showToast(quoNo + ' deleted.', 'success');
+  } catch (e) {
+    setSyncStatus('error', 'Delete failed: ' + e.message);
+    showToast('Delete failed: ' + e.message, 'error');
+  }
 }
 
 async function uploadCompanyLogo(input) {
@@ -5740,7 +5756,9 @@ async function saveEditClient() {
     closeEditClient();
     renderAllTables();
     updateDashboard();
-    persistData();   // syncs the renamed client's orders, if any
+    if (newName !== oldName) {
+      persistData();   // syncs the renamed client's orders, if any
+    }
     setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
     showToast('Client saved in Google Sheets & Drive: ' + c.name, 'success');
     if (r && r.fileUrl) console.log('Client file in Drive:', r.fileUrl);
@@ -6911,6 +6929,7 @@ async function flushChanges() {
     await api('batchSave', { ops: ops });
   }
   Object.keys(nexts).forEach(t => { serverBaseline[t] = nexts[t]; });
+  return ops.length;
 }
 
 function companyWA() {
@@ -7066,27 +7085,28 @@ function refreshUI() {
 }
 
 // Fast queueSync that never leaves "Saving…" stuck and coalesces bursts cleanly
-function queueSync(skipPull = false, forcePull = false) {
+function queueSync(skipPull = false, forcePull = false, quietPoll = false) {
   hasPendingSync = true;
   if (isSyncRunning) return syncChain;
 
   isSyncRunning = true;
-  setSyncStatus('saving', 'Saving…');
+  if (!quietPoll) setSyncStatus('saving', 'Saving…');
 
   syncChain = (async () => {
+    let pushedCount = 0;
     try {
       while (hasPendingSync) {
         hasPendingSync = false;
-        await flushChanges();
+        pushedCount += await flushChanges();
         if (!skipPull || forcePull) {
           await pullFromServer();
         }
       }
-      setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+      setSyncStatus('ok', (pushedCount > 0 ? 'Live · saved ' : 'Live · synced ') + new Date().toLocaleTimeString('en-GB'));
     } catch (e) {
       console.error(e);
       setSyncStatus('error', 'Sync error: ' + e.message);
-      showToast('Sync issue: ' + e.message, 'error');
+      if (!quietPoll) showToast('Sync issue: ' + e.message, 'error');
     } finally {
       isSyncRunning = false;
       refreshUI();
@@ -7108,8 +7128,8 @@ async function loadFromServer() {
   refreshUI();
   if (pollHandle) clearInterval(pollHandle);
   pollHandle = setInterval(() => {
-    if (sessionToken && !isSyncRunning) {
-      queueSync(false, true);
+    if (sessionToken && !isSyncRunning && !document.hidden && navigator.onLine) {
+      queueSync(false, true, true);
     }
   }, 60000);
 }
@@ -7213,7 +7233,14 @@ async function submitNewOrderFile(file) {
     const box = document.getElementById('noWaBox');
     box.innerHTML = (r.clientWaLink ? `<a class="btn-outline no-wa" href="${r.clientWaLink}" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i>Send order details on WhatsApp</a>` : '') +
       (r.companyWaLink ? `<a class="btn-outline" href="${r.companyWaLink}" target="_blank" rel="noopener"><i class="ti ti-building"></i>Send company details on WhatsApp</a>` : '');
-    await pullFromServer();
+    if (r.order) {
+      syncOrderAutoStatus(r.order);
+      packingOrders.unshift(r.order);
+      if (serverBaseline.Orders) serverBaseline.Orders.set(String(r.order.ordNo), JSON.stringify(r.order));
+    }
+    if (r.nextOrderNo || r.nextRorderNo) {
+      applyAdminSettingsToUI({ nextOrderNo: r.nextOrderNo, nextRorderNo: r.nextRorderNo });
+    }
     refreshUI();
     setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
     showToast('Order ' + r.ordNo + ' created.', 'success');
@@ -7235,8 +7262,13 @@ async function saveClientDetails() {
   };
   setSyncStatus('saving', 'Saving details…');
   try {
-    await api('saveMyClient', { record: rec });
-    await pullFromServer();
+    const r = await api('saveMyClient', { record: rec });
+    if (r && r.client) {
+      const idx = clientsList.findIndex(c => String(c.name).toLowerCase() === String(r.client.name).toLowerCase());
+      if (idx >= 0) clientsList[idx] = r.client;
+      else clientsList.unshift(r.client);
+      if (serverBaseline.Clients) serverBaseline.Clients.set(String(r.client.name), JSON.stringify(r.client));
+    }
     refreshUI();
     setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
     showToast('Your details have been saved.', 'success');
@@ -7284,14 +7316,18 @@ async function saveNewOrder() {
 
   setSyncStatus('saving', 'Saving order…');
   try {
+    const payload = { table: 'Orders', record: newOrd };
     if (fileObj) {
-      const base64 = await blobToBase64(fileObj);
-      const url = await api('uploadFile', { name: fileName, base64: base64, ordNo: ordNo });
-      newOrd.driveLink = url.url || '';
+      payload.fileName = fileName;
+      payload.fileBase64 = await blobToBase64(fileObj);
     }
-    await api('upsert', { table: 'Orders', record: newOrd });
+    const r = await api('upsert', payload);
+    if (r && r.driveLink) {
+      newOrd.driveLink = r.driveLink;
+      renderOrdersTable();
+    }
     if (serverBaseline.Orders) serverBaseline.Orders.set(String(ordNo), JSON.stringify(newOrd));
-    await pullFromServer().catch(() => {});
+    if (r && r.nextOrderNo) applyAdminSettingsToUI({ nextOrderNo: r.nextOrderNo });
     const noInput = document.getElementById('noNumber');
     if (noInput && !noInput.value) noInput.value = nextOrderNumber();
     setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
@@ -7869,6 +7905,24 @@ generateClientReport(false);
     }
     window.prefillOrderRequest = prefillOrderRequest;
 
+    function renderSingleOrReqRow(q) {
+      const tb = document.getElementById('orReqRows');
+      if (!tb) return;
+      if (!q) { tb.innerHTML = '<tr><td colspan="5">No requests yet.</td></tr>'; return; }
+      const ord = (packingOrders || []).find(o => String(o.ordNo) === String(q.ordNo));
+      const locked = (typeof isClientSelfAccount !== 'undefined' && isClientSelfAccount) && ord && normalizeStage(ord.status) !== 'Order Confirmed';
+      const lockTitle = locked ? 'This order is already in progress. Contact Foam Industries to change it.' : '';
+      tb.innerHTML = '<tr>' +
+        '<td><b>' + q.reqNo + '</b></td>' +
+        '<td>' + (q.createdAt || '') + '</td>' +
+        '<td><b>' + q.ordNo + '</b></td>' +
+        '<td><button class="btn-outline" type="button" ' + (locked ? 'disabled title="' + lockTitle + '"' : 'title="Replace the order file"') +
+          ' onclick="editMyOrderRequest(\'' + q.reqNo + '\')"><i class="ti ti-edit"></i>Edit</button></td>' +
+        '<td><button class="btn-outline" type="button" style="color:#e11d48;border-color:#fecdd3" ' + (locked ? 'disabled title="' + lockTitle + '"' : 'title="Delete this order"') +
+          ' onclick="deleteMyOrderRequest(\'' + q.reqNo + '\',\'' + q.ordNo + '\')"><i class="ti ti-trash"></i>Delete</button></td>' +
+        '</tr>';
+    }
+
     document.getElementById('quotationForm').addEventListener('submit', async function (e) {
       e.preventDefault();
       const toast = document.getElementById('quotationToast');
@@ -7876,22 +7930,39 @@ generateClientReport(false);
       toast.style.display = 'flex';
       if (!window.orPendingFile) { msg.textContent = 'Attach the order file first.'; return; }
       msg.textContent = 'Sending your order request…';
+      setSyncStatus('saving', 'Saving order request…');
       try {
-        await api('saveMyClient', { record: {
+        const clientRecord = {
           mobile: document.getElementById('clientMobile').value,
           country: document.getElementById('clientCountry').value,
           region: document.getElementById('clientCity').value,
           contact: document.getElementById('clientFullName').value,
           address: document.getElementById('expAddress') ? document.getElementById('expAddress').value : ''
-        } });
+        };
         const base64 = await blobToBase64(window.orPendingFile);
-        const res = await api('createClientOrder', { name: window.orPendingFile.name, base64: base64 });
+        const res = await api('createClientOrder', { name: window.orPendingFile.name, base64: base64, clientRecord: clientRecord });
         msg.textContent = '✅ Request No: ' + res.reqNo + '  ·  Order No: ' + res.ordNo;
         window.orPendingFile = null;
         clearUploadedFile();
-        await queuedPull();
-        await loadOrderRequests();
+        if (res.client) {
+          const idx = clientsList.findIndex(c => String(c.name).toLowerCase() === String(res.client.name).toLowerCase());
+          if (idx >= 0) clientsList[idx] = res.client;
+          else clientsList.unshift(res.client);
+          if (serverBaseline.Clients) serverBaseline.Clients.set(String(res.client.name), JSON.stringify(res.client));
+        }
+        if (res.order) {
+          syncOrderAutoStatus(res.order);
+          packingOrders.unshift(res.order);
+          if (serverBaseline.Orders) serverBaseline.Orders.set(String(res.order.ordNo), JSON.stringify(res.order));
+        }
+        if (res.nextOrderNo || res.nextRorderNo) {
+          applyAdminSettingsToUI({ nextOrderNo: res.nextOrderNo, nextRorderNo: res.nextRorderNo });
+        }
+        if (res.request) renderSingleOrReqRow(res.request);
+        refreshUI();
+        setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
       } catch (err) {
+        setSyncStatus('error', 'Save failed: ' + err.message);
         msg.textContent = 'Could not send the request: ' + err.message;
       }
     });
@@ -7913,20 +7984,7 @@ generateClientReport(false);
       try {
         const r = await api('listOrderRequests', {});
         const list = (r.list || []).slice().sort((a, b) => reqSeq(b) - reqSeq(a));
-        const q = list[0];
-        if (!q) { tb.innerHTML = '<tr><td colspan="5">No requests yet.</td></tr>'; return; }
-        const ord = (packingOrders || []).find(o => String(o.ordNo) === String(q.ordNo));
-        const locked = (typeof isClientSelfAccount !== 'undefined' && isClientSelfAccount) && ord && normalizeStage(ord.status) !== 'Order Confirmed';
-        const lockTitle = locked ? 'This order is already in progress. Contact Foam Industries to change it.' : '';
-        tb.innerHTML = '<tr>' +
-          '<td><b>' + q.reqNo + '</b></td>' +
-          '<td>' + (q.createdAt || '') + '</td>' +
-          '<td><b>' + q.ordNo + '</b></td>' +
-          '<td><button class="btn-outline" type="button" ' + (locked ? 'disabled title="' + lockTitle + '"' : 'title="Replace the order file"') +
-            ' onclick="editMyOrderRequest(\'' + q.reqNo + '\')"><i class="ti ti-edit"></i>Edit</button></td>' +
-          '<td><button class="btn-outline" type="button" style="color:#e11d48;border-color:#fecdd3" ' + (locked ? 'disabled title="' + lockTitle + '"' : 'title="Delete this order"') +
-            ' onclick="deleteMyOrderRequest(\'' + q.reqNo + '\',\'' + q.ordNo + '\')"><i class="ti ti-trash"></i>Delete</button></td>' +
-          '</tr>';
+        renderSingleOrReqRow(list[0] || null);
       } catch (e) {
         tb.innerHTML = '<tr><td colspan="5">' + e.message + '</td></tr>';
       }
@@ -7949,8 +8007,16 @@ generateClientReport(false);
       try {
         const base64 = await blobToBase64(file);
         const res = await api('updateClientOrder', { reqNo: reqNo, name: file.name, base64: base64 });
-        await queuedPull();
-        await loadOrderRequests();
+        if (res.order) {
+          const idx = packingOrders.findIndex(o => String(o.ordNo) === String(res.ordNo));
+          if (idx >= 0) {
+            Object.assign(packingOrders[idx], res.order);
+            syncOrderAutoStatus(packingOrders[idx]);
+            if (serverBaseline.Orders) serverBaseline.Orders.set(String(res.ordNo), JSON.stringify(packingOrders[idx]));
+          }
+        }
+        if (res.request) renderSingleOrReqRow(res.request);
+        refreshUI();
         setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
         showToast('Order ' + res.ordNo + ' updated (Google Drive and Sheets).', 'success');
       } catch (err) {
@@ -7964,11 +8030,14 @@ generateClientReport(false);
       if (!confirm('Delete request ' + reqNo + ' and order ' + ordNo + '?\n\nIt is removed from the site, from Google Sheets and from Google Drive.')) return;
       setSyncStatus('saving', 'Deleting order…');
       try {
-        await api('deleteClientOrder', { reqNo: reqNo });
+        const res = await api('deleteClientOrder', { reqNo: reqNo });
         packingOrders = (packingOrders || []).filter(o => String(o.ordNo) !== String(ordNo));
         if (serverBaseline.Orders) serverBaseline.Orders.delete(String(ordNo));
-        await queuedPull();
-        await loadOrderRequests();
+        if (res && (res.nextOrderNo || res.nextRorderNo)) {
+          applyAdminSettingsToUI({ nextOrderNo: res.nextOrderNo, nextRorderNo: res.nextRorderNo });
+        }
+        renderSingleOrReqRow((res && res.latestRequest) || null);
+        refreshUI();
         setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
         showToast('Order ' + ordNo + ' deleted.', 'success');
       } catch (err) {
