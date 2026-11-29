@@ -1727,18 +1727,30 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 .no-form label{display:block;font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px}
 .no-wide-f{grid-column:1 / -1}
 @media (max-width:900px){.no-grid,.no-form{grid-template-columns:1fr}}
-/* Packing list: compact text, same size on computer and mobile */
-#page-packing table th{font-size:9.5px !important;padding:6px 6px !important;letter-spacing:.02em}
-#page-packing table td{font-size:10px !important;padding:6px 6px !important}
-#page-packing table td strong{font-size:10px !important}
-#page-packing .btn-outline{font-size:9.5px !important;padding:3px 7px !important}
+/* Packing list: ultra-compact text & layout so all columns fit without horizontal scrollbar */
+#page-packing .tbl-scroll{overflow-x:visible}
+#page-packing table{min-width:0 !important;width:100%;table-layout:auto}
+#page-packing table th{font-size:8.5px !important;padding:6px 4px !important;letter-spacing:0 !important;white-space:normal !important;line-height:1.2}
+#page-packing table td{font-size:9.5px !important;padding:5px 4px !important;white-space:normal !important;line-height:1.25}
+#page-packing table td strong,#page-packing table td.ord-no{font-size:9.5px !important;white-space:nowrap}
+#page-packing .btn-outline{font-size:8.5px !important;padding:2px 5px !important;gap:3px !important;border-radius:6px}
+#page-packing .btn-outline i{font-size:11px !important}
+#page-packing table td select.fi{font-size:9px !important;padding:3px 4px !important;border-radius:7px;max-width:108px}
+#page-packing .pg{min-width:105px !important;padding:2px 4px !important}
+#page-packing .pg-top{font-size:9px !important;gap:4px}
+#page-packing .pg-top .pg-pct{font-size:10px !important}
+#page-packing .pg-track{height:9px !important;margin:4px 5px 2px 0 !important}
+#page-packing .pg-fill::after{width:12px !important;height:12px !important;margin-top:-6px !important;right:-5px !important;border-width:2px !important}
+#page-packing .pg-ticks{font-size:7.5px !important;margin-right:5px !important}
 @media (max-width:900px){
-  #page-packing table th{font-size:8.5px !important;padding:4px 4px !important}
-  #page-packing table td{font-size:9px !important;padding:4px 4px !important}
+  #page-packing .tbl-scroll{overflow-x:auto}
+  #page-packing table th{font-size:7.5px !important;padding:4px 3px !important}
+  #page-packing table td,#page-packing table td strong,#page-packing table td.ord-no{font-size:8px !important;padding:4px 3px !important}
+  #page-packing .pg{min-width:86px !important}
 }
 
-/* Glass style: Quotation and Shipment Tracking */
-.nav-item[data-page="quotation"],.nav-item[data-page="tracking"],.mb-item[data-page="quotation"],.mb-item[data-page="tracking"]{
+/* Glass style: Quotation */
+.nav-item[data-page="quotation"],.mb-item[data-page="quotation"]{
   background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border:1px solid rgba(255,255,255,.35);border-radius:14px;box-shadow:0 8px 24px rgba(15,23,42,.10)}
 #page-tracking .card{background:rgba(255,255,255,.55) !important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
@@ -2134,16 +2146,17 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   background:linear-gradient(135deg, var(--royal), var(--cyan)) !important;
   border-color:transparent !important;color:#ffffff !important;box-shadow:0 8px 20px rgba(29,78,216,.28) !important}
 .mb-item.active[data-page="quotation"] i,.nav-item.active[data-page="quotation"] i{color:#ffffff !important}
-/* Shipment Tracking button: blue when open */
-.nav-item.active[data-page="tracking"],
-.mb-item.active[data-page="tracking"]{
-  background:linear-gradient(135deg, var(--royal), var(--cyan)) !important;
-  border-color:transparent !important;color:#ffffff !important;box-shadow:0 8px 20px rgba(29,78,216,.28) !important}
-.mb-item.active[data-page="tracking"] i,.nav-item.active[data-page="tracking"] i{color:#ffffff !important}
-/* Order Request button: blue when open */
-.nav-item.active[data-page="orderrequest"],.mb-item.active[data-page="orderrequest"],.nav-item.active[data-page="myorder"],.mb-item.active[data-page="myorder"]{background:linear-gradient(135deg, var(--royal), var(--cyan)) !important;border-color:transparent !important;color:#ffffff !important;box-shadow:0 8px 20px rgba(29,78,216,.28) !important}
-.mb-item.active[data-page="orderrequest"] i,.nav-item.active[data-page="orderrequest"] i,.mb-item.active[data-page="myorder"] i,.nav-item.active[data-page="myorder"] i{color:#ffffff !important}
-.nav-item[data-page="orderrequest"],.mb-item[data-page="orderrequest"],.nav-item[data-page="myorder"],.mb-item[data-page="myorder"]{background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.35);border-radius:14px;box-shadow:0 8px 24px rgba(15,23,42,.10)}
+/* Unified sidebar & mobile nav style for Orders, Shipment Tracking, Order Request, and My Order */
+.nav-item[data-page="orders"],.nav-item[data-page="tracking"],.nav-item[data-page="orderrequest"],.nav-item[data-page="myorder"]{
+  background:transparent;border:none;border-radius:12px;box-shadow:none;color:var(--ink-2)}
+.nav-item[data-page="orders"]:hover,.nav-item[data-page="tracking"]:hover,.nav-item[data-page="orderrequest"]:hover,.nav-item[data-page="myorder"]:hover{
+  background:rgba(255,255,255,0.9);color:var(--ink)}
+.nav-item.active[data-page="orders"],.nav-item.active[data-page="tracking"],.nav-item.active[data-page="orderrequest"],.nav-item.active[data-page="myorder"]{
+  background:linear-gradient(135deg, var(--royal) 0%, var(--cyan) 100%);color:#ffffff;font-weight:700;box-shadow:0 8px 20px rgba(29,78,216,0.28)}
+.mb-item[data-page="orders"],.mb-item[data-page="tracking"],.mb-item[data-page="orderrequest"],.mb-item[data-page="myorder"]{
+  background:transparent;border:none;border-radius:10px;box-shadow:none;color:var(--ink-3)}
+.mb-item.active[data-page="orders"],.mb-item.active[data-page="tracking"],.mb-item.active[data-page="orderrequest"],.mb-item.active[data-page="myorder"]{
+  color:var(--royal);background:#eff6ff}
 /* ===== Order Request page (scoped) ===== */
 #page-orderrequest{
       --primary: #002855;
@@ -2385,7 +2398,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-</head>
+<script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
 <body>
 
 <!-- Toast Container -->
@@ -6293,9 +6306,9 @@ function renderPackingTable() {
       <td><strong>${Number(o.foamKg || 0).toLocaleString()}</strong></td>
       <td><strong>${Number(o.plasticKg || 0).toLocaleString()}</strong></td>
       <td><strong>${Number(o.grossKg || 0).toLocaleString()}</strong></td>
-      <td><button class="btn-outline" type="button" onclick="reportPackingFile('${o.ordNo}')" style="padding:4px 10px;font-size:11.5px"><i class="ti ti-file-type-pdf"></i>Packing.pdf</button> <button class="btn-outline" type="button" onclick="reportPackingXlsx('${o.ordNo}')" style="padding:4px 10px;font-size:11.5px"><i class="ti ti-file-spreadsheet"></i>Packing.xlsx</button></td>
+      <td><div style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn-outline" type="button" onclick="reportPackingFile('${o.ordNo}')"><i class="ti ti-file-type-pdf"></i>Packing.pdf</button><button class="btn-outline" type="button" onclick="reportPackingXlsx('${o.ordNo}')"><i class="ti ti-file-spreadsheet"></i>Packing.xlsx</button></div></td>
       <td>
-        <select class="fi" style="padding:4px 7px;font-size:10.5px;width:auto" ${canFullPack ? '' : 'disabled'} onchange="updateOrderStatus('${o.ordNo}', this.value)">
+        <select class="fi" style="padding:3px 4px;font-size:9px;width:auto" ${canFullPack ? '' : 'disabled'} onchange="updateOrderStatus('${o.ordNo}', this.value)">
           ${extraPackStage}
           ${PACKING_STAGES.map(x => `<option value="${x.name}" ${curStage === x.name ? 'selected' : ''}>${x.pct}% ${x.name}</option>`).join('')}
         </select>
