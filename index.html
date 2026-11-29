@@ -207,36 +207,77 @@ html,body{
 .login-box{
   position:relative;
   width:100%;
-  max-width:420px;
-  background:rgba(255,255,255,0.62);
-  backdrop-filter:blur(22px) saturate(165%);
-  -webkit-backdrop-filter:blur(22px) saturate(165%);
-  border:1.5px solid rgba(255,255,255,0.92);
+  max-width:424px;
+  background:rgba(255,255,255,0.66);
+  backdrop-filter:blur(24px) saturate(175%);
+  -webkit-backdrop-filter:blur(24px) saturate(175%);
+  border:1.5px solid rgba(255,255,255,0.94);
   border-radius:26px;
   padding:28px 28px 24px;
-  box-shadow:0 28px 70px rgba(10,34,64,0.18), inset 0 1px 0 rgba(255,255,255,0.95);
+  box-shadow:0 28px 70px rgba(10,34,64,0.20), inset 0 1px 0 rgba(255,255,255,0.96);
   text-align:center;
+  overflow:hidden;
+  --mx:50%;
+  --my:25%;
+  animation:loginCardIn .65s cubic-bezier(0.16,1,0.3,1) both;
+  transition:transform .3s cubic-bezier(0.16,1,0.3,1), box-shadow .3s ease, border-color .3s ease;
+}
+.login-box::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(360px circle at var(--mx) var(--my), rgba(56,189,248,0.16), rgba(29,78,216,0.06) 45%, transparent 72%);
+  opacity:0;
+  transition:opacity .3s ease;
+  z-index:0;
+}
+.login-box:hover::before{opacity:1}
+.login-box:hover{
+  box-shadow:0 34px 82px rgba(10,34,64,0.24), 0 0 0 1px rgba(56,189,248,0.22), inset 0 1px 0 rgba(255,255,255,0.98);
+  border-color:rgba(255,255,255,1);
+}
+.login-box > *{position:relative;z-index:1}
+@keyframes loginCardIn{
+  0%{opacity:0;transform:translate3d(0,18px,0) scale(0.97)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
 }
 .login-accent-bar{
   position:absolute;
   top:0;
   left:50%;
   transform:translateX(-50%);
-  width:110px;
-  height:4px;
-  border-radius:0 0 8px 8px;
-  background:linear-gradient(90deg, var(--navy), var(--coral), var(--cyan));
+  width:146px;
+  height:4.5px;
+  border-radius:0 0 10px 10px;
+  background:linear-gradient(90deg, var(--navy), var(--royal), var(--cyan), var(--coral), var(--navy));
+  background-size:220% 100%;
+  box-shadow:0 4px 14px rgba(14,165,233,0.45);
+  animation:loginBarFlow 5s linear infinite;
+  z-index:2;
+}
+@keyframes loginBarFlow{
+  0%{background-position:0% 50%}
+  100%{background-position:220% 50%}
 }
 .lb-logo{
   width:165px;
   margin:0 auto 6px;
-  filter:drop-shadow(0 4px 12px rgba(255,255,255,0.75));
+  filter:drop-shadow(0 6px 14px rgba(255,255,255,0.8));
+  animation:loginLogoFloat 4.8s ease-in-out infinite;
+  transition:transform .28s cubic-bezier(0.34,1.56,0.64,1);
+}
+.login-box:hover .lb-logo{transform:scale(1.035) translateY(-2px)}
+@keyframes loginLogoFloat{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-4px,0)}
 }
 .lb-name{
+  font-family:'Outfit','Plus Jakarta Sans',sans-serif;
   font-size:21px;
   font-weight:800;
   color:var(--ink);
-  letter-spacing:-0.02em;
+  letter-spacing:-0.025em;
   margin-bottom:6px;
 }
 .lb-sub{
@@ -245,20 +286,38 @@ html,body{
   gap:7px;
   padding:5px 15px;
   border-radius:999px;
-  background:rgba(255,255,255,0.82);
-  border:1px solid rgba(10,34,64,0.12);
+  background:rgba(255,255,255,0.88);
+  border:1px solid rgba(29,78,216,0.16);
   font-size:12px;
   font-weight:700;
   color:var(--royal);
   letter-spacing:.01em;
   text-transform:none;
-  margin-bottom:20px;
+  margin-bottom:16px;
+  box-shadow:0 4px 12px rgba(15,23,42,0.06);
+  transition:transform .22s cubic-bezier(0.34,1.56,0.64,1), box-shadow .22s ease, border-color .22s ease;
+}
+.lb-sub:hover{
+  transform:translateY(-2px);
+  border-color:rgba(14,165,233,0.45);
+  box-shadow:0 8px 18px rgba(14,165,233,0.16);
 }
 .lb-sub .dot{
   width:7px;
   height:7px;
   border-radius:50%;
   background:var(--coral);
+  box-shadow:0 0 0 3px rgba(200,16,46,0.18);
+  animation:loginDotPulse 2s ease-in-out infinite;
+}
+.lb-sub .sub-globe{
+  font-size:14px;
+  color:var(--cyan);
+  animation:navIcoSpin 10s linear infinite;
+}
+@keyframes loginDotPulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 2px rgba(200,16,46,0.18)}
+  50%{transform:scale(1.22);box-shadow:0 0 0 5px rgba(200,16,46,0.08)}
 }
 
 .ff{margin-bottom:13px;text-align:left}
@@ -269,16 +328,47 @@ html,body{
   color:var(--ink);
   letter-spacing:.03em;
   margin-bottom:5px;
+  transition:color .2s ease;
 }
+.ff:focus-within label{color:var(--royal)}
 .iw{position:relative}
 .iw .ico{
   position:absolute;
-  left:13px;
+  left:9px;
   top:50%;
   transform:translateY(-50%);
-  font-size:16px;
-  color:var(--ink-3);
+  width:27px;
+  height:27px;
+  border-radius:8px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:15px;
+  color:var(--royal);
+  background:rgba(29,78,216,0.09);
+  border:1px solid rgba(29,78,216,0.14);
   pointer-events:none;
+  transition:transform .28s cubic-bezier(0.34,1.56,0.64,1), background .22s ease, color .22s ease, box-shadow .22s ease, border-color .22s ease;
+  animation:loginIcoIdle 3.8s ease-in-out infinite;
+}
+.iw .ico.ti-lock{color:#0284c7;background:rgba(2,132,199,0.10);border-color:rgba(2,132,199,0.16);animation-delay:.35s}
+.iw .ico.ti-phone{color:#059669;background:rgba(5,150,105,0.10);border-color:rgba(5,150,105,0.16);animation-delay:.6s}
+.iw .ico.ti-mail{color:#d97706;background:rgba(217,119,6,0.10);border-color:rgba(217,119,6,0.16);animation-delay:.85s}
+@keyframes loginIcoIdle{
+  0%,100%{transform:translateY(-50%) scale(1)}
+  50%{transform:translateY(-54%) scale(1.06)}
+}
+.iw:hover .ico{
+  transform:translateY(-50%) scale(1.09) rotate(-6deg);
+  box-shadow:0 4px 10px rgba(29,78,216,0.16);
+}
+.iw:focus-within .ico{
+  animation:none;
+  transform:translateY(-50%) scale(1.13) rotate(-6deg);
+  background:linear-gradient(135deg, var(--royal), var(--cyan));
+  color:#ffffff;
+  border-color:transparent;
+  box-shadow:0 6px 14px rgba(14,165,233,0.32);
 }
 .fi{
   width:100%;
@@ -299,22 +389,39 @@ html,body{
   border-color:var(--royal);
   box-shadow:0 0 0 4px rgba(29,78,216,0.14);
 }
+#loginPage .iw .fi{
+  background:rgba(255,255,255,0.88);
+  padding:11px 38px 11px 43px;
+  font-size:13.5px;
+  transition:all .2s cubic-bezier(0.16,1,0.3,1);
+}
+#loginPage .iw .fi:hover{background:rgba(255,255,255,0.96);border-color:rgba(29,78,216,0.32)}
+#loginPage .iw .fi:focus{
+  background:#ffffff;
+  border-color:var(--royal);
+  box-shadow:0 0 0 4px rgba(29,78,216,0.14), 0 8px 18px rgba(29,78,216,0.08);
+  transform:translateY(-1px);
+}
 .eye-btn{
   position:absolute;
-  right:10px;
+  right:8px;
   top:50%;
   transform:translateY(-50%);
-  background:none;
+  background:rgba(15,23,42,0.04);
   border:none;
+  border-radius:8px;
   cursor:pointer;
   color:var(--ink-3);
   font-size:16px;
-  padding:6px;
+  width:30px;
+  height:30px;
   display:flex;
   align-items:center;
   justify-content:center;
+  transition:transform .2s cubic-bezier(0.34,1.56,0.64,1), color .18s ease, background .18s ease;
 }
-.eye-btn:hover{color:var(--ink)}
+.eye-btn:hover{color:var(--royal);background:rgba(29,78,216,0.1);transform:translateY(-50%) scale(1.1)}
+.eye-btn:active{transform:translateY(-50%) scale(0.95)}
 
 .forgot-link{
   display:flex;
@@ -339,13 +446,17 @@ html,body{
   color:var(--coral);
   cursor:pointer;
   text-decoration:none;
+  transition:color .18s ease, transform .18s ease;
 }
-.forgot-link a:hover{text-decoration:underline;color:var(--coral-hover)}
+.forgot-link a:hover{text-decoration:underline;color:var(--coral-hover);transform:translateX(2px)}
 
 .btn-primary{
+  position:relative;
+  overflow:hidden;
   width:100%;
   min-height:46px;
-  background:linear-gradient(135deg, var(--royal) 0%, var(--cyan) 100%);
+  background:linear-gradient(135deg, var(--navy) 0%, var(--royal) 48%, var(--cyan) 100%);
+  background-size:180% 180%;
   border:none;
   border-radius:12px;
   padding:12px 16px;
@@ -358,14 +469,76 @@ html,body{
   align-items:center;
   justify-content:center;
   gap:8px;
-  transition:transform .15s, box-shadow .15s;
+  transition:transform .22s cubic-bezier(0.34,1.56,0.64,1), box-shadow .22s ease, background-position .35s ease;
   box-shadow:0 10px 24px rgba(29,78,216,0.32);
 }
-.btn-primary:hover{
-  transform:translateY(-1px);
-  box-shadow:0 14px 28px rgba(29,78,216,0.4);
+.btn-primary::after{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-75%;
+  width:50%;
+  height:100%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+  transform:skewX(-22deg);
+  transition:left .55s ease;
+  pointer-events:none;
 }
-.btn-primary i{font-size:17px}
+.btn-primary:hover::after{left:130%}
+.btn-primary:hover{
+  transform:translateY(-2px);
+  background-position:100% 50%;
+  box-shadow:0 14px 30px rgba(29,78,216,0.42);
+}
+.btn-primary:active{transform:translateY(0) scale(0.99)}
+.btn-primary i{
+  font-size:18px;
+  transition:transform .25s cubic-bezier(0.34,1.56,0.64,1);
+  animation:loginBtnIcoNudge 2.8s ease-in-out infinite;
+}
+.btn-primary:hover i{transform:translateX(3px) scale(1.12);animation:none}
+@keyframes loginBtnIcoNudge{
+  0%,100%{transform:translateX(0)}
+  50%{transform:translateX(2.5px)}
+}
+
+#bioLoginBtn{
+  transition:transform .2s cubic-bezier(0.34,1.56,0.64,1), box-shadow .2s ease, border-color .2s ease, background .2s ease;
+}
+#bioLoginBtn i{
+  color:var(--royal);
+  font-size:18px;
+  transition:transform .25s ease, color .25s ease;
+  animation:loginDotPulse 2.4s ease-in-out infinite;
+}
+#bioLoginBtn:hover{
+  transform:translateY(-1.5px);
+  border-color:rgba(14,165,233,0.45);
+  box-shadow:0 8px 18px rgba(14,165,233,0.16);
+}
+#bioLoginBtn:hover i{transform:scale(1.16);color:var(--cyan)}
+
+#backToSignin a{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:rgba(14,165,233,0.1);
+  transition:transform .2s ease, background .2s ease;
+}
+#backToSignin a i{transition:transform .2s ease}
+#backToSignin a:hover{background:rgba(14,165,233,0.18)}
+#backToSignin a:hover i{transform:translateX(-3px)}
+
+#requestPane .btn-outline i{transition:transform .22s ease;color:var(--royal)}
+#requestPane .btn-outline:hover i{transform:translate(2px,-2px) scale(1.12)}
+
+.auth-pane-anim{animation:loginPaneIn .32s cubic-bezier(0.16,1,0.3,1) both}
+@keyframes loginPaneIn{
+  0%{opacity:0;transform:translate3d(0,8px,0)}
+  100%{opacity:1;transform:translate3d(0,0,0)}
+}
 
 .err-msg{
   display:none;
@@ -390,12 +563,34 @@ html,body{
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:6px;
+  gap:7px;
   font-size:11px;
   font-weight:600;
   color:var(--ink-2);
+  transition:color .2s ease;
 }
-.drive-pill i{color:var(--emerald);font-size:15px}
+.drive-pill:hover{color:var(--ink)}
+.drive-pill i{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:24px;
+  height:24px;
+  border-radius:7px;
+  background:rgba(5,150,105,0.12);
+  color:var(--emerald);
+  font-size:15px;
+  animation:driveFloat 3.4s ease-in-out infinite;
+  transition:transform .25s cubic-bezier(0.34,1.56,0.64,1), background .2s ease;
+}
+.drive-pill:hover i{
+  transform:scale(1.16) rotate(8deg);
+  background:rgba(5,150,105,0.2);
+}
+@keyframes driveFloat{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-2.5px) rotate(5deg)}
+}
 
 .login-bottom-bar{
   position:relative;
@@ -1662,9 +1857,18 @@ td:first-child{color:var(--ink);font-weight:700}
 .order-file-name{font-size:12px;color:var(--ink-4);font-weight:600;word-break:break-all}
 
 /* Sign in / Sign up tabs */
-.auth-tabs{display:flex;background:#f1f5f9;border-radius:12px;padding:4px;margin:14px 0 16px}
-.auth-tab{flex:1;border:none;background:transparent;padding:9px;border-radius:9px;font-weight:800;font-size:13px;color:var(--ink-3);cursor:pointer;font-family:inherit}
-.auth-tab.active{background:#fff;color:var(--royal);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.auth-tabs{display:flex;gap:4px;background:rgba(241,245,249,0.88);border:1px solid rgba(15,23,42,0.08);border-radius:13px;padding:4px;margin:12px 0 15px}
+.auth-tab{flex:1;border:none;background:transparent;padding:9px 10px;border-radius:9px;font-weight:800;font-size:12.5px;color:var(--ink-3);cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .2s cubic-bezier(0.34,1.56,0.64,1), background .2s ease, color .2s ease, box-shadow .2s ease}
+.auth-tab i{font-size:15px;transition:transform .25s cubic-bezier(0.34,1.56,0.64,1), color .2s ease}
+.auth-tab:hover{color:var(--ink);background:rgba(255,255,255,0.55)}
+.auth-tab:hover i{transform:scale(1.18) rotate(-6deg);color:var(--royal)}
+.auth-tab.active{background:#fff;color:var(--royal);box-shadow:0 4px 12px rgba(29,78,216,0.12)}
+.auth-tab.active i{color:var(--cyan);animation:authTabIcoPop .45s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes authTabIcoPop{
+  0%{transform:scale(0.8)}
+  60%{transform:scale(1.22) rotate(-8deg)}
+  100%{transform:scale(1) rotate(0deg)}
+}
 
 /* Design system */
 body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
@@ -2213,8 +2417,8 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
     }
 #page-tracking .order-search-row{
       display: flex; flex-direction: column; justify-content: center; gap: 0.55rem;
-      min-height: 158px;
-      padding: 1.15rem 1.25rem 1.35rem;
+      min-height: 180px;
+      padding: 1.18rem 1.3rem 1.78rem;
       margin-bottom: 0.95rem;
       border-radius: 14px;
       background: linear-gradient(135deg, rgba(255,255,255,0.86) 0%, rgba(224,242,254,0.62) 100%);
@@ -2525,8 +2729,8 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-tracking .active .stage-status-pill{ background: rgba(34, 211, 238, 0.18); color: #0284c7; }
 #page-tracking .pending .stage-status-pill{ background: rgba(148, 163, 184, 0.18); color: var(--text-muted); }
 #page-tracking .details-grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.5rem; }
-#page-tracking .detail-item{ background: var(--glass-sub); padding: 0.5rem 0.7rem; border-radius: 10px; border: 1px solid var(--glass-border); }
-#page-tracking .detail-label{ font-size: 0.63rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 0.15rem; }
+#page-tracking .detail-item{ background: var(--glass-sub); min-height: 66px; padding: 0.55rem 0.72rem 0.78rem; border-radius: 10px; border: 1px solid var(--glass-border); display: flex; flex-direction: column; justify-content: flex-start; }
+#page-tracking .detail-label{ font-size: 0.63rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 0.18rem; }
 #page-tracking .detail-value{ font-size: 0.78rem; font-weight: 700; line-height: 1.25; }
 /* Unified sidebar & mobile nav style for Quotation, Orders, Shipment Tracking, Order Request, and My Order */
 .nav-item[data-page="quotation"],.nav-item[data-page="orders"],.nav-item[data-page="tracking"],.nav-item[data-page="orderrequest"],.nav-item[data-page="myorder"]{
@@ -3032,7 +3236,7 @@ tbody tr{transition:background-color .15s ease}
   #page-orderrequest .submit-note-text{min-height:auto}
   #page-orderrequest .action-buttons-group{width:100%}
   #page-orderrequest .action-buttons-group .btn{flex:1;min-height:40px;height:40px}
-  #page-tracking .order-search-row{min-height:140px;padding:0.95rem 0.95rem 1.1rem}
+  #page-tracking .order-search-row{min-height:162px;padding:0.95rem 0.95rem 1.45rem}
   #page-tracking .order-search-input-wrap input{min-height:46px;font-size:0.86rem}
   .btn-blue,.btn-outline,.qt-glass-btn{min-height:38px}
   .modal-box{padding:15px;border-radius:14px;max-height:92dvh}
@@ -3053,7 +3257,7 @@ tbody tr{transition:background-color .15s ease}
 #addUserModal .perm-table td{padding:6.5px 8px;font-size:11.5px}
 
 @media (prefers-reduced-motion:reduce){
-  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i,.drive-box::before,.drive-box::after,.drive-box-head i,.sync-status::before,.drive-activity-line::after,.nf-ico,.nf-name,.nf-dot,.dev-signature i,.dev-signature strong,.ico-anim-pdf,.ico-anim-xlsx,.ico-anim-cloud,#page-tracking .trk-label-ico,.btn-sync-now i{animation:none !important;transition:none !important}
+  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i,.drive-box::before,.drive-box::after,.drive-box-head i,.sync-status::before,.drive-activity-line::after,.nf-ico,.nf-name,.nf-dot,.dev-signature i,.dev-signature strong,.ico-anim-pdf,.ico-anim-xlsx,.ico-anim-cloud,#page-tracking .trk-label-ico,.btn-sync-now i,.login-box,.login-accent-bar,.lb-logo,.lb-sub .dot,.lb-sub .sub-globe,.iw .ico,.btn-primary i,#bioLoginBtn i,.drive-pill i,.auth-tab.active i,.auth-pane-anim{animation:none !important;transition:none !important}
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -3095,21 +3299,21 @@ tbody tr{transition:background-color .15s ease}
       <div class="lb-logo" id="loginLogoContainer"></div>
 
       <div class="lb-name">Foam Industries Co.</div>
-      <div class="lb-sub"><span class="dot"></span>Global Export Portal</div>
+      <div class="lb-sub"><span class="dot"></span><i class="ti ti-world sub-globe"></i><span>Global Export Portal</span></div>
 
       <div class="auth-tabs">
-        <button type="button" id="tabSignin" class="auth-tab active" onclick="showAuthTab('newuser')">New User</button>
-        <button type="button" id="tabSignup" class="auth-tab" onclick="showAuthTab('signup')">New Client</button>
+        <button type="button" id="tabSignin" class="auth-tab active" onclick="showAuthTab('newuser')"><i class="ti ti-user-plus"></i><span>New User</span></button>
+        <button type="button" id="tabSignup" class="auth-tab" onclick="showAuthTab('signup')"><i class="ti ti-building-store"></i><span>New Client</span></button>
       </div>
 
       <div id="backToSignin" style="display:none;text-align:center;margin:8px 0 6px;font-size:12px"><a href="#" onclick="showAuthTab('login');return false" style="color:#0ea5e9;font-weight:700;text-decoration:none"><i class="ti ti-arrow-left"></i> Back to sign in</a></div>
       <div id="requestPane" style="display:none;margin-top:6px">
-        <div style="font-size:12px;font-weight:800;margin-bottom:8px;color:var(--ink-2)">Request staff access</div>
-        <input class="fi" id="rqUser" type="text" placeholder="Username" style="padding-left:12px;margin-bottom:8px">
-        <input class="fi" id="rqMobile" type="text" placeholder="Mobile" style="padding-left:12px;margin-bottom:8px">
-        <input class="fi" id="rqEmail" type="email" placeholder="Email" style="padding-left:12px;margin-bottom:8px">
-        <input class="fi" id="rqPass" type="password" placeholder="Password (8+ characters)" style="padding-left:12px;margin-bottom:8px">
-        <button class="btn-outline" type="button" onclick="doRequestAccess()" style="width:100%;justify-content:center"><i class="ti ti-send"></i>Send request</button>
+        <div style="font-size:12px;font-weight:800;margin-bottom:10px;color:var(--ink-2)">Request staff access</div>
+        <div class="ff"><div class="iw"><i class="ico ti ti-user"></i><input class="fi" id="rqUser" type="text" placeholder="Username"></div></div>
+        <div class="ff"><div class="iw"><i class="ico ti ti-phone"></i><input class="fi" id="rqMobile" type="text" placeholder="Mobile"></div></div>
+        <div class="ff"><div class="iw"><i class="ico ti ti-mail"></i><input class="fi" id="rqEmail" type="email" placeholder="Email"></div></div>
+        <div class="ff"><div class="iw"><i class="ico ti ti-lock"></i><input class="fi" id="rqPass" type="password" placeholder="Password (8+ characters)"></div></div>
+        <button class="btn-outline" type="button" onclick="doRequestAccess()" style="width:100%;justify-content:center;min-height:42px;border-radius:12px"><i class="ti ti-send"></i><span>Send request</span></button>
       </div>
       <div class="err-msg" id="loginErr">
         <i class="ti ti-alert-circle"></i>
@@ -6530,15 +6734,42 @@ function renderProductionTable() {
 function showAuthTab(tab) {
   const isNewUser = tab === 'newuser';
   const isClient = tab === 'signup';
-  document.getElementById('signinPane').style.display = (isNewUser || isClient) ? 'none' : '';
-  document.getElementById('requestPane').style.display = isNewUser ? '' : 'none';
-  document.getElementById('signupPane').style.display = isClient ? '' : 'none';
+  const signinPane = document.getElementById('signinPane');
+  const requestPane = document.getElementById('requestPane');
+  const signupPane = document.getElementById('signupPane');
+  signinPane.style.display = (isNewUser || isClient) ? 'none' : '';
+  requestPane.style.display = isNewUser ? '' : 'none';
+  signupPane.style.display = isClient ? '' : 'none';
+  [signinPane, requestPane, signupPane].forEach(el => {
+    if (el && el.style.display !== 'none') {
+      el.classList.remove('auth-pane-anim');
+      void el.offsetWidth;
+      el.classList.add('auth-pane-anim');
+    }
+  });
   document.getElementById('tabSignin').classList.toggle('active', isNewUser);
   document.getElementById('tabSignup').classList.toggle('active', isClient);
   document.getElementById('backToSignin').style.display = (isNewUser || isClient) ? '' : 'none';
   document.getElementById('loginErr').style.display = 'none';
 }
 showAuthTab('login');
+(function initLoginBoxDynamics() {
+  const box = document.querySelector('#loginPage .login-box');
+  if (!box) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+  box.addEventListener('mousemove', e => {
+    const r = box.getBoundingClientRect();
+    const x = Math.round(((e.clientX - r.left) / Math.max(1, r.width)) * 100);
+    const y = Math.round(((e.clientY - r.top) / Math.max(1, r.height)) * 100);
+    box.style.setProperty('--mx', x + '%');
+    box.style.setProperty('--my', y + '%');
+  });
+  box.addEventListener('mouseleave', () => {
+    box.style.setProperty('--mx', '50%');
+    box.style.setProperty('--my', '25%');
+  });
+})();
 
 async function doSignup() {
   const username = document.getElementById('suUser').value.trim();
