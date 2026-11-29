@@ -183,94 +183,7 @@ html,body{
 @keyframes ledPulseGreen{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.75}}
 @keyframes ledPulseRed{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.65}}
 
-/* ── Order Request: sponge photos + moving strip (same look and size as before) shown in the top bar ── */
-.tb-showcase{display:none;flex:1 1 auto;min-width:0;margin:0 6px}
-body.on-orderrequest .tb-showcase{display:block}
-body.on-orderrequest .topbar{height:auto;min-height:62px;padding-top:8px;padding-bottom:8px}
-body.on-orderrequest .topbar-title{flex:0 0 auto}
-#tbShowcase{--primary:#002855;--glass-bg:rgba(255,255,255,.72);--glass-sub:rgba(255,255,255,.55);--glass-border:rgba(15,23,42,.12);--glass-shadow:0 18px 40px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.9);--text-main:#0f172a;--text-muted:#475569;--radius:20px;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--text-main);line-height:1.5}
-#tbShowcase *{margin:0;padding:0;box-sizing:border-box}
-#tbShowcase .glass-panel{
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      border-radius: var(--radius);
-    }
-#tbShowcase .foam-showcase-banner{
-      display: grid; grid-template-columns: 1.25fr 1fr;
-      gap: 1.4rem; padding: 1.25rem 1.5rem;
-      margin-bottom: 1.35rem; align-items: center; overflow: hidden;
-      width: 100%;
-    }
-@media (max-width: 900px){#tbShowcase .foam-showcase-banner{ grid-template-columns: 1fr; }}
-#tbShowcase .foam-motion-stage{
-      background: var(--glass-sub); border: 1px solid var(--glass-border);
-      border-radius: 16px; padding: 1rem 1.2rem;
-      position: relative; overflow: hidden;
-    }
-#tbShowcase .foam-motion-top{
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 0.65rem; font-size: 0.78rem; font-weight: 800;
-      color: var(--primary); letter-spacing: 0.4px;
-    }
-#tbShowcase .conveyor-track{
-      position: relative; height: 74px;
-      background: linear-gradient(90deg, rgba(0, 40, 85, 0.08), rgba(200, 16, 46, 0.08));
-      border-radius: 12px; border: 1px solid var(--glass-border);
-      overflow: hidden; display: flex; align-items: center;
-    }
-#tbShowcase .foam-stream{
-      display: flex; align-items: center; gap: 1.2rem;
-      will-change: transform; animation: conveyorMove 14s linear infinite;
-      padding-left: 1rem;
-    }
-@keyframes conveyorMove{
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
-    }
-#tbShowcase .foam-roll-item{
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.5rem 0.95rem; border-radius: 10px;
-      background: var(--glass-bg); border: 1px solid var(--glass-border);
-      font-size: 0.8rem; font-weight: 700; color: var(--text-main);
-      white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    }
-#tbShowcase .foam-swatch-yellow{ width: 14px; height: 14px; border-radius: 4px; background: #eab308; }
-#tbShowcase .foam-swatch-blue{ width: 14px; height: 14px; border-radius: 4px; background: #0284c7; }
-#tbShowcase .foam-swatch-mint{ width: 14px; height: 14px; border-radius: 4px; background: #10b981; }
-#tbShowcase .foam-swatch-red{ width: 14px; height: 14px; border-radius: 4px; background: #c8102e; }
-#tbShowcase .foam-visual-pair{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
-#tbShowcase .foam-photo-frame{
-      position: relative; height: 112px; border-radius: 14px;
-      overflow: hidden; border: 1px solid var(--glass-border);
-    }
-#tbShowcase .foam-photo-frame img{
-      width: 100%; height: 100%; object-fit: cover;
-      will-change: transform; animation: slowPhotoPan 11s ease-in-out infinite alternate;
-    }
-#tbShowcase .foam-photo-frame:nth-child(2) img{ animation-direction: alternate-reverse; }
-@keyframes slowPhotoPan{
-      0% { transform: scale3d(1, 1, 1); }
-      100% { transform: scale3d(1.1, 1.1, 1); }
-    }
-#tbShowcase .foam-photo-caption{
-      position: absolute; bottom: 0; left: 0; right: 0;
-      padding: 0.35rem 0.65rem;
-      background: linear-gradient(transparent, rgba(2, 6, 23, 0.85));
-      font-size: 0.72rem; font-weight: 700; color: #ffffff;
-    }
-#tbShowcase .foam-showcase-banner{margin-bottom:0;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:stretch}
-#tbShowcase .foam-motion-stage{display:flex;flex-direction:column;justify-content:center}
-#tbShowcase .foam-visual-pair{height:100%}
-#tbShowcase .foam-photo-frame{height:100%;min-height:112px}
-body.on-orderrequest .tb-showcase{margin:0 18px}
-@media (max-width:1100px){
-  body.on-orderrequest .topbar{flex-wrap:wrap}
-  body.on-orderrequest .tb-showcase{order:10;flex:1 1 100%;margin:6px 0 0}
-}
-@media (prefers-reduced-motion:reduce){#tbShowcase .foam-stream,#tbShowcase .foam-photo-frame img{animation:none}}
+@media (prefers-reduced-motion:reduce){#page-orderrequest .foam-stream,#page-orderrequest .foam-photo-frame img{animation:none}}
 
 /* ── Online light: glows when the server answers, blinks on / off ── */
 #appNetPill.online{animation:netPillGlow 2s ease-in-out infinite}
@@ -1749,10 +1662,44 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   #page-packing .pg{min-width:86px !important}
 }
 
-/* Glass style: Quotation */
-.nav-item[data-page="quotation"],.mb-item[data-page="quotation"]{
-  background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border:1px solid rgba(255,255,255,.35);border-radius:14px;box-shadow:0 8px 24px rgba(15,23,42,.10)}
+/* Clients data: compact font & layout so tables fit without horizontal scrollbar */
+#page-clients{padding:14px 18px 20px}
+#page-clients .page-header{margin-bottom:10px}
+#page-clients .page-title{font-size:16.5px}
+#page-clients .page-sub{font-size:11px}
+#page-clients .card{padding:12px 14px;margin-bottom:12px !important}
+#page-clients .c-title{font-size:12.5px;margin-bottom:8px !important}
+#page-clients .sf-row{margin-bottom:10px;gap:6px}
+#page-clients .search-box{padding:6px 10px}
+#page-clients .search-box input,#page-clients .sel-wrap select{font-size:11px}
+#page-clients .sel-wrap{padding:6px 9px}
+#page-clients .btn-blue,#page-clients .btn-outline{padding:6px 10px;font-size:11px}
+#page-clients .sec-title{font-size:12.5px;margin-bottom:7px}
+#page-clients .tbl-scroll{overflow-x:visible}
+#page-clients table,#page-clients .doc-tbl{min-width:0 !important;width:100%;table-layout:auto}
+#page-clients table th,#page-clients .doc-tbl th{font-size:9px !important;padding:6px 6px !important;letter-spacing:.01em !important;white-space:normal !important;line-height:1.25}
+#page-clients table td,#page-clients .doc-tbl td{font-size:10px !important;padding:5px 6px !important;white-space:normal !important;word-break:break-word;line-height:1.25}
+#page-clients .size-b{font-size:9px !important;padding:2px 6px !important;white-space:nowrap}
+#page-clients .st-chip{font-size:9.5px !important;padding:3px 7px !important;gap:5px;white-space:nowrap}
+#page-clients .st-chip .st-dot{width:6px;height:6px}
+#page-clients .icon-btn{width:24px;height:24px;margin-right:2px;border-radius:6px}
+#page-clients .icon-btn i{font-size:12px}
+#page-clients .doc-top{padding:10px 14px}
+#page-clients .doc-company{font-size:12.5px}
+#page-clients .doc-sub{font-size:9.5px}
+#page-clients .doc-period{font-size:10px;padding:3px 9px}
+#page-clients .doc-ci{padding:8px 14px;gap:14px}
+#page-clients .dci{font-size:9.5px}
+#page-clients .dci strong{font-size:11px}
+#page-clients .doc-totals{padding:8px 14px;gap:14px}
+#page-clients .dt-lbl{font-size:9px}
+#page-clients .dt-val{font-size:12.5px}
+#page-clients .doc-foot{padding:6px 14px;font-size:9.5px}
+@media (max-width:900px){
+  #page-clients .tbl-scroll{overflow-x:auto}
+  #page-clients table th,#page-clients .doc-tbl th{font-size:8px !important;padding:5px 4px !important}
+  #page-clients table td,#page-clients .doc-tbl td{font-size:8.5px !important;padding:4px 4px !important}
+}
 #page-tracking .card{background:rgba(255,255,255,.55) !important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border:1px solid rgba(255,255,255,.6) !important;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.12)}
 #page-tracking .page-header{background:rgba(255,255,255,.35) !important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -1794,8 +1741,9 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-tracking{
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-main);
-      min-height: 100vh;
-      line-height: 1.5;
+      min-height: 0;
+      padding: 10px 18px 14px;
+      line-height: 1.38;
       background: var(--bg-gradient);
       overflow-x: hidden;
     }
@@ -1814,48 +1762,48 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
-      border-radius: var(--radius);
+      border-radius: 16px;
     }
 #page-tracking .main-container{
       width: 100%;
       max-width: none;
       margin: 0 auto;
-      padding: 1rem 1.5rem 2.5rem;
+      padding: 0.4rem 0.6rem 0.8rem;
     }
-#page-tracking .section-card{ padding: 1.65rem 1.85rem; display: flex; flex-direction: column; width: 100%; }
+#page-tracking .section-card{ padding: 0.85rem 1.1rem; display: flex; flex-direction: column; width: 100%; }
 #page-tracking .section-card-header{
       display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 0.9rem; margin-bottom: 1.2rem;
+      padding-bottom: 0.45rem; margin-bottom: 0.65rem;
       border-bottom: 1px solid var(--glass-border);
-      gap: 0.75rem; flex-wrap: wrap;
+      gap: 0.5rem; flex-wrap: wrap;
     }
-#page-tracking .section-card-header h3{ font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 0.55rem; }
+#page-tracking .section-card-header h3{ font-size: 0.92rem; font-weight: 800; display: flex; align-items: center; gap: 0.45rem; }
 #page-tracking .tag-badge{
-      font-size: 0.74rem; font-weight: 700;
-      padding: 0.28rem 0.75rem; border-radius: 999px;
+      font-size: 0.66rem; font-weight: 700;
+      padding: 0.18rem 0.55rem; border-radius: 999px;
       background: rgba(2, 132, 199, 0.14);
       border: 1px solid rgba(2, 132, 199, 0.3);
       color: var(--primary);
     }
-#page-tracking .page-title-bar{ margin-bottom: 1.15rem; }
-#page-tracking .page-title-bar h2{ font-size: 1.75rem; font-weight: 800; letter-spacing: -0.4px; }
-#page-tracking .page-title-bar p{ color: var(--text-muted); font-size: 0.95rem; margin-top: 0.15rem; }
+#page-tracking .page-title-bar{ margin-bottom: 0.55rem; }
+#page-tracking .page-title-bar h2{ font-size: 1.15rem; font-weight: 800; letter-spacing: -0.3px; }
+#page-tracking .page-title-bar p{ color: var(--text-muted); font-size: 0.76rem; margin-top: 0.1rem; }
 #page-tracking .tracking-hero{
-      padding: 1.85rem 2.1rem; margin-bottom: 1.35rem;
+      padding: 0.9rem 1.15rem; margin-bottom: 0.7rem;
       position: relative; overflow: hidden; width: 100%;
     }
 #page-tracking .order-search-row{
-      display: flex; align-items: flex-end; gap: 0.75rem;
-      flex-wrap: wrap; margin-bottom: 1.25rem;
+      display: flex; align-items: flex-end; gap: 0.6rem;
+      flex-wrap: wrap; margin-bottom: 0.6rem;
     }
-#page-tracking .order-search-row .order-label{ font-size: 0.85rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.4rem; display: block; }
+#page-tracking .order-search-row .order-label{ font-size: 0.72rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.25rem; display: block; }
 #page-tracking .order-search-input-wrap{
-      position: relative; flex: 1; min-width: 220px;
+      position: relative; flex: 1; min-width: 200px;
     }
 #page-tracking .order-search-input-wrap input{
-      width: 100%; padding: 0.85rem 3.2rem 0.85rem 1rem;
-      border: 1.5px solid var(--glass-border); border-radius: 12px;
-      font-family: inherit; font-size: 0.95rem; font-weight: 700;
+      width: 100%; padding: 0.48rem 2.7rem 0.48rem 0.8rem;
+      border: 1.5px solid var(--glass-border); border-radius: 10px;
+      font-family: inherit; font-size: 0.82rem; font-weight: 700;
       color: var(--text-main); background: var(--input-bg);
       transition: border-color 0.2s, box-shadow 0.2s;
     }
@@ -1864,8 +1812,8 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.22);
     }
 #page-tracking .order-search-btn{
-      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
-      width: 42px; height: 42px; border-radius: 10px;
+      position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+      width: 32px; height: 32px; border-radius: 8px;
       background: linear-gradient(135deg, #002855, #0284c7);
       color: #fff; border: none; cursor: pointer;
       display: grid; place-items: center;
@@ -1873,23 +1821,24 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
     }
 #page-tracking .order-search-btn:hover{ transform: translateY(-50%) scale(1.06); box-shadow: 0 8px 18px rgba(2, 132, 199, 0.4); }
 #page-tracking .order-search-hint{
-      font-size: 0.78rem; color: var(--text-muted);
-      font-weight: 600; margin-top: 0.45rem;
+      font-size: 0.68rem; color: var(--text-muted);
+      font-weight: 600; margin-top: 0.25rem;
     }
 #page-tracking .order-search-hint b{ color: var(--sky); }
 #page-tracking .order-search-alert{
-      font-size: 0.82rem; font-weight: 700;
-      padding: 0.6rem 0.9rem; border-radius: 10px;
-      margin-top: 0.65rem; display: none;
+      font-size: 0.72rem; font-weight: 700;
+      padding: 0.4rem 0.7rem; border-radius: 8px;
+      margin-top: 0.4rem; display: none;
     }
 #page-tracking .order-search-alert.ok{ background: rgba(16, 185, 129, 0.15); color: #059669; border: 1px solid rgba(16, 185, 129, 0.38); }
 #page-tracking .order-search-alert.bad{ background: rgba(239, 68, 68, 0.15); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.38); }
 #page-tracking .overall-progress-header{
       display: flex; justify-content: space-between; align-items: flex-end;
-      margin-bottom: 1.1rem; flex-wrap: wrap; gap: 0.75rem;
+      margin-bottom: 0.45rem; flex-wrap: wrap; gap: 0.5rem;
     }
+#page-tracking #overallStatusTitle{ font-size: 0.95rem !important; margin-top: 0 !important; }
 #page-tracking .overall-percentage{
-      font-size: 2.75rem; font-weight: 800;
+      font-size: 1.65rem; font-weight: 800;
       background: linear-gradient(135deg, #002855 0%, #0284c7 50%, #10b981 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       line-height: 1; font-variant-numeric: tabular-nums;
@@ -1897,8 +1846,8 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
     }
 #page-tracking .overall-percentage.pop{ transform: scale(1.12); }
 #page-tracking .interactive-progress-wrapper{
-      position: relative; padding-top: 3rem;
-      margin-bottom: 2.1rem; user-select: none;
+      position: relative; padding-top: 1.9rem;
+      margin-bottom: 0.85rem; user-select: none;
     }
 #page-tracking .progress-floating-badge{
       position: absolute; top: 0; left: 68%;
@@ -1906,12 +1855,12 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       background: linear-gradient(135deg, #001a3a, #00bcd4, #22d3ee);
       background-size: 200% 200%;
       animation: gradientFlow 4s ease infinite;
-      color: #ffffff; font-size: 0.85rem; font-weight: 800;
-      padding: 0.38rem 0.95rem; border-radius: 12px;
+      color: #ffffff; font-size: 0.72rem; font-weight: 800;
+      padding: 0.22rem 0.65rem; border-radius: 9px;
       box-shadow: 0 8px 20px rgba(0, 229, 255, 0.42);
       transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
       pointer-events: none; white-space: nowrap;
-      display: flex; align-items: center; gap: 0.4rem;
+      display: flex; align-items: center; gap: 0.35rem;
     }
 #page-tracking .progress-floating-badge .live-dot{
       width: 7px; height: 7px; border-radius: 50%;
@@ -1929,7 +1878,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       border-color: #22d3ee transparent transparent;
     }
 #page-tracking .main-progress-track{
-      width: 100%; height: 38px;
+      width: 100%; height: 26px;
       background: var(--glass-sub);
       border: 2px solid var(--glass-border);
       border-radius: 999px; position: relative; cursor: pointer;
@@ -1946,7 +1895,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       display: flex; justify-content: space-between; align-items: center;
       pointer-events: none; z-index: 1;
     }
-#page-tracking .track-ticks i{ width: 2px; height: 10px; background: rgba(148, 163, 184, 0.35); border-radius: 2px; }
+#page-tracking .track-ticks i{ width: 2px; height: 8px; background: rgba(148, 163, 184, 0.35); border-radius: 2px; }
 #page-tracking .main-progress-fill{
       height: 100%; width: 68%;
       background: linear-gradient(90deg,
@@ -1960,7 +1909,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       animation: gradientFlow 3.5s linear infinite, laserPulse 1.8s ease-in-out infinite;
       display: flex; align-items: center; justify-content: flex-end;
-      padding-right: 22px; overflow: visible;
+      padding-right: 16px; overflow: visible;
       box-shadow: 0 0 18px rgba(0, 229, 255, 0.65), 0 0 40px rgba(0, 188, 212, 0.4), 0 4px 16px rgba(0, 188, 212, 0.5);
     }
 @keyframes laserPulse{
@@ -2006,26 +1955,26 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
     }
 #page-tracking .track-inner-label{
       position: relative; z-index: 3; color: #ffffff;
-      font-size: 0.84rem; font-weight: 800; letter-spacing: 0.5px;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.4px;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
       pointer-events: none; font-variant-numeric: tabular-nums;
     }
 #page-tracking .progress-drag-knob{
-      position: absolute; right: -16px; top: 50%;
+      position: absolute; right: -12px; top: 50%;
       transform: translateY(-50%);
-      width: 40px; height: 40px; border-radius: 50%;
-      background: #ffffff; border: 4px solid #22d3ee;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #ffffff; border: 3px solid #22d3ee;
       box-shadow: 0 0 18px rgba(0, 229, 255, 0.9), 0 6px 18px rgba(0, 188, 212, 0.6);
       cursor: grab; z-index: 4; display: grid; place-items: center;
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
     }
 #page-tracking .progress-drag-knob::before{
-      content: ''; width: 10px; height: 10px;
+      content: ''; width: 8px; height: 8px;
       border-radius: 50%; background: #00bcd4;
       box-shadow: 0 0 10px #00e5ff;
     }
 #page-tracking .progress-drag-knob::after{
-      content: ''; position: absolute; inset: -8px;
+      content: ''; position: absolute; inset: -6px;
       border-radius: 50%; border: 2px solid rgba(0, 229, 255, 0.65);
       animation: knobRipple 1.8s ease-out infinite;
       pointer-events: none;
@@ -2041,11 +1990,11 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
     }
 #page-tracking .progress-milestones{
       display: flex; justify-content: space-between;
-      margin-top: 0.85rem; font-size: 0.78rem; font-weight: 700;
-      color: var(--text-muted); flex-wrap: wrap; gap: 0.45rem;
+      margin-top: 0.45rem; font-size: 0.68rem; font-weight: 700;
+      color: var(--text-muted); flex-wrap: wrap; gap: 0.35rem;
     }
 #page-tracking .progress-milestones span{
-      cursor: pointer; padding: 0.28rem 0.7rem; border-radius: 10px;
+      cursor: pointer; padding: 0.18rem 0.5rem; border-radius: 8px;
       background: var(--glass-sub); border: 1px solid var(--glass-border);
       transition: all 0.2s ease;
     }
@@ -2055,12 +2004,12 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       color: var(--sky);
       transform: translateY(-2px);
     }
-#page-tracking .stages-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+#page-tracking .stages-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
 @media (max-width: 880px){#page-tracking .stages-grid{ grid-template-columns: 1fr; }}
 #page-tracking .stage-card{
       background: var(--glass-sub);
       border: 1.5px solid var(--glass-border);
-      border-radius: 18px; padding: 1.5rem;
+      border-radius: 14px; padding: 0.75rem 0.9rem;
       position: relative; cursor: pointer;
       transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
@@ -2073,12 +2022,13 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       transform: translate3d(0, -4px, 0);
     }
 #page-tracking .illustration-stage{
-      width: 100%; height: 130px; border-radius: 14px;
+      width: 100%; height: 76px; border-radius: 10px;
       background: var(--stage-canvas); border: 1px solid var(--glass-border);
-      margin-bottom: 1.1rem;
+      margin-bottom: 0.5rem;
       display: flex; align-items: center; justify-content: center;
       overflow: hidden;
     }
+#page-tracking .illustration-stage svg{ height: 68px; width: auto; }
 @keyframes foamExpand{
       0%, 100% { transform: scaleY(0.85); }
       50% { transform: scaleY(1.06); }
@@ -2111,16 +2061,16 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-tracking .ocean-wave{ animation: waveMove 2s linear infinite; }
 #page-tracking .stage-header-row{
       display: flex; justify-content: space-between;
-      align-items: center; margin-bottom: 0.35rem;
+      align-items: center; margin-bottom: 0.2rem;
     }
-#page-tracking .stage-title{ font-size: 1.08rem; font-weight: 800; }
-#page-tracking .stage-percent{ font-size: 1.3rem; font-weight: 800; }
+#page-tracking .stage-title{ font-size: 0.86rem; font-weight: 800; }
+#page-tracking .stage-percent{ font-size: 0.96rem; font-weight: 800; }
 #page-tracking .stage-card.completed .stage-percent{ color: var(--success); }
 #page-tracking .stage-card.active .stage-percent{ color: var(--sky); }
 #page-tracking .stage-card.pending .stage-percent{ color: var(--text-muted); }
-#page-tracking .stage-desc{ font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1rem; }
+#page-tracking .stage-desc{ font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.5rem; line-height: 1.3; }
 #page-tracking .mini-bar{
-      width: 100%; height: 10px;
+      width: 100%; height: 7px;
       background: rgba(148, 163, 184, 0.22);
       border-radius: 999px; overflow: hidden;
     }
@@ -2129,33 +2079,27 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-tracking .stage-card.active .mini-fill{ background: var(--laser-2); }
 #page-tracking .stage-card.pending .mini-fill{ background: rgba(148, 163, 184, 0.4); }
 #page-tracking .stage-status-pill{
-      display: inline-block; margin-top: 0.85rem;
-      font-size: 0.75rem; font-weight: 700;
-      padding: 0.28rem 0.72rem; border-radius: 999px;
+      display: inline-block; margin-top: 0.45rem;
+      font-size: 0.66rem; font-weight: 700;
+      padding: 0.18rem 0.55rem; border-radius: 999px;
     }
 #page-tracking .completed .stage-status-pill{ background: rgba(16, 185, 129, 0.16); color: #059669; }
 #page-tracking .active .stage-status-pill{ background: rgba(34, 211, 238, 0.18); color: #0284c7; }
 #page-tracking .pending .stage-status-pill{ background: rgba(148, 163, 184, 0.18); color: var(--text-muted); }
-#page-tracking .details-grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
-#page-tracking .detail-item{ background: var(--glass-sub); padding: 1.05rem 1.25rem; border-radius: 14px; border: 1px solid var(--glass-border); }
-#page-tracking .detail-label{ font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); margin-bottom: 0.3rem; }
-#page-tracking .detail-value{ font-size: 0.98rem; font-weight: 700; }
-/* Quotation button: blue when open (same blue as Print quotation) */
-.nav-item.active[data-page="quotation"],
-.mb-item.active[data-page="quotation"]{
-  background:linear-gradient(135deg, var(--royal), var(--cyan)) !important;
-  border-color:transparent !important;color:#ffffff !important;box-shadow:0 8px 20px rgba(29,78,216,.28) !important}
-.mb-item.active[data-page="quotation"] i,.nav-item.active[data-page="quotation"] i{color:#ffffff !important}
-/* Unified sidebar & mobile nav style for Orders, Shipment Tracking, Order Request, and My Order */
-.nav-item[data-page="orders"],.nav-item[data-page="tracking"],.nav-item[data-page="orderrequest"],.nav-item[data-page="myorder"]{
+#page-tracking .details-grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.5rem; }
+#page-tracking .detail-item{ background: var(--glass-sub); padding: 0.5rem 0.7rem; border-radius: 10px; border: 1px solid var(--glass-border); }
+#page-tracking .detail-label{ font-size: 0.63rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 0.15rem; }
+#page-tracking .detail-value{ font-size: 0.78rem; font-weight: 700; line-height: 1.25; }
+/* Unified sidebar & mobile nav style for Quotation, Orders, Shipment Tracking, Order Request, and My Order */
+.nav-item[data-page="quotation"],.nav-item[data-page="orders"],.nav-item[data-page="tracking"],.nav-item[data-page="orderrequest"],.nav-item[data-page="myorder"]{
   background:transparent;border:none;border-radius:12px;box-shadow:none;color:var(--ink-2)}
-.nav-item[data-page="orders"]:hover,.nav-item[data-page="tracking"]:hover,.nav-item[data-page="orderrequest"]:hover,.nav-item[data-page="myorder"]:hover{
+.nav-item[data-page="quotation"]:hover,.nav-item[data-page="orders"]:hover,.nav-item[data-page="tracking"]:hover,.nav-item[data-page="orderrequest"]:hover,.nav-item[data-page="myorder"]:hover{
   background:rgba(255,255,255,0.9);color:var(--ink)}
-.nav-item.active[data-page="orders"],.nav-item.active[data-page="tracking"],.nav-item.active[data-page="orderrequest"],.nav-item.active[data-page="myorder"]{
+.nav-item.active[data-page="quotation"],.nav-item.active[data-page="orders"],.nav-item.active[data-page="tracking"],.nav-item.active[data-page="orderrequest"],.nav-item.active[data-page="myorder"]{
   background:linear-gradient(135deg, var(--royal) 0%, var(--cyan) 100%);color:#ffffff;font-weight:700;box-shadow:0 8px 20px rgba(29,78,216,0.28)}
-.mb-item[data-page="orders"],.mb-item[data-page="tracking"],.mb-item[data-page="orderrequest"],.mb-item[data-page="myorder"]{
+.mb-item[data-page="quotation"],.mb-item[data-page="orders"],.mb-item[data-page="tracking"],.mb-item[data-page="orderrequest"],.mb-item[data-page="myorder"]{
   background:transparent;border:none;border-radius:10px;box-shadow:none;color:var(--ink-3)}
-.mb-item.active[data-page="orders"],.mb-item.active[data-page="tracking"],.mb-item.active[data-page="orderrequest"],.mb-item.active[data-page="myorder"]{
+.mb-item.active[data-page="quotation"],.mb-item.active[data-page="orders"],.mb-item.active[data-page="tracking"],.mb-item.active[data-page="orderrequest"],.mb-item.active[data-page="myorder"]{
   color:var(--royal);background:#eff6ff}
 /* ===== Order Request page (scoped) ===== */
 #page-orderrequest{
@@ -2184,7 +2128,8 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-orderrequest{
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-main);
-      min-height: 100vh;
+      min-height: 0;
+      padding: 20px 22px 40px;
       line-height: 1.5;
       background: var(--bg-gradient);
       overflow-x: hidden;
@@ -2243,21 +2188,25 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       padding: 1rem 1.5rem 2.5rem;
     }
 #page-orderrequest .foam-showcase-banner{
-      display: grid; grid-template-columns: 1.25fr 1fr;
-      gap: 1.4rem; padding: 1.25rem 1.5rem;
-      margin-bottom: 1.35rem; align-items: center; overflow: hidden;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem; padding: 1.25rem 1.85rem;
+      margin-bottom: 1.35rem; align-items: stretch; overflow: hidden;
       width: 100%;
     }
-@media (max-width: 900px){#page-orderrequest .foam-showcase-banner{ grid-template-columns: 1fr; }}
+@media (max-width: 940px){#page-orderrequest .foam-showcase-banner{ grid-template-columns: 1fr; }}
 #page-orderrequest .foam-motion-stage{
       background: var(--glass-sub); border: 1px solid var(--glass-border);
-      border-radius: 16px; padding: 1rem 1.2rem;
+      border-radius: 16px; padding: 0.95rem 1.15rem;
       position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: center;
     }
 #page-orderrequest .foam-motion-top{
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
       margin-bottom: 0.65rem; font-size: 0.78rem; font-weight: 800;
       color: var(--primary); letter-spacing: 0.4px;
+    }
+#page-orderrequest .foam-motion-top span{
+      display: inline-flex; align-items: center; gap: 0.4rem;
     }
 #page-orderrequest .conveyor-track{
       position: relative; height: 74px;
@@ -2285,9 +2234,9 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-orderrequest .foam-swatch-blue{ width: 14px; height: 14px; border-radius: 4px; background: #0284c7; }
 #page-orderrequest .foam-swatch-mint{ width: 14px; height: 14px; border-radius: 4px; background: #10b981; }
 #page-orderrequest .foam-swatch-red{ width: 14px; height: 14px; border-radius: 4px; background: #c8102e; }
-#page-orderrequest .foam-visual-pair{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+#page-orderrequest .foam-visual-pair{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; height: 100%; }
 #page-orderrequest .foam-photo-frame{
-      position: relative; height: 112px; border-radius: 14px;
+      position: relative; height: 100%; min-height: 112px; border-radius: 14px;
       overflow: hidden; border: 1px solid var(--glass-border);
     }
 #page-orderrequest .foam-photo-frame img{
@@ -2398,7 +2347,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
+</head>
 <body>
 
 <!-- Toast Container -->
@@ -2565,41 +2514,6 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       <span class="co-name">Foam Industries Co.</span>
       <span class="sub-portal">Global Export Portal</span>
     </div>
-
-    <div class="tb-showcase" id="tbShowcase">
-      <div class="foam-showcase-banner glass-panel">
-        <div class="foam-motion-stage">
-          <div class="foam-motion-top">
-            <span>🏭 FOAM INDUSTRIES PRODUCTION & EXPORT LINE</span>
-            <span>PU BLOCKS • ROLLS • SHEETS</span>
-          </div>
-          <div class="conveyor-track">
-            <div class="foam-stream">
-              <div class="foam-roll-item"><span class="foam-swatch-yellow"></span> Polyurethane Foam Block</div>
-              <div class="foam-roll-item"><span class="foam-swatch-blue"></span> Rolled Foam Sheet</div>
-              <div class="foam-roll-item"><span class="foam-swatch-mint"></span> High-Resilience Foam Slab</div>
-              <div class="foam-roll-item"><span class="foam-swatch-red"></span> Custom Cut Industrial Foam</div>
-              <div class="foam-roll-item"><span class="foam-swatch-yellow"></span> Polyurethane Foam Block</div>
-              <div class="foam-roll-item"><span class="foam-swatch-blue"></span> Rolled Foam Sheet</div>
-              <div class="foam-roll-item"><span class="foam-swatch-mint"></span> High-Resilience Foam Slab</div>
-              <div class="foam-roll-item"><span class="foam-swatch-red"></span> Custom Cut Industrial Foam</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="foam-visual-pair">
-          <div class="foam-photo-frame">
-            <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQwKiR0yDrNYJnT5vZySneePAaX1qfdpPEeW8ePnpLUYGST9B7EVx-3S4W6c8JTarB4kMu9VCZKL8TmVSA" alt="Polyurethane foam blocks stacked in warehouse" />
-            <div class="foam-photo-caption">Polyurethane Foam Blocks</div>
-          </div>
-          <div class="foam-photo-frame">
-            <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRdiUujT0MfZTXPHHi-dKrp8bNY8YXsc_otLHBpchLNvpRxVxQv--Zr7Bm3L78KgmbqQpDpa2pMmwu4LGY" alt="Rolled foam stock in warehouse" />
-            <div class="foam-photo-caption">Rolled Foam Stock</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div class="topbar-actions">
       <div class="net-pill online" id="appNetPill" style="padding:5px 12px;font-size:11px" title="Connected to the server">
         <span class="net-led" style="width:10px;height:10px"></span>
@@ -2966,9 +2880,40 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
         </div>
       </div>
 
-      <!-- ── QUOTATION ── -->
+      <!-- ── ORDER REQUEST ── -->
       <div class="page" id="page-orderrequest">
 <div id="pageOrderRequestInner">
+      <div class="foam-showcase-banner glass-panel">
+        <div class="foam-motion-stage">
+          <div class="foam-motion-top">
+            <span>🏭 FOAM INDUSTRIES PRODUCTION &amp; EXPORT LINE</span>
+            <span>PU BLOCKS • ROLLS • SHEETS</span>
+          </div>
+          <div class="conveyor-track">
+            <div class="foam-stream">
+              <div class="foam-roll-item"><span class="foam-swatch-yellow"></span> Polyurethane Foam Block</div>
+              <div class="foam-roll-item"><span class="foam-swatch-blue"></span> Rolled Foam Sheet</div>
+              <div class="foam-roll-item"><span class="foam-swatch-mint"></span> High-Resilience Foam Slab</div>
+              <div class="foam-roll-item"><span class="foam-swatch-red"></span> Custom Cut Industrial Foam</div>
+              <div class="foam-roll-item"><span class="foam-swatch-yellow"></span> Polyurethane Foam Block</div>
+              <div class="foam-roll-item"><span class="foam-swatch-blue"></span> Rolled Foam Sheet</div>
+              <div class="foam-roll-item"><span class="foam-swatch-mint"></span> High-Resilience Foam Slab</div>
+              <div class="foam-roll-item"><span class="foam-swatch-red"></span> Custom Cut Industrial Foam</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="foam-visual-pair">
+          <div class="foam-photo-frame">
+            <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQwKiR0yDrNYJnT5vZySneePAaX1qfdpPEeW8ePnpLUYGST9B7EVx-3S4W6c8JTarB4kMu9VCZKL8TmVSA" alt="Polyurethane foam blocks stacked in warehouse" />
+            <div class="foam-photo-caption">Polyurethane Foam Blocks</div>
+          </div>
+          <div class="foam-photo-frame">
+            <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRdiUujT0MfZTXPHHi-dKrp8bNY8YXsc_otLHBpchLNvpRxVxQv--Zr7Bm3L78KgmbqQpDpa2pMmwu4LGY" alt="Rolled foam stock in warehouse" />
+            <div class="foam-photo-caption">Rolled Foam Stock</div>
+          </div>
+        </div>
+      </div>
       <form id="quotationForm">
         <div class="quotation-grid">
           <!-- Exporter -->
