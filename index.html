@@ -1667,34 +1667,45 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-clients .page-header{margin-bottom:10px}
 #page-clients .page-title{font-size:16.5px}
 #page-clients .page-sub{font-size:11px}
-#page-clients .card{padding:12px 14px;margin-bottom:12px !important}
-#page-clients .c-title{font-size:12.5px;margin-bottom:8px !important}
-#page-clients .sf-row{margin-bottom:10px;gap:6px}
-#page-clients .search-box{padding:6px 10px}
+#page-clients .card{padding:11px 13px;margin-bottom:10px !important}
+#page-clients #clientReportCard{padding:10px 12px !important;margin-bottom:10px !important}
+#page-clients #clientReportCard .c-title{font-size:12px;margin-bottom:6px !important}
+#page-clients #clientReportCard .sf-row{margin-bottom:6px !important;gap:6px !important}
+#page-clients #clientReportCard .rep-actions-bar{margin-top:7px !important;gap:6px !important}
+#page-clients .c-title{font-size:12.5px;margin-bottom:7px !important}
+#page-clients .sf-row{margin-bottom:8px;gap:6px}
+#page-clients .search-box{padding:5px 9px}
 #page-clients .search-box input,#page-clients .sel-wrap select{font-size:11px}
-#page-clients .sel-wrap{padding:6px 9px}
+#page-clients .sel-wrap{padding:5px 8px}
 #page-clients .btn-blue,#page-clients .btn-outline{padding:6px 10px;font-size:11px}
-#page-clients .sec-title{font-size:12.5px;margin-bottom:7px}
+#page-clients .sec-title{font-size:12.5px;margin-bottom:6px}
 #page-clients .tbl-scroll{overflow-x:visible}
 #page-clients table,#page-clients .doc-tbl{min-width:0 !important;width:100%;table-layout:auto}
-#page-clients table th,#page-clients .doc-tbl th{font-size:9px !important;padding:6px 6px !important;letter-spacing:.01em !important;white-space:normal !important;line-height:1.25}
-#page-clients table td,#page-clients .doc-tbl td{font-size:10px !important;padding:5px 6px !important;white-space:normal !important;word-break:break-word;line-height:1.25}
+#page-clients table th,#page-clients .doc-tbl th{font-size:9px !important;padding:5px 6px !important;letter-spacing:.01em !important;white-space:normal !important;line-height:1.2}
+#page-clients table td,#page-clients .doc-tbl td{font-size:10px !important;padding:4px 6px !important;white-space:normal !important;word-break:break-word;line-height:1.22}
+#page-clients #clientReportDoc{margin-top:6px !important;border-radius:10px}
+#page-clients #clientReportDoc .doc-top{padding:7px 11px}
+#page-clients #clientReportDoc .doc-ci{padding:6px 11px;gap:6px 12px}
+#page-clients #clientReportDoc .doc-tbl th{padding:5px 7px !important;font-size:8.8px !important}
+#page-clients #clientReportDoc .doc-tbl td{padding:4px 7px !important;font-size:9.5px !important}
+#page-clients #clientReportDoc .doc-totals{padding:6px 11px;gap:12px}
+#page-clients #clientReportDoc .doc-foot{padding:5px 11px;font-size:9px}
 #page-clients .size-b{font-size:9px !important;padding:2px 6px !important;white-space:nowrap}
 #page-clients .st-chip{font-size:9.5px !important;padding:3px 7px !important;gap:5px;white-space:nowrap}
 #page-clients .st-chip .st-dot{width:6px;height:6px}
 #page-clients .icon-btn{width:24px;height:24px;margin-right:2px;border-radius:6px}
 #page-clients .icon-btn i{font-size:12px}
-#page-clients .doc-top{padding:10px 14px}
-#page-clients .doc-company{font-size:12.5px}
-#page-clients .doc-sub{font-size:9.5px}
-#page-clients .doc-period{font-size:10px;padding:3px 9px}
-#page-clients .doc-ci{padding:8px 14px;gap:14px}
-#page-clients .dci{font-size:9.5px}
-#page-clients .dci strong{font-size:11px}
-#page-clients .doc-totals{padding:8px 14px;gap:14px}
+#page-clients .doc-top{padding:8px 12px}
+#page-clients .doc-company{font-size:12px}
+#page-clients .doc-sub{font-size:9.2px}
+#page-clients .doc-period{font-size:9.5px;padding:3px 8px}
+#page-clients .doc-ci{padding:6px 12px;gap:8px 12px}
+#page-clients .dci{font-size:9.2px}
+#page-clients .dci strong{font-size:10.5px}
+#page-clients .doc-totals{padding:6px 12px;gap:12px}
 #page-clients .dt-lbl{font-size:9px}
-#page-clients .dt-val{font-size:12.5px}
-#page-clients .doc-foot{padding:6px 14px;font-size:9.5px}
+#page-clients .dt-val{font-size:12px}
+#page-clients .doc-foot{padding:5px 12px;font-size:9px}
 @media (max-width:900px){
   #page-clients .tbl-scroll{overflow-x:auto}
   #page-clients table th,#page-clients .doc-tbl th{font-size:8px !important;padding:5px 4px !important}
@@ -2129,8 +2140,8 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text-main);
       min-height: 0;
-      padding: 20px 22px 40px;
-      line-height: 1.5;
+      padding: 14px 18px 28px;
+      line-height: 1.42;
       background: var(--bg-gradient);
       overflow-x: hidden;
     }
@@ -2150,28 +2161,28 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
-      border-radius: var(--radius);
+      border-radius: 16px;
     }
-#page-orderrequest .fi-logo-box{ display: inline-flex; align-items: center; gap: 0.75rem; }
+#page-orderrequest .fi-logo-box{ display: inline-flex; align-items: center; gap: 0.55rem; }
 #page-orderrequest .fi-logo-text{ display: flex; flex-direction: column; line-height: 1.05; }
-#page-orderrequest .fi-logo-main{ font-weight: 800; font-size: 1.35rem; letter-spacing: 0.5px; color: #002855; }
-#page-orderrequest .fi-logo-sub{ font-size: 0.65rem; font-weight: 800; letter-spacing: 3.2px; color: #c8102e; margin-top: 2px; }
-#page-orderrequest .fi-logo-ar{ font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-top: 1px; }
-#page-orderrequest .form-group{ margin-bottom: 1rem; }
-#page-orderrequest .form-group label{ display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-main); }
+#page-orderrequest .fi-logo-main{ font-weight: 800; font-size: 1rem !important; letter-spacing: 0.4px; color: #002855; }
+#page-orderrequest .fi-logo-sub{ font-size: 0.56rem; font-weight: 800; letter-spacing: 2.3px; color: #c8102e; margin-top: 2px; }
+#page-orderrequest .fi-logo-ar{ font-size: 0.63rem; font-weight: 700; color: var(--text-muted); margin-top: 1px; }
+#page-orderrequest .form-group{ margin-bottom: 0.68rem; }
+#page-orderrequest .form-group label{ display: block; font-size: 0.72rem; font-weight: 700; margin-bottom: 0.24rem; color: var(--text-main); }
 #page-orderrequest .form-control{
-      width: 100%; padding: 0.75rem 0.95rem;
-      border: 1px solid var(--glass-border); border-radius: 12px;
-      font-family: inherit; font-size: 0.92rem; color: var(--text-main);
+      width: 100%; padding: 0.5rem 0.74rem;
+      border: 1px solid var(--glass-border); border-radius: 9px;
+      font-family: inherit; font-size: 0.8rem; color: var(--text-main);
       background: var(--input-bg);
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 #page-orderrequest .form-control[readonly]{ background: var(--input-readonly); font-weight: 600; cursor: default; }
-#page-orderrequest .form-control:focus{ outline: none; border-color: var(--sky); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18); }
+#page-orderrequest .form-control:focus{ outline: none; border-color: var(--sky); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16); }
 #page-orderrequest .btn{
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      padding: 0.82rem 1.5rem; border-radius: 12px;
-      font-family: inherit; font-weight: 700; font-size: 0.94rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.58rem 1.1rem; border-radius: 10px;
+      font-family: inherit; font-weight: 700; font-size: 0.8rem;
       border: none; cursor: pointer;
       transition: transform 0.2s, box-shadow 0.2s; text-decoration: none;
     }
@@ -2185,59 +2196,63 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       width: 100%;
       max-width: none;
       margin: 0 auto;
-      padding: 1rem 1.5rem 2.5rem;
+      padding: 0.65rem 1rem 1.75rem;
     }
 #page-orderrequest .foam-showcase-banner{
       display: grid; grid-template-columns: 1fr 1fr;
-      gap: 1.5rem; padding: 1.25rem 1.85rem;
-      margin-bottom: 1.35rem; align-items: stretch; overflow: hidden;
+      gap: 1rem; padding: 0.78rem 1.2rem;
+      margin-bottom: 0.95rem; align-items: stretch; overflow: hidden;
       width: 100%;
     }
-@media (max-width: 940px){#page-orderrequest .foam-showcase-banner{ grid-template-columns: 1fr; }}
+@media (max-width: 940px){#page-orderrequest .foam-showcase-banner{ grid-template-columns: 1fr; padding: 0.7rem 0.9rem; gap: 0.75rem; }}
 #page-orderrequest .foam-motion-stage{
       background: var(--glass-sub); border: 1px solid var(--glass-border);
-      border-radius: 16px; padding: 0.95rem 1.15rem;
+      border-radius: 12px; padding: 0.55rem 0.78rem;
       position: relative; overflow: hidden;
       display: flex; flex-direction: column; justify-content: center;
     }
 #page-orderrequest .foam-motion-top{
-      display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
-      margin-bottom: 0.65rem; font-size: 0.78rem; font-weight: 800;
-      color: var(--primary); letter-spacing: 0.4px;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+      margin-bottom: 0.38rem; font-size: 0.68rem; font-weight: 800;
+      color: var(--primary); letter-spacing: 0.3px;
     }
 #page-orderrequest .foam-motion-top span{
-      display: inline-flex; align-items: center; gap: 0.4rem;
+      display: inline-flex; align-items: center; gap: 0.32rem;
     }
 #page-orderrequest .conveyor-track{
-      position: relative; height: 74px;
+      position: relative; height: 46px;
       background: linear-gradient(90deg, rgba(0, 40, 85, 0.08), rgba(200, 16, 46, 0.08));
-      border-radius: 12px; border: 1px solid var(--glass-border);
+      border-radius: 9px; border: 1px solid var(--glass-border);
       overflow: hidden; display: flex; align-items: center;
     }
+#page-orderrequest .conveyor-track:hover .foam-stream{ animation-play-state: paused; }
 #page-orderrequest .foam-stream{
-      display: flex; align-items: center; gap: 1.2rem;
+      display: flex; align-items: center; gap: 0.8rem;
       will-change: transform; animation: conveyorMove 14s linear infinite;
-      padding-left: 1rem;
+      padding-left: 0.75rem;
     }
 @keyframes conveyorMove{
       0% { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(-50%, 0, 0); }
     }
 #page-orderrequest .foam-roll-item{
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.5rem 0.95rem; border-radius: 10px;
+      display: inline-flex; align-items: center; gap: 0.38rem;
+      padding: 0.3rem 0.68rem; border-radius: 8px;
       background: var(--glass-bg); border: 1px solid var(--glass-border);
-      font-size: 0.8rem; font-weight: 700; color: var(--text-main);
-      white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      font-size: 0.7rem; font-weight: 700; color: var(--text-main);
+      white-space: nowrap; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s ease;
     }
-#page-orderrequest .foam-swatch-yellow{ width: 14px; height: 14px; border-radius: 4px; background: #eab308; }
-#page-orderrequest .foam-swatch-blue{ width: 14px; height: 14px; border-radius: 4px; background: #0284c7; }
-#page-orderrequest .foam-swatch-mint{ width: 14px; height: 14px; border-radius: 4px; background: #10b981; }
-#page-orderrequest .foam-swatch-red{ width: 14px; height: 14px; border-radius: 4px; background: #c8102e; }
-#page-orderrequest .foam-visual-pair{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; height: 100%; }
+#page-orderrequest .foam-roll-item:hover{ transform: translateY(-1px); }
+#page-orderrequest .foam-swatch-yellow{ width: 10px; height: 10px; border-radius: 3px; background: #eab308; }
+#page-orderrequest .foam-swatch-blue{ width: 10px; height: 10px; border-radius: 3px; background: #0284c7; }
+#page-orderrequest .foam-swatch-mint{ width: 10px; height: 10px; border-radius: 3px; background: #10b981; }
+#page-orderrequest .foam-swatch-red{ width: 10px; height: 10px; border-radius: 3px; background: #c8102e; }
+#page-orderrequest .foam-visual-pair{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; height: 100%; align-items: stretch; }
 #page-orderrequest .foam-photo-frame{
-      position: relative; height: 100%; min-height: 112px; border-radius: 14px;
+      position: relative; height: 74px; min-height: 74px; border-radius: 11px;
       overflow: hidden; border: 1px solid var(--glass-border);
+      background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 50%, #f1f5f9 100%);
     }
 #page-orderrequest .foam-photo-frame img{
       width: 100%; height: 100%; object-fit: cover;
@@ -2246,32 +2261,32 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-orderrequest .foam-photo-frame:nth-child(2) img{ animation-direction: alternate-reverse; }
 @keyframes slowPhotoPan{
       0% { transform: scale3d(1, 1, 1); }
-      100% { transform: scale3d(1.1, 1.1, 1); }
+      100% { transform: scale3d(1.08, 1.08, 1); }
     }
 #page-orderrequest .foam-photo-caption{
       position: absolute; bottom: 0; left: 0; right: 0;
-      padding: 0.35rem 0.65rem;
+      padding: 0.24rem 0.5rem;
       background: linear-gradient(transparent, rgba(2, 6, 23, 0.85));
-      font-size: 0.72rem; font-weight: 700; color: #ffffff;
+      font-size: 0.63rem; font-weight: 700; color: #ffffff;
     }
 #page-orderrequest .quotation-grid{
       display: grid; grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
+      gap: 1rem;
       align-items: stretch;
       width: 100%;
     }
 @media (max-width: 940px){#page-orderrequest .quotation-grid{ grid-template-columns: 1fr; }}
-#page-orderrequest .section-card{ padding: 1.75rem 1.85rem; display: flex; flex-direction: column; width: 100%; }
+#page-orderrequest .section-card{ padding: 1.05rem 1.2rem; display: flex; flex-direction: column; width: 100%; }
 #page-orderrequest .section-card-header{
       display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 0.95rem; margin-bottom: 1.25rem;
+      padding-bottom: 0.6rem; margin-bottom: 0.8rem;
       border-bottom: 1px solid var(--glass-border);
-      gap: 0.75rem; flex-wrap: wrap;
+      gap: 0.5rem; flex-wrap: wrap;
     }
-#page-orderrequest .section-card-header h3{ font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 0.55rem; }
+#page-orderrequest .section-card-header h3{ font-size: 0.94rem; font-weight: 800; display: flex; align-items: center; gap: 0.42rem; }
 #page-orderrequest .tag-badge{
-      font-size: 0.74rem; font-weight: 700;
-      padding: 0.28rem 0.75rem; border-radius: 999px;
+      font-size: 0.64rem; font-weight: 700;
+      padding: 0.2rem 0.58rem; border-radius: 999px;
       background: rgba(2, 132, 199, 0.14);
       border: 1px solid rgba(2, 132, 199, 0.3);
       color: var(--primary);
@@ -2280,41 +2295,41 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-orderrequest .exporter-identity-box{
       display: flex; align-items: center; justify-content: space-between;
       background: var(--glass-sub); border: 1px solid var(--glass-border);
-      border-radius: 16px; padding: 1rem 1.2rem;
-      margin-bottom: 1.25rem; gap: 1rem; flex-wrap: wrap;
+      border-radius: 12px; padding: 0.68rem 0.88rem;
+      margin-bottom: 0.8rem; gap: 0.75rem; flex-wrap: wrap;
     }
-#page-orderrequest .exporter-quick-links{ display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.8rem; font-weight: 700; }
+#page-orderrequest .exporter-quick-links{ display: flex; flex-direction: column; gap: 0.24rem; font-size: 0.72rem; font-weight: 700; }
 #page-orderrequest .exporter-quick-links a{ color: var(--sky); text-decoration: none; }
 #page-orderrequest .exporter-quick-links a:hover{ text-decoration: underline; }
-#page-orderrequest .row-2{ display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+#page-orderrequest .row-2{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 @media (max-width: 540px){#page-orderrequest .row-2{ grid-template-columns: 1fr; }}
 #page-orderrequest .upload-zone{
-      border: 2px dashed rgba(2, 132, 199, 0.45);
-      background: var(--glass-sub); border-radius: 14px;
-      padding: 1.35rem; text-align: center;
-      cursor: pointer; transition: 0.2s; margin-top: 0.4rem;
+      border: 2px dashed rgba(2, 132, 199, 0.42);
+      background: var(--glass-sub); border-radius: 12px;
+      padding: 0.8rem; text-align: center;
+      cursor: pointer; transition: 0.2s; margin-top: 0.3rem;
     }
 #page-orderrequest .upload-zone:hover,#page-orderrequest .upload-zone.dragover{ border-color: var(--sky); background: rgba(2, 132, 199, 0.08); }
 #page-orderrequest .upload-btn-fake{
-      display: inline-block; margin-top: 0.55rem;
+      display: inline-block; margin-top: 0.35rem;
       background: linear-gradient(135deg, #002855, #0284c7);
-      color: #fff; padding: 0.48rem 1.1rem;
-      border-radius: 9px; font-size: 0.84rem; font-weight: 700;
+      color: #fff; padding: 0.36rem 0.85rem;
+      border-radius: 8px; font-size: 0.74rem; font-weight: 700;
     }
 #page-orderrequest .file-preview{
-      margin-top: 0.75rem; padding: 0.65rem 1rem;
+      margin-top: 0.55rem; padding: 0.5rem 0.8rem;
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(16, 185, 129, 0.38);
-      border-radius: 10px; color: #059669;
-      font-size: 0.85rem; font-weight: 700;
+      border-radius: 9px; color: #059669;
+      font-size: 0.76rem; font-weight: 700;
       display: none; align-items: center; justify-content: space-between;
     }
 #page-orderrequest .submit-quotation-bar{
-      margin-top: 1.35rem; padding: 1.3rem 1.85rem;
+      margin-top: 0.95rem; padding: 0.9rem 1.2rem;
       display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 1rem; width: 100%;
+      flex-wrap: wrap; gap: 0.75rem; width: 100%;
     }
-#page-orderrequest .action-buttons-group{ display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
+#page-orderrequest .action-buttons-group{ display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
 #page-orderrequest .btn-whatsapp{
       background: linear-gradient(135deg, #25D366, #128C7E);
       color: #ffffff;
@@ -2322,28 +2337,172 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
     }
 #page-orderrequest .btn-whatsapp:hover{ transform: translate3d(0, -2px, 0); box-shadow: 0 12px 26px rgba(37, 211, 102, 0.42); }
 #page-orderrequest .quotation-toast{
-      margin-top: 1.25rem; padding: 1rem 1.35rem;
-      border-radius: 14px; font-size: 0.9rem; font-weight: 700;
+      margin-top: 0.9rem; padding: 0.78rem 1.05rem;
+      border-radius: 12px; font-size: 0.8rem; font-weight: 700;
       background: rgba(16, 185, 129, 0.15);
       border: 1px solid rgba(16, 185, 129, 0.4);
       color: #059669; display: none;
-      align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
     }
 #page-orderrequest .quotation-toast a{
       background: linear-gradient(135deg, #002855, #0284c7);
-      color: #ffffff; padding: 0.45rem 0.95rem;
-      border-radius: 9px; text-decoration: none; font-size: 0.84rem;
+      color: #ffffff; padding: 0.38rem 0.82rem;
+      border-radius: 8px; text-decoration: none; font-size: 0.76rem;
     }
-/* Quotation: client list and saved quotations */
-.qt-client-list{position:absolute;left:0;right:0;top:100%;z-index:50;max-height:240px;overflow:auto;margin-top:4px;
-  background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.6);border-radius:12px;box-shadow:0 12px 30px rgba(15,23,42,.18);display:none}
-.qt-client-item{padding:9px 12px;cursor:pointer;font-size:12.5px;color:#0f172a}
+/* Quotation: client list, saved quotations & compact cells */
+.qt-client-list{position:absolute;left:0;right:0;top:100%;z-index:50;max-height:220px;overflow:auto;margin-top:4px;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(15,23,42,.12);border-radius:10px;box-shadow:0 12px 28px rgba(15,23,42,.16);display:none}
+.qt-client-item{padding:7px 10px;cursor:pointer;font-size:11.5px;color:#0f172a;transition:background .15s}
 .qt-client-item:hover{background:rgba(29,78,216,.12)}
-.qt-glass-btn{background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border:1px solid rgba(255,255,255,.35);border-radius:14px;box-shadow:0 8px 24px rgba(15,23,42,.10);
-  color:#0f172a;padding:8px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.qt-glass-btn:hover{background:rgba(29,78,216,.14);border-color:rgba(29,78,216,.35)}
+.qt-glass-btn{background:rgba(255,255,255,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(15,23,42,.14);border-radius:10px;box-shadow:0 6px 16px rgba(15,23,42,.07);
+  color:#0f172a;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+  transition:transform .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease}
+.qt-glass-btn:hover{background:rgba(29,78,216,.12);border-color:rgba(29,78,216,.38);transform:translateY(-1px)}
+.qt-glass-btn:active{transform:scale(.97)}
+
+#page-quotation{padding:14px 18px 24px}
+#page-quotation .page-header{margin-bottom:10px}
+#page-quotation .page-title{font-size:17px}
+#page-quotation .page-sub{font-size:11px}
+#page-quotation .card{padding:12px 14px;border-radius:14px}
+#page-quotation .no-form{grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));gap:7px 10px}
+#page-quotation .no-form label{font-size:10px;margin-bottom:2px;font-weight:700;color:var(--ink-3)}
+#page-quotation .no-form .fi{padding:6px 9px;font-size:11.5px;border-radius:8px;min-height:31px}
+#page-quotation .tbl-wrap{border-radius:11px;margin-top:9px !important;overflow-x:auto}
+#page-quotation table{min-width:480px}
+#page-quotation table th{font-size:9.5px;padding:6px 6px;letter-spacing:.02em}
+#page-quotation table td{padding:4px 5px;font-size:11px;vertical-align:middle}
+#page-quotation table td .fi{padding:4px 7px;font-size:11px;border-radius:7px;min-height:28px}
+#page-quotation .qt-amount{font-size:11.5px;font-weight:800;color:var(--royal);font-variant-numeric:tabular-nums;padding:4px 8px;text-align:center}
+#page-quotation .no-actions{gap:8px;margin-top:9px}
+#page-quotation #qtTotal{font-size:13.5px;font-variant-numeric:tabular-nums;transition:transform .2s ease, color .2s ease}
+#page-quotation #qtTotal.qt-total-pop{transform:scale(1.08);color:var(--emerald)}
+#page-quotation #qtSearchText,#page-quotation #qtSearchMonth,#page-quotation #qtSearchYear{padding:6px 9px;font-size:11.5px;min-height:32px;border-radius:8px}
+#page-quotation #qtSavedWrap td,#page-quotation #qtSavedWrap th{padding:6px 8px;font-size:11px}
+
+/* ── Admin Order Settings Grid (User Management) ── */
+.admin-settings-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.admin-settings-head .sec-title{margin-bottom:0;display:inline-flex;align-items:center;gap:7px;font-size:13.5px}
+.admin-settings-head .sec-title i{font-size:16px;color:var(--royal)}
+.settings-sync-note{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--emerald)}
+.settings-sync-note i{font-size:14px}
+.admin-settings-grid{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px}
+.admin-setting-card{
+  position:relative;overflow:hidden;
+  background:rgba(255,255,255,0.88);
+  border:1px solid rgba(15,23,42,0.10);
+  border-radius:12px;
+  padding:10px 11px;
+  display:flex;flex-direction:column;gap:8px;
+  transition:transform .22s cubic-bezier(0.16,1,0.3,1), box-shadow .22s ease, border-color .22s ease;
+}
+.admin-setting-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2.5px;
+  background:var(--sc-accent, linear-gradient(90deg, var(--royal), var(--cyan)));
+  opacity:.72;transition:opacity .22s ease;
+}
+.admin-setting-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(15,23,42,0.09);
+  border-color:rgba(29,78,216,0.28);
+}
+.admin-setting-card:hover::before,.admin-setting-card.is-dirty::before{opacity:1}
+.admin-setting-card.is-dirty{border-color:rgba(217,119,6,0.45);box-shadow:0 0 0 3px rgba(217,119,6,0.10)}
+.admin-setting-card.is-saved{border-color:rgba(5,150,105,0.5);box-shadow:0 0 0 3px rgba(5,150,105,0.12)}
+.as-top{display:flex;align-items:center;gap:7px;min-width:0}
+.as-ico{
+  width:24px;height:24px;border-radius:7px;flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:13px;transition:transform .22s ease;
+}
+.admin-setting-card:hover .as-ico{transform:scale(1.08) rotate(-4deg)}
+.as-ico.blue{background:#dbeafe;color:var(--royal)}
+.as-ico.cyan{background:#e0f2fe;color:var(--cyan)}
+.as-ico.violet{background:#ede9fe;color:var(--violet)}
+.as-ico.green{background:#d1fae5;color:var(--emerald)}
+.as-lbl{font-size:11px;font-weight:700;color:var(--ink-2);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-setting-card .fi{
+  padding:7px 9px;font-size:12px;border-radius:8px;min-height:34px;
+  font-variant-numeric:tabular-nums;background:rgba(248,250,252,0.92);
+}
+.setting-save-btn{
+  width:100%;min-height:32px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:6px 10px;border-radius:8px;
+  border:1px solid rgba(29,78,216,0.22);
+  background:linear-gradient(135deg, rgba(29,78,216,0.09), rgba(2,132,199,0.09));
+  color:var(--royal);font-size:11px;font-weight:700;cursor:pointer;
+  transition:transform .18s cubic-bezier(0.16,1,0.3,1), background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.setting-save-btn i{font-size:13.5px;transition:transform .2s ease}
+.setting-save-btn:hover{
+  background:linear-gradient(135deg, var(--royal), var(--cyan));
+  color:#ffffff;border-color:transparent;
+  box-shadow:0 6px 14px rgba(29,78,216,0.24);
+  transform:translateY(-1px);
+}
+.setting-save-btn:hover i{transform:scale(1.12)}
+.setting-save-btn:active{transform:scale(.97)}
+.setting-save-btn.is-saving{pointer-events:none;opacity:.85}
+.setting-save-btn.is-saving i{animation:spin 0.8s linear infinite}
+.setting-save-btn.is-saved{
+  background:linear-gradient(135deg, #059669, #10b981) !important;
+  color:#ffffff !important;border-color:transparent !important;
+  box-shadow:0 6px 16px rgba(5,150,105,0.28);
+  animation:savePop .35s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes savePop{0%{transform:scale(.95)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* ── Global Dynamic Micro-Animations & Mobile/Desktop Harmony ── */
+@keyframes portalPageIn{
+  from{opacity:0;transform:translate3d(0,8px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+.page.active{animation:portalPageIn .24s cubic-bezier(0.16,1,0.3,1) both}
+.nav-item{transition:transform .16s ease, background .16s ease, color .16s ease, box-shadow .16s ease}
+.nav-item:hover{transform:translateX(2px)}
+.nav-item:active,.btn-blue:active,.btn-outline:active,.btn-primary:active,.mb-item:active{transform:scale(.98)}
+.card,.msg-card,.pl-item{transition:transform .2s ease, box-shadow .2s ease}
+tbody tr{transition:background-color .15s ease}
+
+/* Mobile bottom nav overflow safety for all pages */
+.mobile-bottom-nav{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;gap:2px}
+.mobile-bottom-nav::-webkit-scrollbar{display:none}
+.mb-item{min-width:56px;min-height:44px;flex:1 0 auto;transition:transform .15s ease, background-color .18s ease, color .18s ease}
+.mb-item span{white-space:nowrap}
+
+@media (max-width:1120px){
+  .admin-settings-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
+}
+@media (max-width:900px){
+  #page-quotation{padding:12px 12px 24px}
+  #page-quotation .no-form{grid-template-columns:1fr 1fr}
+  #page-orderrequest{padding:12px 12px 24px}
+  #page-orderrequest .main-container{padding:0.25rem 0 1rem}
+  #page-orderrequest .foam-photo-frame{height:70px;min-height:70px}
+}
+@media (max-width:600px){
+  .admin-settings-grid{grid-template-columns:1fr}
+  #page-quotation .no-form{grid-template-columns:1fr}
+  #page-quotation .page-title,#page-users .page-title{font-size:16px}
+  #page-quotation table{min-width:440px}
+  #page-quotation #qtSearchText{min-width:100% !important}
+  #page-orderrequest .foam-visual-pair{grid-template-columns:1fr 1fr;gap:0.45rem}
+  #page-orderrequest .foam-photo-frame{height:64px;min-height:64px}
+  #page-orderrequest .conveyor-track{height:42px}
+  #page-orderrequest .section-card{padding:0.9rem 0.95rem}
+  #page-orderrequest .submit-quotation-bar{padding:0.85rem 0.95rem}
+  #page-orderrequest .action-buttons-group{width:100%}
+  #page-orderrequest .action-buttons-group .btn{flex:1;min-height:42px}
+  .btn-blue,.btn-outline,.qt-glass-btn{min-height:38px}
+  .modal-box{padding:15px;border-radius:14px;max-height:92dvh}
+}
+@media (prefers-reduced-motion:reduce){
+  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline{animation:none !important;transition:none !important}
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -2905,11 +3064,11 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 
         <div class="foam-visual-pair">
           <div class="foam-photo-frame">
-            <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQwKiR0yDrNYJnT5vZySneePAaX1qfdpPEeW8ePnpLUYGST9B7EVx-3S4W6c8JTarB4kMu9VCZKL8TmVSA" alt="Polyurethane foam blocks stacked in warehouse" />
+            <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQwKiR0yDrNYJnT5vZySneePAaX1qfdpPEeW8ePnpLUYGST9B7EVx-3S4W6c8JTarB4kMu9VCZKL8TmVSA" referrerpolicy="no-referrer" onerror="this.style.display='none'" alt="Polyurethane foam blocks stacked in warehouse" />
             <div class="foam-photo-caption">Polyurethane Foam Blocks</div>
           </div>
           <div class="foam-photo-frame">
-            <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRdiUujT0MfZTXPHHi-dKrp8bNY8YXsc_otLHBpchLNvpRxVxQv--Zr7Bm3L78KgmbqQpDpa2pMmwu4LGY" alt="Rolled foam stock in warehouse" />
+            <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRdiUujT0MfZTXPHHi-dKrp8bNY8YXsc_otLHBpchLNvpRxVxQv--Zr7Bm3L78KgmbqQpDpa2pMmwu4LGY" referrerpolicy="no-referrer" onerror="this.style.display='none'" alt="Rolled foam stock in warehouse" />
             <div class="foam-photo-caption">Rolled Foam Stock</div>
           </div>
         </div>
@@ -2925,7 +3084,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 
             <div class="exporter-identity-box">
               <div class="fi-logo-box">
-                <svg width="42" height="50" viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg width="34" height="40" viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M56 6C56 18 42 22 30 27C18 32 16 42 26 48C20 42 26 35 38 31C50 27 62 20 56 6Z" fill="#c8102e"/>
                   <path d="M22 37C16 44 22 52 34 54C26 50 24 44 30 39L22 37Z" fill="#002855"/>
                   <circle cx="54" cy="31" r="8" fill="#58595b"/>
@@ -2933,7 +3092,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
                   <path d="M56 46C64 56 62 74 52 86C47 92 41 93 38 91C42 84 44 74 44 64C44 56 49 50 56 46Z" fill="#58595b"/>
                 </svg>
                 <div class="fi-logo-text">
-                  <span class="fi-logo-main" style="font-size: 1.2rem;">FOAM</span>
+                  <span class="fi-logo-main">FOAM</span>
                   <span class="fi-logo-sub">INDUSTRIES</span>
                   <span class="fi-logo-ar">صناعات الفوم</span>
                 </div>
@@ -3027,10 +3186,10 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
             <div class="form-group" style="margin-bottom: 0;">
               <label>Upload Order File (PO / Foam Specs) *</label>
               <div class="upload-zone" id="uploadZone" onclick="document.getElementById('orderFileInput').click()">
-                <div style="font-size: 1.85rem; margin-bottom: 0.25rem;">📤</div>
-                <div style="font-weight: 700; font-size: 0.92rem;">Click or Drag to Upload Order File</div>
-                <div style="font-size: 0.78rem; color: var(--text-muted);">Supports PDF, XLSX, CSV, DOCX, or Images (Camera or Computer/Mobile File)</div>
-                <div style="display: flex; gap: 0.55rem; justify-content: center; flex-wrap: wrap; margin-top: 0.65rem;">
+                <div style="font-size: 1.35rem; margin-bottom: 0.15rem;">📤</div>
+                <div style="font-weight: 700; font-size: 0.8rem;">Click or Drag to Upload Order File</div>
+                <div style="font-size: 0.69rem; color: var(--text-muted);">Supports PDF, XLSX, CSV, DOCX, or Images (Camera or Computer/Mobile File)</div>
+                <div style="display: flex; gap: 0.45rem; justify-content: center; flex-wrap: wrap; margin-top: 0.45rem;">
                   <span class="upload-btn-fake" onclick="event.stopPropagation(); openFilePicker();">💻 Browse File</span>
                   <button type="button" class="upload-btn-fake" style="background: linear-gradient(135deg, #0f766e, #10b981); border: none; cursor: pointer;" onclick="event.stopPropagation(); openCameraPicker();">📷 Take Photo (Camera)</button>
                 </div>
@@ -3046,12 +3205,12 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
         </div>
 
         <div class="submit-quotation-bar glass-panel">
-          <div style="font-size: 0.9rem; color: var(--text-muted);">
+          <div style="font-size: 0.78rem; color: var(--text-muted);">
             Submit your quotation directly or send your order specs instantly via WhatsApp.
           </div>
           <div class="action-buttons-group">
             <button type="button" onclick="sendOrderViaWhatsApp()" class="btn btn-whatsapp">
-              <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.53 1.74 6.51L3 29l6.66-1.71A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.95 1.01 1.05-3.85-.27-.43A10.56 10.56 0 0 1 5.4 16C5.4 10.15 10.15 5.4 16 5.4S26.6 10.15 26.6 16 21.85 26.6 16 26.6zm5.81-7.91c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.06 1.3 3.27c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.53 1.74 6.51L3 29l6.66-1.71A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.95 1.01 1.05-3.85-.27-.43A10.56 10.56 0 0 1 5.4 16C5.4 10.15 10.15 5.4 16 5.4S26.6 10.15 26.6 16 21.85 26.6 16 26.6zm5.81-7.91c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.06 1.3 3.27c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
               Order via WhatsApp
             </button>
             <button type="submit" class="btn btn-primary" style="width: auto;">Submit Order Request →</button>
@@ -3623,8 +3782,9 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
             <div class="page-title">User management</div>
             <div class="page-sub">Control team access roles and page-level permissions across the export portal.</div>
           </div>
-          <button class="btn-outline" type="button" onclick="editCompanyWhatsApp()" title="WhatsApp number" style="margin-right:8px"><i class="ti ti-brand-whatsapp"></i>WhatsApp number</button>
-           <button class="btn-blue" data-write="users" onclick="resetNewUserPerms();document.getElementById('addUserModal').classList.add('open')"><i class="ti ti-user-plus"></i>Add user</button>
+          <div class="header-btn-group">
+            <button class="btn-blue" data-write="users" onclick="resetNewUserPerms();document.getElementById('addUserModal').classList.add('open')"><i class="ti ti-user-plus"></i>Add user</button>
+          </div>
         </div>
 
         <div class="perm-legend">
@@ -3643,12 +3803,47 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
         </div>
 
         <div class="card" id="adminSettingsCard" style="margin-bottom:12px">
-          <div class="sec-title">Order settings (admin)</div>
-          <div class="no-form">
-            <div><label>Next order number</label><input class="fi" id="setNextOrder" type="text" placeholder="ORD-2026-001"></div>
-            <div><label>WhatsApp number (with country code)</label><input class="fi" id="setWhatsApp" type="text" placeholder="201xxxxxxxxx"></div>
+          <div class="admin-settings-head">
+            <div class="sec-title"><i class="ti ti-adjustments-horizontal"></i><span>Order settings (admin)</span></div>
+            <span class="settings-sync-note" id="adminSettingsSyncChip"><i class="ti ti-cloud-check"></i><span>Auto-synced · Google Sheets &amp; Drive</span></span>
           </div>
-          <div class="no-actions"><button class="btn-blue" type="button" onclick="saveAdminSettings()"><i class="ti ti-device-floppy"></i>Save settings</button></div>
+          <div class="admin-settings-grid">
+            <div class="admin-setting-card" data-setting="nextOrderNo" style="--sc-accent:linear-gradient(90deg,#1d4ed8,#0284c7)">
+              <div class="as-top">
+                <span class="as-ico blue"><i class="ti ti-hash"></i></span>
+                <label class="as-lbl" for="setNextOrder">Next Order Number</label>
+              </div>
+              <input class="fi" id="setNextOrder" type="text" placeholder="ORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextOrderNo',this.nextElementSibling);}">
+              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
+            </div>
+
+            <div class="admin-setting-card" data-setting="nextRorderNo" style="--sc-accent:linear-gradient(90deg,#0284c7,#06b6d4)">
+              <div class="as-top">
+                <span class="as-ico cyan"><i class="ti ti-clipboard-check"></i></span>
+                <label class="as-lbl" for="setNextRorder">Next Rorder Number</label>
+              </div>
+              <input class="fi" id="setNextRorder" type="text" placeholder="RORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextRorderNo',this.nextElementSibling);}">
+              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextRorderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
+            </div>
+
+            <div class="admin-setting-card" data-setting="nextQuotationNo" style="--sc-accent:linear-gradient(90deg,#7c3aed,#1d4ed8)">
+              <div class="as-top">
+                <span class="as-ico violet"><i class="ti ti-file-invoice"></i></span>
+                <label class="as-lbl" for="setNextQuotation">Next Quotation Number</label>
+              </div>
+              <input class="fi" id="setNextQuotation" type="text" placeholder="QUO-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextQuotationNo',this.nextElementSibling);}">
+              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextQuotationNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
+            </div>
+
+            <div class="admin-setting-card" data-setting="whatsapp" style="--sc-accent:linear-gradient(90deg,#059669,#10b981)">
+              <div class="as-top">
+                <span class="as-ico green"><i class="ti ti-brand-whatsapp"></i></span>
+                <label class="as-lbl" for="setWhatsApp">WhatsApp number (with country code)</label>
+              </div>
+              <input class="fi" id="setWhatsApp" type="text" placeholder="201xxxxxxxxx" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('whatsapp',this.nextElementSibling);}">
+              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('whatsapp', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
+            </div>
+          </div>
         </div>
         <div class="tbl-wrap">
           <div class="tbl-head"><span class="tbl-head-title" id="usersCountTitle">Current users — 3</span></div>
@@ -3693,6 +3888,10 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
     <div class="mb-item" data-page="myorder" onclick="goPage('myorder')" style="display:none">
       <i class="ti ti-package"></i>
       <span>My Order</span>
+    </div>
+    <div class="mb-item" data-page="quotation" onclick="goPage('quotation')">
+      <i class="ti ti-file-invoice"></i>
+      <span>Quotation</span>
     </div>
     <div class="mb-item" data-page="orders" onclick="goPage('orders')">
       <i class="ti ti-truck-delivery"></i>
@@ -4514,7 +4713,14 @@ function recalcQuote() {
     tr.querySelector('.qt-amount').textContent = (qty * price).toFixed(2);
     total += qty * price;
   });
-  document.getElementById('qtTotal').textContent = document.getElementById('qtCur').value + ' ' + total.toFixed(2);
+  const totEl = document.getElementById('qtTotal');
+  if (totEl) {
+    totEl.textContent = document.getElementById('qtCur').value + ' ' + total.toFixed(2);
+    totEl.classList.remove('qt-total-pop');
+    void totEl.offsetWidth;
+    totEl.classList.add('qt-total-pop');
+    window.setTimeout(() => totEl.classList.remove('qt-total-pop'), 260);
+  }
   return total;
 }
 
@@ -4696,6 +4902,7 @@ async function submitQuotation(downloadPdf) {
     if (downloadPdf && res.base64) downloadPdfBase64(res.quoNo + '.pdf', res.base64, 'application/pdf');
     showToast((res.updated ? 'Updated ' : 'Saved as ') + res.quoNo + ' (Google Drive and Sheets).', 'success');
     await loadQuotations();
+    await pullFromServer().catch(() => {});
     setQuoEditing(res.quoNo);
   } catch (e) {
     showToast('Could not save: ' + e.message, 'error');
@@ -6706,22 +6913,104 @@ async function flushChanges() {
   Object.keys(nexts).forEach(t => { serverBaseline[t] = nexts[t]; });
 }
 
-// WhatsApp number of the company (set from User management)
-async function editCompanyWhatsApp() {
-  const v = window.prompt('WhatsApp number of the company (with country code, e.g. 201xxxxxxxxx):', window.companyWhatsAppNumber || '');
-  if (v === null) return;
-  const clean = v.replace(/\D/g, '');
-  try {
-    await api('saveSettings', { whatsapp: clean });
-    window.companyWhatsAppNumber = clean;
-    showToast('WhatsApp number saved.', 'success');
-  } catch (e) {
-    showToast('Could not save: ' + e.message, 'error');
+function companyWA() {
+  return String(window.companyWhatsAppNumber || '').replace(/\D/g, '');
+}
+
+function applyAdminSettingsToUI(settings) {
+  const s = settings || {};
+  if (s.whatsapp !== undefined) {
+    window.companyWhatsAppNumber = String(s.whatsapp || '');
+    const waLinkEl = document.getElementById('orCompanyWa');
+    if (waLinkEl) {
+      const cleanWa = companyWA();
+      if (cleanWa) {
+        waLinkEl.href = 'https://wa.me/' + cleanWa;
+        waLinkEl.textContent = '💬 WhatsApp: ' + cleanWa;
+      }
+    }
+  }
+  if (s.nextOrderNo) {
+    window.serverNextOrderNo = String(s.nextOrderNo);
+    const noInput = document.getElementById('noNumber');
+    if (noInput) noInput.value = s.nextOrderNo;
+  }
+  if (s.nextRorderNo) window.serverNextRorderNo = String(s.nextRorderNo);
+  if (s.nextQuotationNo) window.serverNextQuotationNo = String(s.nextQuotationNo);
+
+  const sc = document.getElementById('adminSettingsCard');
+  if (sc) sc.style.display = sessionIsAdmin ? '' : 'none';
+  if (sessionIsAdmin) {
+    const map = {
+      setNextOrder: s.nextOrderNo || window.serverNextOrderNo || nextOrderNumber(),
+      setNextRorder: s.nextRorderNo || window.serverNextRorderNo || '',
+      setNextQuotation: s.nextQuotationNo || window.serverNextQuotationNo || '',
+      setWhatsApp: s.whatsapp !== undefined ? String(s.whatsapp || '') : String(window.companyWhatsAppNumber || '')
+    };
+    Object.entries(map).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el && document.activeElement !== el) el.value = val;
+    });
   }
 }
 
-function companyWA() {
-  return String(window.companyWhatsAppNumber || '').replace(/\D/g, '');
+function markAdminSettingDirty(inputEl) {
+  const card = inputEl && inputEl.closest('.admin-setting-card');
+  if (!card) return;
+  card.classList.remove('is-saved');
+  card.classList.add('is-dirty');
+}
+
+async function saveSingleAdminSetting(settingKey, btnEl) {
+  const fieldMap = {
+    nextOrderNo: { id: 'setNextOrder', label: 'Next Order Number' },
+    nextRorderNo: { id: 'setNextRorder', label: 'Next Rorder Number' },
+    nextQuotationNo: { id: 'setNextQuotation', label: 'Next Quotation Number' },
+    whatsapp: { id: 'setWhatsApp', label: 'WhatsApp number' }
+  };
+  const cfg = fieldMap[settingKey];
+  if (!cfg) return;
+  const input = document.getElementById(cfg.id);
+  const card = input && input.closest('.admin-setting-card');
+  const btn = btnEl || (card && card.querySelector('.setting-save-btn'));
+  const val = input ? input.value.trim() : '';
+
+  if (btn) {
+    btn.classList.remove('is-saved');
+    btn.classList.add('is-saving');
+    btn.innerHTML = '<i class="ti ti-loader-2"></i><span>Saving…</span>';
+  }
+  setSyncStatus('saving', 'Saving ' + cfg.label + '…');
+  try {
+    const res = await api('saveSettings', { [settingKey]: val });
+    const merged = Object.assign({ [settingKey]: val }, res.settings || {});
+    applyAdminSettingsToUI(merged);
+    if (card) {
+      card.classList.remove('is-dirty');
+      card.classList.add('is-saved');
+      window.setTimeout(() => card.classList.remove('is-saved'), 2200);
+    }
+    if (btn) {
+      btn.classList.remove('is-saving');
+      btn.classList.add('is-saved');
+      btn.innerHTML = '<i class="ti ti-check"></i><span>Saved</span>';
+      window.setTimeout(() => {
+        btn.classList.remove('is-saved');
+        btn.innerHTML = '<i class="ti ti-device-floppy"></i><span>Save setting</span>';
+      }, 2200);
+    }
+    const chip = document.getElementById('adminSettingsSyncChip');
+    if (chip) chip.innerHTML = '<i class="ti ti-cloud-check"></i><span>Saved · Google Sheets, Drive &amp; Site</span>';
+    setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+    showToast(cfg.label + ' saved to Google Sheets, Drive & Site.', 'success');
+  } catch (e) {
+    if (btn) {
+      btn.classList.remove('is-saving');
+      btn.innerHTML = '<i class="ti ti-device-floppy"></i><span>Save setting</span>';
+    }
+    setSyncStatus('error', 'Save failed: ' + e.message);
+    showToast('Save failed: ' + e.message, 'error');
+  }
 }
 
 async function pullFromServer() {
@@ -6738,35 +7027,32 @@ async function pullFromServer() {
   if (Array.isArray(r.data.Audit)) {
     emailAuditLogs = r.data.Audit;
   }
-  if (r.whatsapp !== undefined) window.companyWhatsAppNumber = String(r.whatsapp || '');
-  if (r.nextOrderNo) {
-    const noInput = document.getElementById('noNumber');
-    if (noInput) noInput.value = r.nextOrderNo;
-  }
-  if (sessionIsAdmin) {
-    const sc = document.getElementById('adminSettingsCard');
-    if (sc) sc.style.display = '';
-    const sn = document.getElementById('setNextOrder');
-    const sw = document.getElementById('setWhatsApp');
-    if (sn) sn.value = r.nextOrderNo || nextOrderNumber();
-    if (sw) sw.value = r.whatsapp || '';
-  } else {
-    const sc = document.getElementById('adminSettingsCard');
-    if (sc) sc.style.display = 'none';
-  }
+  const serverSettings = Object.assign(
+    {
+      whatsapp: r.whatsapp !== undefined ? String(r.whatsapp || '') : '',
+      nextOrderNo: r.nextOrderNo || '',
+      nextRorderNo: r.nextRorderNo || '',
+      nextQuotationNo: r.nextQuotationNo || ''
+    },
+    r.settings || {}
+  );
+  applyAdminSettingsToUI(serverSettings);
   for (const [table, cfg] of Object.entries(DIFF_TABLES)) {
     serverBaseline[table] = snapshot(cfg.get(), cfg.key);
   }
 }
 
 async function saveAdminSettings() {
-  const nextOrderNo = document.getElementById('setNextOrder').value.trim();
-  const whatsapp = document.getElementById('setWhatsApp').value.trim();
+  const payload = {
+    nextOrderNo: document.getElementById('setNextOrder')?.value.trim() || '',
+    nextRorderNo: document.getElementById('setNextRorder')?.value.trim() || '',
+    nextQuotationNo: document.getElementById('setNextQuotation')?.value.trim() || '',
+    whatsapp: document.getElementById('setWhatsApp')?.value.trim() || ''
+  };
   try {
-    await api('saveSettings', { nextOrderNo: nextOrderNo, whatsapp: whatsapp });
-    const noInput = document.getElementById('noNumber');
-    if (noInput && nextOrderNo) noInput.value = nextOrderNo;
-    showToast('Settings saved.', 'success');
+    const res = await api('saveSettings', payload);
+    applyAdminSettingsToUI(Object.assign(payload, res.settings || {}));
+    showToast('Settings saved to Google Sheets, Drive & Site.', 'success');
   } catch (e) {
     showToast('Save failed: ' + e.message, 'error');
   }
@@ -7005,8 +7291,9 @@ async function saveNewOrder() {
     }
     await api('upsert', { table: 'Orders', record: newOrd });
     if (serverBaseline.Orders) serverBaseline.Orders.set(String(ordNo), JSON.stringify(newOrd));
+    await pullFromServer().catch(() => {});
     const noInput = document.getElementById('noNumber');
-    if (noInput) noInput.value = nextOrderNumber();
+    if (noInput && !noInput.value) noInput.value = nextOrderNumber();
     setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
   } catch (e) {
     setSyncStatus('error', 'Save failed: ' + e.message);
