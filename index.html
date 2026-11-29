@@ -580,23 +580,49 @@ html,body{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:11px 13px;
+  padding:8px 11px;
   border-radius:12px;
-  font-size:13px;
+  font-size:12.5px;
   font-weight:600;
   color:var(--ink-2);
   cursor:pointer;
-  margin-bottom:5px;
-  transition:all .16s ease;
+  margin-bottom:4px;
+  transition:transform .18s cubic-bezier(0.16,1,0.3,1), background .18s ease, color .18s ease, box-shadow .18s ease;
 }
 .nav-item-left{
   display:flex;
   align-items:center;
-  gap:11px;
+  gap:10px;
+  min-width:0;
 }
+.nav-item-left > span:last-child{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.nav-ico{
+  width:29px;
+  height:29px;
+  border-radius:9px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font-size:16px;
+  border:1px solid rgba(255,255,255,0.72);
+  box-shadow:0 3px 8px rgba(15,23,42,0.08);
+  transition:transform .22s cubic-bezier(0.34,1.56,0.64,1), box-shadow .22s ease, filter .22s ease;
+  will-change:transform;
+}
+.nav-ico i{font-size:16px;line-height:1;display:block}
 .nav-item:hover{
-  background:rgba(255,255,255,0.9);
+  background:rgba(255,255,255,0.92);
   color:var(--ink);
+  transform:translateX(2px);
+}
+.nav-item:hover .nav-ico{
+  transform:scale(1.12) translateY(-1px) rotate(-4deg);
+  box-shadow:0 6px 14px rgba(29,78,216,0.2);
 }
 .nav-item.active{
   background:linear-gradient(135deg, var(--royal) 0%, var(--cyan) 100%);
@@ -604,7 +630,10 @@ html,body{
   font-weight:700;
   box-shadow:0 8px 20px rgba(29,78,216,0.28);
 }
-.nav-item i{font-size:18px;flex-shrink:0}
+.nav-item.active .nav-ico{
+  box-shadow:0 3px 12px rgba(15,23,42,0.24), 0 0 0 2px rgba(255,255,255,0.52);
+  transform:scale(1.06);
+}
 .nav-badge{
   background:var(--coral);
   color:#fff;
@@ -617,6 +646,54 @@ html,body{
   background:#ffffff;
   color:var(--royal);
 }
+
+/* Colored Animated Icons Left of Every Page Button (Dashboard -> User Management) */
+@keyframes navIcoFloat{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-2px,0)}
+}
+@keyframes navIcoPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+}
+@keyframes navIcoRock{
+  0%,100%{transform:rotate(0deg)}
+  25%{transform:rotate(-7deg)}
+  75%{transform:rotate(7deg)}
+}
+@keyframes navIcoSpin{
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(360deg)}
+}
+.nav-item[data-page="dashboard"] .nav-ico,.mb-item[data-page="dashboard"] .mb-ico{background:linear-gradient(135deg,#dbeafe,#93c5fd);color:#1d4ed8}
+.nav-item[data-page="clients"] .nav-ico,.mb-item[data-page="clients"] .mb-ico{background:linear-gradient(135deg,#d1fae5,#6ee7b7);color:#047857}
+.nav-item[data-page="orderrequest"] .nav-ico,.mb-item[data-page="orderrequest"] .mb-ico{background:linear-gradient(135deg,#e0f2fe,#7dd3fc);color:#0369a1}
+.nav-item[data-page="myorder"] .nav-ico,.mb-item[data-page="myorder"] .mb-ico{background:linear-gradient(135deg,#ccfbf1,#5eead4);color:#0f766e}
+.nav-item[data-page="quotation"] .nav-ico,.mb-item[data-page="quotation"] .mb-ico{background:linear-gradient(135deg,#ede9fe,#c4b5fd);color:#6d28d9}
+.nav-item[data-page="orders"] .nav-ico,.mb-item[data-page="orders"] .mb-ico{background:linear-gradient(135deg,#e0e7ff,#a5b4fc);color:#4338ca}
+.nav-item[data-page="tracking"] .nav-ico,.mb-item[data-page="tracking"] .mb-ico{background:linear-gradient(135deg,#cffafe,#67e8f9);color:#0e7490}
+.nav-item[data-page="neworder"] .nav-ico,.mb-item[data-page="neworder"] .mb-ico{background:linear-gradient(135deg,#dcfce7,#86efac);color:#15803d}
+.nav-item[data-page="production"] .nav-ico,.mb-item[data-page="production"] .mb-ico{background:linear-gradient(135deg,#fef3c7,#fcd34d);color:#b45309}
+.nav-item[data-page="packing"] .nav-ico,.mb-item[data-page="packing"] .mb-ico{background:linear-gradient(135deg,#d1fae5,#6ee7b7);color:#059669}
+.nav-item[data-page="completeshipment"] .nav-ico,.mb-item[data-page="completeshipment"] .mb-ico{background:linear-gradient(135deg,#ffedd5,#fdba74);color:#c2410c}
+.nav-item[data-page="messages"] .nav-ico,.mb-item[data-page="messages"] .mb-ico{background:linear-gradient(135deg,#ffe4e6,#fda4af);color:#be123c}
+.nav-item[data-page="users"] .nav-ico,.mb-item[data-page="users"] .mb-ico{background:linear-gradient(135deg,#f3e8ff,#d8b4fe);color:#7e22ce}
+
+.nav-item[data-page="dashboard"] .nav-ico i,.mb-item[data-page="dashboard"] .mb-ico i{animation:navIcoPulse 2.8s ease-in-out infinite}
+.nav-item[data-page="clients"] .nav-ico i,.mb-item[data-page="clients"] .mb-ico i{animation:navIcoFloat 3.1s ease-in-out infinite}
+.nav-item[data-page="orderrequest"] .nav-ico i,.mb-item[data-page="orderrequest"] .mb-ico i{animation:navIcoRock 3.2s ease-in-out infinite}
+.nav-item[data-page="myorder"] .nav-ico i,.mb-item[data-page="myorder"] .mb-ico i{animation:navIcoFloat 2.9s ease-in-out infinite}
+.nav-item[data-page="quotation"] .nav-ico i,.mb-item[data-page="quotation"] .mb-ico i{animation:navIcoRock 3.6s ease-in-out infinite}
+.nav-item[data-page="orders"] .nav-ico i,.mb-item[data-page="orders"] .mb-ico i{animation:navIcoFloat 2.7s ease-in-out infinite}
+.nav-item[data-page="tracking"] .nav-ico i,.mb-item[data-page="tracking"] .mb-ico i{animation:navIcoFloat 2.6s ease-in-out infinite}
+.nav-item[data-page="neworder"] .nav-ico i,.mb-item[data-page="neworder"] .mb-ico i{animation:navIcoPulse 2.5s ease-in-out infinite}
+.nav-item[data-page="production"] .nav-ico i,.mb-item[data-page="production"] .mb-ico i{animation:navIcoSpin 8s linear infinite}
+.nav-item[data-page="packing"] .nav-ico i,.mb-item[data-page="packing"] .mb-ico i{animation:navIcoRock 3.4s ease-in-out infinite}
+.nav-item[data-page="completeshipment"] .nav-ico span,.nav-item[data-page="completeshipment"] .nav-ico i,.mb-item[data-page="completeshipment"] .mb-ico i{animation:navIcoFloat 2.5s ease-in-out infinite}
+.nav-item[data-page="messages"] .nav-ico i,.mb-item[data-page="messages"] .mb-ico i{animation:navIcoRock 2.4s ease-in-out infinite}
+.nav-item[data-page="users"] .nav-ico i,.mb-item[data-page="users"] .mb-ico i{animation:navIcoPulse 3.1s ease-in-out infinite}
+.kpi-ico,.as-ico,.pl-icon,.msg-ico{transition:transform .22s cubic-bezier(0.34,1.56,0.64,1), box-shadow .22s ease}
+.kpi:hover .kpi-ico,.pl-item:hover .pl-icon,.msg-card:hover .msg-ico{transform:scale(1.1) rotate(-5deg)}
 
 .drive-box{
   margin:10px 12px;
@@ -1422,8 +1499,8 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:2px;
-  padding:4px 2px;
+  gap:3px;
+  padding:4px 4px;
   border-radius:10px;
   font-size:9.5px;
   font-weight:700;
@@ -1431,10 +1508,24 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   cursor:pointer;
   position:relative;
 }
-.mb-item i{font-size:18px}
+.mb-ico{
+  width:24px;
+  height:24px;
+  border-radius:7px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 2px 6px rgba(15,23,42,0.1);
+  transition:transform .2s cubic-bezier(0.34,1.56,0.64,1);
+}
+.mb-ico i,.mb-item i{font-size:14.5px;line-height:1}
 .mb-item.active{
   color:var(--royal);
   background:#eff6ff;
+}
+.mb-item.active .mb-ico{
+  transform:scale(1.08) translateY(-1px);
+  box-shadow:0 4px 10px rgba(29,78,216,0.24);
 }
 .mb-badge{
   position:absolute;
@@ -1718,12 +1809,52 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-tracking .tbl-wrap{background:rgba(255,255,255,.4) !important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.5)}
 #page-tracking .fi{background:rgba(255,255,255,.6) !important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 
-/* ── My Order page (same glass look as Shipment Tracking) ── */
-#page-myorder .card{background:rgba(255,255,255,.55) !important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.6) !important;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.12)}
-#page-myorder .page-header{background:rgba(255,255,255,.35) !important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.55);border-radius:16px;padding:12px 16px}
-#page-myorder .tbl-wrap{background:rgba(255,255,255,.4) !important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.5);overflow-x:auto}
-#page-myorder table th{white-space:nowrap}
-#page-myorder table td{vertical-align:middle}
+/* ── My Order page (compact zero-horizontal-scroll + search + responsive mobile cards) ── */
+#page-myorder{padding:14px 18px 22px}
+#page-myorder .page-header{background:rgba(255,255,255,.45) !important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.65);border-radius:14px;padding:10px 14px;margin-bottom:10px}
+#page-myorder .page-title{font-size:17px}
+#page-myorder .page-sub{font-size:11px}
+#page-myorder .card{background:rgba(255,255,255,.68) !important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.72) !important;border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.10);padding:11px 13px !important}
+#page-myorder .mo-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+#page-myorder .mo-search{flex:1;min-width:210px;background:rgba(255,255,255,0.94);padding:6px 10px;border-radius:10px;border:1px solid rgba(15,23,42,0.12);display:flex;align-items:center;gap:7px}
+#page-myorder .mo-search input{border:none;outline:none;background:transparent;font-size:11.5px;font-weight:600;color:var(--ink);width:100%}
+#page-myorder .mo-clear-btn{border:none;background:rgba(15,23,42,0.08);color:var(--ink-3);border-radius:6px;padding:2px 6px;font-size:10px;font-weight:700;cursor:pointer;display:none}
+#page-myorder .mo-count-chip{font-size:11px;font-weight:700;color:var(--royal);background:rgba(29,78,216,0.08);border:1px solid rgba(29,78,216,0.18);padding:5px 10px;border-radius:9px;white-space:nowrap}
+#page-myorder .tbl-wrap{background:rgba(255,255,255,.55) !important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.65);border-radius:12px;overflow:hidden}
+#page-myorder .tbl-scroll{overflow-x:visible;width:100%}
+#page-myorder table{min-width:0 !important;width:100%;table-layout:auto;border-collapse:collapse}
+#page-myorder table th{font-size:8.4px !important;padding:6px 4px !important;letter-spacing:0 !important;white-space:normal !important;line-height:1.18}
+#page-myorder table td{font-size:9.5px !important;padding:5px 4px !important;white-space:normal !important;word-break:break-word;line-height:1.22;vertical-align:middle}
+#page-myorder table td strong,#page-myorder table td.ord-no{font-size:9.5px !important;white-space:nowrap}
+#page-myorder table td .btn-outline{font-size:8.5px !important;padding:2px 5px !important;gap:3px !important;border-radius:6px;min-height:22px}
+#page-myorder table td .btn-outline i{font-size:11px !important}
+#page-myorder .st-anim{min-width:86px;padding:3px 6px;border-radius:8px;font-size:9px}
+#page-myorder .st-anim-top{font-size:8.8px;gap:4px}
+@media (max-width:780px){
+  #page-myorder{padding:10px 10px 20px}
+  #page-myorder .card{padding:10px !important}
+  #page-myorder .tbl-wrap{background:transparent !important;border:none !important;box-shadow:none !important}
+  #page-myorder table,#page-myorder tbody,#page-myorder tr,#page-myorder td{display:block;width:100%}
+  #page-myorder thead{display:none}
+  #page-myorder tbody{display:flex;flex-direction:column;gap:8px}
+  #page-myorder tbody tr{
+    display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;
+    background:rgba(255,255,255,0.9);border:1px solid rgba(15,23,42,0.1);
+    border-radius:12px;padding:9px 10px;box-shadow:0 4px 12px rgba(15,23,42,0.05);
+  }
+  #page-myorder tbody td{
+    border:none !important;padding:2px 0 !important;font-size:10px !important;
+    display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+  }
+  #page-myorder tbody td[data-label="DOCUMENTS"],
+  #page-myorder tbody td[data-label="STATUS"]{grid-column:1 / -1;padding-top:4px !important}
+  #page-myorder tbody td[data-label]::before{
+    content:attr(data-label);font-size:8px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.03em;color:var(--ink-4);
+  }
+  #page-myorder tbody td[colspan]{grid-column:1 / -1;align-items:center;text-align:center;padding:12px !important}
+  #page-myorder tbody td[colspan]::before{display:none}
+}
 
 /* ===== Shipment Tracking (page styles, scoped) ===== */
 #page-tracking{
@@ -2200,35 +2331,35 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
     }
 #page-orderrequest .foam-showcase-banner{
       display: grid; grid-template-columns: 1fr 1.2fr;
-      gap: 0.9rem; padding: 0.58rem 1.05rem;
-      margin-bottom: 0.58rem; align-items: stretch; overflow: hidden;
+      gap: 0.95rem; padding: 0.72rem 1.05rem;
+      margin-bottom: 0.72rem; align-items: stretch; overflow: hidden;
       width: 100%;
     }
 @media (min-width: 941px){#page-orderrequest .foam-showcase-banner{ width: calc(100% + 26px); margin-left: -13px; margin-right: -13px; }}
-@media (max-width: 940px){#page-orderrequest .foam-showcase-banner{ grid-template-columns: 1fr; padding: 0.75rem 0.95rem; gap: 0.75rem; width: 100%; margin-left: 0; margin-right: 0; }}
+@media (max-width: 940px){#page-orderrequest .foam-showcase-banner{ grid-template-columns: 1fr; padding: 0.8rem 0.95rem; gap: 0.8rem; width: 100%; margin-left: 0; margin-right: 0; }}
 #page-orderrequest .foam-motion-stage{
       background: var(--glass-sub); border: 1px solid var(--glass-border);
-      border-radius: 12px; padding: 0.45rem 0.72rem;
+      border-radius: 12px; padding: 0.6rem 0.8rem;
       position: relative; overflow: hidden;
-      display: flex; flex-direction: column; justify-content: center;
+      display: flex; flex-direction: column; justify-content: center; gap: 0.4rem;
     }
 #page-orderrequest .foam-motion-top{
       display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap;
-      margin-bottom: 0.32rem; font-size: 0.67rem; font-weight: 800;
+      margin-bottom: 0.25rem; font-size: 0.72rem; font-weight: 800;
       color: var(--primary); letter-spacing: 0.3px;
     }
 #page-orderrequest .foam-motion-top span{
       display: inline-flex; align-items: center; gap: 0.32rem;
     }
 #page-orderrequest .conveyor-track{
-      position: relative; height: 50px;
+      position: relative; height: 106px;
       background: linear-gradient(90deg, rgba(0, 40, 85, 0.08), rgba(200, 16, 46, 0.08));
-      border-radius: 10px; border: 1px solid var(--glass-border);
+      border-radius: 11px; border: 1px solid var(--glass-border);
       overflow: hidden; display: flex; align-items: center;
     }
 #page-orderrequest .conveyor-track:hover .foam-stream{ animation-play-state: paused; }
 #page-orderrequest .foam-stream{
-      display: flex; align-items: center; gap: 0.85rem;
+      display: flex; align-items: center; gap: 0.9rem;
       will-change: transform; animation: conveyorMove 14s linear infinite;
       padding-left: 0.8rem;
     }
@@ -2237,21 +2368,21 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       100% { transform: translate3d(-50%, 0, 0); }
     }
 #page-orderrequest .foam-roll-item{
-      display: inline-flex; align-items: center; gap: 0.42rem;
-      padding: 0.36rem 0.78rem; border-radius: 8px;
+      display: inline-flex; align-items: center; gap: 0.48rem;
+      padding: 0.54rem 0.95rem; border-radius: 9px;
       background: var(--glass-bg); border: 1px solid var(--glass-border);
-      font-size: 0.74rem; font-weight: 700; color: var(--text-main);
-      white-space: nowrap; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      font-size: 0.78rem; font-weight: 700; color: var(--text-main);
+      white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
       transition: transform 0.2s ease;
     }
-#page-orderrequest .foam-roll-item:hover{ transform: translateY(-1px); }
+#page-orderrequest .foam-roll-item:hover{ transform: translateY(-2px); }
 #page-orderrequest .foam-swatch-yellow{ width: 10px; height: 10px; border-radius: 3px; background: #eab308; }
 #page-orderrequest .foam-swatch-blue{ width: 10px; height: 10px; border-radius: 3px; background: #0284c7; }
 #page-orderrequest .foam-swatch-mint{ width: 10px; height: 10px; border-radius: 3px; background: #10b981; }
 #page-orderrequest .foam-swatch-red{ width: 10px; height: 10px; border-radius: 3px; background: #c8102e; }
 #page-orderrequest .foam-visual-pair{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; height: 100%; align-items: stretch; }
 #page-orderrequest .foam-photo-frame{
-      position: relative; height: 112px; min-height: 112px; border-radius: 12px;
+      position: relative; height: 170px; min-height: 170px; border-radius: 12px;
       overflow: hidden; border: 1px solid var(--glass-border);
       background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 50%, #f1f5f9 100%);
     }
@@ -2266,25 +2397,25 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
     }
 #page-orderrequest .foam-photo-caption{
       position: absolute; bottom: 0; left: 0; right: 0;
-      padding: 0.3rem 0.55rem;
+      padding: 0.36rem 0.6rem;
       background: linear-gradient(transparent, rgba(2, 6, 23, 0.85));
-      font-size: 0.7rem; font-weight: 700; color: #ffffff;
+      font-size: 0.72rem; font-weight: 700; color: #ffffff;
     }
 #page-orderrequest .quotation-grid{
       display: grid; grid-template-columns: 1fr 1fr;
-      gap: 0.85rem;
+      gap: 0.9rem;
       align-items: stretch;
       width: 100%;
     }
 @media (max-width: 940px){#page-orderrequest .quotation-grid{ grid-template-columns: 1fr; }}
-#page-orderrequest .section-card{ padding: 0.78rem 1.05rem; display: flex; flex-direction: column; width: 100%; }
+#page-orderrequest .section-card{ padding: 1.05rem 1.15rem; min-height: 465px; display: flex; flex-direction: column; width: 100%; }
 #page-orderrequest .section-card-header{
       display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 0.42rem; margin-bottom: 0.55rem;
+      padding-bottom: 0.55rem; margin-bottom: 0.72rem;
       border-bottom: 1px solid var(--glass-border);
       gap: 0.5rem; flex-wrap: wrap;
     }
-#page-orderrequest .section-card-header h3{ font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; gap: 0.42rem; }
+#page-orderrequest .section-card-header h3{ font-size: 0.92rem; font-weight: 800; display: flex; align-items: center; gap: 0.42rem; }
 #page-orderrequest .tag-badge{
       font-size: 0.64rem; font-weight: 700;
       padding: 0.2rem 0.58rem; border-radius: 999px;
@@ -2296,19 +2427,21 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-orderrequest .exporter-identity-box{
       display: flex; align-items: center; justify-content: space-between;
       background: var(--glass-sub); border: 1px solid var(--glass-border);
-      border-radius: 12px; padding: 0.5rem 0.78rem;
-      margin-bottom: 0.55rem; gap: 0.7rem; flex-wrap: wrap;
+      border-radius: 12px; padding: 0.72rem 0.9rem;
+      margin-bottom: 0.72rem; gap: 0.7rem; flex-wrap: wrap;
     }
-#page-orderrequest .exporter-quick-links{ display: flex; flex-direction: column; gap: 0.24rem; font-size: 0.72rem; font-weight: 700; }
+#page-orderrequest .exporter-quick-links{ display: flex; flex-direction: column; gap: 0.28rem; font-size: 0.73rem; font-weight: 700; }
 #page-orderrequest .exporter-quick-links a{ color: var(--sky); text-decoration: none; }
 #page-orderrequest .exporter-quick-links a:hover{ text-decoration: underline; }
-#page-orderrequest .row-2{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+#page-orderrequest .form-group{ margin-bottom: 0.66rem; }
+#page-orderrequest .form-control{ padding: 0.48rem 0.74rem; font-size: 0.81rem; }
+#page-orderrequest .row-2{ display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 @media (max-width: 540px){#page-orderrequest .row-2{ grid-template-columns: 1fr; }}
 #page-orderrequest .upload-zone{
       border: 2px dashed rgba(2, 132, 199, 0.42);
       background: var(--glass-sub); border-radius: 12px;
-      padding: 0.52rem 0.75rem; text-align: center;
-      cursor: pointer; transition: 0.2s; margin-top: 0.2rem;
+      padding: 0.82rem 0.85rem; text-align: center;
+      cursor: pointer; transition: 0.2s; margin-top: 0.25rem;
     }
 #page-orderrequest .upload-zone:hover,#page-orderrequest .upload-zone.dragover{ border-color: var(--sky); background: rgba(2, 132, 199, 0.08); }
 #page-orderrequest .upload-btn-fake{
@@ -2463,8 +2596,15 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 }
 #page-completeshipment table th{white-space:nowrap}
 #page-completeshipment table td{vertical-align:middle;font-variant-numeric:tabular-nums}
-@media (max-width:1100px){#page-completeshipment .cs-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){#page-completeshipment .cs-form-grid{grid-template-columns:1fr}}
+#page-completeshipment .cs-field-wide{grid-column:span 3}
+@media (max-width:1100px){
+  #page-completeshipment .cs-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #page-completeshipment .cs-field-wide{grid-column:1 / -1}
+}
+@media (max-width:600px){
+  #page-completeshipment .cs-form-grid{grid-template-columns:1fr}
+  #page-completeshipment .cs-field-wide{grid-column:1 / -1}
+}
 .as-lbl{font-size:11px;font-weight:700;color:var(--ink-2);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .admin-setting-card .fi{
   padding:7px 9px;font-size:12px;border-radius:8px;min-height:34px;
@@ -2505,11 +2645,12 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   to{opacity:1;transform:translate3d(0,0,0)}
 }
 .page.active{animation:portalPageIn .24s cubic-bezier(0.16,1,0.3,1) both}
-.nav-item{transition:transform .16s ease, background .16s ease, color .16s ease, box-shadow .16s ease}
-.nav-item:hover{transform:translateX(2px)}
 .nav-item:active,.btn-blue:active,.btn-outline:active,.btn-primary:active,.mb-item:active{transform:scale(.98)}
 .card,.msg-card,.pl-item{transition:transform .2s ease, box-shadow .2s ease}
 tbody tr{transition:background-color .15s ease}
+.page-title{font-size:clamp(16px, 2vw, 20px)}
+.page-sub{font-size:clamp(11px, 1.1vw, 12.5px)}
+.content,.page,.card{max-width:100%;min-width:0}
 
 /* Mobile bottom nav overflow safety for all pages */
 .mobile-bottom-nav{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;gap:2px}
@@ -2525,7 +2666,9 @@ tbody tr{transition:background-color .15s ease}
   #page-quotation .no-form{grid-template-columns:1fr 1fr}
   #page-orderrequest{padding:12px 12px 24px}
   #page-orderrequest .main-container{padding:0.25rem 0 1rem}
-  #page-orderrequest .foam-photo-frame{height:106px;min-height:106px}
+  #page-orderrequest .foam-photo-frame{height:146px;min-height:146px}
+  #page-orderrequest .conveyor-track{height:88px}
+  #page-orderrequest .section-card{min-height:auto}
 }
 @media (max-width:600px){
   .admin-settings-grid{grid-template-columns:1fr}
@@ -2533,10 +2676,10 @@ tbody tr{transition:background-color .15s ease}
   #page-quotation .page-title,#page-users .page-title{font-size:16px}
   #page-quotation table{min-width:440px}
   #page-quotation #qtSearchText{min-width:100% !important}
-  #page-orderrequest .foam-visual-pair{grid-template-columns:1fr 1fr;gap:0.5rem}
-  #page-orderrequest .foam-photo-frame{height:96px;min-height:96px}
-  #page-orderrequest .conveyor-track{height:50px}
-  #page-orderrequest .section-card{padding:0.9rem 0.95rem}
+  #page-orderrequest .foam-visual-pair{grid-template-columns:1fr 1fr;gap:0.55rem}
+  #page-orderrequest .foam-photo-frame{height:132px;min-height:132px}
+  #page-orderrequest .conveyor-track{height:82px}
+  #page-orderrequest .section-card{padding:0.95rem 0.95rem;min-height:auto}
   #page-orderrequest .submit-quotation-bar{padding:0.7rem 0.85rem}
   #page-orderrequest .submit-note-text{min-height:auto}
   #page-orderrequest .action-buttons-group{width:100%}
@@ -2560,7 +2703,7 @@ tbody tr{transition:background-color .15s ease}
 #addUserModal .perm-table td{padding:6.5px 8px;font-size:11.5px}
 
 @media (prefers-reduced-motion:reduce){
-  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline{animation:none !important;transition:none !important}
+  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i{animation:none !important;transition:none !important}
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -2757,44 +2900,44 @@ tbody tr{transition:background-color .15s ease}
       <nav class="nav">
         <div class="nav-section-lbl">Export Operations</div>
         <div class="nav-item active" data-page="dashboard" onclick="goPage('dashboard')">
-          <div class="nav-item-left"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></div>
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-layout-dashboard"></i></span><span>Dashboard</span></div>
         </div>
         <div class="nav-item" data-page="clients" onclick="goPage('clients')">
-          <div class="nav-item-left"><i class="ti ti-users"></i><span>Clients data</span></div>
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-users"></i></span><span>Clients data</span></div>
         </div>
         <div class="nav-item" data-page="orderrequest" onclick="goPage('orderrequest')">
-          <div class="nav-item-left"><i class="ti ti-clipboard-text"></i><span>Order Request</span></div>
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-clipboard-text"></i></span><span>Order Request</span></div>
         </div>
         <div class="nav-item" data-page="myorder" onclick="goPage('myorder')" style="display:none">
-          <div class="nav-item-left"><i class="ti ti-package"></i><span>My Order</span></div>
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-package"></i></span><span>My Order</span></div>
         </div>
         <div class="nav-item" data-page="quotation" onclick="goPage('quotation')">
-          <div class="nav-item-left"><i class="ti ti-file-invoice"></i><span>Quotation</span></div>
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-file-invoice"></i></span><span>Quotation</span></div>
         </div>
         <div class="nav-item" data-page="orders" onclick="goPage('orders')">
-          <div class="nav-item-left"><i class="ti ti-truck-delivery"></i><span>Orders</span></div>
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-truck-delivery"></i></span><span>Orders</span></div>
         </div>
         <div class="nav-item" data-page="tracking" onclick="goPage('tracking')" style="display:none">
-          <div class="nav-item-left"><i class="ti ti-truck"></i><span>Shipment Tracking</span></div>
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-truck"></i></span><span>Shipment Tracking</span></div>
         </div>
         <div class="nav-item" data-page="neworder" onclick="goPage('neworder')" style="display:none">
-          <div class="nav-item-left"><i class="ti ti-file-plus"></i><span>New Order</span></div>
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-file-plus"></i></span><span>New Order</span></div>
         </div>
         <div class="nav-item" data-page="production" onclick="goPage('production')">
-          <div class="nav-item-left"><i class="ti ti-settings-automation"></i><span>Production</span></div>
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-settings-automation"></i></span><span>Production</span></div>
         </div>
         <div class="nav-item" data-page="packing" onclick="goPage('packing')">
-          <div class="nav-item-left"><i class="ti ti-clipboard-list"></i><span>Packing list</span></div>
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-clipboard-list"></i></span><span>Packing list</span></div>
         </div>
         <div class="nav-item" data-page="completeshipment" onclick="goPage('completeshipment')">
-          <div class="nav-item-left"><span style="font-size:15px;line-height:1;flex-shrink:0">📦</span><span>Complete Shipment Details</span></div>
+          <div class="nav-item-left"><span class="nav-ico"><span style="font-size:14px;line-height:1">📦</span></span><span>Complete Shipment Details</span></div>
         </div>
         <div class="nav-item" data-page="messages" onclick="goPage('messages')">
-          <div class="nav-item-left"><i class="ti ti-mail-bolt"></i><span>Messages</span></div>
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-mail-bolt"></i></span><span>Messages</span></div>
           <span class="nav-badge" id="msgNavBadge">1</span>
         </div>
         <div class="nav-item" data-page="users" onclick="goPage('users')">
-          <div class="nav-item-left"><i class="ti ti-shield-lock"></i><span>User management</span></div>
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-shield-lock"></i></span><span>User management</span></div>
         </div>
       </nav>
 
@@ -3242,7 +3385,7 @@ tbody tr{transition:background-color .15s ease}
 
             <div class="form-group">
               <label for="orderNotes">Foam Specifications / Dimensions / Notes</label>
-              <textarea id="orderNotes" class="form-control" rows="2" style="min-height:46px;height:46px;resize:vertical" placeholder="Specify foam type, density, roll thickness, block dimensions, Incoterms..."></textarea>
+              <textarea id="orderNotes" class="form-control" rows="3" style="min-height:62px;height:62px;resize:vertical" placeholder="Specify foam type, density, roll thickness, block dimensions, Incoterms..."></textarea>
             </div>
 
             <div class="form-group" style="margin-bottom: 0;">
@@ -3298,14 +3441,22 @@ tbody tr{transition:background-color .15s ease}
           </div>
         </div>
         <div class="card">
-          <div class="tbl-wrap"><table>
+          <div class="mo-toolbar">
+            <div class="mo-search">
+              <i class="ti ti-search" style="color:var(--royal);font-size:15px"></i>
+              <input type="text" id="myOrderSearchInput" oninput="renderMyOrder()" placeholder="Search by ORD or RORD (e.g. ORD-2026-001 or RORD-2026-001)…">
+              <button type="button" id="myOrderClearBtn" class="mo-clear-btn" onclick="document.getElementById('myOrderSearchInput').value='';renderMyOrder();">Clear</button>
+            </div>
+            <span class="mo-count-chip" id="myOrderCountLbl">0 orders</span>
+          </div>
+          <div class="tbl-wrap"><div class="tbl-scroll"><table>
             <thead><tr>
               <th>RORD NO.</th><th>ORD NO.</th><th>CORD NO.</th><th>B/L &amp; VESSEL</th><th>REQUEST DATE</th><th>EXPORT / ETA</th>
               <th>SHEETS / ROLLS</th><th>NET / GROSS (KG)</th>
               <th>DOCUMENTS</th><th>STATUS</th>
             </tr></thead>
             <tbody id="myOrderBody"><tr><td colspan="10">No orders yet.</td></tr></tbody>
-          </table></div>
+          </table></div></div>
         </div>
       </div>
 
@@ -3733,7 +3884,7 @@ tbody tr{transition:background-color .15s ease}
               <label for="csGrossKg">Gross Weight (KG)</label>
               <input class="fi" id="csGrossKg" type="number" min="0" step="0.01" value="0">
             </div>
-            <div class="cs-field" style="grid-column:span 3">
+            <div class="cs-field cs-field-wide">
               <label for="csNotes">Shipping / Customs Notes</label>
               <input class="fi" id="csNotes" type="text" placeholder="Container seal no., customs remarks, tracking notes visible to client…">
             </div>
@@ -4165,56 +4316,56 @@ tbody tr{transition:background-color .15s ease}
   <!-- MOBILE BOTTOM NAVIGATION BAR -->
   <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
     <div class="mb-item active" data-page="dashboard" onclick="goPage('dashboard')">
-      <i class="ti ti-layout-dashboard"></i>
+      <span class="mb-ico"><i class="ti ti-layout-dashboard"></i></span>
       <span>Home</span>
     </div>
     <div class="mb-item" data-page="clients" onclick="goPage('clients')">
-      <i class="ti ti-users"></i>
+      <span class="mb-ico"><i class="ti ti-users"></i></span>
       <span>Clients</span>
     </div>
     <div class="mb-item" data-page="orderrequest" onclick="goPage('orderrequest')">
-      <i class="ti ti-clipboard-text"></i>
+      <span class="mb-ico"><i class="ti ti-clipboard-text"></i></span>
       <span>Order Request</span>
     </div>
     <div class="mb-item" data-page="myorder" onclick="goPage('myorder')" style="display:none">
-      <i class="ti ti-package"></i>
+      <span class="mb-ico"><i class="ti ti-package"></i></span>
       <span>My Order</span>
     </div>
     <div class="mb-item" data-page="quotation" onclick="goPage('quotation')">
-      <i class="ti ti-file-invoice"></i>
+      <span class="mb-ico"><i class="ti ti-file-invoice"></i></span>
       <span>Quotation</span>
     </div>
     <div class="mb-item" data-page="orders" onclick="goPage('orders')">
-      <i class="ti ti-truck-delivery"></i>
+      <span class="mb-ico"><i class="ti ti-truck-delivery"></i></span>
       <span>Orders</span>
     </div>
     <div class="mb-item" data-page="tracking" onclick="goPage('tracking')" style="display:none">
-      <i class="ti ti-truck"></i>
+      <span class="mb-ico"><i class="ti ti-truck"></i></span>
       <span>Shipment Tracking</span>
     </div>
     <div class="mb-item" data-page="neworder" onclick="goPage('neworder')" style="display:none">
-      <i class="ti ti-file-plus"></i>
+      <span class="mb-ico"><i class="ti ti-file-plus"></i></span>
       <span>New Order</span>
     </div>
     <div class="mb-item" data-page="production" onclick="goPage('production')">
-      <i class="ti ti-settings-automation"></i>
+      <span class="mb-ico"><i class="ti ti-settings-automation"></i></span>
       <span>Production</span>
     </div>
     <div class="mb-item" data-page="packing" onclick="goPage('packing')">
-      <i class="ti ti-clipboard-list"></i>
+      <span class="mb-ico"><i class="ti ti-clipboard-list"></i></span>
       <span>Packing</span>
     </div>
     <div class="mb-item" data-page="completeshipment" onclick="goPage('completeshipment')">
-      <i class="ti ti-package-export"></i>
+      <span class="mb-ico"><i class="ti ti-package-export"></i></span>
       <span>Complete</span>
     </div>
     <div class="mb-item" data-page="messages" onclick="goPage('messages')">
-      <i class="ti ti-mail-bolt"></i>
+      <span class="mb-ico"><i class="ti ti-mail-bolt"></i></span>
       <span>Messages</span>
       <span class="mb-badge" id="mbMsgBadge">1</span>
     </div>
     <div class="mb-item" data-page="users" onclick="goPage('users')">
-      <i class="ti ti-shield-lock"></i>
+      <span class="mb-ico"><i class="ti ti-shield-lock"></i></span>
       <span>Users</span>
     </div>
   </nav>
@@ -6948,8 +7099,29 @@ async function loadMyReqMap() {
 function renderMyOrder() {
   const tb = document.getElementById('myOrderBody');
   if (!tb) return;
-  const list = getVisibleOrders().slice().sort((a, b) => String(b.ordNo).localeCompare(String(a.ordNo), undefined, { numeric: true }));
+  const searchInp = document.getElementById('myOrderSearchInput');
+  const clearBtn = document.getElementById('myOrderClearBtn');
+  const countLbl = document.getElementById('myOrderCountLbl');
+  const q = (searchInp && searchInp.value ? searchInp.value : '').trim().toLowerCase();
+  if (clearBtn) clearBtn.style.display = q ? 'inline-block' : 'none';
+
+  const allList = getVisibleOrders().slice().sort((a, b) => String(b.ordNo).localeCompare(String(a.ordNo), undefined, { numeric: true }));
   const csList = Array.isArray(completeShipmentsList) ? completeShipmentsList : [];
+  const list = q ? allList.filter(o => {
+    const rq = window.myReqMap[String(o.ordNo)] || {};
+    const cs = csList.find(x => String(x.ordNo || '').toUpperCase() === String(o.ordNo || '').toUpperCase()) || null;
+    const ord = String(o.ordNo || '').toLowerCase();
+    const rord = String(rq.reqNo || (cs && cs.reqNo) || '').toLowerCase();
+    const cord = String((cs && cs.cordNo) || '').toLowerCase();
+    return ord.includes(q) || rord.includes(q) || cord.includes(q);
+  }) : allList;
+
+  if (countLbl) {
+    countLbl.textContent = q
+      ? `${list.length} of ${allList.length} orders`
+      : `${allList.length} ${allList.length === 1 ? 'order' : 'orders'}`;
+  }
+
   tb.innerHTML = list.length ? list.map(o => {
     const rq = window.myReqMap[String(o.ordNo)] || {};
     const cs = csList.find(x => String(x.ordNo || '').toUpperCase() === String(o.ordNo || '').toUpperCase()) || null;
@@ -6963,23 +7135,23 @@ function renderMyOrder() {
     const expEta = [fmtDate((cs && cs.expDate) || o.expDate), cs && cs.eta ? 'ETA: ' + cs.eta : ''].filter(v => v && v !== '—').join(' / ') || '—';
     let docBtns = '';
     if (cs && cs.cordNo) {
-      docBtns += '<button class="btn-outline" type="button" onclick="downloadCompleteShipmentFile(\'' + cs.cordNo + '\',\'pdf\')" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-type-pdf"></i>CORD PDF</button> ';
-      if (cs.xlsxLink) docBtns += '<button class="btn-outline" type="button" onclick="downloadCompleteShipmentFile(\'' + cs.cordNo + '\',\'xlsx\')" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-spreadsheet"></i>CORD Excel</button> ';
+      docBtns += '<button class="btn-outline" type="button" onclick="downloadCompleteShipmentFile(\'' + cs.cordNo + '\',\'pdf\')"><i class="ti ti-file-type-pdf"></i>CORD PDF</button> ';
+      if (cs.xlsxLink) docBtns += '<button class="btn-outline" type="button" onclick="downloadCompleteShipmentFile(\'' + cs.cordNo + '\',\'xlsx\')"><i class="ti ti-file-spreadsheet"></i>CORD Excel</button> ';
     }
     docBtns += '<button class="btn-outline" type="button" ' + (ready ? '' : 'disabled title="The packing list is not ready yet"') +
-      ' onclick="reportPackingFile(\'' + o.ordNo + '\')" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-type-pdf"></i>Packing.pdf</button>';
+      ' onclick="reportPackingFile(\'' + o.ordNo + '\')"><i class="ti ti-file-type-pdf"></i>Packing.pdf</button>';
     return '<tr>' +
-      '<td><b>' + (rq.reqNo || (cs && cs.reqNo) || '—') + '</b></td>' +
-      '<td class="ord-no">' + o.ordNo + '</td>' +
-      '<td><strong style="color:var(--royal)">' + ((cs && cs.cordNo) || '—') + '</strong></td>' +
-      '<td style="font-size:11px">' + blVessel + '</td>' +
-      '<td>' + (fmtDate((cs && cs.reqDate) || o.reqDate) || rq.createdAt || '—') + '</td>' +
-      '<td>' + expEta + '</td>' +
-      '<td><strong>' + Number(sheets).toLocaleString() + '</strong> / <strong>' + Number(rolls).toLocaleString() + '</strong></td>' +
-      '<td><strong>' + Number(foamKg).toLocaleString() + '</strong> / <strong>' + Number(grossKg).toLocaleString() + '</strong></td>' +
-      '<td><div style="display:flex;gap:4px;flex-wrap:wrap">' + docBtns + '</div></td>' +
-      '<td>' + statusAnimHtml(stage) + '</td></tr>';
-  }).join('') : '<tr><td colspan="10">No orders yet.</td></tr>';
+      '<td data-label="RORD NO."><b>' + (rq.reqNo || (cs && cs.reqNo) || '—') + '</b></td>' +
+      '<td data-label="ORD NO." class="ord-no">' + o.ordNo + '</td>' +
+      '<td data-label="CORD NO."><strong style="color:var(--royal)">' + ((cs && cs.cordNo) || '—') + '</strong></td>' +
+      '<td data-label="B/L &amp; VESSEL">' + blVessel + '</td>' +
+      '<td data-label="REQUEST DATE">' + (fmtDate((cs && cs.reqDate) || o.reqDate) || rq.createdAt || '—') + '</td>' +
+      '<td data-label="EXPORT / ETA">' + expEta + '</td>' +
+      '<td data-label="SHEETS / ROLLS"><strong>' + Number(sheets).toLocaleString() + '</strong> / <strong>' + Number(rolls).toLocaleString() + '</strong></td>' +
+      '<td data-label="NET / GROSS (KG)"><strong>' + Number(foamKg).toLocaleString() + '</strong> / <strong>' + Number(grossKg).toLocaleString() + '</strong></td>' +
+      '<td data-label="DOCUMENTS"><div style="display:flex;gap:3px;flex-wrap:wrap">' + docBtns + '</div></td>' +
+      '<td data-label="STATUS">' + statusAnimHtml(stage) + '</td></tr>';
+  }).join('') : `<tr><td colspan="10">${q ? 'No orders match "' + q.replace(/</g, '&lt;') + '" (try ORD or RORD number).' : 'No orders yet.'}</td></tr>`;
   runStatusCounters(tb);
 }
 
