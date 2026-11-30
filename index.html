@@ -883,8 +883,6 @@ html,body{
 .nav-item[data-page="myorder"] .nav-ico,.mb-item[data-page="myorder"] .mb-ico{background:linear-gradient(135deg,#ccfbf1,#5eead4);color:#0f766e}
 .nav-item[data-page="quotation"] .nav-ico,.mb-item[data-page="quotation"] .mb-ico{background:linear-gradient(135deg,#ede9fe,#c4b5fd);color:#6d28d9}
 .nav-item[data-page="orders"] .nav-ico,.mb-item[data-page="orders"] .mb-ico{background:linear-gradient(135deg,#e0e7ff,#a5b4fc);color:#4338ca}
-.nav-item[data-page="orders-foam"] .nav-ico{background:linear-gradient(135deg,#dbeafe,#60a5fa);color:#1d4ed8}
-.nav-item[data-page="orders-mattress"] .nav-ico{background:linear-gradient(135deg,#ede9fe,#c084fc);color:#6d28d9}
 .nav-item[data-page="tracking"] .nav-ico,.mb-item[data-page="tracking"] .mb-ico{background:linear-gradient(135deg,#cffafe,#67e8f9);color:#0e7490}
 .nav-item[data-page="neworder"] .nav-ico,.mb-item[data-page="neworder"] .mb-ico{background:linear-gradient(135deg,#dcfce7,#86efac);color:#15803d}
 .nav-item[data-page="production"] .nav-ico,.mb-item[data-page="production"] .mb-ico{background:linear-gradient(135deg,#fef3c7,#fcd34d);color:#b45309}
@@ -899,8 +897,6 @@ html,body{
 .nav-item[data-page="myorder"] .nav-ico i,.mb-item[data-page="myorder"] .mb-ico i{animation:navIcoFloat 2.9s ease-in-out infinite}
 .nav-item[data-page="quotation"] .nav-ico i,.mb-item[data-page="quotation"] .mb-ico i{animation:navIcoRock 3.6s ease-in-out infinite}
 .nav-item[data-page="orders"] .nav-ico i,.mb-item[data-page="orders"] .mb-ico i{animation:navIcoFloat 2.7s ease-in-out infinite}
-.nav-item[data-page="orders-foam"] .nav-ico i{animation:navIcoFloat 2.5s ease-in-out infinite}
-.nav-item[data-page="orders-mattress"] .nav-ico i{animation:navIcoPulse 2.6s ease-in-out infinite}
 .nav-item[data-page="tracking"] .nav-ico i,.mb-item[data-page="tracking"] .mb-ico i{animation:navIcoFloat 2.6s ease-in-out infinite}
 .nav-item[data-page="neworder"] .nav-ico i,.mb-item[data-page="neworder"] .mb-ico i{animation:navIcoPulse 2.5s ease-in-out infinite}
 .nav-item[data-page="production"] .nav-ico i,.mb-item[data-page="production"] .mb-ico i{animation:navIcoSpin 8s linear infinite}
@@ -908,63 +904,8 @@ html,body{
 .nav-item[data-page="completeshipment"] .nav-ico span,.nav-item[data-page="completeshipment"] .nav-ico i,.mb-item[data-page="completeshipment"] .mb-ico i{animation:navIcoFloat 2.5s ease-in-out infinite}
 .nav-item[data-page="messages"] .nav-ico i,.mb-item[data-page="messages"] .mb-ico i{animation:navIcoRock 2.4s ease-in-out infinite}
 .nav-item[data-page="users"] .nav-ico i,.mb-item[data-page="users"] .mb-ico i{animation:navIcoPulse 3.1s ease-in-out infinite}
-
-/* Expandable Orders Submenu (Foam / Mattress) */
-.nav-group{display:flex;flex-direction:column}
-.nav-chevron{font-size:14px;color:var(--ink-4);transition:transform .25s cubic-bezier(0.34,1.56,0.64,1), color .2s ease;flex-shrink:0}
-.nav-group.open .nav-chevron{transform:rotate(180deg);color:var(--royal)}
-.nav-item.active .nav-chevron{color:#fff}
-.nav-submenu{
-  display:grid;
-  grid-template-rows:0fr;
-  opacity:0;
-  padding-left:14px;
-  transition:grid-template-rows .28s cubic-bezier(0.16,1,0.3,1), opacity .22s ease, margin .24s ease;
-}
-.nav-submenu-inner{overflow:hidden;display:flex;flex-direction:column;gap:2px}
-.nav-group.open .nav-submenu{grid-template-rows:1fr;opacity:1;margin:2px 0 4px}
-.nav-subitem{
-  min-height:38px !important;
-  padding:5px 9px !important;
-  border-radius:11px !important;
-  border-left:2px solid rgba(99,102,241,0.22);
-}
-.nav-subitem .nav-ico{width:26px;height:26px;border-radius:8px;font-size:14px}
-.nav-subitem.active{border-left-color:transparent}
-.sub-badge{background:rgba(29,78,216,0.12);color:var(--royal);font-size:9.5px;padding:1.5px 6px}
-.nav-subitem.active .sub-badge{background:rgba(255,255,255,0.92);color:var(--royal)}
-
-/* Mobile Orders Floating Switcher */
-.mb-orders-popup{
-  display:none;
-  position:fixed;
-  bottom:calc(68px + env(safe-area-inset-bottom));
-  left:50%;
-  transform:translateX(-50%);
-  z-index:80;
-  background:rgba(255,255,255,0.94);
-  backdrop-filter:blur(18px);
-  border:1px solid rgba(29,78,216,0.2);
-  border-radius:16px;
-  padding:8px;
-  gap:8px;
-  box-shadow:0 16px 36px rgba(10,34,64,0.22);
-  animation:mbPopIn .22s cubic-bezier(0.34,1.56,0.64,1);
-}
-.mb-orders-popup.open{display:flex}
-@keyframes mbPopIn{0%{opacity:0;transform:translateX(-50%) translateY(8px) scale(0.94)}100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
-.mb-ord-choice{
-  display:flex;align-items:center;gap:8px;padding:8px 14px;border:none;border-radius:11px;
-  background:rgba(241,245,249,0.9);color:var(--ink);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;
-  transition:transform .18s ease, background .18s ease;
-}
-.mb-ord-choice:hover,.mb-ord-choice.active{background:linear-gradient(135deg, var(--royal), var(--cyan));color:#fff;transform:translateY(-1px)}
-.mb-ord-choice .ch-ico{width:24px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
-.mb-ord-choice.foam .ch-ico{background:#dbeafe;color:#1d4ed8}
-.mb-ord-choice.mattress .ch-ico{background:#ede9fe;color:#6d28d9}
-
-.kpi-ico,.as-ico,.pl-icon,.msg-ico{transition:transform .24s cubic-bezier(0.34,1.56,0.64,1), box-shadow .24s ease}
-.kpi:hover .kpi-ico,.pl-item:hover .pl-icon,.msg-card:hover .msg-ico{transform:scale(1.14) rotate(-6deg);box-shadow:0 6px 14px rgba(15,23,42,0.14)}
+.kpi-ico,.as-ico,.pl-icon,.msg-ico{transition:transform .22s cubic-bezier(0.34,1.56,0.64,1), box-shadow .22s ease}
+.kpi:hover .kpi-ico,.pl-item:hover .pl-icon,.msg-card:hover .msg-ico{transform:scale(1.1) rotate(-5deg)}
 
 @keyframes driveFloat{
   0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
@@ -1345,13 +1286,6 @@ html,body{
   gap:10px;
   margin-bottom:13px;
 }
-#page-dashboard .kpi-row.dash-kpi-7{
-  grid-template-columns:repeat(7,minmax(0,1fr));
-  gap:8px;
-}
-@media(max-width:1280px){
-  #page-dashboard .kpi-row.dash-kpi-7{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
 .kpi{
   background:var(--glass-strong);
   backdrop-filter:blur(16px);
@@ -1362,35 +1296,23 @@ html,body{
   position:relative;
   overflow:hidden;
   min-width:0;
-  transition:transform .22s cubic-bezier(0.34,1.56,0.64,1), box-shadow .22s ease, border-color .22s ease;
-}
-.kpi::after{
-  content:'';
-  position:absolute;
-  top:0;left:0;right:0;
-  height:2.5px;
-  background:var(--kpi-bar, linear-gradient(90deg, var(--royal), var(--cyan)));
-  opacity:.72;
-  transition:opacity .22s ease, height .22s ease;
+  transition:transform .16s ease, box-shadow .16s ease;
 }
 .kpi:hover{
-  transform:translateY(-3px);
-  border-color:rgba(29,78,216,0.28);
-  box-shadow:0 16px 32px rgba(15,23,42,0.11);
+  transform:translateY(-2px);
+  box-shadow:0 14px 30px rgba(15,23,42,0.1);
 }
-.kpi:hover::after{opacity:1;height:3.5px}
 .kpi-top{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:5px;
+  gap:6px;
   margin-bottom:6px;
 }
 .kpi-label{
   font-size:10.5px;
   font-weight:700;
   color:var(--ink-3);
-  line-height:1.2;
 }
 .kpi-ico{
   width:28px;
@@ -1401,25 +1323,11 @@ html,body{
   justify-content:center;
   font-size:14.5px;
   flex-shrink:0;
-  position:relative;
 }
-.kpi-ico i{display:inline-block}
-.kpi-ico.blue{background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:var(--royal)}
-.kpi-ico.cyan{background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:var(--cyan)}
-.kpi-ico.violet{background:linear-gradient(135deg,#ede9fe,#ddd6fe);color:#6d28d9}
-.kpi-ico.coral{background:linear-gradient(135deg,#ffe4e6,#fecdd3);color:var(--coral)}
-.kpi-ico.indigo{background:linear-gradient(135deg,#e0e7ff,#c7d2fe);color:#4338ca}
-.kpi-ico.amber{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#b45309}
-.kpi-ico.emerald{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:var(--emerald)}
-
-/* Continuous interactive animations for Dashboard 7 KPI icons */
-#page-dashboard .kpi[data-kpi="clients"] .kpi-ico i{animation:navIcoFloat 3.1s ease-in-out infinite}
-#page-dashboard .kpi[data-kpi="foam"] .kpi-ico i{animation:navIcoPulse 2.7s ease-in-out infinite}
-#page-dashboard .kpi[data-kpi="mattress"] .kpi-ico i{animation:navIcoFloat 2.9s ease-in-out infinite .2s}
-#page-dashboard .kpi[data-kpi="plastic"] .kpi-ico i{animation:navIcoRock 3.2s ease-in-out infinite}
-#page-dashboard .kpi[data-kpi="foam-orders"] .kpi-ico i{animation:navIcoPulse 3s ease-in-out infinite .35s}
-#page-dashboard .kpi[data-kpi="mattress-orders"] .kpi-ico i{animation:navIcoRock 2.8s ease-in-out infinite .15s}
-#page-dashboard .kpi[data-kpi="total-orders"] .kpi-ico i{animation:navIcoFloat 2.6s ease-in-out infinite .4s}
+.kpi-ico.blue{background:#dbeafe;color:var(--royal)}
+.kpi-ico.cyan{background:#e0f2fe;color:var(--cyan)}
+.kpi-ico.coral{background:#ffe4e6;color:var(--coral)}
+.kpi-ico.emerald{background:#d1fae5;color:var(--emerald)}
 
 .kpi-val{
   font-size:18.5px;
@@ -1428,15 +1336,8 @@ html,body{
   letter-spacing:-0.03em;
   line-height:1.15;
   word-break:break-word;
-  font-variant-numeric:tabular-nums;
-  transition:transform .24s cubic-bezier(0.34,1.56,0.64,1);
 }
-.kpi-val.kpi-pop{animation:kpiValPop .36s cubic-bezier(0.34,1.56,0.64,1)}
-@keyframes kpiValPop{0%{transform:scale(0.92)}55%{transform:scale(1.08)}100%{transform:scale(1)}}
 .kpi-val.blue{color:var(--royal)}
-.kpi-val.violet{color:#6d28d9}
-.kpi-val.indigo{color:#4338ca}
-.kpi-val.amber{color:#b45309}
 .kpi-val.emerald{color:var(--emerald)}
 .kpi-val.coral{color:var(--coral)}
 .kpi-unit{
@@ -1449,14 +1350,14 @@ html,body{
 /* Charts Row */
 .charts-row{
   display:grid;
-  grid-template-columns:1.58fr 1fr;
+  grid-template-columns:1.5fr 1fr;
   gap:12px;
   margin-bottom:14px;
 }
 .c-title{
   font-size:12px;
   color:var(--ink);
-  margin-bottom:8px;
+  margin-bottom:10px;
   font-weight:800;
   display:flex;
   align-items:center;
@@ -1464,128 +1365,36 @@ html,body{
   gap:8px;
   flex-wrap:wrap;
 }
-.chart-head-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.chart-auto-pill{
-  display:inline-flex;align-items:center;gap:4px;
-  font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:999px;
-  background:rgba(16,185,129,0.12);color:#047857;border:1px solid rgba(16,185,129,0.28);
-}
-.chart-auto-pill i{font-size:11px;animation:navIcoPulse 2.2s ease-in-out infinite}
 
-.bars-stage{
-  position:relative;
-  padding:18px 8px 6px 8px;
-  border-radius:12px;
-  background:linear-gradient(180deg, rgba(248,250,252,0.85) 0%, rgba(241,245,249,0.45) 100%);
-  border:1px solid rgba(15,23,42,0.06);
-}
-.bars-gridlines{
-  position:absolute;
-  inset:18px 8px 26px 8px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  pointer-events:none;
-}
-.bars-gridlines span{
-  display:block;
-  width:100%;
-  border-top:1px dashed rgba(148,163,184,0.28);
-}
 .bars{
-  position:relative;
-  z-index:1;
   display:flex;
   align-items:flex-end;
-  gap:6px;
-  height:142px;
-  padding-top:10px;
+  gap:5px;
+  height:122px;
+  padding-top:12px;
 }
 .bw{
-  position:relative;
   flex:1;
   min-width:0;
-  height:100%;
   display:flex;
   flex-direction:column;
   align-items:center;
-  justify-content:flex-end;
-  cursor:pointer;
-  padding:2px 1px 0;
-  border-radius:8px;
-  transition:background .18s ease, transform .18s ease;
-}
-.bw:hover,.bw.active-month{
-  background:rgba(29,78,216,0.06);
-}
-.bw-bars{
-  width:100%;
-  height:106px;
-  display:flex;
-  align-items:flex-end;
-  justify-content:center;
   gap:2px;
+  cursor:pointer;
 }
+.bw:hover .bar{filter:brightness(1.1)}
 .bar{
-  flex:1;
-  max-width:11px;
-  min-width:3px;
+  width:100%;
+  max-width:20px;
   border-radius:4px 4px 2px 2px;
-  position:relative;
-  transform-origin:bottom;
-  animation:barGrowUp .55s cubic-bezier(0.22, 1, 0.36, 1) both;
-  transition:height .42s cubic-bezier(0.22, 1, 0.36, 1), opacity .22s ease, transform .22s cubic-bezier(0.34,1.56,0.64,1), filter .2s ease;
+  transition:height .38s cubic-bezier(0.22, 1, 0.36, 1), opacity .25s ease;
 }
-.bar.series-hidden{height:0 !important;opacity:0 !important;min-width:0;margin:0;flex:0;overflow:hidden}
-@keyframes barGrowUp{
-  0%{transform:scaleY(0.15);opacity:0.4}
-  100%{transform:scaleY(1);opacity:1}
-}
-.bw:hover .bar{filter:brightness(1.12);transform:scaleY(1.04)}
-.bar.foam{background:linear-gradient(180deg,#3b82f6 0%,#1d4ed8 100%);box-shadow:0 3px 8px rgba(29,78,216,0.22)}
-.bar.mattress{background:linear-gradient(180deg,#a855f7 0%,#7c3aed 100%);box-shadow:0 3px 8px rgba(124,58,237,0.22)}
-.bar.plas{background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);box-shadow:0 3px 8px rgba(2,132,199,0.20)}
-.bar-lbl{font-size:9.5px;font-weight:700;color:var(--ink-3);margin-top:5px;line-height:1}
-.bw.active-month .bar-lbl,.bw:hover .bar-lbl{color:var(--royal);font-weight:800}
-
-.bar-tip{
-  position:absolute;
-  bottom:calc(100% + 2px);
-  left:50%;
-  transform:translateX(-50%) translateY(4px) scale(0.95);
-  background:rgba(10,34,64,0.95);
-  color:#f8fafc;
-  padding:6px 9px;
-  border-radius:9px;
-  font-size:9.5px;
-  font-weight:600;
-  line-height:1.4;
-  white-space:nowrap;
-  pointer-events:none;
-  opacity:0;
-  z-index:20;
-  box-shadow:0 10px 24px rgba(10,34,64,0.32);
-  border:1px solid rgba(56,189,248,0.35);
-  transition:opacity .16s ease, transform .18s cubic-bezier(0.34,1.56,0.64,1);
-}
-.bw:hover .bar-tip,.bw.active-month .bar-tip{
-  opacity:1;
-  transform:translateX(-50%) translateY(0) scale(1);
-}
-.bw:first-child .bar-tip{left:0;transform:translateX(0) translateY(4px) scale(0.95)}
-.bw:first-child:hover .bar-tip,.bw:first-child.active-month .bar-tip{transform:translateX(0) translateY(0) scale(1)}
-.bw:last-child .bar-tip{left:auto;right:0;transform:translateX(0) translateY(4px) scale(0.95)}
-.bw:last-child:hover .bar-tip,.bw:last-child.active-month .bar-tip{transform:translateX(0) translateY(0) scale(1)}
-
-.bar-legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px}
-.bl-group{display:flex;gap:7px;flex-wrap:wrap}
-.bl-item{
-  display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--ink-2);
-  padding:3px 9px;border-radius:999px;background:rgba(241,245,249,0.85);border:1px solid rgba(15,23,42,0.08);
-  cursor:pointer;user-select:none;transition:transform .16s ease, opacity .18s ease, border-color .18s ease, background .18s ease;
-}
-.bl-item:hover{transform:translateY(-1px);border-color:rgba(29,78,216,0.28);background:#fff}
-.bl-item.is-off{opacity:.42;text-decoration:line-through}
+.bar.foam{background:#1d4ed8}
+.bar.plas{background:#38bdf8;margin-top:2px}
+.bar-lbl{font-size:9.5px;font-weight:700;color:var(--ink-3);margin-top:4px}
+.bar-legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:10px}
+.bl-group{display:flex;gap:12px}
+.bl-item{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ink-2)}
 .bl-dot{width:9px;height:9px;border-radius:3px}
 
 .donut-area{
@@ -2212,7 +2021,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 }
 
 @media(max-width:900px){
-  .kpi-row,#page-dashboard .kpi-row.dash-kpi-7{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .charts-row{grid-template-columns:1fr}
   .sidebar{display:none}
   .sidebar.open{
@@ -2254,16 +2063,15 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   .header-btn-group > button,
   .header-btn-group > .sel-wrap{flex:1}
 
-  .kpi-row,#page-dashboard .kpi-row.dash-kpi-7{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .kpi{padding:11px 11px;border-radius:14px}
-  .kpi-label{font-size:10px}
-  .kpi-ico{width:26px;height:26px;font-size:13.5px}
-  .kpi-val{font-size:17px}
-  .kpi-unit{font-size:9.5px}
+  .kpi-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .kpi{padding:12px 12px;border-radius:14px}
+  .kpi-label{font-size:10.5px}
+  .kpi-ico{width:28px;height:28px;font-size:14px}
+  .kpi-val{font-size:18px}
+  .kpi-unit{font-size:10px}
 
   .card{padding:13px;border-radius:14px}
-  .bars{gap:3px;height:122px}
-  .bw-bars{height:88px}
+  .bars{gap:3px;height:105px}
   .bar-lbl{font-size:8.5px}
   .donut-area{flex-direction:column;gap:12px;padding:6px 0}
   .donut-legend{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px}
@@ -2335,21 +2143,21 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   -webkit-backdrop-filter:blur(16px);
   border:1px solid rgba(255,255,255,0.96);
   border-radius:14px;
-  padding:11px 11px 10px;
+  padding:12px 14px;
   box-shadow:0 10px 26px rgba(15,23,42,0.06);
 }
 #page-dashboard .kpi-label{
-  font-size:10px;
+  font-size:10.5px;
   font-weight:700;
   color:var(--ink-3);
 }
 #page-dashboard .kpi-val{
-  font-size:18px;
+  font-size:19px;
   font-weight:800;
   letter-spacing:-0.03em;
 }
 #page-dashboard .kpi-unit{
-  font-size:9.5px;
+  font-size:10px;
   font-weight:600;
   color:var(--ink-4);
   margin-top:3px;
@@ -2924,12 +2732,12 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-tracking .detail-item{ background: var(--glass-sub); min-height: 66px; padding: 0.55rem 0.72rem 0.78rem; border-radius: 10px; border: 1px solid var(--glass-border); display: flex; flex-direction: column; justify-content: flex-start; }
 #page-tracking .detail-label{ font-size: 0.63rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 0.18rem; }
 #page-tracking .detail-value{ font-size: 0.78rem; font-weight: 700; line-height: 1.25; }
-/* Unified sidebar & mobile nav style for Quotation, Orders (Foam & Mattress), Shipment Tracking, Order Request, and My Order */
-.nav-item[data-page="quotation"],.nav-item[data-page="orders"],.nav-item[data-page="orders-foam"],.nav-item[data-page="orders-mattress"],.nav-item[data-page="tracking"],.nav-item[data-page="orderrequest"],.nav-item[data-page="myorder"]{
+/* Unified sidebar & mobile nav style for Quotation, Orders, Shipment Tracking, Order Request, and My Order */
+.nav-item[data-page="quotation"],.nav-item[data-page="orders"],.nav-item[data-page="tracking"],.nav-item[data-page="orderrequest"],.nav-item[data-page="myorder"]{
   background:transparent;border:none;border-radius:12px;box-shadow:none;color:var(--ink-2)}
-.nav-item[data-page="quotation"]:hover,.nav-item[data-page="orders"]:hover,.nav-item[data-page="orders-foam"]:hover,.nav-item[data-page="orders-mattress"]:hover,.nav-item[data-page="tracking"]:hover,.nav-item[data-page="orderrequest"]:hover,.nav-item[data-page="myorder"]:hover{
+.nav-item[data-page="quotation"]:hover,.nav-item[data-page="orders"]:hover,.nav-item[data-page="tracking"]:hover,.nav-item[data-page="orderrequest"]:hover,.nav-item[data-page="myorder"]:hover{
   background:rgba(255,255,255,0.9);color:var(--ink)}
-.nav-item.active[data-page="quotation"],.nav-item.active[data-page="orders"],.nav-item.active[data-page="orders-foam"],.nav-item.active[data-page="orders-mattress"],.nav-item.active[data-page="tracking"],.nav-item.active[data-page="orderrequest"],.nav-item.active[data-page="myorder"]{
+.nav-item.active[data-page="quotation"],.nav-item.active[data-page="orders"],.nav-item.active[data-page="tracking"],.nav-item.active[data-page="orderrequest"],.nav-item.active[data-page="myorder"]{
   background:linear-gradient(135deg, var(--royal) 0%, var(--cyan) 100%);color:#ffffff;font-weight:700;box-shadow:0 8px 20px rgba(29,78,216,0.28)}
 .mb-item[data-page="quotation"],.mb-item[data-page="orders"],.mb-item[data-page="tracking"],.mb-item[data-page="orderrequest"],.mb-item[data-page="myorder"]{
   background:transparent;border:none;border-radius:10px;box-shadow:none;color:var(--ink-3)}
@@ -3449,7 +3257,7 @@ tbody tr{transition:background-color .15s ease}
 #addUserModal .perm-table td{padding:6.5px 8px;font-size:11.5px}
 
 @media (prefers-reduced-motion:reduce){
-  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i,.drive-box::before,.drive-box::after,.drive-box-head i,.sync-status::before,.drive-activity-line::after,.nf-ico,.nf-name,.nf-dot,.dev-signature i,.dev-signature strong,.ico-anim-pdf,.ico-anim-xlsx,.ico-anim-cloud,#page-tracking .trk-label-ico,.btn-sync-now i,.login-box,.login-accent-bar,.lb-logo,.lb-sub .dot,.lb-sub .sub-globe,.iw .ico,.btn-primary i,#bioLoginBtn i,.drive-pill i,.auth-tab.active i,.auth-pane-anim,#page-dashboard .kpi .kpi-ico i,.bar,.chart-auto-pill i{animation:none !important;transition:none !important}
+  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i,.drive-box::before,.drive-box::after,.drive-box-head i,.sync-status::before,.drive-activity-line::after,.nf-ico,.nf-name,.nf-dot,.dev-signature i,.dev-signature strong,.ico-anim-pdf,.ico-anim-xlsx,.ico-anim-cloud,#page-tracking .trk-label-ico,.btn-sync-now i,.login-box,.login-accent-bar,.lb-logo,.lb-sub .dot,.lb-sub .sub-globe,.iw .ico,.btn-primary i,#bioLoginBtn i,.drive-pill i,.auth-tab.active i,.auth-pane-anim{animation:none !important;transition:none !important}
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -3660,23 +3468,8 @@ tbody tr{transition:background-color .15s ease}
         <div class="nav-item" data-page="quotation" onclick="goPage('quotation')">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-file-invoice"></i></span><span>Quotation</span></div>
         </div>
-        <div class="nav-group" id="ordersNavGroup" data-page="orders">
-          <div class="nav-item" id="ordersMenuTrigger" data-page="orders" onclick="toggleOrdersSubmenu(event)">
-            <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-truck-delivery"></i></span><span>Orders</span></div>
-            <i class="ti ti-chevron-down nav-chevron" id="ordersChevron"></i>
-          </div>
-          <div class="nav-submenu" id="ordersSubmenu">
-            <div class="nav-submenu-inner">
-              <div class="nav-item nav-subitem" data-page="orders-foam" onclick="goPage('orders-foam')">
-                <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-layers-intersect"></i></span><span>Foam</span></div>
-                <span class="nav-badge sub-badge" id="foamOrdNavBadge">0</span>
-              </div>
-              <div class="nav-item nav-subitem" data-page="orders-mattress" onclick="goPage('orders-mattress')">
-                <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-bed"></i></span><span>Mattress</span></div>
-                <span class="nav-badge sub-badge" id="mattressOrdNavBadge">0</span>
-              </div>
-            </div>
-          </div>
+        <div class="nav-item" data-page="orders" onclick="goPage('orders')">
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-truck-delivery"></i></span><span>Orders</span></div>
         </div>
         <div class="nav-item" data-page="tracking" onclick="goPage('tracking')" style="display:none">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-truck"></i></span><span>Shipment Tracking</span></div>
@@ -3730,7 +3523,7 @@ tbody tr{transition:background-color .15s ease}
         <div class="page-header">
           <div>
             <div class="page-title">Dashboard</div>
-            <div class="page-sub">Interactive analytics for clients, exported Foam, Mattress &amp; Plastic quantities (KG), and shipments.</div>
+            <div class="page-sub">Interactive analytics for clients, exported Foam &amp; Plastic quantities (KG), and shipments.</div>
           </div>
           <div class="header-btn-group">
             <div class="sel-wrap">
@@ -3760,58 +3553,34 @@ tbody tr{transition:background-color .15s ease}
           </div>
         </div>
 
-        <div class="kpi-row dash-kpi-7">
-          <div class="kpi" data-kpi="clients" style="--kpi-bar:linear-gradient(90deg,#1d4ed8,#38bdf8)">
+        <div class="kpi-row">
+          <div class="kpi">
             <div class="kpi-top">
-              <span class="kpi-label">Total Clients</span>
+              <span class="kpi-label">Total clients</span>
               <div class="kpi-ico blue"><i class="ti ti-users"></i></div>
             </div>
             <div class="kpi-val blue" id="kpiClients">0</div>
             <div class="kpi-unit" id="kpiClientsUnit">active export accounts</div>
           </div>
-          <div class="kpi" data-kpi="foam" style="--kpi-bar:linear-gradient(90deg,#0284c7,#38bdf8)">
+          <div class="kpi">
             <div class="kpi-top">
-              <span class="kpi-label">Foam Shipped</span>
+              <span class="kpi-label">Foam shipped</span>
               <div class="kpi-ico cyan"><i class="ti ti-package"></i></div>
             </div>
             <div class="kpi-val" id="kpiFoam">0</div>
             <div class="kpi-unit">KG exported</div>
           </div>
-          <div class="kpi" data-kpi="mattress" style="--kpi-bar:linear-gradient(90deg,#7c3aed,#a855f7)">
+          <div class="kpi">
             <div class="kpi-top">
-              <span class="kpi-label">Mattress Shipped</span>
-              <div class="kpi-ico violet"><i class="ti ti-bed"></i></div>
-            </div>
-            <div class="kpi-val violet" id="kpiMattress">0</div>
-            <div class="kpi-unit">KG exported</div>
-          </div>
-          <div class="kpi" data-kpi="plastic" style="--kpi-bar:linear-gradient(90deg,#c8102e,#fb7185)">
-            <div class="kpi-top">
-              <span class="kpi-label">Plastic Shipped</span>
+              <span class="kpi-label">Plastic shipped</span>
               <div class="kpi-ico coral"><i class="ti ti-box"></i></div>
             </div>
             <div class="kpi-val coral" id="kpiPlastic">0</div>
             <div class="kpi-unit">KG exported</div>
           </div>
-          <div class="kpi" data-kpi="foam-orders" style="--kpi-bar:linear-gradient(90deg,#4338ca,#3b82f6)">
+          <div class="kpi">
             <div class="kpi-top">
-              <span class="kpi-label">Foam Orders</span>
-              <div class="kpi-ico indigo"><i class="ti ti-layers-intersect"></i></div>
-            </div>
-            <div class="kpi-val indigo" id="kpiFoamOrders">0</div>
-            <div class="kpi-unit" id="kpiFoamOrdersUnit">foam in 2026</div>
-          </div>
-          <div class="kpi" data-kpi="mattress-orders" style="--kpi-bar:linear-gradient(90deg,#d97706,#f59e0b)">
-            <div class="kpi-top">
-              <span class="kpi-label">Mattress Orders</span>
-              <div class="kpi-ico amber"><i class="ti ti-bed-filled"></i></div>
-            </div>
-            <div class="kpi-val amber" id="kpiMattressOrders">0</div>
-            <div class="kpi-unit" id="kpiMattressOrdersUnit">mattress in 2026</div>
-          </div>
-          <div class="kpi" data-kpi="total-orders" style="--kpi-bar:linear-gradient(90deg,#059669,#10b981)">
-            <div class="kpi-top">
-              <span class="kpi-label">Total Orders</span>
+              <span class="kpi-label">Orders</span>
               <div class="kpi-ico emerald"><i class="ti ti-file-invoice"></i></div>
             </div>
             <div class="kpi-val emerald" id="kpiOrders">0</div>
@@ -3822,23 +3591,16 @@ tbody tr{transition:background-color .15s ease}
         <div class="charts-row">
           <div class="card">
             <div class="c-title">
-              <span id="barChartTitle">Monthly Shipments (Foam , Mattress vs Plastic ) - 2026</span>
-              <div class="chart-head-pills">
-                <span class="chart-auto-pill" id="dashAutoSyncChip" title="Auto-synced with Google Sheets &amp; Google Drive"><i class="ti ti-cloud-check"></i><span>Auto · Sheets &amp; Drive</span></span>
-                <span class="badge ba" id="barChartScope">All Clients</span>
-              </div>
+              <span id="barChartTitle">Monthly shipments — 2026 (Foam vs Plastic KG)</span>
+              <span class="badge ba" id="barChartScope">All Clients</span>
             </div>
-            <div class="bars-stage">
-              <div class="bars-gridlines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-              <div class="bars" id="monthlyBarsContainer"></div>
-            </div>
+            <div class="bars" id="monthlyBarsContainer"></div>
             <div class="bar-legend">
               <div class="bl-group">
-                <button type="button" class="bl-item" data-series="foam" onclick="toggleChartSeries('foam', this)"><div class="bl-dot" style="background:linear-gradient(180deg,#3b82f6,#1d4ed8)"></div><span>Foam KG</span></button>
-                <button type="button" class="bl-item" data-series="mattress" onclick="toggleChartSeries('mattress', this)"><div class="bl-dot" style="background:linear-gradient(180deg,#a855f7,#7c3aed)"></div><span>Mattress KG</span></button>
-                <button type="button" class="bl-item" data-series="plas" onclick="toggleChartSeries('plas', this)"><div class="bl-dot" style="background:linear-gradient(180deg,#38bdf8,#0284c7)"></div><span>Plastic KG</span></button>
+                <div class="bl-item"><div class="bl-dot" style="background:#1d4ed8"></div>Foam KG</div>
+                <div class="bl-item"><div class="bl-dot" style="background:#38bdf8"></div>Plastic KG</div>
               </div>
-              <span style="font-size:11px;font-weight:700;color:var(--ink-4)" id="barHoverReadout">Hover or tap any month for live KG breakdown</span>
+              <span style="font-size:11px;font-weight:700;color:var(--ink-4)" id="barHoverReadout">Tap any month for details</span>
             </div>
           </div>
 
@@ -4328,36 +4090,36 @@ tbody tr{transition:background-color .15s ease}
         </div>
       </div>
 
-<div class="page" id="page-orders-foam">
+<div class="page" id="page-orders">
         <div class="page-header">
           <div>
-            <div class="page-title">Foam Orders</div>
-            <div class="page-sub">Manage Foam export purchase orders (FORD-YYYY-001), automatic Google Sheets &amp; Drive folders, and dispatch status.</div>
+            <div class="page-title">Orders</div>
+            <div class="page-sub">Manage export purchase orders, automatic stage status, and dispatch approvals.</div>
           </div>
           <div class="header-btn-group">
-            <button class="btn-blue" data-write="orders" onclick="openAddOrderModal('Foam')"><i class="ti ti-plus"></i>New Foam Order</button>
+            <button class="btn-blue" data-write="orders" onclick="openAddOrderModal()"><i class="ti ti-plus"></i>New order</button>
           </div>
         </div>
 
         <div class="kpi-row">
           <div class="kpi">
-            <div class="kpi-top"><span class="kpi-label">Foam Orders</span><div class="kpi-ico blue"><i class="ti ti-layers-intersect"></i></div></div>
-            <div class="kpi-val blue" id="foamOrdTotalKpi">0</div>
-            <div class="kpi-unit">registered in Google Sheet (Foam)</div>
+            <div class="kpi-top"><span class="kpi-label">Total orders</span><div class="kpi-ico blue"><i class="ti ti-file-invoice"></i></div></div>
+            <div class="kpi-val blue" id="ordTotalKpi">0</div>
+            <div class="kpi-unit">registered in 2026</div>
           </div>
           <div class="kpi">
             <div class="kpi-top"><span class="kpi-label">In production</span><div class="kpi-ico cyan"><i class="ti ti-settings"></i></div></div>
-            <div class="kpi-val" id="foamOrdProdKpi">0</div>
+            <div class="kpi-val" id="ordProdKpi">0</div>
             <div class="kpi-unit">active factory lines</div>
           </div>
           <div class="kpi">
             <div class="kpi-top"><span class="kpi-label">Container loading</span><div class="kpi-ico coral"><i class="ti ti-container"></i></div></div>
-            <div class="kpi-val coral" id="foamOrdReadyKpi">0</div>
+            <div class="kpi-val coral" id="ordReadyKpi">0</div>
             <div class="kpi-unit">loading &amp; awaiting vessel</div>
           </div>
           <div class="kpi">
             <div class="kpi-top"><span class="kpi-label">Shipped / Delivered</span><div class="kpi-ico emerald"><i class="ti ti-circle-check"></i></div></div>
-            <div class="kpi-val emerald" id="foamOrdShippedKpi">0</div>
+            <div class="kpi-val emerald" id="ordShippedKpi">0</div>
             <div class="kpi-unit">sea freight &amp; delivered</div>
           </div>
         </div>
@@ -4365,11 +4127,11 @@ tbody tr{transition:background-color .15s ease}
         <div class="sf-row">
           <div class="search-box">
             <i class="ti ti-search"></i>
-            <input type="text" id="foamOrdersSearchInput" oninput="renderOrdersTable()" placeholder="Search FORD / order no. or client…">
+            <input type="text" id="ordersSearchInput" oninput="renderOrdersTable()" placeholder="Search order no. or client…">
           </div>
           <div class="sel-wrap">
             <i class="ti ti-filter"></i>
-            <select id="foamOrdersStatusFilter" onchange="renderOrdersTable()">
+            <select id="ordersStatusFilter" onchange="renderOrdersTable()">
               <option value="ALL">All statuses</option>
               <option value="Order Confirmed">Order Confirmed</option>
               <option value="Foam Production">Foam Production</option>
@@ -4382,8 +4144,8 @@ tbody tr{transition:background-color .15s ease}
 
         <div class="tbl-wrap">
           <div class="tbl-head">
-            <span class="tbl-head-title">Foam Export Purchase Orders</span>
-            <span class="badge bi">Drive: /FOAM_INDUSTRIES/Foam/&lt;Year&gt; · Auto Status</span>
+            <span class="tbl-head-title">Export Purchase Orders</span>
+            <span class="badge bi">Auto Status from Production &amp; Packing List</span>
           </div>
           <div class="tbl-scroll">
             <table>
@@ -4399,84 +4161,7 @@ tbody tr{transition:background-color .15s ease}
                   <th>Delete Order</th>
                 </tr>
               </thead>
-              <tbody id="foamOrdersTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="page" id="page-orders-mattress">
-        <div class="page-header">
-          <div>
-            <div class="page-title">Mattress Orders</div>
-            <div class="page-sub">Manage Mattress export purchase orders (MORD-YYYY-001), automatic Google Sheets &amp; Drive folders, and dispatch status.</div>
-          </div>
-          <div class="header-btn-group">
-            <button class="btn-blue" data-write="orders" onclick="openAddOrderModal('Mattress')"><i class="ti ti-plus"></i>New Mattress Order</button>
-          </div>
-        </div>
-
-        <div class="kpi-row">
-          <div class="kpi">
-            <div class="kpi-top"><span class="kpi-label">Mattress Orders</span><div class="kpi-ico violet"><i class="ti ti-bed"></i></div></div>
-            <div class="kpi-val violet" id="mattressOrdTotalKpi">0</div>
-            <div class="kpi-unit">registered in Google Sheet (Mattress)</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-top"><span class="kpi-label">In production</span><div class="kpi-ico cyan"><i class="ti ti-settings"></i></div></div>
-            <div class="kpi-val" id="mattressOrdProdKpi">0</div>
-            <div class="kpi-unit">active factory lines</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-top"><span class="kpi-label">Container loading</span><div class="kpi-ico coral"><i class="ti ti-container"></i></div></div>
-            <div class="kpi-val coral" id="mattressOrdReadyKpi">0</div>
-            <div class="kpi-unit">loading &amp; awaiting vessel</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-top"><span class="kpi-label">Shipped / Delivered</span><div class="kpi-ico emerald"><i class="ti ti-circle-check"></i></div></div>
-            <div class="kpi-val emerald" id="mattressOrdShippedKpi">0</div>
-            <div class="kpi-unit">sea freight &amp; delivered</div>
-          </div>
-        </div>
-
-        <div class="sf-row">
-          <div class="search-box">
-            <i class="ti ti-search"></i>
-            <input type="text" id="mattressOrdersSearchInput" oninput="renderOrdersTable()" placeholder="Search MORD / order no. or client…">
-          </div>
-          <div class="sel-wrap">
-            <i class="ti ti-filter"></i>
-            <select id="mattressOrdersStatusFilter" onchange="renderOrdersTable()">
-              <option value="ALL">All statuses</option>
-              <option value="Order Confirmed">Order Confirmed</option>
-              <option value="Foam Production">Foam Production</option>
-              <option value="Container Loading">Container Loading</option>
-              <option value="Sea Freight">Sea Freight</option>
-              <option value="Delivered">Delivered</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="tbl-wrap">
-          <div class="tbl-head">
-            <span class="tbl-head-title">Mattress Export Purchase Orders</span>
-            <span class="badge bi">Drive: /FOAM_INDUSTRIES/Mattress/&lt;Year&gt; · Auto Status</span>
-          </div>
-          <div class="tbl-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Order No.</th>
-                  <th>Client</th>
-                  <th>Destination</th>
-                  <th>Export date</th>
-                  <th>Status</th>
-                  <th>ORDER</th>
-                  <th>Modify Order</th>
-                  <th>Delete Order</th>
-                </tr>
-              </thead>
-              <tbody id="mattressOrdersTableBody"></tbody>
+              <tbody id="ordersTableBody"></tbody>
             </table>
           </div>
         </div>
@@ -5123,24 +4808,6 @@ tbody tr{transition:background-color .15s ease}
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
-            <div class="admin-setting-card" data-setting="nextFoamOrderNo" style="--sc-accent:linear-gradient(90deg,#2563eb,#38bdf8)">
-              <div class="as-top">
-                <span class="as-ico blue"><i class="ti ti-layers-intersect"></i></span>
-                <label class="as-lbl" for="setNextFoamOrder">Next Foam Order No.</label>
-              </div>
-              <input class="fi" id="setNextFoamOrder" type="text" placeholder="FORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextFoamOrderNo',this.nextElementSibling);}">
-              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextFoamOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
-            </div>
-
-            <div class="admin-setting-card" data-setting="nextMattressOrderNo" style="--sc-accent:linear-gradient(90deg,#7c3aed,#a855f7)">
-              <div class="as-top">
-                <span class="as-ico violet"><i class="ti ti-bed"></i></span>
-                <label class="as-lbl" for="setNextMattressOrder">Next Mattress Order No.</label>
-              </div>
-              <input class="fi" id="setNextMattressOrder" type="text" placeholder="MORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextMattressOrderNo',this.nextElementSibling);}">
-              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextMattressOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
-            </div>
-
             <div class="admin-setting-card" data-setting="nextRorderNo" style="--sc-accent:linear-gradient(90deg,#0284c7,#06b6d4)">
               <div class="as-top">
                 <span class="as-ico cyan"><i class="ti ti-clipboard-check"></i></span>
@@ -5226,7 +4893,7 @@ tbody tr{transition:background-color .15s ease}
       <span class="mb-ico"><i class="ti ti-file-invoice"></i></span>
       <span>Quotation</span>
     </div>
-    <div class="mb-item" data-page="orders" onclick="toggleMobileOrdersMenu(event)">
+    <div class="mb-item" data-page="orders" onclick="goPage('orders')">
       <span class="mb-ico"><i class="ti ti-truck-delivery"></i></span>
       <span>Orders</span>
     </div>
@@ -5260,11 +4927,6 @@ tbody tr{transition:background-color .15s ease}
       <span>Users</span>
     </div>
   </nav>
-
-  <div class="mb-orders-popup" id="mobileOrdersPopup">
-    <button type="button" class="mb-ord-choice foam" onclick="closeMobileOrdersMenu();goPage('orders-foam')"><span class="ch-ico"><i class="ti ti-layers-intersect"></i></span><span>Foam</span></button>
-    <button type="button" class="mb-ord-choice mattress" onclick="closeMobileOrdersMenu();goPage('orders-mattress')"><span class="ch-ico"><i class="ti ti-bed"></i></span><span>Mattress</span></button>
-  </div>
 
 </div><!-- /appShell -->
 
@@ -5387,11 +5049,11 @@ tbody tr{transition:background-color .15s ease}
   </div>
 </div>
 
-<!-- ═══ MODAL: Add Order (Foam / Mattress) ═══ -->
+<!-- ═══ MODAL: Add Order ═══ -->
 <div class="modal" id="addOrderModal">
   <div class="modal-box">
     <div class="modal-head">
-      <div class="modal-title" id="addOrderModalTitle"><i class="ti ti-clipboard-plus"></i><span>New Foam Order</span></div>
+      <div class="modal-title"><i class="ti ti-clipboard-plus"></i>New order</div>
       <button class="modal-close" onclick="document.getElementById('addOrderModal').classList.remove('open')">×</button>
     </div>
     <div class="form-grid">
@@ -5399,11 +5061,9 @@ tbody tr{transition:background-color .15s ease}
         <label>Client</label>
         <select class="fi" id="noClient" style="padding-left:10px"></select>
       </div>
-      <div><label id="noNumberLabel">Order No. (Auto)</label><input class="fi" id="noNumber" type="text" value="" placeholder="FORD-2026-001" style="color:var(--royal);font-weight:700"></div>
-      <div><label>Request date</label><input class="fi" id="noReqDate" type="date" onchange="syncAddOrderYearPrefix()"></div>
-      <div><label>Export date</label><input class="fi" id="noExpDate" type="date" onchange="syncAddOrderYearPrefix()"></div>
-      <div><label id="noMainKgLabel">Foam KG (optional)</label><input class="fi" id="noMainKg" type="number" min="0" step="0.01" placeholder="0"></div>
-      <div><label>Plastic KG (optional)</label><input class="fi" id="noPlasticKg" type="number" min="0" step="0.01" placeholder="0"></div>
+      <div><label>Order No.</label><input class="fi" id="noNumber" type="text" value="" placeholder="e.g. ORD-2026-069" style="color:var(--royal);font-weight:700"></div>
+      <div><label>Request date</label><input class="fi" id="noReqDate" type="date"></div>
+      <div><label>Export date</label><input class="fi" id="noExpDate" type="date"></div>
       <div class="order-file-field">
         <label>Order</label>
         <input type="file" id="noOrderFile" style="display:none" onchange="onOrderFileChosen(this)">
@@ -5413,7 +5073,7 @@ tbody tr{transition:background-color .15s ease}
     </div>
     <div style="display:flex;justify-content:flex-end;gap:8px">
       <button class="btn-outline" onclick="document.getElementById('addOrderModal').classList.remove('open')">Cancel</button>
-      <button class="btn-blue" onclick="saveNewOrder()"><i class="ti ti-check"></i><span id="noSaveBtnText">Save Foam Order</span></button>
+      <button class="btn-blue" onclick="saveNewOrder()"><i class="ti ti-check"></i>Save order</button>
     </div>
   </div>
 </div>
@@ -5507,48 +5167,7 @@ updateInternetStatusLED();
 // Initial Application Datasets
 let clientsList = [];
 let packingOrders = [];
-let foamOrdersList = [];
-let mattressOrdersList = [];
 let completeShipmentsList = [];
-window.activeOrderCategory = 'Foam';
-window.chartSeriesVisible = { foam: true, mattress: true, plas: true };
-let _activeDashMonth = null;
-let _analyticsSyncTimer = null;
-
-function isMattressOrder(o) {
-  if (!o) return false;
-  const ord = String(o.ordNo || '').trim().toUpperCase();
-  if (/^MORD-/i.test(ord)) return true;
-  if (/^FORD-/i.test(ord)) return false;
-  return mattressOrdersList.some(m => String(m.ordNo || '').trim().toUpperCase() === ord);
-}
-
-function getCombinedOrders() {
-  const map = new Map();
-  const add = (list) => {
-    (Array.isArray(list) ? list : []).forEach(o => {
-      if (!o || !o.ordNo) return;
-      const k = String(o.ordNo).trim().toUpperCase();
-      if (!map.has(k)) map.set(k, o);
-    });
-  };
-  add(foamOrdersList);
-  add(mattressOrdersList);
-  add(packingOrders);
-  return Array.from(map.values());
-}
-
-function findOrderRecord(ordNo) {
-  const k = String(ordNo || '').trim().toUpperCase();
-  if (!k) return null;
-  let o = foamOrdersList.find(x => String(x.ordNo || '').trim().toUpperCase() === k);
-  if (o) return { order: o, table: 'Foam', list: foamOrdersList };
-  o = mattressOrdersList.find(x => String(x.ordNo || '').trim().toUpperCase() === k);
-  if (o) return { order: o, table: 'Mattress', list: mattressOrdersList };
-  o = packingOrders.find(x => String(x.ordNo || '').trim().toUpperCase() === k);
-  if (o) return { order: o, table: 'Orders', list: packingOrders };
-  return null;
-}
 
 let systemUsers = [
   { username: 'admin', mobile: '+20 100 000 0000', title: 'System Admin', dash: 'Admin', clients: 'Admin', orders: 'Admin', production: 'Admin', packing: 'Admin', messages: 'Admin', users: 'Admin', isDefault: true },
@@ -5615,7 +5234,7 @@ function collectDashboardYears() {
 }
 
 function orderTotals(client, year, monthIdx) {
-  let foam = 0, mattress = 0, plas = 0, foamOrders = 0, mattressOrders = 0;
+  let foam = 0, plas = 0, count = 0;
   const targetClient = String(client || '').trim().toLowerCase();
   getVisibleOrders().forEach(o => {
     if (client !== 'ALL' && String(o.client || '').trim().toLowerCase() !== targetClient) return;
@@ -5625,16 +5244,11 @@ function orderTotals(client, year, monthIdx) {
       if (d.approxMonth) return;
       if (d.month !== +monthIdx) return;
     }
-    if (isMattressOrder(o)) {
-      mattress += toKgNum(o.mattressKg || o.foamKg);
-      mattressOrders += 1;
-    } else {
-      foam += toKgNum(o.foamKg);
-      foamOrders += 1;
-    }
+    foam += toKgNum(o.foamKg);
     plas += toKgNum(o.plasticKg);
+    count += 1;
   });
-  return { foam, mattress, plas, foamOrders, mattressOrders, orders: foamOrders + mattressOrders };
+  return { foam: foam, plas: plas, orders: count };
 }
 
 function regionIndex(region) {
@@ -5653,24 +5267,12 @@ function buildMonthlyData() {
     clientByLower.set(String(c.name || '').trim().toLowerCase(), c.name);
   });
 
-  const makeBucket = (clCount, regArr) => ({
-    foam: Array(12).fill(0),
-    mattress: Array(12).fill(0),
-    plas: Array(12).fill(0),
-    monthOrders: Array(12).fill(0),
-    clients: clCount,
-    foamOrders: 0,
-    mattressOrders: 0,
-    orders: 0,
-    regions: regArr
-  });
-
   years.forEach(y => {
-    data[y] = { ALL: makeBucket(visClients.length, allRegions) };
+    data[y] = { ALL: { foam: Array(12).fill(0), plas: Array(12).fill(0), clients: visClients.length, orders: 0, regions: allRegions } };
     visClients.forEach(c => {
       const r = [0, 0, 0, 0];
       r[regionIndex(c.region)] = 1;
-      data[y][c.name] = makeBucket(1, r);
+      data[y][c.name] = { foam: Array(12).fill(0), plas: Array(12).fill(0), clients: 1, orders: 0, regions: r };
     });
   });
 
@@ -5678,22 +5280,14 @@ function buildMonthlyData() {
     const d = resolveOrderPeriod(o);
     const y = String(d.year);
     if (!data[y]) {
-      data[y] = { ALL: makeBucket(visClients.length, allRegions) };
+      data[y] = { ALL: { foam: Array(12).fill(0), plas: Array(12).fill(0), clients: visClients.length, orders: 0, regions: allRegions } };
     }
     const cKey = clientByLower.get(String(o.client || '').trim().toLowerCase()) || o.client;
-    const isMat = isMattressOrder(o);
     [data[y].ALL, data[y][cKey]].forEach(b => {
       if (!b) return;
       const mIdx = Math.max(0, Math.min(11, d.month || 0));
-      if (isMat) {
-        b.mattress[mIdx] += toKgNum(o.mattressKg || o.foamKg);
-        b.mattressOrders += 1;
-      } else {
-        b.foam[mIdx] += toKgNum(o.foamKg);
-        b.foamOrders += 1;
-      }
+      b.foam[mIdx] += toKgNum(o.foamKg);
       b.plas[mIdx] += toKgNum(o.plasticKg);
-      b.monthOrders[mIdx] += 1;
       b.orders += 1;
     });
   });
@@ -5706,34 +5300,10 @@ function getVisibleClients() {
   return clientsList.filter(c => String(c.name || '').trim().toLowerCase() === target);
 }
 
-function getVisibleOrders(category) {
-  let base;
-  if (category === 'Foam') {
-    const map = new Map();
-    foamOrdersList.forEach(o => { if (o && o.ordNo) map.set(String(o.ordNo).trim().toUpperCase(), o); });
-    packingOrders.forEach(o => {
-      if (o && o.ordNo && !isMattressOrder(o)) {
-        const k = String(o.ordNo).trim().toUpperCase();
-        if (!map.has(k)) map.set(k, o);
-      }
-    });
-    base = Array.from(map.values());
-  } else if (category === 'Mattress') {
-    const map = new Map();
-    mattressOrdersList.forEach(o => { if (o && o.ordNo) map.set(String(o.ordNo).trim().toUpperCase(), o); });
-    packingOrders.forEach(o => {
-      if (o && o.ordNo && isMattressOrder(o)) {
-        const k = String(o.ordNo).trim().toUpperCase();
-        if (!map.has(k)) map.set(k, o);
-      }
-    });
-    base = Array.from(map.values());
-  } else {
-    base = getCombinedOrders();
-  }
-  if (!isClientSelfAccount) return base;
+function getVisibleOrders() {
+  if (!isClientSelfAccount) return packingOrders;
   const target = (clientSelfName || currentLoggedUser || '').trim().toLowerCase();
-  return base.filter(o => String(o.client || '').trim().toLowerCase() === target);
+  return packingOrders.filter(o => String(o.client || '').trim().toLowerCase() === target);
 }
 
 function ensureClientSelfRecord(username, email = '', mobile = '') {
@@ -6109,19 +5679,18 @@ function isShippedStatus(status) {
 function renderTracking() {
   const sel = document.getElementById('trkSelect');
   if (!sel) return;
-  const allOrds = getCombinedOrders();
   const prev = sel.value;
-  sel.innerHTML = allOrds.map(o => `<option value="${o.ordNo}">${o.ordNo}</option>`).join('');
-  if (prev && allOrds.some(o => o.ordNo === prev)) sel.value = prev;
+  sel.innerHTML = packingOrders.map(o => `<option value="${o.ordNo}">${o.ordNo}</option>`).join('');
+  if (prev && packingOrders.some(o => o.ordNo === prev)) sel.value = prev;
   const body = document.getElementById('trkBody');
-  const o = allOrds.find(x => x.ordNo === sel.value);
+  const o = packingOrders.find(x => x.ordNo === sel.value);
   if (!o) {
     body.innerHTML = '<div class="no-hint">No shipments yet.</div>';
     return;
   }
   const stage = normalizeStage(o.status);
   const pct = stagePercent(stage);
-  const foam = Number(o.foamKg || o.mattressKg) || 0, plas = Number(o.plasticKg) || 0;
+  const foam = Number(o.foamKg) || 0, plas = Number(o.plasticKg) || 0;
   body.innerHTML = `
     <div style="margin:14px 0 6px;display:flex;justify-content:space-between;font-size:12px;font-weight:700"><span>${stage}</span><span>${pct}%</span></div>
     <div style="height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden">
@@ -6955,13 +6524,12 @@ async function onPackingFileChosen(input) {
     try {
       const pdfB64 = await blobToBase64(f);
       const pr = await api('uploadPackingPdf', { ordNo: ordNo, base64: pdfB64 });
-      const hit = findOrderRecord(ordNo);
-      const o = hit ? hit.order : null;
+      const o = packingOrders.find(x => x.ordNo === ordNo);
       if (o) {
         o.packingPdfName = pr.pdfName;
         o.packingPdfLink = pr.url;
         syncOrderAutoStatus(o);
-        if (serverBaseline[hit.table]) serverBaseline[hit.table].set(String(ordNo), JSON.stringify(o));
+        if (serverBaseline.Orders) serverBaseline.Orders.set(String(ordNo), JSON.stringify(o));
       }
       refreshUI();
       setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
@@ -6981,8 +6549,7 @@ async function onPackingFileChosen(input) {
     let totals = null;
     if (isSheet) { try { totals = packingTotalsFromSheet(await readPackingSheet(f)); } catch (e) { totals = null; } }
     const res = await api('uploadPacking', { ordNo: ordNo, name: f.name, mime: f.type, base64: base64, xlsxBase64: xlsxB64, totals: totals });
-    const hit = findOrderRecord(ordNo);
-    const o = hit ? hit.order : null;
+    const o = packingOrders.find(x => x.ordNo === ordNo);
     if (o) {
       o.packingName = f.name;
       o.packingLink = res.url;
@@ -6990,7 +6557,6 @@ async function onPackingFileChosen(input) {
       o.packingPdfLink = res.pdfUrl || '';
       o.packingXlsxLink = res.xlsxUrl || '';
       if (res.foamKg != null) o.foamKg = res.foamKg;
-      if (res.mattressKg != null) o.mattressKg = res.mattressKg;
       if (res.plasticKg != null) o.plasticKg = res.plasticKg;
       if (totals) {
         if (totals.sheets != null) o.sheets = totals.sheets;
@@ -6998,10 +6564,9 @@ async function onPackingFileChosen(input) {
         if (totals.grossKg != null) o.grossKg = totals.grossKg;
       }
       syncOrderAutoStatus(o);
-      if (serverBaseline[hit.table]) serverBaseline[hit.table].set(String(ordNo), JSON.stringify(o));
+      if (serverBaseline.Orders) serverBaseline.Orders.set(String(ordNo), JSON.stringify(o));
     }
     refreshUI();
-    scheduleDashboardAnalyticsSync();
     setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
     showToast('Packing file saved & status updated.', 'success');
   } catch (e) {
@@ -7011,33 +6576,20 @@ async function onPackingFileChosen(input) {
 }
 
 async function deleteOrder(ordNo) {
-  const hit = findOrderRecord(ordNo);
-  const order = hit ? hit.order : null;
+  const order = packingOrders.find(o => o.ordNo === ordNo);
   if (!order) return;
   if (!confirm(`Delete order ${ordNo} (${order.client})?\n\nIt is removed from the site and from Google Sheets. Its PDF is moved to Google Drive Trash.`)) return;
   setSyncStatus('saving', 'Deleting order…');
-  let res = null;
   try {
-    res = await api('remove', { table: hit.table, key: ordNo });
+    await api('remove', { table: 'Orders', key: ordNo });
   } catch (e) {
     setSyncStatus('error', 'Delete failed: ' + e.message);
     showToast('Delete failed: ' + e.message, 'error');
     return;
   }
-  const norm = String(ordNo).trim().toUpperCase();
-  packingOrders = packingOrders.filter(o => String(o.ordNo || '').trim().toUpperCase() !== norm);
-  foamOrdersList = foamOrdersList.filter(o => String(o.ordNo || '').trim().toUpperCase() !== norm);
-  mattressOrdersList = mattressOrdersList.filter(o => String(o.ordNo || '').trim().toUpperCase() !== norm);
-  if (serverBaseline[hit.table]) serverBaseline[hit.table].delete(String(ordNo));
-  if (res) {
-    applyAdminSettingsToUI({
-      nextOrderNo: res.nextOrderNo,
-      nextFoamOrderNo: res.nextFoamOrderNo,
-      nextMattressOrderNo: res.nextMattressOrderNo
-    });
-  }
+  packingOrders = packingOrders.filter(o => o.ordNo !== ordNo);
+  serverBaseline.Orders.delete(String(ordNo));
   refreshUI();
-  scheduleDashboardAnalyticsSync();
   setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
   dispatchEmailNotification('action', currentLoggedUser, `Deleted Order: ${ordNo}`,
     `User "${currentLoggedUser}" deleted order ${ordNo} (${order.client}).`);
@@ -7045,8 +6597,7 @@ async function deleteOrder(ordNo) {
 }
 
 function updateExportDate(ordNo, value) {
-  const hit = findOrderRecord(ordNo);
-  const order = hit ? hit.order : null;
+  const order = packingOrders.find(o => o.ordNo === ordNo);
   if (!order) return;
   const v = fmtDate(value);
   if (!v) {
@@ -7070,13 +6621,11 @@ function reportPackingXlsx(ordNo) {
 }
 
 function queueSaveOrder(o) {
-  const hit = findOrderRecord(o.ordNo);
-  const tbl = hit ? hit.table : (isMattressOrder(o) ? 'Mattress' : (/^FORD-/i.test(String(o.ordNo || '')) ? 'Foam' : 'Orders'));
   setSyncStatus('saving', 'Saving order…');
   syncChain = syncChain.then(async () => {
     try {
-      await api('upsert', { table: tbl, record: o });
-      if (serverBaseline[tbl]) serverBaseline[tbl].set(String(o.ordNo), JSON.stringify(o));
+      await api('upsert', { table: 'Orders', record: o });
+      if (serverBaseline.Orders) serverBaseline.Orders.set(String(o.ordNo), JSON.stringify(o));
       setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
     } catch (e) {
       setSyncStatus('error', 'Save failed: ' + e.message);
@@ -7124,8 +6673,7 @@ async function downloadServerFile(ordNo, kind, asDownload) {
 }
 
 async function reportPackingFile(ordNo) {
-  const hit = findOrderRecord(ordNo);
-  const o = hit ? hit.order : null;
+  const o = packingOrders.find(x => x.ordNo === ordNo);
   if (!o) return;
   try {
     if (!o.packingPdfLink) {
@@ -7145,13 +6693,12 @@ function renderProductionTable() {
   if (!tbody) return;
   const q = (document.getElementById('prodSearchInput')?.value || '').trim().toLowerCase();
   const rows = getVisibleOrders().filter(o =>
-    !q || String(o.ordNo || '').toLowerCase().includes(q) || String(o.client || '').toLowerCase().includes(q));
+    !q || o.ordNo.toLowerCase().includes(q) || o.client.toLowerCase().includes(q));
   const canWriteProd = hasPageWrite('production') || hasPageWrite('orders') || hasPageWrite('packing');
   const canFullProd = hasPageFull('production') || hasPageFull('orders') || hasPageFull('packing');
   tbody.innerHTML = rows.map(o => {
     const curStage = normalizeStage(o.status);
     const pct = stagePercent(curStage);
-    const netKg = isMattressOrder(o) ? Number(o.mattressKg || o.foamKg || 0) : Number(o.foamKg || 0);
     const extraStage = !PRODUCTION_STAGES.some(s => s.name === curStage)
       ? `<option value="${curStage}" selected>${pct}% ${curStage}</option>`
       : '';
@@ -7160,7 +6707,7 @@ function renderProductionTable() {
       <td class="ord-no">${o.ordNo}</td>
       <td>${o.client}</td>
       <td>${fmtDate(o.expDate)}</td>
-      <td><strong>${netKg.toLocaleString()}</strong></td>
+      <td><strong>${Number(o.foamKg).toLocaleString()}</strong></td>
       <td><strong>${Number(o.plasticKg).toLocaleString()}</strong></td>
       <td>
         <button class="btn-outline" type="button" onclick="downloadOrder('${o.ordNo}')" style="padding:4px 10px;font-size:11.5px" ${o.driveLink ? '' : 'disabled'}><i class="ti ti-download"></i>download order</button>
@@ -7345,9 +6892,7 @@ async function saveEditClient() {
     const r = await api('saveClient', { record: updated, oldName: oldName });
 
     if (newName !== oldName) {
-      [packingOrders, foamOrdersList, mattressOrdersList].forEach(arr => {
-        arr.forEach(o => { if (o.client === oldName) o.client = newName; });
-      });
+      packingOrders.forEach(o => { if (o.client === oldName) o.client = newName; });
       if (isClientSelfAccount && clientSelfName === oldName) clientSelfName = newName;
       if (activeReportState.clientName === oldName) activeReportState.clientName = newName;
     }
@@ -7495,12 +7040,6 @@ function applyPermissions(me) {
   Object.entries(pageVisible).forEach(([page, show]) => {
     document.querySelectorAll(`[data-page="${page}"]`).forEach(el => { el.style.display = show ? '' : 'none'; });
   });
-  const showOrd = !!pageVisible.orders;
-  const ordGrp = document.getElementById('ordersNavGroup');
-  if (ordGrp) ordGrp.style.display = showOrd ? '' : 'none';
-  document.querySelectorAll('[data-page="orders-foam"],[data-page="orders-mattress"]').forEach(el => {
-    el.style.display = showOrd ? '' : 'none';
-  });
   const writeOk = {
     clients: hasPageWrite('clients'),
     orders: hasPageWrite('orders') || hasPageWrite('packing'),
@@ -7529,60 +7068,14 @@ function applyPermissions(me) {
   goPage(isClientSelfAccount ? 'clients' : 'dashboard');
 }
 
-function getModalOrderTargetYear() {
-  const reqV = document.getElementById('noReqDate')?.value || '';
-  const expV = document.getElementById('noExpDate')?.value || '';
-  const m = /^(\d{4})-/.exec(reqV || expV);
-  return m ? m[1] : String(new Date().getFullYear());
-}
-
-function syncAddOrderYearPrefix(forceReset) {
-  const inp = document.getElementById('noNumber');
-  if (!inp) return;
-  const yr = getModalOrderTargetYear();
-  const cat = window.activeOrderCategory === 'Mattress' ? 'Mattress' : 'Foam';
-  const nextVal = cat === 'Mattress' ? nextMattressOrderNumber(yr) : nextFoamOrderNumber(yr);
-  const cur = inp.value.trim();
-  if (forceReset || !cur || /^(?:FORD|MORD|ORD)-\d{4}-\d+$/i.test(cur)) {
-    inp.value = nextVal;
-  }
-}
-
-function openAddOrderModal(category = 'Foam') {
+function openAddOrderModal() {
   const modal = document.getElementById('addOrderModal');
   if (!modal) { showToast('The New order form is missing from the page.', 'error'); return; }
-  const isMat = String(category).toLowerCase() === 'mattress';
-  window.activeOrderCategory = isMat ? 'Mattress' : 'Foam';
   try { fillClientSelects(); } catch (e) { console.error('New order: client list', e); }
-
-  const titleEl = document.getElementById('addOrderModalTitle');
-  const numLbl = document.getElementById('noNumberLabel');
-  const noInput = document.getElementById('noNumber');
-  const kgLbl = document.getElementById('noMainKgLabel');
-  const kgInp = document.getElementById('noMainKg');
-  const pInp = document.getElementById('noPlasticKg');
-  const saveTxt = document.getElementById('noSaveBtnText');
-
-  if (titleEl) {
-    titleEl.innerHTML = isMat
-      ? '<i class="ti ti-bed"></i><span>New Mattress Order</span>'
-      : '<i class="ti ti-layers-intersect"></i><span>New Foam Order</span>';
-  }
-  if (numLbl) numLbl.textContent = isMat ? 'Mattress Order No. (Auto · MORD)' : 'Foam Order No. (Auto · FORD)';
-  if (kgLbl) kgLbl.textContent = isMat ? 'Mattress KG (optional)' : 'Foam KG (optional)';
-  if (kgInp) kgInp.value = '';
-  if (pInp) pInp.value = '';
-  if (saveTxt) saveTxt.textContent = isMat ? 'Save Mattress Order' : 'Save Foam Order';
-
-  const todayIso = new Date().toISOString().slice(0, 10);
-  const reqEl = document.getElementById('noReqDate');
-  if (reqEl && !reqEl.value) reqEl.value = todayIso;
-  const yr = getModalOrderTargetYear();
-  const autoCode = isMat ? nextMattressOrderNumber(yr) : nextFoamOrderNumber(yr);
-  if (noInput) {
-    noInput.placeholder = isMat ? `MORD-${yr}-001` : `FORD-${yr}-001`;
-    noInput.value = autoCode;
-  }
+  try {
+    const noInput = document.getElementById('noNumber');
+    if (noInput) noInput.value = nextOrderNumber();
+  } catch (e) { console.error('New order: number', e); }
   modal.classList.add('open');
 }
 
@@ -7745,53 +7238,16 @@ async function confirmForgotPassword() {
   showToast('Password changed. Please sign in with the new password.', 'success');
 }
 
-function toggleOrdersSubmenu(e) {
-  if (e) e.stopPropagation();
-  const grp = document.getElementById('ordersNavGroup');
-  if (!grp) return;
-  grp.classList.toggle('open');
-}
-
-function closeMobileOrdersMenu() {
-  const pop = document.getElementById('mobileOrdersPopup');
-  if (pop) pop.classList.remove('open');
-}
-
-function toggleMobileOrdersMenu(e) {
-  if (e) e.stopPropagation();
-  const pop = document.getElementById('mobileOrdersPopup');
-  if (!pop) return;
-  pop.classList.toggle('open');
-}
-
-document.addEventListener('click', (e) => {
-  const pop = document.getElementById('mobileOrdersPopup');
-  if (pop && pop.classList.contains('open') && !e.target.closest('#mobileOrdersPopup') && !e.target.closest('.mb-item[data-page="orders"]')) {
-    pop.classList.remove('open');
-  }
-});
-
 function goPage(id) {
-  if (id === 'orders') id = 'orders-foam';
-  const targetPage = document.getElementById('page-' + id);
-  if (!targetPage) return;
-
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  targetPage.classList.add('active');
-
-  const isOrdPage = id === 'orders-foam' || id === 'orders-mattress';
-  const ordGrp = document.getElementById('ordersNavGroup');
-  if (ordGrp && isOrdPage) ordGrp.classList.add('open');
+  document.getElementById('page-' + id).classList.add('active');
 
   document.querySelectorAll('.nav-item').forEach(n => {
-    const p = n.getAttribute('data-page');
-    n.classList.toggle('active', p === id || (isOrdPage && n.id === 'ordersMenuTrigger'));
+    n.classList.toggle('active', n.getAttribute('data-page') === id);
   });
   document.querySelectorAll('.mb-item').forEach(m => {
-    const p = m.getAttribute('data-page');
-    m.classList.toggle('active', p === id || (isOrdPage && p === 'orders'));
+    m.classList.toggle('active', m.getAttribute('data-page') === id);
   });
-  closeMobileOrdersMenu();
 
   if (window.innerWidth <= 900) {
     document.getElementById('sidebar').classList.remove('open');
@@ -7815,48 +7271,7 @@ function syncDriveNow() {
     return;
   }
   queueSync(false, true);
-  scheduleDashboardAnalyticsSync(250);
   showToast('Syncing with server…', 'info');
-}
-
-function triggerKpiPop(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  el.classList.remove('kpi-pop');
-  void el.offsetWidth;
-  el.classList.add('kpi-pop');
-}
-
-function scheduleDashboardAnalyticsSync(delayMs = 1500) {
-  if (!sessionToken || isClientSelfAccount || !navigator.onLine) return;
-  if (_analyticsSyncTimer) clearTimeout(_analyticsSyncTimer);
-  const chip = document.getElementById('dashAutoSyncChip');
-  if (chip) chip.innerHTML = '<i class="ti ti-refresh"></i><span>Syncing Analytics…</span>';
-  _analyticsSyncTimer = setTimeout(async () => {
-    try {
-      const yr = document.getElementById('dashYearFilter')?.value || 'ALL';
-      await api('syncDashboardAnalytics', { year: yr }, true);
-      if (chip) {
-        const tm = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-        chip.innerHTML = `<i class="ti ti-cloud-check"></i><span>Auto · Sheets &amp; Drive (${tm})</span>`;
-      }
-    } catch (e) {
-      if (chip) chip.innerHTML = '<i class="ti ti-cloud-check"></i><span>Auto · Sheets &amp; Drive</span>';
-    }
-  }, delayMs);
-}
-
-function toggleChartSeries(series, btnEl) {
-  if (!window.chartSeriesVisible) window.chartSeriesVisible = { foam: true, mattress: true, plas: true };
-  window.chartSeriesVisible[series] = !window.chartSeriesVisible[series];
-  if (!window.chartSeriesVisible.foam && !window.chartSeriesVisible.mattress && !window.chartSeriesVisible.plas) {
-    window.chartSeriesVisible[series] = true;
-    showToast('Keep at least one material series visible.', 'info');
-    return;
-  }
-  if (btnEl) btnEl.classList.toggle('is-off', !window.chartSeriesVisible[series]);
-  updateDashboard();
 }
 
 // ═══ INTERACTIVE DASHBOARD CHARTS & FILTERS ═══
@@ -7870,37 +7285,26 @@ function updateDashboard() {
   const year = yearEl ? yearEl.value : String(new Date().getFullYear());
   const monthIdx = monthEl ? monthEl.value : 'ALL';
 
-  const emptyBucket = {
-    foam: Array(12).fill(0), mattress: Array(12).fill(0), plas: Array(12).fill(0),
-    monthOrders: Array(12).fill(0), clients: visClients.length, foamOrders: 0, mattressOrders: 0, orders: 0, regions: [0, 0, 0, 0]
-  };
+  const emptyBucket = { foam: Array(12).fill(0), plas: Array(12).fill(0), clients: visClients.length, orders: 0, regions: [0, 0, 0, 0] };
   let dataset;
   if (year === 'ALL') {
     const yrs = Object.keys(MONTHLY_DATA);
-    const foamArr = Array(12).fill(0), matArr = Array(12).fill(0), plasArr = Array(12).fill(0), mOrdArr = Array(12).fill(0);
-    let fOrdSum = 0, mOrdSum = 0, ordSum = 0, firstBucket = null;
+    const foamArr = Array(12).fill(0), plasArr = Array(12).fill(0);
+    let ordSum = 0, firstBucket = null;
     yrs.forEach(y => {
       const b = (MONTHLY_DATA[y] && (MONTHLY_DATA[y][client] || MONTHLY_DATA[y].ALL)) || null;
       if (!b) return;
       if (!firstBucket) firstBucket = b;
       for (let i = 0; i < 12; i++) {
         foamArr[i] += b.foam[i] || 0;
-        matArr[i] += b.mattress[i] || 0;
         plasArr[i] += b.plas[i] || 0;
-        mOrdArr[i] += b.monthOrders[i] || 0;
       }
-      fOrdSum += b.foamOrders || 0;
-      mOrdSum += b.mattressOrders || 0;
       ordSum += b.orders || 0;
     });
     dataset = {
       foam: foamArr,
-      mattress: matArr,
       plas: plasArr,
-      monthOrders: mOrdArr,
       clients: firstBucket ? firstBucket.clients : visClients.length,
-      foamOrders: fOrdSum,
-      mattressOrders: mOrdSum,
       orders: ordSum,
       regions: firstBucket ? firstBucket.regions : [0, 0, 0, 0]
     };
@@ -7912,71 +7316,30 @@ function updateDashboard() {
   const tot = orderTotals(client, year, monthIdx);
   const totalClients = client === 'ALL' ? visClients.length : 1;
 
-  const setKpi = (id, val) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const str = String(val);
-    if (el.textContent !== str) {
-      el.textContent = str;
-      triggerKpiPop(id);
-    }
-  };
-
-  setKpi('kpiClients', totalClients);
+  document.getElementById('kpiClients').textContent = totalClients;
   document.getElementById('kpiClientsUnit').textContent = client === 'ALL' ? 'active export accounts' : client;
-  setKpi('kpiFoam', tot.foam.toLocaleString());
-  setKpi('kpiMattress', tot.mattress.toLocaleString());
-  setKpi('kpiPlastic', tot.plas.toLocaleString());
-  setKpi('kpiFoamOrders', tot.foamOrders);
-  setKpi('kpiMattressOrders', tot.mattressOrders);
-  setKpi('kpiOrders', tot.orders);
-
+  document.getElementById('kpiFoam').textContent = tot.foam.toLocaleString();
+  document.getElementById('kpiPlastic').textContent = tot.plas.toLocaleString();
+  document.getElementById('kpiOrders').textContent = tot.orders;
   const yrs = collectDashboardYears();
   const yrSpan = yrs.length > 1 ? `${yrs[0]}–${yrs[yrs.length - 1]}` : (yrs[0] || String(new Date().getFullYear()));
-  const periodLabel = year === 'ALL' ? `(${yrSpan})` : `in ${year}`;
-  const fUnit = document.getElementById('kpiFoamOrdersUnit');
-  const mUnit = document.getElementById('kpiMattressOrdersUnit');
-  const oUnit = document.getElementById('kpiOrdersUnit');
-  if (fUnit) fUnit.textContent = `foam ${periodLabel}`;
-  if (mUnit) mUnit.textContent = `mattress ${periodLabel}`;
-  if (oUnit) oUnit.textContent = `shipments ${periodLabel}`;
+  document.getElementById('kpiOrdersUnit').textContent = year === 'ALL' ? `shipments (${yrSpan})` : `shipments in ${year}`;
 
-  document.getElementById('barChartTitle').textContent =
-    `Monthly Shipments (Foam , Mattress vs Plastic ) - ${year === 'ALL' ? yrSpan : year}`;
+  document.getElementById('barChartTitle').textContent = `Monthly shipments — ${year === 'ALL' ? yrSpan : year} (Foam vs Plastic KG)`;
   document.getElementById('barChartScope').textContent = client === 'ALL' ? 'All Clients' : client;
 
-  const sv = window.chartSeriesVisible || { foam: true, mattress: true, plas: true };
-  const maxCandidates = [
-    ...(sv.foam ? dataset.foam : [0]),
-    ...(sv.mattress ? dataset.mattress : [0]),
-    ...(sv.plas ? dataset.plas : [0]),
-    1
-  ];
-  const maxVal = Math.max(...maxCandidates);
+  const maxFoam = Math.max(...dataset.foam, 1);
   const barsContainer = document.getElementById('monthlyBarsContainer');
   barsContainer.innerHTML = dataset.foam.map((fVal, i) => {
-    const mVal = dataset.mattress[i] || 0;
-    const pVal = dataset.plas[i] || 0;
-    const mOrds = (dataset.monthOrders && dataset.monthOrders[i]) || 0;
-    const fHeight = fVal > 0 ? Math.max(8, Math.round((fVal / maxVal) * 96)) : 3;
-    const mHeight = mVal > 0 ? Math.max(8, Math.round((mVal / maxVal) * 96)) : 3;
-    const pHeight = pVal > 0 ? Math.max(6, Math.round((pVal / maxVal) * 96)) : 3;
-    const isSelected = _activeDashMonth === i || (monthIdx !== 'ALL' && parseInt(monthIdx, 10) === i);
-    const isDimmed = (monthIdx !== 'ALL' && parseInt(monthIdx, 10) !== i);
-    const opacityStyle = isDimmed ? 'opacity:0.38;' : '';
+    const pVal = dataset.plas[i];
+    const fHeight = Math.max(12, Math.round((fVal / maxFoam) * 86));
+    const pHeight = Math.max(6, Math.round((pVal / maxFoam) * 86));
+    const isDimmed = (monthIdx !== 'ALL' && parseInt(monthIdx, 10) !== i) || (year === String(new Date().getFullYear()) && i === 11 && monthIdx === 'ALL');
+    const opacityStyle = isDimmed ? 'opacity:0.42;' : 'opacity:1;';
     return `
-      <div class="bw${isSelected ? ' active-month' : ''}" style="animation-delay:${i * 25}ms" onclick="inspectBarMonth(${i}, ${fVal}, ${mVal}, ${pVal}, ${mOrds}, this)" onmouseenter="inspectBarMonth(${i}, ${fVal}, ${mVal}, ${pVal}, ${mOrds})">
-        <div class="bar-tip">
-          <div style="font-weight:800;color:#7dd3fc;margin-bottom:2px">${MONTH_NAMES[i]} · ${mOrds} ${mOrds === 1 ? 'order' : 'orders'}</div>
-          <div>Foam: <strong>${fVal.toLocaleString()} KG</strong></div>
-          <div>Mattress: <strong>${mVal.toLocaleString()} KG</strong></div>
-          <div>Plastic: <strong>${pVal.toLocaleString()} KG</strong></div>
-        </div>
-        <div class="bw-bars">
-          <div class="bar foam${sv.foam ? '' : ' series-hidden'}" style="height:${fHeight}px;animation-delay:${i * 28}ms;${opacityStyle}"></div>
-          <div class="bar mattress${sv.mattress ? '' : ' series-hidden'}" style="height:${mHeight}px;animation-delay:${i * 28 + 40}ms;${opacityStyle}"></div>
-          <div class="bar plas${sv.plas ? '' : ' series-hidden'}" style="height:${pHeight}px;animation-delay:${i * 28 + 80}ms;${opacityStyle}"></div>
-        </div>
+      <div class="bw" onclick="inspectBarMonth(${i}, ${fVal}, ${pVal})" title="${MONTH_NAMES[i]}: Foam ${fVal.toLocaleString()} KG | Plastic ${pVal.toLocaleString()} KG">
+        <div class="bar foam" style="height:${fHeight}px;${opacityStyle}"></div>
+        <div class="bar plas" style="height:${pHeight}px;${opacityStyle}"></div>
         <div class="bar-lbl">${MONTH_NAMES[i]}</div>
       </div>
     `;
@@ -8018,7 +7381,7 @@ function updateDashboard() {
   const filteredClients = client === 'ALL' ? visClients : visClients.filter(c => String(c.name || '').trim().toLowerCase() === String(client || '').trim().toLowerCase());
   document.getElementById('dashRecentClientsBody').innerHTML = filteredClients.map(c => {
     const liveTot = orderTotals(c.name, year, monthIdx);
-    const liveKg = liveTot.foam + liveTot.mattress + liveTot.plas;
+    const liveKg = liveTot.foam + liveTot.plas;
     const staticQty = year === '2025' ? toKgNum(c.qtyKg2025) : (year === 'ALL' ? (toKgNum(c.qtyKg2026) + toKgNum(c.qtyKg2025)) : toKgNum(c.qtyKg2026));
     const qty = liveKg > 0 ? liveKg : staticQty;
     const clientOrds = getVisibleOrders().filter(o => String(o.client || '').trim().toLowerCase() === String(c.name || '').trim().toLowerCase());
@@ -8036,18 +7399,9 @@ function updateDashboard() {
   }).join('');
 }
 
-function inspectBarMonth(idx, foamKg, mattressKg, plasKg, ordCount, el) {
-  if (el) {
-    _activeDashMonth = _activeDashMonth === idx ? null : idx;
-    document.querySelectorAll('#monthlyBarsContainer .bw').forEach((node, nIdx) => {
-      node.classList.toggle('active-month', _activeDashMonth === nIdx);
-    });
-  }
-  const elOut = document.getElementById('barHoverReadout');
-  if (elOut) {
-    elOut.textContent =
-      `${MONTH_NAMES[idx]}: Foam ${Number(foamKg || 0).toLocaleString()} KG · Mattress ${Number(mattressKg || 0).toLocaleString()} KG · Plastic ${Number(plasKg || 0).toLocaleString()} KG (${ordCount || 0} orders)`;
-  }
+function inspectBarMonth(idx, foamKg, plasKg) {
+  document.getElementById('barHoverReadout').textContent =
+    `${MONTH_NAMES[idx]}: Foam ${foamKg.toLocaleString()} KG · Plastic ${plasKg.toLocaleString()} KG`;
 }
 
 // Render All Tables
@@ -8071,41 +7425,22 @@ function fillClientSelects() {
   fill('noClient', false);
 }
 
-function nextPrefixedOrderNumber(prefix, list, serverHint, yearOverride) {
-  const year = String(yearOverride || new Date().getFullYear());
-  const rx = new RegExp('^' + prefix + '-(\\d{4})-(\\d+)$', 'i');
-  let max = 0, width = 3;
-  (Array.isArray(list) ? list : []).forEach(o => {
-    const m = rx.exec(String(o.ordNo || '').trim());
-    if (m && m[1] === year && +m[2] > max) {
-      max = +m[2];
-      width = Math.max(width, m[2].length);
-    }
-  });
-  const srv = String(serverHint || '').trim();
-  const sm = rx.exec(srv);
-  if (sm && sm[1] === year) {
-    const chosen = Math.max(max + 1, +sm[2]);
-    return `${prefix}-${year}-${String(chosen).padStart(Math.max(width, sm[2].length), '0')}`;
-  }
-  return `${prefix}-${year}-${String(max + 1).padStart(width, '0')}`;
-}
-
 function nextOrderNumber() {
-  return nextPrefixedOrderNumber('ORD', packingOrders, window.serverNextOrderNo);
-}
-
-function nextFoamOrderNumber(yearOverride) {
-  return nextPrefixedOrderNumber('FORD', foamOrdersList, window.serverNextFoamOrderNo, yearOverride);
-}
-
-function nextMattressOrderNumber(yearOverride) {
-  return nextPrefixedOrderNumber('MORD', mattressOrdersList, window.serverNextMattressOrderNo, yearOverride);
+  // ORD-<current year>-NNN, counter starts again every year (same rule as the server)
+  const year = String(new Date().getFullYear());
+  let max = 0;
+  packingOrders.forEach(o => {
+    const m = /^ORD-(\d{4})-(\d+)$/i.exec(String(o.ordNo || '').trim());
+    if (m && m[1] === year && +m[2] > max) max = +m[2];
+  });
+  return 'ORD-' + year + '-' + String(max + 1).padStart(3, '0');
 }
 
 function updatePackingTotals() {
   const visOrders = getVisibleOrders();
-  const foam = visOrders.reduce((a, o) => a + (isMattressOrder(o) ? (Number(o.mattressKg || o.foamKg) || 0) : (Number(o.foamKg) || 0)), 0);
+  const noInput = document.getElementById('noNumber');
+  if (noInput && !noInput.value) noInput.value = nextOrderNumber();
+  const foam = visOrders.reduce((a, o) => a + (Number(o.foamKg) || 0), 0);
   const plas = visOrders.reduce((a, o) => a + (Number(o.plasticKg) || 0), 0);
   const f = document.getElementById('packFoamTotal');
   const pl = document.getElementById('packPlasticTotal');
@@ -8135,7 +7470,7 @@ function fillYearSelects() {
 
 function renderAllTables() {
   fillYearSelects();
-  getCombinedOrders().forEach(o => syncOrderAutoStatus(o));
+  packingOrders.forEach(o => syncOrderAutoStatus(o));
   renderTracking();
   renderProductionTable();
   fillClientSelects();
@@ -8204,39 +7539,40 @@ function renderAllTables() {
   }
 }
 
-function renderOrdersCategoryBlock(cfg) {
-  const tbody = document.getElementById(cfg.tbodyId);
-  const visOrders = getVisibleOrders(cfg.category);
-  const badge = document.getElementById(cfg.badgeId);
-  if (badge) badge.textContent = String(visOrders.length);
-
-  const prodCount = visOrders.filter(o => normalizeStage(o.status) === 'Foam Production').length;
-  const readyCount = visOrders.filter(o => normalizeStage(o.status) === 'Container Loading').length;
-  const shippedCount = visOrders.filter(o => ['Sea Freight', 'Delivered'].includes(normalizeStage(o.status))).length;
-
-  const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
-  setT(cfg.totalId, visOrders.length);
-  setT(cfg.prodId, prodCount);
-  setT(cfg.readyId, readyCount);
-  setT(cfg.shippedId, shippedCount);
-
+// ORDERS PAGE: Update Status dropdown contains ONLY 15% Order Confirmed; Status auto-updates from Production & Packing List
+function renderOrdersTable() {
+  const tbody = document.getElementById('ordersTableBody');
   if (!tbody) return;
-  const q = (document.getElementById(cfg.searchId)?.value || '').trim().toLowerCase();
-  const st = document.getElementById(cfg.filterId)?.value || 'ALL';
+  const visOrders = getVisibleOrders();
+  const q = (document.getElementById('ordersSearchInput')?.value || '').trim().toLowerCase();
+  const st = document.getElementById('ordersStatusFilter')?.value || 'ALL';
 
   const filtered = visOrders.filter(o => {
     const autoSt = syncOrderAutoStatus(o);
     const matchesStatus = st === 'ALL' || autoSt === st;
     const matchesQuery = !q ||
-      String(o.ordNo || '').toLowerCase().includes(q) ||
-      String(o.client || '').toLowerCase().includes(q) ||
-      String(o.dest || '').toLowerCase().includes(q) ||
+      o.ordNo.toLowerCase().includes(q) ||
+      o.client.toLowerCase().includes(q) ||
+      o.dest.toLowerCase().includes(q) ||
       autoSt.toLowerCase().includes(q);
     return matchesStatus && matchesQuery;
   });
 
+  const prodCount = visOrders.filter(o => normalizeStage(o.status) === 'Foam Production').length;
+  const readyCount = visOrders.filter(o => normalizeStage(o.status) === 'Container Loading').length;
+  const shippedCount = visOrders.filter(o => ['Sea Freight', 'Delivered'].includes(normalizeStage(o.status))).length;
+
+  const totalKpi = document.getElementById('ordTotalKpi');
+  const prodKpi = document.getElementById('ordProdKpi');
+  const readyKpi = document.getElementById('ordReadyKpi');
+  const shippedKpi = document.getElementById('ordShippedKpi');
+  if (totalKpi) totalKpi.textContent = String(visOrders.length);
+  if (prodKpi) prodKpi.textContent = String(prodCount);
+  if (readyKpi) readyKpi.textContent = String(readyCount);
+  if (shippedKpi) shippedKpi.textContent = String(shippedCount);
+
   const canFullOrd = hasPageFull('orders') || hasPageFull('packing');
-  tbody.innerHTML = filtered.length ? filtered.map(o => {
+  tbody.innerHTML = filtered.map(o => {
     const curStatus = syncOrderAutoStatus(o);
     const pct = stagePercent(curStatus);
     const badgeClass = (curStatus === 'Delivered' || curStatus === 'Sea Freight') ? 'ba' : (curStatus === 'Container Loading' ? 'bi' : 'bp');
@@ -8254,38 +7590,11 @@ function renderOrdersCategoryBlock(cfg) {
         <td>${canFullOrd ? `<button class="btn-outline" type="button" onclick="deleteOrder('${o.ordNo}')" style="padding:5px 12px;font-size:11.5px;color:#e11d48;border-color:#fecdd3"><i class="ti ti-trash"></i>Delete</button>` : ''}</td>
       </tr>
     `;
-  }).join('') : `<tr><td colspan="8">No ${cfg.category.toLowerCase()} orders yet.</td></tr>`;
-}
-
-// ORDERS PAGES (Foam + Mattress): auto-numbered & auto-synced with Sheets & Drive
-function renderOrdersTable() {
-  renderOrdersCategoryBlock({
-    category: 'Foam',
-    tbodyId: 'foamOrdersTableBody',
-    searchId: 'foamOrdersSearchInput',
-    filterId: 'foamOrdersStatusFilter',
-    totalId: 'foamOrdTotalKpi',
-    prodId: 'foamOrdProdKpi',
-    readyId: 'foamOrdReadyKpi',
-    shippedId: 'foamOrdShippedKpi',
-    badgeId: 'foamOrdNavBadge'
-  });
-  renderOrdersCategoryBlock({
-    category: 'Mattress',
-    tbodyId: 'mattressOrdersTableBody',
-    searchId: 'mattressOrdersSearchInput',
-    filterId: 'mattressOrdersStatusFilter',
-    totalId: 'mattressOrdTotalKpi',
-    prodId: 'mattressOrdProdKpi',
-    readyId: 'mattressOrdReadyKpi',
-    shippedId: 'mattressOrdShippedKpi',
-    badgeId: 'mattressOrdNavBadge'
-  });
+  }).join('');
 }
 
 function updateOrderStatus(ordNo, newStatus) {
-  const hit = findOrderRecord(ordNo);
-  const order = hit ? hit.order : null;
+  const order = packingOrders.find(o => o.ordNo === ordNo);
   if (!order) return;
   const cleanStage = normalizeStage(newStatus);
   order.status = cleanStage;
@@ -8321,17 +7630,16 @@ function renderPackingTable() {
   const filtered = visOrders.filter(o => {
     const matchesClient = clientFilter === 'ALL' || o.client === clientFilter;
     const matchesQuery = !q ||
-      String(o.ordNo || '').toLowerCase().includes(q) ||
-      String(o.client || '').toLowerCase().includes(q) ||
-      String(o.reqDate || '').toLowerCase().includes(q) ||
-      String(o.expDate || '').toLowerCase().includes(q);
+      o.ordNo.toLowerCase().includes(q) ||
+      o.client.toLowerCase().includes(q) ||
+      o.reqDate.toLowerCase().includes(q) ||
+      o.expDate.toLowerCase().includes(q);
     return matchesClient && matchesQuery;
   });
 
   tbody.innerHTML = filtered.map(o => {
     const curStage = syncOrderAutoStatus(o);
     const pct = stagePercent(curStage);
-    const netKg = isMattressOrder(o) ? Number(o.mattressKg || o.foamKg || 0) : Number(o.foamKg || 0);
     const extraPackStage = !PACKING_STAGES.some(s => s.name === curStage)
       ? `<option value="${curStage}" selected>${pct}% ${curStage}</option>`
       : '';
@@ -8343,7 +7651,7 @@ function renderPackingTable() {
       <td>${fmtDate(o.expDate)}</td>
       <td><strong>${Number(o.sheets || 0).toLocaleString()}</strong></td>
       <td><strong>${Number(o.rolls || 0).toLocaleString()}</strong></td>
-      <td><strong>${netKg.toLocaleString()}</strong></td>
+      <td><strong>${Number(o.foamKg || 0).toLocaleString()}</strong></td>
       <td><strong>${Number(o.plasticKg || 0).toLocaleString()}</strong></td>
       <td><strong>${Number(o.grossKg || 0).toLocaleString()}</strong></td>
       <td><div style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn-outline" type="button" onclick="reportPackingFile('${o.ordNo}')"><i class="ti ti-file-type-pdf"></i>Packing.pdf</button><button class="btn-outline" type="button" onclick="reportPackingXlsx('${o.ordNo}')"><i class="ti ti-file-spreadsheet"></i>Packing.xlsx</button></div></td>
@@ -8357,10 +7665,6 @@ function renderPackingTable() {
     </tr>
   `;
   }).join('');
-  runStatusCounters(tbody);
-  const mo = document.getElementById('page-myorder');
-  if (mo && mo.classList.contains('active')) renderMyOrder();
-}
   runStatusCounters(tbody);
   const mo = document.getElementById('page-myorder');
   if (mo && mo.classList.contains('active')) renderMyOrder();
