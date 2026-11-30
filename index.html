@@ -3234,36 +3234,57 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 .admin-settings-head .sec-title i{font-size:16px;color:var(--royal)}
 .settings-sync-note{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--emerald)}
 .settings-sync-note i{font-size:14px}
-.admin-settings-grid{display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:10px}
+.admin-settings-grid{display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:9px}
 .admin-setting-card{
   position:relative;overflow:hidden;
-  background:rgba(255,255,255,0.88);
+  background:rgba(255,255,255,0.90);
   border:1px solid rgba(15,23,42,0.10);
   border-radius:12px;
-  padding:10px 11px;
+  padding:10px 10px;
   display:flex;flex-direction:column;gap:8px;
   transition:transform .22s cubic-bezier(0.16,1,0.3,1), box-shadow .22s ease, border-color .22s ease;
 }
 .admin-setting-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:2.5px;
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
   background:var(--sc-accent, linear-gradient(90deg, var(--royal), var(--cyan)));
-  opacity:.72;transition:opacity .22s ease;
+  opacity:.82;transition:opacity .22s ease;
 }
 .admin-setting-card:hover{
   transform:translateY(-2px);
-  box-shadow:0 10px 24px rgba(15,23,42,0.09);
-  border-color:rgba(29,78,216,0.28);
+  box-shadow:0 10px 24px rgba(15,23,42,0.10);
+  border-color:rgba(29,78,216,0.30);
 }
 .admin-setting-card:hover::before,.admin-setting-card.is-dirty::before{opacity:1}
 .admin-setting-card.is-dirty{border-color:rgba(217,119,6,0.45);box-shadow:0 0 0 3px rgba(217,119,6,0.10)}
 .admin-setting-card.is-saved{border-color:rgba(5,150,105,0.5);box-shadow:0 0 0 3px rgba(5,150,105,0.12)}
-.as-top{display:flex;align-items:center;gap:7px;min-width:0}
+.as-top{display:flex;align-items:center;gap:6px;min-width:0}
 .as-ico{
-  width:24px;height:24px;border-radius:7px;flex-shrink:0;
+  width:26px;height:26px;border-radius:8px;flex-shrink:0;
   display:inline-flex;align-items:center;justify-content:center;
-  font-size:13px;transition:transform .22s ease;
+  font-size:14px;color:#fff;
+  box-shadow:0 4px 10px rgba(15,23,42,0.14);
+  transition:transform .25s cubic-bezier(0.34,1.56,0.64,1), box-shadow .25s ease;
 }
-.admin-setting-card:hover .as-ico{transform:scale(1.08) rotate(-4deg)}
+.as-ico i{display:inline-block}
+.admin-setting-card:hover .as-ico{transform:scale(1.12);box-shadow:0 6px 14px rgba(15,23,42,0.20)}
+.as-ico.foam{background:linear-gradient(135deg,#2563eb,#06b6d4)}
+.as-ico.foam i{animation:asFoamAnim 2.5s ease-in-out infinite}
+.as-ico.mattress{background:linear-gradient(135deg,#7c3aed,#ec4899)}
+.as-ico.mattress i{animation:asMattressAnim 2.7s ease-in-out infinite}
+.as-ico.rorder{background:linear-gradient(135deg,#0284c7,#14b8a6)}
+.as-ico.rorder i{animation:asClipAnim 2.4s ease-in-out infinite}
+.as-ico.quotation{background:linear-gradient(135deg,#4f46e5,#3b82f6)}
+.as-ico.quotation i{animation:asDocAnim 2.6s ease-in-out infinite}
+.as-ico.complete{background:linear-gradient(135deg,#d97706,#f97316)}
+.as-ico.complete i{animation:asBoxAnim 2.5s ease-in-out infinite}
+.as-ico.whatsapp{background:linear-gradient(135deg,#059669,#22c55e)}
+.as-ico.whatsapp i{animation:asWaAnim 2.3s ease-in-out infinite}
+@keyframes asFoamAnim{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.10)}}
+@keyframes asMattressAnim{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(-6deg) scale(1.09)}}
+@keyframes asClipAnim{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-1.5px) rotate(5deg)}}
+@keyframes asDocAnim{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) rotate(-4deg) scale(1.07)}}
+@keyframes asBoxAnim{0%,100%{transform:translateX(0) scale(1)}50%{transform:translateX(2px) scale(1.08)}}
+@keyframes asWaAnim{0%,100%{transform:rotate(0deg) scale(1)}25%{transform:rotate(-8deg) scale(1.09)}50%{transform:rotate(8deg) scale(1.09)}75%{transform:rotate(0deg) scale(1)}}
 .as-ico.blue{background:#dbeafe;color:var(--royal)}
 .as-ico.cyan{background:#e0f2fe;color:var(--cyan)}
 .as-ico.violet{background:#ede9fe;color:var(--violet)}
@@ -3297,7 +3318,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   #page-completeshipment .cs-form-grid{grid-template-columns:1fr}
   #page-completeshipment .cs-field-wide{grid-column:1 / -1}
 }
-.as-lbl{font-size:11px;font-weight:700;color:var(--ink-2);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.as-lbl{font-size:10.3px;font-weight:700;color:var(--ink-2);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .admin-setting-card .fi{
   padding:7px 9px;font-size:12px;border-radius:8px;min-height:34px;
   font-variant-numeric:tabular-nums;background:rgba(248,250,252,0.92);
@@ -3402,6 +3423,9 @@ tbody tr{transition:background-color .15s ease}
 .mb-item{min-width:56px;min-height:44px;flex:1 0 auto;transition:transform .15s ease, background-color .18s ease, color .18s ease}
 .mb-item span{white-space:nowrap}
 
+@media (max-width:1360px){
+  .admin-settings-grid{grid-template-columns:repeat(3, minmax(0, 1fr))}
+}
 @media (max-width:1120px){
   .admin-settings-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
 }
@@ -3449,7 +3473,7 @@ tbody tr{transition:background-color .15s ease}
 #addUserModal .perm-table td{padding:6.5px 8px;font-size:11.5px}
 
 @media (prefers-reduced-motion:reduce){
-  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i,.drive-box::before,.drive-box::after,.drive-box-head i,.sync-status::before,.drive-activity-line::after,.nf-ico,.nf-name,.nf-dot,.dev-signature i,.dev-signature strong,.ico-anim-pdf,.ico-anim-xlsx,.ico-anim-cloud,#page-tracking .trk-label-ico,.btn-sync-now i,.login-box,.login-accent-bar,.lb-logo,.lb-sub .dot,.lb-sub .sub-globe,.iw .ico,.btn-primary i,#bioLoginBtn i,.drive-pill i,.auth-tab.active i,.auth-pane-anim,#page-dashboard .kpi .kpi-ico i,.bar,.chart-auto-pill i{animation:none !important;transition:none !important}
+  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i,.as-ico,.as-ico i,.drive-box::before,.drive-box::after,.drive-box-head i,.sync-status::before,.drive-activity-line::after,.nf-ico,.nf-name,.nf-dot,.dev-signature i,.dev-signature strong,.ico-anim-pdf,.ico-anim-xlsx,.ico-anim-cloud,#page-tracking .trk-label-ico,.btn-sync-now i,.login-box,.login-accent-bar,.lb-logo,.lb-sub .dot,.lb-sub .sub-globe,.iw .ico,.btn-primary i,#bioLoginBtn i,.drive-pill i,.auth-tab.active i,.auth-pane-anim,#page-dashboard .kpi .kpi-ico i,.bar,.chart-auto-pill i{animation:none !important;transition:none !important}
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -4286,6 +4310,7 @@ tbody tr{transition:background-color .15s ease}
             <div><label>Region</label><input class="fi" id="qtRegion" type="text"></div>
             <div><label>Address</label><input class="fi" id="qtAddress" type="text"></div>
             <div><label>Quotation date</label><input class="fi" id="qtDate" type="date"></div>
+            <div><label>Order Type</label><select class="fi" id="qtCategory" onchange="onQuoCategoryChange()"><option value="Foam">Foam</option><option value="Mattress">Mattress</option></select></div>
             <div><label>Currency</label><select class="fi" id="qtCur" onchange="recalcQuote()"><option>USD</option><option>EUR</option><option>EGP</option></select></div>
             <div><label>Valid until</label><input class="fi" id="qtValid" type="date"></div>
           </div>
@@ -4322,8 +4347,8 @@ tbody tr{transition:background-color .15s ease}
             <div style="padding:12px;font-size:12px;color:var(--ink-3)">No saved quotations yet.</div>
           </div>
           <div class="tbl-wrap" id="qtSavedWrap" style="display:none;margin-top:10px"><table>
-            <thead><tr><th>Quotation No.</th><th>Date</th><th>Client</th><th>Total</th><th>Actions</th></tr></thead>
-            <tbody id="qtSavedRows"><tr><td colspan="5">Select a quotation from the list above.</td></tr></tbody>
+            <thead><tr><th>Quotation No.</th><th>Type</th><th>Date</th><th>Client</th><th>Total</th><th>Actions</th></tr></thead>
+            <tbody id="qtSavedRows"><tr><td colspan="6">Select a quotation from the list above.</td></tr></tbody>
           </table></div>
         </div>
       </div>
@@ -4858,7 +4883,7 @@ tbody tr{transition:background-color .15s ease}
               <input
                 type="text"
                 id="orderSearchInput"
-                placeholder="Enter Order No."
+                placeholder="Enter FORD, MORD, RORD, or CORD (e.g. FORD-2026-001)"
                 autocomplete="off"
               />
               <button
@@ -4874,7 +4899,7 @@ tbody tr{transition:background-color .15s ease}
                 </svg>
               </button>
             </div>
-            <div class="order-search-hint">Enter the order number from your order.</div>
+            <div class="order-search-hint">Search by FORD, MORD, RORD, or CORD order number.</div>
             <div class="order-search-alert" id="orderSearchAlert"></div>
           </div>
         </div>
@@ -5114,63 +5139,54 @@ tbody tr{transition:background-color .15s ease}
             <span class="settings-sync-note" id="adminSettingsSyncChip"><i class="ti ti-cloud-check"></i><span>Auto-synced · Google Sheets &amp; Drive</span></span>
           </div>
           <div class="admin-settings-grid">
-            <div class="admin-setting-card" data-setting="nextOrderNo" style="--sc-accent:linear-gradient(90deg,#1d4ed8,#0284c7)">
+            <div class="admin-setting-card" data-setting="nextFoamOrderNo" style="--sc-accent:linear-gradient(90deg,#2563eb,#06b6d4)">
               <div class="as-top">
-                <span class="as-ico blue"><i class="ti ti-hash"></i></span>
-                <label class="as-lbl" for="setNextOrder">Next Order Number</label>
-              </div>
-              <input class="fi" id="setNextOrder" type="text" placeholder="ORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextOrderNo',this.nextElementSibling);}">
-              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
-            </div>
-
-            <div class="admin-setting-card" data-setting="nextFoamOrderNo" style="--sc-accent:linear-gradient(90deg,#2563eb,#38bdf8)">
-              <div class="as-top">
-                <span class="as-ico blue"><i class="ti ti-layers-intersect"></i></span>
+                <span class="as-ico foam"><i class="ti ti-layers-intersect"></i></span>
                 <label class="as-lbl" for="setNextFoamOrder">Next Foam Order No.</label>
               </div>
               <input class="fi" id="setNextFoamOrder" type="text" placeholder="FORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextFoamOrderNo',this.nextElementSibling);}">
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextFoamOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
-            <div class="admin-setting-card" data-setting="nextMattressOrderNo" style="--sc-accent:linear-gradient(90deg,#7c3aed,#a855f7)">
+            <div class="admin-setting-card" data-setting="nextMattressOrderNo" style="--sc-accent:linear-gradient(90deg,#7c3aed,#ec4899)">
               <div class="as-top">
-                <span class="as-ico violet"><i class="ti ti-bed"></i></span>
+                <span class="as-ico mattress"><i class="ti ti-bed"></i></span>
                 <label class="as-lbl" for="setNextMattressOrder">Next Mattress Order No.</label>
               </div>
               <input class="fi" id="setNextMattressOrder" type="text" placeholder="MORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextMattressOrderNo',this.nextElementSibling);}">
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextMattressOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
-            <div class="admin-setting-card" data-setting="nextRorderNo" style="--sc-accent:linear-gradient(90deg,#0284c7,#06b6d4)">
+            <div class="admin-setting-card" data-setting="nextRorderNo" style="--sc-accent:linear-gradient(90deg,#0284c7,#14b8a6)">
               <div class="as-top">
-                <span class="as-ico cyan"><i class="ti ti-clipboard-check"></i></span>
+                <span class="as-ico rorder"><i class="ti ti-clipboard-check"></i></span>
                 <label class="as-lbl" for="setNextRorder">Next Rorder Number</label>
               </div>
               <input class="fi" id="setNextRorder" type="text" placeholder="RORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextRorderNo',this.nextElementSibling);}">
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextRorderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
-            <div class="admin-setting-card" data-setting="nextQuotationNo" style="--sc-accent:linear-gradient(90deg,#7c3aed,#1d4ed8)">
+            <div class="admin-setting-card" data-setting="nextQuotationNo" style="--sc-accent:linear-gradient(90deg,#4f46e5,#3b82f6)">
               <div class="as-top">
-                <span class="as-ico violet"><i class="ti ti-file-invoice"></i></span>
+                <span class="as-ico quotation"><i class="ti ti-file-invoice"></i></span>
                 <label class="as-lbl" for="setNextQuotation">Next Quotation Number</label>
               </div>
-              <input class="fi" id="setNextQuotation" type="text" placeholder="QUO-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextQuotationNo',this.nextElementSibling);}">
+              <input class="fi" id="setNextQuotation" type="text" placeholder="FORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextQuotationNo',this.nextElementSibling);}">
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextQuotationNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
-            <div class="admin-setting-card" data-setting="nextCompleteOrderNo" style="--sc-accent:linear-gradient(90deg,#d97706,#ea580c)">
+            <div class="admin-setting-card" data-setting="nextCompleteOrderNo" style="--sc-accent:linear-gradient(90deg,#d97706,#f97316)">
               <div class="as-top">
-                <span class="as-ico amber"><i class="ti ti-package-export"></i></span>
+                <span class="as-ico complete"><i class="ti ti-package-export"></i></span>
                 <label class="as-lbl" for="setNextCompleteOrder">Next Complete Order No.</label>
               </div>
               <input class="fi" id="setNextCompleteOrder" type="text" placeholder="CORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextCompleteOrderNo',this.nextElementSibling);}">
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextCompleteOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
-            <div class="admin-setting-card" data-setting="whatsapp" style="--sc-accent:linear-gradient(90deg,#059669,#10b981)">
+            <div class="admin-setting-card" data-setting="whatsapp" style="--sc-accent:linear-gradient(90deg,#059669,#22c55e)">
               <div class="as-top">
-                <span class="as-ico green"><i class="ti ti-brand-whatsapp"></i></span>
+                <span class="as-ico whatsapp"><i class="ti ti-brand-whatsapp"></i></span>
                 <label class="as-lbl" for="setWhatsApp">WhatsApp number (with country code)</label>
               </div>
               <input class="fi" id="setWhatsApp" type="text" placeholder="201xxxxxxxxx" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('whatsapp',this.nextElementSibling);}">
@@ -6311,11 +6327,23 @@ document.addEventListener('mousedown', e => {
   }
 });
 
+function onQuoCategoryChange() {
+  recalcQuote();
+}
+
+function quoCategoryLabel(cat, quoNo) {
+  const c = String(cat || '').trim().toLowerCase();
+  if (c === 'mattress' || c === 'mattress order') return 'Mattress Order';
+  if (c === 'foam' || c === 'foam order') return 'Foam Order';
+  return /^MORD-/i.test(String(quoNo || '')) ? 'Mattress Order' : 'Foam Order';
+}
+
 function quotationHtml(meta) {
   // the logo is a faint watermark behind the text (it never covers the data)
   const wm = window.companyWatermarkDataUrl
     ? '<img class="wm" src="' + window.companyWatermarkDataUrl + '">'
     : (window.companyLogoDataUrl ? '<img class="wm" style="opacity:.10" src="' + window.companyLogoDataUrl + '">' : '');
+  const catLabel = quoCategoryLabel(meta.category, meta.quoNo);
   const rows = meta.items.map(it =>
     '<tr><td>' + it.desc + '</td><td>' + it.dim + '</td><td>' + it.qty + '</td><td>' + it.price.toFixed(2) + '</td><td>' + it.amount.toFixed(2) + '</td></tr>').join('');
   return '<!doctype html><html><head><meta charset="utf-8"><title>Quotation' + (meta.quoNo ? ' ' + meta.quoNo : '') + '</title><style>' +
@@ -6337,20 +6365,21 @@ function quotationHtml(meta) {
     (meta.mobile ? '<br>Tel: ' + meta.mobile : '') +
     (meta.email ? '<br>Email: ' + meta.email : '') + '</td>' +
     '</tr></table></div>' +
-    '<h1>Quotation' + (meta.quoNo ? ' ' + meta.quoNo : '') + '</h1>' +
+    '<h1>Quotation' + (meta.quoNo ? ' ' + meta.quoNo : '') + ' (' + catLabel + ')</h1>' +
     '<div class="grid"><div>Date: <b>' + meta.date + '</b></div><div>Valid until: <b>' + meta.valid + '</b></div>' +
-    '<div>Currency: <b>' + meta.currency + '</b></div></div>' +
+    '<div>Order Type: <b>' + catLabel + '</b></div><div>Currency: <b>' + meta.currency + '</b></div></div>' +
     '<table><thead><tr><th>Description</th><th>Dimensions</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     '<div class="total"><b>Total: ' + meta.currency + ' ' + meta.total.toFixed(2) + '</b></div>' +
     '</body></html>';
 }
 
 function currentQuoMeta(quoNo) {
-  const v = id => document.getElementById(id).value.trim();
+  const v = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
   const items = quoItems();
   const total = items.reduce((s, x) => s + x.amount, 0);
   return {
     quoNo: quoNo || '',
+    category: v('qtCategory') || 'Foam',
     client: v('qtClient'), contact: v('qtContact'), mobile: v('qtMobile'), email: v('qtEmail'),
     country: v('qtCountry'), region: v('qtRegion'), address: v('qtAddress'),
     date: v('qtDate'), valid: v('qtValid'), currency: v('qtCur'),
@@ -6384,6 +6413,8 @@ function newQuotationForm() {
     document.getElementById(id).value = '';
   });
   document.getElementById('qtDate').valueAsDate = new Date();
+  const catEl = document.getElementById('qtCategory');
+  if (catEl) catEl.value = 'Foam';
   document.getElementById('qtCur').value = 'USD';
   document.getElementById('qtRows').innerHTML = '';
   addQuoteRow();
@@ -6410,8 +6441,9 @@ function loadQuotationToForm(quoNo) {
   try { meta = JSON.parse(q.meta || '{}'); } catch (e) { meta = {}; }
   const known = (clientsList || []).find(c => String(c.name) === String(q.clientName)) || {};
   const pick = k => (meta[k] != null && meta[k] !== '') ? meta[k] : (known[k] || '');
-  const set = (id, v) => { document.getElementById(id).value = v == null ? '' : v; };
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? '' : v; };
 
+  const cat = q.category || meta.category || (/^MORD-/i.test(q.quoNo) ? 'Mattress' : 'Foam');
   set('qtClient', q.clientName);
   set('qtContact', pick('contact'));
   set('qtMobile', pick('mobile'));
@@ -6421,6 +6453,7 @@ function loadQuotationToForm(quoNo) {
   set('qtAddress', pick('address'));
   set('qtDate', toIsoDate(q.quoDate));
   set('qtValid', toIsoDate(q.validUntil));
+  set('qtCategory', /^mattress/i.test(cat) ? 'Mattress' : 'Foam');
   set('qtCur', q.currency || 'USD');
 
   document.getElementById('qtRows').innerHTML = '';
@@ -6449,10 +6482,11 @@ async function submitQuotation(downloadPdf) {
     showToast('Saving quotation…', 'info');
     const res = await api('createQuotation', {
       quoNo: window.quoEditing || '',
+      category: meta.category,
       withPdf: !!downloadPdf,
       html: quotationHtml(meta), clientName: meta.client, quoDate: meta.date, validUntil: meta.valid,
       currency: meta.currency, total: meta.total, items: meta.items,
-      meta: { contact: meta.contact, mobile: meta.mobile, email: meta.email, country: meta.country, region: meta.region, address: meta.address }
+      meta: { category: meta.category, contact: meta.contact, mobile: meta.mobile, email: meta.email, country: meta.country, region: meta.region, address: meta.address }
     });
     if (downloadPdf && res.base64) downloadPdfBase64(res.quoNo + '.pdf', res.base64, 'application/pdf');
     if (res.record) {
@@ -6466,7 +6500,7 @@ async function submitQuotation(downloadPdf) {
     if (res.nextQuotationNo) applyAdminSettingsToUI({ nextQuotationNo: res.nextQuotationNo });
     setQuoEditing(res.quoNo);
     setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
-    showToast((res.updated ? 'Updated ' : 'Saved as ') + res.quoNo + ' (Google Drive and Sheets).', 'success');
+    showToast((res.updated ? 'Updated ' : 'Saved as ') + res.quoNo + ' (' + quoCategoryLabel(meta.category, res.quoNo) + ' — Google Drive & Sheets).', 'success');
   } catch (e) {
     setSyncStatus('error', 'Save failed: ' + e.message);
     showToast('Could not save: ' + e.message, 'error');
@@ -6558,9 +6592,13 @@ function renderQuoList() {
   box.style.display = window.quoSearched ? 'block' : 'none';
   box.innerHTML = list.length ? list.map(q => {
     const on = q.quoNo === window.quoSelected;
+    let qMeta = {};
+    try { qMeta = JSON.parse(q.meta || '{}'); } catch (e) {}
+    const catLbl = quoCategoryLabel(q.category || qMeta.category, q.quoNo);
     return '<div onclick="selectSavedQuotation(\'' + q.quoNo + '\')" style="display:flex;gap:10px;align-items:center;padding:8px 12px;cursor:pointer;font-size:12px;border-bottom:1px solid var(--line);' +
       (on ? 'background:rgba(29,78,216,.14);font-weight:800' : '') + '">' +
       '<b style="min-width:112px;color:var(--royal)">' + q.quoNo + '</b>' +
+      '<span style="font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:' + (catLbl === 'Mattress Order' ? '#ede9fe;color:#6d28d9' : '#dbeafe;color:#1d4ed8') + '">' + catLbl + '</span>' +
       '<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + q.clientName + '</span>' +
       '<span style="color:var(--ink-3)">' + (q.quoDate || '') + '</span></div>';
   }).join('') : '<div style="padding:12px;font-size:12px;color:var(--ink-3)">' + (filtered ? 'No quotations match your search.' : 'No saved quotations yet.') + '</div>';
@@ -6569,13 +6607,16 @@ function renderQuoList() {
   const q = all.find(x => x.quoNo === window.quoSelected);
   const wrap = document.getElementById('qtSavedWrap');
   if (wrap) wrap.style.display = q ? 'block' : 'none';
+  let selMeta = {};
+  if (q) { try { selMeta = JSON.parse(q.meta || '{}'); } catch (e) {} }
+  const selCatLbl = q ? quoCategoryLabel(q.category || selMeta.category, q.quoNo) : '';
   tb.innerHTML = q
-    ? '<tr><td>' + q.quoNo + '</td><td>' + (q.quoDate || '') + '</td><td>' + q.clientName + '</td>' +
+    ? '<tr><td><strong style="color:var(--royal)">' + q.quoNo + '</strong></td><td><span style="font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:' + (selCatLbl === 'Mattress Order' ? '#ede9fe;color:#6d28d9' : '#dbeafe;color:#1d4ed8') + '">' + selCatLbl + '</span></td><td>' + (q.quoDate || '') + '</td><td>' + q.clientName + '</td>' +
       '<td>' + q.currency + ' ' + Number(q.total || 0).toFixed(2) + '</td>' +
       '<td><button class="btn-outline" type="button" onclick="loadQuotationToForm(\'' + q.quoNo + '\')" title="Edit"><i class="ti ti-edit"></i></button> ' +
       '<button class="btn-outline" type="button" onclick="downloadSavedQuotation(\'' + q.quoNo + '\')" title="Download PDF"><i class="ti ti-download"></i></button> ' +
       '<button class="btn-outline" type="button" onclick="deleteSavedQuotation(\'' + q.quoNo + '\')" title="Delete" style="color:#e11d48"><i class="ti ti-trash"></i></button></td></tr>'
-    : '<tr><td colspan="5">Select a quotation from the list above.</td></tr>';
+    : '<tr><td colspan="6">Select a quotation from the list above.</td></tr>';
 }
 
 async function loadQuotations() {
@@ -6586,7 +6627,7 @@ async function loadQuotations() {
     window.quoListCache = r.list || [];
     renderQuoList();
   } catch (e) {
-    tb.innerHTML = '<tr><td colspan="5">' + e.message + '</td></tr>';
+    tb.innerHTML = '<tr><td colspan="6">' + e.message + '</td></tr>';
   }
 }
 
@@ -8891,7 +8932,6 @@ function applyAdminSettingsToUI(settings) {
   if (sc) sc.style.display = sessionIsAdmin ? '' : 'none';
   if (sessionIsAdmin) {
     const map = {
-      setNextOrder: s.nextOrderNo || window.serverNextOrderNo || nextOrderNumber(),
       setNextFoamOrder: s.nextFoamOrderNo || window.serverNextFoamOrderNo || nextFoamOrderNumber(),
       setNextMattressOrder: s.nextMattressOrderNo || window.serverNextMattressOrderNo || nextMattressOrderNumber(),
       setNextRorder: s.nextRorderNo || window.serverNextRorderNo || '',
@@ -8915,7 +8955,6 @@ function markAdminSettingDirty(inputEl) {
 
 async function saveSingleAdminSetting(settingKey, btnEl) {
   const fieldMap = {
-    nextOrderNo: { id: 'setNextOrder', label: 'Next Order Number' },
     nextFoamOrderNo: { id: 'setNextFoamOrder', label: 'Next Foam Order No.' },
     nextMattressOrderNo: { id: 'setNextMattressOrder', label: 'Next Mattress Order No.' },
     nextRorderNo: { id: 'setNextRorder', label: 'Next Rorder Number' },
@@ -9008,7 +9047,6 @@ async function pullFromServer() {
 
 async function saveAdminSettings() {
   const payload = {
-    nextOrderNo: document.getElementById('setNextOrder')?.value.trim() || '',
     nextFoamOrderNo: document.getElementById('setNextFoamOrder')?.value.trim() || '',
     nextMattressOrderNo: document.getElementById('setNextMattressOrder')?.value.trim() || '',
     nextRorderNo: document.getElementById('setNextRorder')?.value.trim() || '',
@@ -10130,7 +10168,7 @@ window.renderCompleteShipmentsTable = renderCompleteShipmentsTable;
 
       if (!q) {
         alertBox.className = 'order-search-alert bad';
-        alertBox.textContent = '⚠️ Please enter an Order No. or CORD No.';
+        alertBox.textContent = '⚠️ Please enter an order number (FORD, MORD, RORD, or CORD).';
         alertBox.style.display = 'block';
         return;
       }
