@@ -3022,12 +3022,11 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
       padding: 0.35rem 0.9rem 0.75rem;
     }
 #page-orderrequest .foam-showcase-banner{
-      display: grid; grid-template-columns: 1fr 1.2fr;
-      gap: 0.95rem; padding: 0.72rem 1.05rem;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.9rem; padding: 0.8rem 1rem;
       margin-bottom: 0.72rem; align-items: stretch; overflow: hidden;
-      width: 100%;
+      width: 100%; box-sizing: border-box; margin-left: 0; margin-right: 0;
     }
-@media (min-width: 941px){#page-orderrequest .foam-showcase-banner{ width: calc(100% + 26px); margin-left: -13px; margin-right: -13px; }}
 @media (max-width: 940px){#page-orderrequest .foam-showcase-banner{ grid-template-columns: 1fr; padding: 0.8rem 0.95rem; gap: 0.8rem; width: 100%; margin-left: 0; margin-right: 0; }}
 #page-orderrequest .foam-motion-stage{
       background: var(--glass-sub); border: 1px solid var(--glass-border);
@@ -3234,14 +3233,14 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 .admin-settings-head .sec-title i{font-size:16px;color:var(--royal)}
 .settings-sync-note{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--emerald)}
 .settings-sync-note i{font-size:14px}
-.admin-settings-grid{display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:9px}
+.admin-settings-grid{display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:8px}
 .admin-setting-card{
   position:relative;overflow:hidden;
-  background:rgba(255,255,255,0.90);
+  background:rgba(255,255,255,0.92);
   border:1px solid rgba(15,23,42,0.10);
   border-radius:12px;
-  padding:10px 10px;
-  display:flex;flex-direction:column;gap:8px;
+  padding:9px 8px;
+  display:flex;flex-direction:column;gap:7px;min-width:0;
   transition:transform .22s cubic-bezier(0.16,1,0.3,1), box-shadow .22s ease, border-color .22s ease;
 }
 .admin-setting-card::before{
@@ -3257,22 +3256,23 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 .admin-setting-card:hover::before,.admin-setting-card.is-dirty::before{opacity:1}
 .admin-setting-card.is-dirty{border-color:rgba(217,119,6,0.45);box-shadow:0 0 0 3px rgba(217,119,6,0.10)}
 .admin-setting-card.is-saved{border-color:rgba(5,150,105,0.5);box-shadow:0 0 0 3px rgba(5,150,105,0.12)}
-.as-top{display:flex;align-items:center;gap:6px;min-width:0}
+.as-top{display:flex;align-items:center;gap:6px;min-width:0;min-height:26px}
 .as-ico{
-  width:26px;height:26px;border-radius:8px;flex-shrink:0;
+  width:25px;height:25px;border-radius:8px;flex-shrink:0;
   display:inline-flex;align-items:center;justify-content:center;
-  font-size:14px;color:#fff;
+  font-size:13.5px;color:#fff;
   box-shadow:0 4px 10px rgba(15,23,42,0.14);
   transition:transform .25s cubic-bezier(0.34,1.56,0.64,1), box-shadow .25s ease;
 }
 .as-ico i{display:inline-block}
-.admin-setting-card:hover .as-ico{transform:scale(1.12);box-shadow:0 6px 14px rgba(15,23,42,0.20)}
+.admin-setting-card:hover .as-ico{transform:scale(1.13);box-shadow:0 6px 14px rgba(15,23,42,0.22)}
 .as-ico.foam{background:linear-gradient(135deg,#2563eb,#06b6d4)}
 .as-ico.foam i{animation:asFoamAnim 2.5s ease-in-out infinite}
 .as-ico.mattress{background:linear-gradient(135deg,#7c3aed,#ec4899)}
 .as-ico.mattress i{animation:asMattressAnim 2.7s ease-in-out infinite}
-.as-ico.rorder{background:linear-gradient(135deg,#0284c7,#14b8a6)}
-.as-ico.rorder i{animation:asClipAnim 2.4s ease-in-out infinite}
+.as-ico.rorder{background:linear-gradient(135deg,#0284c7,#10b981);box-shadow:0 4px 12px rgba(2,132,199,0.28)}
+.as-ico.rorder i{animation:asClipAnim 2.1s ease-in-out infinite}
+.admin-setting-card[data-setting="nextRorderNo"]:hover .as-ico.rorder{transform:scale(1.16) rotate(-6deg);box-shadow:0 6px 16px rgba(16,185,129,0.34)}
 .as-ico.quotation{background:linear-gradient(135deg,#4f46e5,#3b82f6)}
 .as-ico.quotation i{animation:asDocAnim 2.6s ease-in-out infinite}
 .as-ico.complete{background:linear-gradient(135deg,#d97706,#f97316)}
@@ -3281,7 +3281,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 .as-ico.whatsapp i{animation:asWaAnim 2.3s ease-in-out infinite}
 @keyframes asFoamAnim{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.10)}}
 @keyframes asMattressAnim{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(-6deg) scale(1.09)}}
-@keyframes asClipAnim{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-1.5px) rotate(5deg)}}
+@keyframes asClipAnim{0%,100%{transform:translateY(0) scale(1) rotate(0deg)}45%{transform:translateY(-2px) scale(1.12) rotate(6deg)}75%{transform:translateY(0) scale(1.04) rotate(-3deg)}}
 @keyframes asDocAnim{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) rotate(-4deg) scale(1.07)}}
 @keyframes asBoxAnim{0%,100%{transform:translateX(0) scale(1)}50%{transform:translateX(2px) scale(1.08)}}
 @keyframes asWaAnim{0%,100%{transform:rotate(0deg) scale(1)}25%{transform:rotate(-8deg) scale(1.09)}50%{transform:rotate(8deg) scale(1.09)}75%{transform:rotate(0deg) scale(1)}}
@@ -3290,6 +3290,50 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 .as-ico.violet{background:#ede9fe;color:var(--violet)}
 .as-ico.amber{background:#fef3c7;color:var(--amber)}
 .as-ico.green{background:#d1fae5;color:var(--emerald)}
+
+/* ── Admin Order Request Showcase & Moving Bar Card ── */
+.um-showcase-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.um-photo-slot{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 12px;border-radius:12px;
+  background:rgba(248,250,252,0.92);border:1px solid rgba(15,23,42,0.10);
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.um-photo-slot:hover{border-color:rgba(29,78,216,0.28);box-shadow:0 8px 20px rgba(15,23,42,0.06)}
+.um-photo-thumb{
+  width:104px;height:74px;border-radius:10px;overflow:hidden;flex-shrink:0;
+  border:1px solid rgba(15,23,42,0.12);
+  background:linear-gradient(135deg,#dbeafe,#e0f2fe);
+  position:relative;
+}
+.um-photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.um-photo-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.um-photo-title{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:800;color:var(--navy)}
+.um-photo-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.um-photo-actions .btn-outline{padding:4px 9px;font-size:11px;min-height:28px}
+.um-photo-meta .fi{padding:5px 8px;font-size:11.5px;min-height:30px;border-radius:8px}
+.um-ticker-grid{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px;margin-bottom:10px}
+.um-ticker-box{
+  position:relative;padding:9px 10px;border-radius:11px;
+  background:rgba(248,250,252,0.94);border:1px solid rgba(15,23,42,0.10);
+  display:flex;flex-direction:column;gap:6px;overflow:hidden;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.um-ticker-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--tk-accent,#2563eb)}
+.um-ticker-box:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(15,23,42,0.08);border-color:rgba(29,78,216,0.28)}
+.um-ticker-head{display:flex;align-items:center;gap:6px;font-size:10.8px;font-weight:800;color:var(--ink-2)}
+.um-ticker-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.um-ticker-box .fi{padding:6px 9px;font-size:11.5px;min-height:32px;border-radius:8px;background:#fff}
+.um-showcase-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--line)}
+@media (max-width:1020px){
+  .um-showcase-photos{grid-template-columns:1fr}
+  .um-ticker-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
+}
+@media (max-width:560px){
+  .um-ticker-grid{grid-template-columns:1fr}
+  .um-photo-slot{flex-direction:column;align-items:stretch}
+  .um-photo-thumb{width:100%;height:120px}
+}
 
 /* ── Complete Shipment Details Page ── */
 #page-completeshipment .cs-form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px}
@@ -3318,9 +3362,9 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   #page-completeshipment .cs-form-grid{grid-template-columns:1fr}
   #page-completeshipment .cs-field-wide{grid-column:1 / -1}
 }
-.as-lbl{font-size:10.3px;font-weight:700;color:var(--ink-2);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.as-lbl{font-size:9.8px;font-weight:700;color:var(--ink-2);line-height:1.18;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .admin-setting-card .fi{
-  padding:7px 9px;font-size:12px;border-radius:8px;min-height:34px;
+  padding:6.5px 8px;font-size:11.5px;border-radius:8px;min-height:33px;
   font-variant-numeric:tabular-nums;background:rgba(248,250,252,0.92);
 }
 .setting-save-btn{
@@ -3423,10 +3467,10 @@ tbody tr{transition:background-color .15s ease}
 .mb-item{min-width:56px;min-height:44px;flex:1 0 auto;transition:transform .15s ease, background-color .18s ease, color .18s ease}
 .mb-item span{white-space:nowrap}
 
-@media (max-width:1360px){
+@media (max-width:1020px){
   .admin-settings-grid{grid-template-columns:repeat(3, minmax(0, 1fr))}
 }
-@media (max-width:1120px){
+@media (max-width:720px){
   .admin-settings-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
 }
 @media (max-width:900px){
@@ -4074,27 +4118,27 @@ tbody tr{transition:background-color .15s ease}
             <span>PU BLOCKS • ROLLS • SHEETS</span>
           </div>
           <div class="conveyor-track">
-            <div class="foam-stream">
-              <div class="foam-roll-item"><span class="foam-swatch-yellow"></span> Polyurethane Foam Block</div>
-              <div class="foam-roll-item"><span class="foam-swatch-blue"></span> Rolled Foam Sheet</div>
-              <div class="foam-roll-item"><span class="foam-swatch-mint"></span> High-Resilience Foam Slab</div>
-              <div class="foam-roll-item"><span class="foam-swatch-red"></span> Custom Cut Industrial Foam</div>
-              <div class="foam-roll-item"><span class="foam-swatch-yellow"></span> Polyurethane Foam Block</div>
-              <div class="foam-roll-item"><span class="foam-swatch-blue"></span> Rolled Foam Sheet</div>
-              <div class="foam-roll-item"><span class="foam-swatch-mint"></span> High-Resilience Foam Slab</div>
-              <div class="foam-roll-item"><span class="foam-swatch-red"></span> Custom Cut Industrial Foam</div>
+            <div class="foam-stream" id="orFoamStream">
+              <div class="foam-roll-item"><span class="foam-swatch-yellow"></span> <span class="or-tk-1">Polyurethane Foam Block</span></div>
+              <div class="foam-roll-item"><span class="foam-swatch-blue"></span> <span class="or-tk-2">Rolled Foam Sheet</span></div>
+              <div class="foam-roll-item"><span class="foam-swatch-mint"></span> <span class="or-tk-3">High-Resilience Foam Slab</span></div>
+              <div class="foam-roll-item"><span class="foam-swatch-red"></span> <span class="or-tk-4">Custom Cut Industrial Foam</span></div>
+              <div class="foam-roll-item"><span class="foam-swatch-yellow"></span> <span class="or-tk-1">Polyurethane Foam Block</span></div>
+              <div class="foam-roll-item"><span class="foam-swatch-blue"></span> <span class="or-tk-2">Rolled Foam Sheet</span></div>
+              <div class="foam-roll-item"><span class="foam-swatch-mint"></span> <span class="or-tk-3">High-Resilience Foam Slab</span></div>
+              <div class="foam-roll-item"><span class="foam-swatch-red"></span> <span class="or-tk-4">Custom Cut Industrial Foam</span></div>
             </div>
           </div>
         </div>
 
         <div class="foam-visual-pair">
           <div class="foam-photo-frame">
-            <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQwKiR0yDrNYJnT5vZySneePAaX1qfdpPEeW8ePnpLUYGST9B7EVx-3S4W6c8JTarB4kMu9VCZKL8TmVSA" referrerpolicy="no-referrer" onerror="this.style.display='none'" alt="Polyurethane foam blocks stacked in warehouse" />
-            <div class="foam-photo-caption">Polyurethane Foam Blocks</div>
+            <img id="orFoamPhoto1Img" src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQwKiR0yDrNYJnT5vZySneePAaX1qfdpPEeW8ePnpLUYGST9B7EVx-3S4W6c8JTarB4kMu9VCZKL8TmVSA" referrerpolicy="no-referrer" onerror="this.style.display='none'" alt="Polyurethane foam blocks stacked in warehouse" />
+            <div class="foam-photo-caption" id="orFoamPhoto1Cap">Polyurethane Foam Blocks</div>
           </div>
           <div class="foam-photo-frame">
-            <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRdiUujT0MfZTXPHHi-dKrp8bNY8YXsc_otLHBpchLNvpRxVxQv--Zr7Bm3L78KgmbqQpDpa2pMmwu4LGY" referrerpolicy="no-referrer" onerror="this.style.display='none'" alt="Rolled foam stock in warehouse" />
-            <div class="foam-photo-caption">Rolled Foam Stock</div>
+            <img id="orFoamPhoto2Img" src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRdiUujT0MfZTXPHHi-dKrp8bNY8YXsc_otLHBpchLNvpRxVxQv--Zr7Bm3L78KgmbqQpDpa2pMmwu4LGY" referrerpolicy="no-referrer" onerror="this.style.display='none'" alt="Rolled foam stock in warehouse" />
+            <div class="foam-photo-caption" id="orFoamPhoto2Cap">Rolled Foam Stock</div>
           </div>
         </div>
       </div>
@@ -4287,6 +4331,7 @@ tbody tr{transition:background-color .15s ease}
             <div class="page-sub">Choose a client, prepare the quotation, then preview/print it or save it as PDF.</div>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span id="qtDriveRouteChip" style="display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:10px;background:rgba(29,78,216,0.09);border:1px solid rgba(29,78,216,0.22);color:var(--royal);font-size:11px;font-weight:700"><i class="ti ti-folder-filled"></i><span>Drive: Quotation / Foam Order / 2026</span></span>
             <img id="qtLogoPreview" alt="" style="height:38px;width:auto;max-width:160px;object-fit:contain;display:none;border-radius:6px">
             <input type="file" id="qtLogoInput" accept="image/*" style="display:none" onchange="uploadCompanyLogo(this)">
             <button class="qt-glass-btn" type="button" onclick="document.getElementById('qtLogoInput').click()" style="height:38px"><i class="ti ti-photo"></i>Company logo</button>
@@ -4309,7 +4354,7 @@ tbody tr{transition:background-color .15s ease}
             <div><label>Country</label><input class="fi" id="qtCountry" type="text"></div>
             <div><label>Region</label><input class="fi" id="qtRegion" type="text"></div>
             <div><label>Address</label><input class="fi" id="qtAddress" type="text"></div>
-            <div><label>Quotation date</label><input class="fi" id="qtDate" type="date"></div>
+            <div><label>Quotation date</label><input class="fi" id="qtDate" type="date" onchange="updateQuoRouteChip()"></div>
             <div><label>Order Type</label><select class="fi" id="qtCategory" onchange="onQuoCategoryChange()"><option value="Foam">Foam</option><option value="Mattress">Mattress</option></select></div>
             <div><label>Currency</label><select class="fi" id="qtCur" onchange="recalcQuote()"><option>USD</option><option>EUR</option><option>EGP</option></select></div>
             <div><label>Valid until</label><input class="fi" id="qtValid" type="date"></div>
@@ -5157,15 +5202,6 @@ tbody tr{transition:background-color .15s ease}
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextMattressOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
-            <div class="admin-setting-card" data-setting="nextRorderNo" style="--sc-accent:linear-gradient(90deg,#0284c7,#14b8a6)">
-              <div class="as-top">
-                <span class="as-ico rorder"><i class="ti ti-clipboard-check"></i></span>
-                <label class="as-lbl" for="setNextRorder">Next Rorder Number</label>
-              </div>
-              <input class="fi" id="setNextRorder" type="text" placeholder="RORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextRorderNo',this.nextElementSibling);}">
-              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextRorderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
-            </div>
-
             <div class="admin-setting-card" data-setting="nextQuotationNo" style="--sc-accent:linear-gradient(90deg,#4f46e5,#3b82f6)">
               <div class="as-top">
                 <span class="as-ico quotation"><i class="ti ti-file-invoice"></i></span>
@@ -5173,6 +5209,15 @@ tbody tr{transition:background-color .15s ease}
               </div>
               <input class="fi" id="setNextQuotation" type="text" placeholder="FORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextQuotationNo',this.nextElementSibling);}">
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextQuotationNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
+            </div>
+
+            <div class="admin-setting-card" data-setting="nextRorderNo" style="--sc-accent:linear-gradient(90deg,#0284c7,#10b981)">
+              <div class="as-top">
+                <span class="as-ico rorder"><i class="ti ti-clipboard-plus"></i></span>
+                <label class="as-lbl" for="setNextRorder">Next Request Order Number</label>
+              </div>
+              <input class="fi" id="setNextRorder" type="text" placeholder="RORD-2026-003" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextRorderNo',this.nextElementSibling);}">
+              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextRorderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
             <div class="admin-setting-card" data-setting="nextCompleteOrderNo" style="--sc-accent:linear-gradient(90deg,#d97706,#f97316)">
@@ -5192,6 +5237,72 @@ tbody tr{transition:background-color .15s ease}
               <input class="fi" id="setWhatsApp" type="text" placeholder="201xxxxxxxxx" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('whatsapp',this.nextElementSibling);}">
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('whatsapp', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
+          </div>
+        </div>
+
+        <div class="card" id="adminShowcaseCard" style="margin-bottom:12px">
+          <div class="admin-settings-head">
+            <div class="sec-title"><i class="ti ti-photo-edit"></i><span>Order Request Showcase Photos &amp; Moving Bar (admin)</span></div>
+            <span class="settings-sync-note" id="adminShowcaseSyncChip"><i class="ti ti-cloud-check"></i><span>Auto-synced · Google Sheets &amp; Drive</span></span>
+          </div>
+          <div class="um-showcase-photos">
+            <div class="um-photo-slot">
+              <div class="um-photo-thumb">
+                <img id="umPhoto1Preview" src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQwKiR0yDrNYJnT5vZySneePAaX1qfdpPEeW8ePnpLUYGST9B7EVx-3S4W6c8JTarB4kMu9VCZKL8TmVSA" referrerpolicy="no-referrer" alt="Foam Showcase Photo 1">
+              </div>
+              <div class="um-photo-meta">
+                <div class="um-photo-title">
+                  <span><i class="ti ti-photo" style="color:var(--royal)"></i> Foam Showcase Image 1</span>
+                </div>
+                <input class="fi" id="umCaption1" type="text" placeholder="Polyurethane Foam Blocks">
+                <div class="um-photo-actions">
+                  <input type="file" id="umPhoto1Input" accept="image/*" style="display:none" onchange="uploadShowcaseSlotPhoto(1, this)">
+                  <button class="btn-outline" type="button" onclick="document.getElementById('umPhoto1Input').click()"><i class="ti ti-upload"></i><span>Upload Image 1</span></button>
+                  <button class="btn-outline" type="button" onclick="resetShowcaseSlotPhoto(1)" title="Restore default photo"><i class="ti ti-refresh"></i><span>Reset</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="um-photo-slot">
+              <div class="um-photo-thumb">
+                <img id="umPhoto2Preview" src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRdiUujT0MfZTXPHHi-dKrp8bNY8YXsc_otLHBpchLNvpRxVxQv--Zr7Bm3L78KgmbqQpDpa2pMmwu4LGY" referrerpolicy="no-referrer" alt="Foam Showcase Photo 2">
+              </div>
+              <div class="um-photo-meta">
+                <div class="um-photo-title">
+                  <span><i class="ti ti-photo" style="color:var(--cyan)"></i> Foam Showcase Image 2</span>
+                </div>
+                <input class="fi" id="umCaption2" type="text" placeholder="Rolled Foam Stock">
+                <div class="um-photo-actions">
+                  <input type="file" id="umPhoto2Input" accept="image/*" style="display:none" onchange="uploadShowcaseSlotPhoto(2, this)">
+                  <button class="btn-outline" type="button" onclick="document.getElementById('umPhoto2Input').click()"><i class="ti ti-upload"></i><span>Upload Image 2</span></button>
+                  <button class="btn-outline" type="button" onclick="resetShowcaseSlotPhoto(2)" title="Restore default photo"><i class="ti ti-refresh"></i><span>Reset</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="um-ticker-grid">
+            <div class="um-ticker-box" style="--tk-accent:#eab308">
+              <div class="um-ticker-head"><span class="um-ticker-dot" style="background:#eab308"></span><span>Moving Bar Text 1</span></div>
+              <input class="fi" id="umTicker1" type="text" placeholder="Polyurethane Foam Block">
+            </div>
+            <div class="um-ticker-box" style="--tk-accent:#0284c7">
+              <div class="um-ticker-head"><span class="um-ticker-dot" style="background:#0284c7"></span><span>Moving Bar Text 2</span></div>
+              <input class="fi" id="umTicker2" type="text" placeholder="Rolled Foam Sheet">
+            </div>
+            <div class="um-ticker-box" style="--tk-accent:#10b981">
+              <div class="um-ticker-head"><span class="um-ticker-dot" style="background:#10b981"></span><span>Moving Bar Text 3</span></div>
+              <input class="fi" id="umTicker3" type="text" placeholder="High-Resilience Foam Slab">
+            </div>
+            <div class="um-ticker-box" style="--tk-accent:#c8102e">
+              <div class="um-ticker-head"><span class="um-ticker-dot" style="background:#c8102e"></span><span>Moving Bar Text 4</span></div>
+              <input class="fi" id="umTicker4" type="text" placeholder="Custom Cut Industrial Foam">
+            </div>
+          </div>
+
+          <div class="um-showcase-foot">
+            <span style="font-size:11px;color:var(--ink-3);font-weight:600">Changes appear live in Order Request (images &amp; moving conveyor bar) and save to Google Sheets &amp; Drive.</span>
+            <button class="btn-blue" type="button" id="umSaveShowcaseBtn" onclick="saveShowcaseTexts(this)"><i class="ti ti-device-floppy"></i><span>Save Showcase &amp; Bar Texts</span></button>
           </div>
         </div>
         <div class="tbl-wrap">
@@ -6327,8 +6438,23 @@ document.addEventListener('mousedown', e => {
   }
 });
 
+function updateQuoRouteChip() {
+  const chip = document.getElementById('qtDriveRouteChip');
+  if (!chip) return;
+  const cat = (document.getElementById('qtCategory')?.value || 'Foam').trim();
+  const folderName = /^mattress/i.test(cat) ? 'Mattress Order' : 'Foam Order';
+  const dtVal = (document.getElementById('qtDate')?.value || '').trim();
+  const yr = (/^(\d{4})-/.exec(dtVal) || [])[1] || String(new Date().getFullYear());
+  const prefix = /^mattress/i.test(cat) ? 'MORD' : 'FORD';
+  const nextNo = /^mattress/i.test(cat)
+    ? (window.serverNextMattressQuotationNo || (prefix + '-' + yr + '-001'))
+    : (window.serverNextFoamQuotationNo || (prefix + '-' + yr + '-001'));
+  chip.innerHTML = '<i class="ti ti-folder-filled"></i><span>Drive: Quotation / ' + folderName + ' / ' + yr + ' · ' + nextNo + '</span>';
+}
+
 function onQuoCategoryChange() {
   recalcQuote();
+  updateQuoRouteChip();
 }
 
 function quoCategoryLabel(cat, quoNo) {
@@ -6419,6 +6545,7 @@ function newQuotationForm() {
   document.getElementById('qtRows').innerHTML = '';
   addQuoteRow();
   setQuoEditing(null);
+  updateQuoRouteChip();
 }
 
 function toIsoDate(v) {
@@ -6462,6 +6589,7 @@ function loadQuotationToForm(quoNo) {
 
   window.quoSelected = q.quoNo;
   setQuoEditing(q.quoNo);
+  updateQuoRouteChip();
   const box = document.getElementById('qtClientList');
   if (box) box.style.display = 'none';
   const page = document.getElementById('page-quotation');
@@ -6497,8 +6625,15 @@ async function submitQuotation(downloadPdf) {
       window.quoListCache = cache;
       window.quoSelected = res.quoNo;
     }
-    if (res.nextQuotationNo) applyAdminSettingsToUI({ nextQuotationNo: res.nextQuotationNo });
+    if (res.nextQuotationNo || res.nextFoamQuotationNo || res.nextMattressQuotationNo) {
+      applyAdminSettingsToUI({
+        nextQuotationNo: res.nextQuotationNo,
+        nextFoamQuotationNo: res.nextFoamQuotationNo,
+        nextMattressQuotationNo: res.nextMattressQuotationNo
+      });
+    }
     setQuoEditing(res.quoNo);
+    updateQuoRouteChip();
     setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
     showToast((res.updated ? 'Updated ' : 'Saved as ') + res.quoNo + ' (' + quoCategoryLabel(meta.category, res.quoNo) + ' — Google Drive & Sheets).', 'success');
   } catch (e) {
@@ -8888,6 +9023,137 @@ function companyWA() {
   return String(window.companyWhatsAppNumber || '').replace(/\D/g, '');
 }
 
+const DEFAULT_SHOWCASE_DATA = {
+  photo1: 'https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQwKiR0yDrNYJnT5vZySneePAaX1qfdpPEeW8ePnpLUYGST9B7EVx-3S4W6c8JTarB4kMu9VCZKL8TmVSA',
+  photo2: 'https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRdiUujT0MfZTXPHHi-dKrp8bNY8YXsc_otLHBpchLNvpRxVxQv--Zr7Bm3L78KgmbqQpDpa2pMmwu4LGY',
+  captions: ['Polyurethane Foam Blocks', 'Rolled Foam Stock'],
+  tickers: ['Polyurethane Foam Block', 'Rolled Foam Sheet', 'High-Resilience Foam Slab', 'Custom Cut Industrial Foam']
+};
+
+function applyShowcaseToUI(sc) {
+  const d = sc || {};
+  const tks = Array.isArray(d.tickers) ? d.tickers : [d.orTicker1, d.orTicker2, d.orTicker3, d.orTicker4];
+  const caps = Array.isArray(d.captions) ? d.captions : [d.orCaption1, d.orCaption2];
+
+  for (let i = 1; i <= 4; i++) {
+    if (tks[i - 1] !== undefined) {
+      const val = (tks[i - 1] !== null && String(tks[i - 1]).trim() !== '')
+        ? String(tks[i - 1]).trim()
+        : DEFAULT_SHOWCASE_DATA.tickers[i - 1];
+      document.querySelectorAll('.or-tk-' + i).forEach(el => { el.textContent = val; });
+      const umInp = document.getElementById('umTicker' + i);
+      if (umInp && document.activeElement !== umInp) umInp.value = val;
+    }
+  }
+
+  for (let j = 1; j <= 2; j++) {
+    if (caps[j - 1] !== undefined) {
+      const cap = (caps[j - 1] !== null && String(caps[j - 1]).trim() !== '')
+        ? String(caps[j - 1]).trim()
+        : DEFAULT_SHOWCASE_DATA.captions[j - 1];
+      const capEl = document.getElementById('orFoamPhoto' + j + 'Cap');
+      if (capEl) capEl.textContent = cap;
+      const umCap = document.getElementById('umCaption' + j);
+      if (umCap && document.activeElement !== umCap) umCap.value = cap;
+    }
+
+    const src = (d['photo' + j] !== undefined)
+      ? (d['photo' + j] || DEFAULT_SHOWCASE_DATA['photo' + j])
+      : null;
+    if (src) {
+      const imgEl = document.getElementById('orFoamPhoto' + j + 'Img');
+      if (imgEl) { imgEl.style.display = ''; imgEl.src = src; }
+      const umPrev = document.getElementById('umPhoto' + j + 'Preview');
+      if (umPrev) umPrev.src = src;
+    }
+  }
+}
+
+function resizeShowcaseImage(file, maxW = 1200) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const sc = Math.min(1, maxW / (img.width || maxW));
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(img.width * sc));
+          c.height = Math.max(1, Math.round(img.height * sc));
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          const mime = (file.type && file.type.includes('png')) ? 'image/png' : 'image/jpeg';
+          const outUrl = c.toDataURL(mime, 0.85);
+          const b64 = outUrl.split(',')[1] || '';
+          resolve({ mime: mime, base64: b64, dataUrl: outUrl });
+        } catch (e) { reject(e); }
+      };
+      img.onerror = () => reject(new Error('Invalid image file.'));
+      img.src = reader.result;
+    };
+    reader.onerror = () => reject(new Error('Could not read the image file.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function uploadShowcaseSlotPhoto(slot, inputEl) {
+  const f = inputEl && inputEl.files && inputEl.files[0];
+  if (inputEl) inputEl.value = '';
+  if (!f) return;
+  setSyncStatus('saving', 'Uploading Showcase Image ' + slot + '…');
+  try {
+    const imgData = await resizeShowcaseImage(f, 1100);
+    const res = await api('uploadShowcasePhoto', { slot: slot, base64: imgData.base64, mime: imgData.mime });
+    const dataUrl = (res && res.dataUrl) || imgData.dataUrl;
+    applyShowcaseToUI({ ['photo' + slot]: dataUrl });
+    setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+    showToast('Showcase Image ' + slot + ' uploaded to Google Drive & Site.', 'success');
+  } catch (e) {
+    setSyncStatus('error', 'Upload failed: ' + e.message);
+    showToast('Upload failed: ' + e.message, 'error');
+  }
+}
+
+async function resetShowcaseSlotPhoto(slot) {
+  setSyncStatus('saving', 'Resetting Showcase Image ' + slot + '…');
+  try {
+    await api('resetShowcasePhoto', { slot: slot });
+    applyShowcaseToUI({ ['photo' + slot]: '' });
+    setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+    showToast('Showcase Image ' + slot + ' restored to default.', 'success');
+  } catch (e) {
+    setSyncStatus('error', 'Reset failed: ' + e.message);
+    showToast('Reset failed: ' + e.message, 'error');
+  }
+}
+
+async function saveShowcaseTexts(btnEl) {
+  const payload = {
+    orTicker1: document.getElementById('umTicker1')?.value.trim() || DEFAULT_SHOWCASE_DATA.tickers[0],
+    orTicker2: document.getElementById('umTicker2')?.value.trim() || DEFAULT_SHOWCASE_DATA.tickers[1],
+    orTicker3: document.getElementById('umTicker3')?.value.trim() || DEFAULT_SHOWCASE_DATA.tickers[2],
+    orTicker4: document.getElementById('umTicker4')?.value.trim() || DEFAULT_SHOWCASE_DATA.tickers[3],
+    orCaption1: document.getElementById('umCaption1')?.value.trim() || DEFAULT_SHOWCASE_DATA.captions[0],
+    orCaption2: document.getElementById('umCaption2')?.value.trim() || DEFAULT_SHOWCASE_DATA.captions[1]
+  };
+  if (btnEl) { btnEl.disabled = true; btnEl.innerHTML = '<i class="ti ti-loader-2"></i><span>Saving…</span>'; }
+  setSyncStatus('saving', 'Saving showcase texts…');
+  try {
+    const res = await api('saveSettings', payload);
+    const merged = Object.assign({}, payload, res.settings || {});
+    applyShowcaseToUI(merged);
+    const chip = document.getElementById('adminShowcaseSyncChip');
+    if (chip) chip.innerHTML = '<i class="ti ti-cloud-check"></i><span>Saved · Google Sheets, Drive &amp; Site</span>';
+    setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+    showToast('Showcase captions & moving bar texts saved to Google Sheets, Drive & Site.', 'success');
+  } catch (e) {
+    setSyncStatus('error', 'Save failed: ' + e.message);
+    showToast('Could not save showcase texts: ' + e.message, 'error');
+  } finally {
+    if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = '<i class="ti ti-device-floppy"></i><span>Save Showcase &amp; Bar Texts</span>'; }
+  }
+}
+
 function applyAdminSettingsToUI(settings) {
   const s = settings || {};
   if (s.whatsapp !== undefined) {
@@ -8916,6 +9182,9 @@ function applyAdminSettingsToUI(settings) {
   }
   if (s.nextRorderNo) window.serverNextRorderNo = String(s.nextRorderNo);
   if (s.nextQuotationNo) window.serverNextQuotationNo = String(s.nextQuotationNo);
+  if (s.nextFoamQuotationNo) window.serverNextFoamQuotationNo = String(s.nextFoamQuotationNo);
+  if (s.nextMattressQuotationNo) window.serverNextMattressQuotationNo = String(s.nextMattressQuotationNo);
+  if (typeof updateQuoRouteChip === 'function') updateQuoRouteChip();
   if (s.nextCompleteOrderNo) {
     window.serverNextCompleteOrderNo = String(s.nextCompleteOrderNo);
     const lbl = document.getElementById('csNextCordLabel');
@@ -8928,8 +9197,12 @@ function applyAdminSettingsToUI(settings) {
     }
   }
 
+  applyShowcaseToUI(s);
+
   const sc = document.getElementById('adminSettingsCard');
   if (sc) sc.style.display = sessionIsAdmin ? '' : 'none';
+  const shc = document.getElementById('adminShowcaseCard');
+  if (shc) shc.style.display = sessionIsAdmin ? '' : 'none';
   if (sessionIsAdmin) {
     const map = {
       setNextFoamOrder: s.nextFoamOrderNo || window.serverNextFoamOrderNo || nextFoamOrderNumber(),
@@ -8957,7 +9230,7 @@ async function saveSingleAdminSetting(settingKey, btnEl) {
   const fieldMap = {
     nextFoamOrderNo: { id: 'setNextFoamOrder', label: 'Next Foam Order No.' },
     nextMattressOrderNo: { id: 'setNextMattressOrder', label: 'Next Mattress Order No.' },
-    nextRorderNo: { id: 'setNextRorder', label: 'Next Rorder Number' },
+    nextRorderNo: { id: 'setNextRorder', label: 'Next Request Order Number' },
     nextQuotationNo: { id: 'setNextQuotation', label: 'Next Quotation Number' },
     nextCompleteOrderNo: { id: 'setNextCompleteOrder', label: 'Next Complete Order No.' },
     whatsapp: { id: 'setWhatsApp', label: 'WhatsApp number' }
@@ -9035,11 +9308,14 @@ async function pullFromServer() {
       nextMattressOrderNo: r.nextMattressOrderNo || '',
       nextRorderNo: r.nextRorderNo || '',
       nextQuotationNo: r.nextQuotationNo || '',
+      nextFoamQuotationNo: r.nextFoamQuotationNo || '',
+      nextMattressQuotationNo: r.nextMattressQuotationNo || '',
       nextCompleteOrderNo: r.nextCompleteOrderNo || ''
     },
     r.settings || {}
   );
   applyAdminSettingsToUI(serverSettings);
+  if (r.showcase) applyShowcaseToUI(r.showcase);
   for (const [table, cfg] of Object.entries(DIFF_TABLES)) {
     serverBaseline[table] = snapshot(cfg.get(), cfg.key);
   }
