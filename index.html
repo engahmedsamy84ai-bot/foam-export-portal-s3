@@ -3437,19 +3437,137 @@ tbody tr{transition:background-color .15s ease}
 .page-sub{font-size:clamp(10.2px, 0.95vw, 11.2px)}
 .content,.page,.card{max-width:100%;min-width:0}
 
-/* Animated Action & File Icons */
-.btn-blue i,.btn-outline i,.btn-primary i,.qt-glass-btn i,.icon-btn i,.search-box i{
-  display:inline-block;
-  transition:transform .22s cubic-bezier(0.34,1.56,0.64,1);
+/* Animated Action, Header & File Icons Across All Pages */
+.page-title{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:'Outfit','Plus Jakarta Sans',sans-serif;
+  font-size:clamp(14.5px, 1.45vw, 17px);
 }
-.btn-blue:hover i,.btn-outline:hover i,.btn-primary:hover i,.qt-glass-btn:hover i{transform:scale(1.14) translateY(-1px)}
-.icon-btn:hover i{transform:scale(1.16) rotate(-6deg)}
-.icon-btn.del:hover i{transform:scale(1.16) rotate(8deg)}
-.btn-outline:hover .ti-refresh,.btn-blue:hover .ti-refresh{transform:rotate(180deg)}
-.btn-outline:hover .ti-file-download,.btn-outline:hover .ti-download{animation:icoDropBounce .65s ease-in-out infinite}
-.ico-anim-pdf{color:#e11d48;animation:icoFloatTilt 2.7s ease-in-out infinite}
-.ico-anim-xlsx{color:#059669;animation:icoFloatTiltAlt 2.9s ease-in-out infinite}
-.ico-anim-cloud{animation:navIcoFloat 2.4s ease-in-out infinite}
+.pt-ico{
+  width:30px;height:30px;border-radius:10px;flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:16px;color:#fff;
+  box-shadow:0 6px 14px rgba(15,23,42,0.16), inset 0 1px 0 rgba(255,255,255,0.35);
+  transition:transform .25s cubic-bezier(0.34,1.56,0.64,1), box-shadow .25s ease;
+}
+.page-header:hover .pt-ico,.page-title-bar:hover .pt-ico{transform:scale(1.1) rotate(-5deg)}
+.pt-ico i{display:block;animation:navIcoFloat 2.8s ease-in-out infinite}
+.pt-ico.dash{background:linear-gradient(135deg,#2563eb,#06b6d4)}
+.pt-ico.dash i{animation:navIcoPulse 2.7s ease-in-out infinite}
+.pt-ico.foam{background:linear-gradient(135deg,#1d4ed8,#38bdf8)}
+.pt-ico.mattress{background:linear-gradient(135deg,#7c3aed,#ec4899)}
+.pt-ico.mattress i{animation:asMattressAnim 2.7s ease-in-out infinite}
+.pt-ico.req{background:linear-gradient(135deg,#db2777,#f43f5e)}
+.pt-ico.req i{animation:asClipAnim 2.4s ease-in-out infinite}
+.pt-ico.quo{background:linear-gradient(135deg,#4f46e5,#0ea5e9)}
+.pt-ico.quo i{animation:asDocAnim 2.7s ease-in-out infinite}
+.pt-ico.prod{background:linear-gradient(135deg,#d97706,#f59e0b)}
+.pt-ico.prod i{animation:navIcoSpin 8s linear infinite}
+.pt-ico.pack{background:linear-gradient(135deg,#059669,#10b981)}
+.pt-ico.pack i{animation:icoFloatTilt 2.8s ease-in-out infinite}
+.pt-ico.complete{background:linear-gradient(135deg,#ea580c,#f97316)}
+.pt-ico.complete i{animation:asBoxAnim 2.5s ease-in-out infinite}
+.pt-ico.track{background:linear-gradient(135deg,#0284c7,#22d3ee)}
+.pt-ico.track i{animation:asBoxAnim 2.6s ease-in-out infinite}
+.pt-ico.msg{background:linear-gradient(135deg,#e11d48,#fb7185)}
+.pt-ico.msg i{animation:navIcoRock 2.5s ease-in-out infinite}
+.pt-ico.users{background:linear-gradient(135deg,#7e22ce,#a855f7)}
+.pt-ico.users i{animation:navIcoPulse 2.9s ease-in-out infinite}
+
+/* KPI card icons animate across ALL pages (Orders, Order Request, Packing, Complete Shipment, Messages) */
+.kpi .kpi-ico{box-shadow:0 4px 12px rgba(15,23,42,0.10)}
+.kpi .kpi-ico i{animation:navIcoFloat 3s ease-in-out infinite}
+.kpi:nth-child(2) .kpi-ico i{animation:navIcoPulse 2.7s ease-in-out infinite .2s}
+.kpi:nth-child(3) .kpi-ico i{animation:navIcoRock 3.1s ease-in-out infinite .35s}
+.kpi:nth-child(4) .kpi-ico i{animation:navIcoFloat 2.8s ease-in-out infinite .5s}
+#page-orders-foam .kpi-ico .ti-settings,#page-orders-mattress .kpi-ico .ti-settings{animation:navIcoSpin 7s linear infinite}
+.kpi:hover .kpi-ico{transform:scale(1.16) rotate(-6deg);box-shadow:0 8px 18px rgba(29,78,216,0.22)}
+
+/* Interactive sheen & dynamic hover/active states on all buttons */
+.btn-blue,.btn-outline,.btn-primary,.btn-whatsapp,.qt-glass-btn,.setting-save-btn,.upload-btn-fake{
+  position:relative;
+  overflow:hidden;
+  transition:transform .2s cubic-bezier(0.34,1.56,0.64,1), box-shadow .22s ease, background .22s ease, border-color .22s ease, color .22s ease;
+}
+.btn-blue::after,.btn-primary::after,.btn-whatsapp::after{
+  content:'';position:absolute;top:0;left:-85%;width:52%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.34),transparent);
+  transform:skewX(-22deg);transition:left .48s ease;pointer-events:none;
+}
+.btn-blue:hover::after,.btn-primary:hover::after,.btn-whatsapp:hover::after{left:140%}
+.btn-blue:hover,.btn-outline:hover,.qt-glass-btn:hover{transform:translateY(-1.5px)}
+.btn-outline:hover{box-shadow:0 6px 16px rgba(29,78,216,0.12)}
+
+.btn-blue i,.btn-outline i,.btn-primary i,.btn-whatsapp svg,.qt-glass-btn i,.icon-btn i,.search-box i,.sel-wrap i{
+  display:inline-block;
+  transition:transform .24s cubic-bezier(0.34,1.56,0.64,1), color .2s ease;
+}
+.btn-blue:hover i,.btn-outline:hover i,.btn-primary:hover i,.qt-glass-btn:hover i{transform:scale(1.18) translateY(-1px)}
+.btn-whatsapp:hover svg{transform:scale(1.16) rotate(-8deg)}
+.icon-btn:hover{transform:translateY(-1.5px) scale(1.06);box-shadow:0 6px 14px rgba(15,23,42,0.12)}
+.icon-btn:hover i{transform:scale(1.2) rotate(-8deg)}
+.icon-btn.del:hover i{transform:scale(1.2) rotate(10deg)}
+.btn-outline:hover .ti-refresh,.btn-blue:hover .ti-refresh{transform:rotate(180deg) scale(1.12)}
+.btn-outline:hover .ti-file-download,.btn-outline:hover .ti-download,.qt-glass-btn:hover .ti-download{animation:icoDropBounce .65s ease-in-out infinite}
+
+/* Semantic Color & Micro-Animations for Every Icon Inside Buttons, Filters, Dividers & Cards */
+.btn-outline .ti-file-download,.btn-outline .ti-download,.qt-glass-btn .ti-download{color:#059669;animation:navIcoFloat 2.8s ease-in-out infinite}
+.btn-outline .ti-upload,.upload-btn-fake i{color:#0284c7;animation:navIcoFloat 2.6s ease-in-out infinite}
+.upload-btn-fake i{color:#ffffff}
+.btn-outline .ti-edit,.btn-outline .ti-pencil,.icon-btn .ti-edit{color:#2563eb;animation:icoFloatTilt 3s ease-in-out infinite}
+.icon-btn .ti-key{color:#d97706;animation:navIcoRock 3.2s ease-in-out infinite}
+.btn-outline .ti-trash,.btn-outline .ti-trash-x,.icon-btn.del .ti-trash{color:#e11d48;animation:icoFloatTiltAlt 3.1s ease-in-out infinite}
+.icon-btn.del{background:rgba(255,241,242,0.85);border-color:rgba(244,63,94,0.22)}
+.icon-btn:not(.del){background:rgba(239,246,255,0.85);border-color:rgba(37,99,235,0.2)}
+.btn-outline .ti-refresh{color:#0284c7}
+.btn-outline .ti-printer,.qt-glass-btn .ti-printer{color:#6d28d9;animation:navIcoPulse 2.9s ease-in-out infinite}
+.btn-outline .ti-plus,.btn-outline .ti-file-plus,.qt-glass-btn .ti-device-floppy{color:#1d4ed8;animation:navIcoPulse 2.7s ease-in-out infinite}
+.qt-glass-btn .ti-photo{color:#d97706;animation:icoFloatTilt 2.8s ease-in-out infinite}
+.qt-glass-btn .ti-search{color:#0284c7;animation:navIcoPulse 2.6s ease-in-out infinite}
+.btn-outline .ti-mail-forward,.btn-outline .ti-external-link{color:#2563eb;animation:navIcoFloat 2.7s ease-in-out infinite}
+.btn-outline .ti-file-type-pdf,.ico-anim-pdf{color:#e11d48;animation:icoFloatTilt 2.7s ease-in-out infinite}
+.btn-outline .ti-file-spreadsheet,.ico-anim-xlsx{color:#059669;animation:icoFloatTiltAlt 2.9s ease-in-out infinite}
+.ico-anim-cloud,.settings-sync-note i,.chart-auto-pill i{animation:navIcoFloat 2.4s ease-in-out infinite}
+.btn-blue i,.btn-primary i{color:#ffffff;animation:navIcoPulse 2.8s ease-in-out infinite}
+.btn-blue:hover i,.btn-primary:hover i{color:#ffffff}
+
+/* Filters, search boxes, route chips, dividers & legends */
+.search-box i,.mo-search i{color:#0284c7 !important;animation:navIcoPulse 2.8s ease-in-out infinite}
+.search-box:focus-within,.sel-wrap:focus-within{border-color:rgba(29,78,216,0.42);box-shadow:0 0 0 3px rgba(56,189,248,0.16)}
+.sel-wrap .ti-users{color:#2563eb;animation:navIcoFloat 3s ease-in-out infinite}
+.sel-wrap .ti-calendar,.sel-wrap .ti-calendar-month{color:#7c3aed;animation:icoFloatTilt 3.2s ease-in-out infinite}
+.sel-wrap .ti-filter{color:#0d9488;animation:navIcoRock 3s ease-in-out infinite}
+#qtDriveRouteChip i,.cs-sec-divider i{display:inline-block;animation:navIcoFloat 2.6s ease-in-out infinite}
+#page-completeshipment .cs-sec-divider .ti-link{color:#2563eb}
+#page-completeshipment .cs-sec-divider .ti-ship{color:#0284c7}
+#page-completeshipment .cs-sec-divider .ti-calendar-stats{color:#d97706}
+#page-completeshipment .cs-badge-cord i{color:#d97706;animation:navIcoPulse 2.3s ease-in-out infinite}
+#page-completeshipment .ti-brand-google-drive{color:#059669;animation:navIcoFloat 2.6s ease-in-out infinite}
+#page-packing .tbl-head .ti-bell{color:#d97706;animation:navIcoRock 2.3s ease-in-out infinite}
+#page-orderrequest .or-up-ico{font-size:1.55rem;color:#0284c7;display:inline-block;margin-bottom:4px;animation:navIcoFloat 2.3s ease-in-out infinite}
+#page-orderrequest .or-hdr-ico{font-size:1.05rem;vertical-align:-2px;display:inline-block;animation:navIcoPulse 2.6s ease-in-out infinite}
+#page-orderrequest .or-hdr-ico.factory{color:#1d4ed8}
+#page-orderrequest .or-hdr-ico.buyer{color:#059669}
+#page-orderrequest .upload-zone:hover .or-up-ico{transform:scale(1.16) translateY(-2px);color:#1d4ed8}
+
+#page-users .perm-legend .pl-icon i{animation:navIcoPulse 2.8s ease-in-out infinite}
+#page-users .admin-settings-head .sec-title i{color:#2563eb;animation:navIcoSpin 10s linear infinite}
+#page-users .um-photo-title i{animation:icoFloatTilt 2.8s ease-in-out infinite}
+#page-users .um-ticker-dot{animation:navIcoPulse 2.4s ease-in-out infinite}
+#page-messages .msg-ico i{animation:navIcoFloat 2.6s ease-in-out infinite}
+#page-messages .msg-meta i{color:var(--royal)}
+#page-messages .badge.ba i{color:#059669;animation:navIcoPulse 2.2s ease-in-out infinite}
+
+.as-last{
+  display:inline-flex;align-items:center;gap:4px;max-width:100%;
+  font-size:9px;font-weight:700;color:var(--ink-2);line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:18px;
+  padding:2px 6px;border-radius:6px;
+  background:rgba(241,245,249,0.92);border:1px solid rgba(15,23,42,0.08);
+}
+
 .btn-pdf-anim{
   border-color:rgba(225,29,72,0.28) !important;
   background:linear-gradient(135deg, rgba(255,241,242,0.92), rgba(255,255,255,0.96)) !important;
@@ -3483,13 +3601,19 @@ tbody tr{transition:background-color .15s ease}
 .mb-item{min-width:56px;min-height:44px;flex:1 0 auto;transition:transform .15s ease, background-color .18s ease, color .18s ease}
 .mb-item span{white-space:nowrap}
 
-@media (max-width:1180px){
+/* ── Desktop & Mobile Responsive Harmony ── */
+@media (max-width:1240px){
   .admin-settings-grid{grid-template-columns:repeat(4, minmax(0, 1fr))}
 }
-@media (max-width:780px){
-  .admin-settings-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
+@media (max-width:1120px){
+  #page-packing .tbl-scroll{overflow-x:auto}
+  #page-packing table th{font-size:9px !important;padding:6px 6px !important;white-space:nowrap !important}
+  #page-packing table td,#page-packing table td strong,#page-packing table td.ord-no{font-size:10px !important;padding:6px 6px !important;white-space:nowrap !important}
+  #page-packing .pg{min-width:120px !important}
 }
 @media (max-width:900px){
+  #page-dashboard .kpi-row.dash-kpi-7 .kpi:last-child{grid-column:1 / -1}
+  .admin-settings-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
   #page-quotation{padding:12px 12px 24px}
   #page-quotation .no-form{grid-template-columns:1fr 1fr}
   #page-orderrequest{padding:12px 12px 24px}
@@ -3497,13 +3621,18 @@ tbody tr{transition:background-color .15s ease}
   #page-orderrequest .foam-photo-frame{height:146px;min-height:146px}
   #page-orderrequest .conveyor-track{height:88px}
   #page-orderrequest .section-card{min-height:auto}
+  #page-packing .kpi-row{grid-template-columns:repeat(2, minmax(0, 1fr)) !important}
+  #page-packing .kpi-row .kpi:last-child{grid-column:1 / -1}
+  #page-users .perm-legend{gap:8px}
+  #page-users .pl-item{min-width:calc(50% - 8px)}
 }
 @media (max-width:600px){
-  .admin-settings-grid{grid-template-columns:1fr}
   #page-quotation .no-form{grid-template-columns:1fr}
   #page-quotation .page-title,#page-users .page-title{font-size:16px}
   #page-quotation table{min-width:440px}
   #page-quotation #qtSearchText{min-width:100% !important}
+  #page-quotation .no-actions{flex-wrap:wrap}
+  #page-quotation .no-actions .qt-glass-btn,#page-quotation .no-actions .btn-outline{flex:1 1 calc(50% - 4px)}
   #page-orderrequest .foam-visual-pair{grid-template-columns:1fr 1fr;gap:0.55rem}
   #page-orderrequest .foam-photo-frame{height:132px;min-height:132px}
   #page-orderrequest .conveyor-track{height:82px}
@@ -3512,10 +3641,23 @@ tbody tr{transition:background-color .15s ease}
   #page-orderrequest .submit-note-text{min-height:auto}
   #page-orderrequest .action-buttons-group{width:100%}
   #page-orderrequest .action-buttons-group .btn{flex:1;min-height:40px;height:40px}
-  #page-tracking .order-search-row{min-height:162px;padding:0.95rem 0.95rem 1.45rem}
+  #page-tracking{padding:10px 10px 20px}
+  #page-tracking .order-search-row{min-height:150px;padding:0.9rem 0.9rem 1.3rem}
   #page-tracking .order-search-input-wrap input{min-height:46px;font-size:0.86rem}
+  #page-tracking .details-grid{grid-template-columns:1fr}
+  #page-tracking .progress-milestones span{font-size:0.62rem;padding:0.16rem 0.42rem}
+  #page-users .pl-item{min-width:100%}
+  #page-users .um-showcase-foot{flex-direction:column;align-items:stretch}
+  #page-users .um-showcase-foot .btn-blue{width:100%}
+  #page-messages .header-btn-group > *{flex:1 1 calc(50% - 4px)}
+  #page-completeshipment .cs-actions > *{flex:1 1 calc(50% - 4px)}
+  .pt-ico{width:26px;height:26px;font-size:14px;border-radius:8px}
   .btn-blue,.btn-outline,.qt-glass-btn{min-height:38px}
   .modal-box{padding:15px;border-radius:14px;max-height:92dvh}
+}
+@media (max-width:460px){
+  .admin-settings-grid{grid-template-columns:1fr}
+  #page-orderrequest .foam-visual-pair{grid-template-columns:1fr}
 }
 
 /* Enlarge Add User modal (~0.5cm+ wider & taller) so desktop form fits without scrollbars */
@@ -3533,7 +3675,7 @@ tbody tr{transition:background-color .15s ease}
 #addUserModal .perm-table td{padding:6.5px 8px;font-size:11.5px}
 
 @media (prefers-reduced-motion:reduce){
-  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i,.as-ico,.as-ico i,.drive-box::before,.drive-box::after,.drive-box-head i,.sync-status::before,.drive-activity-line::after,.nf-ico,.nf-name,.nf-dot,.dev-signature i,.dev-signature strong,.ico-anim-pdf,.ico-anim-xlsx,.ico-anim-cloud,#page-tracking .trk-label-ico,.btn-sync-now i,.login-box,.login-accent-bar,.lb-logo,.lb-sub .dot,.lb-sub .sub-globe,.iw .ico,.btn-primary i,#bioLoginBtn i,.drive-pill i,.auth-tab.active i,.auth-pane-anim,#page-dashboard .kpi .kpi-ico i,.bar,.chart-auto-pill i{animation:none !important;transition:none !important}
+  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.btn-primary,.btn-whatsapp,.qt-glass-btn,.icon-btn,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i,.as-ico,.as-ico i,.pt-ico,.pt-ico i,.kpi .kpi-ico,.kpi .kpi-ico i,.search-box i,.sel-wrap i,.drive-box::before,.drive-box::after,.drive-box-head i,.sync-status::before,.drive-activity-line::after,.nf-ico,.nf-name,.nf-dot,.dev-signature i,.dev-signature strong,.ico-anim-pdf,.ico-anim-xlsx,.ico-anim-cloud,#page-tracking .trk-label-ico,.btn-sync-now i,.login-box,.login-accent-bar,.lb-logo,.lb-sub .dot,.lb-sub .sub-globe,.iw .ico,#bioLoginBtn i,.drive-pill i,.auth-tab.active i,.auth-pane-anim,#page-dashboard .kpi .kpi-ico i,.bar,.chart-auto-pill i,#page-orderrequest .or-up-ico,#page-orderrequest .or-hdr-ico,#page-messages .msg-ico i,#page-users .perm-legend .pl-icon i,#page-users .admin-settings-head .sec-title i,#page-packing .tbl-head .ti-bell{animation:none !important;transition:none !important}
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -3817,7 +3959,7 @@ tbody tr{transition:background-color .15s ease}
       <div class="page active" id="page-dashboard">
         <div class="page-header">
           <div>
-            <div class="page-title">Dashboard</div>
+            <div class="page-title"><span class="pt-ico dash"><i class="ti ti-layout-dashboard"></i></span><span>Dashboard</span></div>
             <div class="page-sub">Interactive analytics for clients, exported Foam, Mattress &amp; Plastic quantities (KG), and shipments.</div>
           </div>
           <div class="header-btn-group">
@@ -4134,7 +4276,7 @@ tbody tr{transition:background-color .15s ease}
       <div class="foam-showcase-banner glass-panel">
         <div class="foam-motion-stage">
           <div class="foam-motion-top">
-            <span>🏭 FOAM INDUSTRIES PRODUCTION &amp; EXPORT LINE</span>
+            <span><i class="ti ti-building-factory-2 or-hdr-ico factory"></i> FOAM INDUSTRIES PRODUCTION &amp; EXPORT LINE</span>
             <span>PU BLOCKS • ROLLS • SHEETS</span>
           </div>
           <div class="conveyor-track">
@@ -4167,7 +4309,7 @@ tbody tr{transition:background-color .15s ease}
           <!-- Exporter -->
           <div class="section-card glass-panel">
             <div class="section-card-header">
-              <h3>🏭 Exporting Company Details</h3>
+              <h3><i class="ti ti-building-factory-2 or-hdr-ico factory"></i> Exporting Company Details</h3>
               <span class="tag-badge tag-exporter">Verified Exporter</span>
             </div>
 
@@ -4230,7 +4372,7 @@ tbody tr{transition:background-color .15s ease}
           <!-- Client -->
           <div class="section-card glass-panel">
             <div class="section-card-header">
-              <h3>👤 Client Details & Order Upload</h3>
+              <h3><i class="ti ti-user-check or-hdr-ico buyer"></i> Client Details &amp; Order Upload</h3>
               <span class="tag-badge">Importer / Buyer</span>
             </div>
 
@@ -4291,12 +4433,12 @@ tbody tr{transition:background-color .15s ease}
             <div class="form-group" style="margin-bottom: 0;">
               <label>Upload Order File (PO / Foam Specs) *</label>
               <div class="upload-zone" id="uploadZone" onclick="document.getElementById('orderFileInput').click()">
-                <div style="font-size: 1.15rem; margin-bottom: 0.08rem;">📤</div>
+                <div style="margin-bottom: 0.1rem;"><i class="ti ti-cloud-upload or-up-ico"></i></div>
                 <div style="font-weight: 700; font-size: 0.78rem;">Click or Drag to Upload Order File</div>
                 <div style="font-size: 0.67rem; color: var(--text-muted);">Supports PDF, XLSX, CSV, DOCX, or Images (Camera or Computer/Mobile File)</div>
                 <div style="display: flex; gap: 0.45rem; justify-content: center; flex-wrap: wrap; margin-top: 0.35rem;">
-                  <span class="upload-btn-fake" onclick="event.stopPropagation(); openFilePicker();">💻 Browse File</span>
-                  <button type="button" class="upload-btn-fake" style="background: linear-gradient(135deg, #0f766e, #10b981); border: none; cursor: pointer;" onclick="event.stopPropagation(); openCameraPicker();">📷 Take Photo (Camera)</button>
+                  <span class="upload-btn-fake" onclick="event.stopPropagation(); openFilePicker();"><i class="ti ti-folder-open"></i> Browse File</span>
+                  <button type="button" class="upload-btn-fake" style="background: linear-gradient(135deg, #0f766e, #10b981); border: none; cursor: pointer;" onclick="event.stopPropagation(); openCameraPicker();"><i class="ti ti-camera"></i> Take Photo (Camera)</button>
                 </div>
                 <input type="file" id="orderFileInput" class="hidden" accept=".pdf,.xlsx,.xls,.csv,.doc,.docx,.png,.jpg,.jpeg,image/*" />
                 <input type="file" id="cameraFileInput" class="hidden" accept="image/*" capture="environment" />
@@ -4318,7 +4460,7 @@ tbody tr{transition:background-color .15s ease}
               <svg width="15" height="15" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.53 1.74 6.51L3 29l6.66-1.71A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.95 1.01 1.05-3.85-.27-.43A10.56 10.56 0 0 1 5.4 16C5.4 10.15 10.15 5.4 16 5.4S26.6 10.15 26.6 16 21.85 26.6 16 26.6zm5.81-7.91c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.06 1.3 3.27c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
               Order via WhatsApp
             </button>
-            <button type="submit" class="btn btn-primary">Submit Order Request →</button>
+            <button type="submit" class="btn btn-primary"><i class="ti ti-send"></i><span>Submit Order Request</span></button>
           </div>
         </div>
 
@@ -4363,7 +4505,7 @@ tbody tr{transition:background-color .15s ease}
       <div class="page" id="page-quotation">
         <div class="page-header">
           <div>
-            <div class="page-title">Quotation</div>
+            <div class="page-title"><span class="pt-ico quo"><i class="ti ti-file-invoice"></i></span><span>Quotation</span></div>
             <div class="page-sub">Choose a client, prepare the quotation, then preview/print it or save it as PDF.</div>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -4437,7 +4579,7 @@ tbody tr{transition:background-color .15s ease}
 <div class="page" id="page-orders-foam">
         <div class="page-header">
           <div>
-            <div class="page-title">Foam Orders</div>
+            <div class="page-title"><span class="pt-ico foam"><i class="ti ti-layers-intersect"></i></span><span>Foam Orders</span></div>
             <div class="page-sub">Manage Foam export purchase orders (FORD-YYYY-001), automatic Google Sheets &amp; Drive folders, and dispatch status.</div>
           </div>
           <div class="header-btn-group">
@@ -4514,7 +4656,7 @@ tbody tr{transition:background-color .15s ease}
       <div class="page" id="page-orders-mattress">
         <div class="page-header">
           <div>
-            <div class="page-title">Mattress Orders</div>
+            <div class="page-title"><span class="pt-ico mattress"><i class="ti ti-bed"></i></span><span>Mattress Orders</span></div>
             <div class="page-sub">Manage Mattress export purchase orders (MORD-YYYY-001), automatic Google Sheets &amp; Drive folders, and dispatch status.</div>
           </div>
           <div class="header-btn-group">
@@ -4592,7 +4734,7 @@ tbody tr{transition:background-color .15s ease}
       <div class="page" id="page-clientrequests">
         <div class="page-header">
           <div>
-            <div class="page-title">Order Request</div>
+            <div class="page-title"><span class="pt-ico req"><i class="ti ti-clipboard-check"></i></span><span>Order Request</span></div>
             <div class="page-sub">Client-submitted order requests (RORD) automatically assigned after the last Foam (FORD) or Mattress (MORD) order, synced with Google Sheets &amp; Drive.</div>
           </div>
           <div class="header-btn-group">
@@ -4672,7 +4814,7 @@ tbody tr{transition:background-color .15s ease}
         <input type="file" id="packingFileInput" accept=".xlsx,.xlsm,.pdf" style="display:none" onchange="onPackingFileChosen(this)">
         <div class="page-header">
           <div>
-            <div class="page-title">Production</div>
+            <div class="page-title"><span class="pt-ico prod"><i class="ti ti-settings-automation"></i></span><span>Production</span></div>
             <div class="page-sub">Orders on the factory floor: progress and production status (45% Foam Production, 68% Container Loading).</div>
           </div>
         </div>
@@ -4713,7 +4855,7 @@ tbody tr{transition:background-color .15s ease}
       <div class="page" id="page-packing">
         <div class="page-header">
           <div>
-            <div class="page-title">Packing list</div>
+            <div class="page-title"><span class="pt-ico pack"><i class="ti ti-clipboard-list"></i></span><span>Packing list</span></div>
             <div class="page-sub">Track container dimensions, net Foam &amp; Plastic weights (KG), and shipping status (88% Sea Freight, 100% Delivered).</div>
           </div>
           <div class="header-btn-group"></div>
@@ -4789,7 +4931,7 @@ tbody tr{transition:background-color .15s ease}
       <div class="page" id="page-completeshipment">
         <div class="page-header">
           <div>
-            <div class="page-title">📦 Complete Shipment Details</div>
+            <div class="page-title"><span class="pt-ico complete"><i class="ti ti-package-export"></i></span><span>Complete Shipment Details</span></div>
             <div class="page-sub">Manage full client shipment records synced to Google Sheets, Google Drive (<code>Complete Shipment Details / Year / CORD-YYYY-NNN.pdf &amp; .xlsx</code>), and client tracking pages.</div>
           </div>
           <div class="header-btn-group">
@@ -5002,7 +5144,7 @@ tbody tr{transition:background-color .15s ease}
       <div class="page" id="page-messages">
         <div class="page-header">
           <div>
-            <div class="page-title">Messages &amp; Email Alerts</div>
+            <div class="page-title"><span class="pt-ico msg"><i class="ti ti-mail-bolt"></i></span><span>Messages &amp; Email Alerts</span></div>
             <div class="page-sub">Real-time user login, logout, signup &amp; order notifications dispatched to <strong>eng.ahmed.samy84.ai@gmail.com</strong></div>
           </div>
           <div class="header-btn-group" data-write="messages">
@@ -5030,7 +5172,7 @@ tbody tr{transition:background-color .15s ease}
       <div class="page" id="page-tracking">
 <div id="pageTrackingInner">
       <div class="page-title-bar">
-        <h2>Live Foam Shipment Tracking</h2>
+        <h2 style="display:flex;align-items:center;gap:8px"><span class="pt-ico track"><i class="ti ti-truck-delivery"></i></span><span>Live Foam Shipment Tracking</span></h2>
         <p>Interactive progress bar and animated foam factory logistics across Production, Loading, and Shipping.</p>
       </div>
 
@@ -5188,7 +5330,7 @@ tbody tr{transition:background-color .15s ease}
       <!-- Shipment Details -->
       <div class="section-card glass-panel">
         <div class="section-card-header">
-          <h3>📦 Complete Shipment Details</h3>
+          <h3><span class="pt-ico complete" style="width:24px;height:24px;font-size:13.5px;border-radius:7px"><i class="ti ti-package-export"></i></span><span>Complete Shipment Details</span></h3>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <span class="tag-badge" id="trackingRefBadge">BL No: —</span>
             <div id="trkCompleteFilesBox" style="display:none;align-items:center;gap:6px;flex-wrap:wrap"></div>
@@ -5270,7 +5412,7 @@ tbody tr{transition:background-color .15s ease}
       <div class="page" id="page-users">
         <div class="page-header">
           <div>
-            <div class="page-title">User management</div>
+            <div class="page-title"><span class="pt-ico users"><i class="ti ti-shield-lock"></i></span><span>User management</span></div>
             <div class="page-sub">Control team access roles and page-level permissions across the export portal.</div>
           </div>
           <div class="header-btn-group">
@@ -5305,7 +5447,7 @@ tbody tr{transition:background-color .15s ease}
                 <label class="as-lbl" for="setNextFoamOrder">Next Foam Order No.</label>
               </div>
               <input class="fi" id="setNextFoamOrder" type="text" placeholder="FORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextFoamOrderNo',null);}">
-              <div class="as-last" id="lastFoamOrdHint">&nbsp;</div>
+              <div class="as-last" id="lastFoamOrdHint">Last: None</div>
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextFoamOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
@@ -5315,7 +5457,7 @@ tbody tr{transition:background-color .15s ease}
                 <label class="as-lbl" for="setNextMattressOrder">Next Mattress Order No.</label>
               </div>
               <input class="fi" id="setNextMattressOrder" type="text" placeholder="MORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextMattressOrderNo',null);}">
-              <div class="as-last" id="lastMattressOrdHint">&nbsp;</div>
+              <div class="as-last" id="lastMattressOrdHint">Last: None</div>
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextMattressOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
@@ -5345,7 +5487,7 @@ tbody tr{transition:background-color .15s ease}
                 <label class="as-lbl" for="setNextRorder">Next Request Order Number</label>
               </div>
               <input class="fi" id="setNextRorder" type="text" placeholder="RORD-2026-003" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextRorderNo',null);}">
-              <div class="as-last">&nbsp;</div>
+              <div class="as-last" id="lastRorderHint">Last: None</div>
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextRorderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
@@ -5355,7 +5497,7 @@ tbody tr{transition:background-color .15s ease}
                 <label class="as-lbl" for="setNextCompleteOrder">Next Complete Order No.</label>
               </div>
               <input class="fi" id="setNextCompleteOrder" type="text" placeholder="CORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextCompleteOrderNo',null);}">
-              <div class="as-last">&nbsp;</div>
+              <div class="as-last" id="lastCompleteOrdHint">Last: None</div>
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextCompleteOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
@@ -6262,7 +6404,13 @@ function savePortalCache(u) {
         nextRorderNo: document.getElementById('setNextRorder')?.value || '',
         nextFoamQuotationNo: document.getElementById('setNextFoamQuotation')?.value || '',
         nextMattressQuotationNo: document.getElementById('setNextMattressQuotation')?.value || '',
-        nextCompleteOrderNo: document.getElementById('setNextCompleteOrder')?.value || ''
+        nextCompleteOrderNo: document.getElementById('setNextCompleteOrder')?.value || '',
+        lastFoamOrderNo: window.serverLastFoamOrderNo || '',
+        lastMattressOrderNo: window.serverLastMattressOrderNo || '',
+        lastFoamQuotationNo: window.serverLastFoamQuotationNo || '',
+        lastMattressQuotationNo: window.serverLastMattressQuotationNo || '',
+        lastRorderNo: window.serverLastRorderNo || '',
+        lastCompleteOrderNo: window.serverLastCompleteOrderNo || ''
       }
     };
     localStorage.setItem(userKey, JSON.stringify(snap));
@@ -7008,6 +7156,7 @@ async function loadQuotations() {
     const r = await api('listQuotations', {});
     window.quoListCache = r.list || [];
     renderQuoList();
+    if (typeof refreshLastOrderHints === 'function') refreshLastOrderHints();
   } catch (e) {
     tb.innerHTML = '<tr><td colspan="6">' + e.message + '</td></tr>';
   }
@@ -7466,7 +7615,11 @@ async function deleteOrder(ordNo) {
       nextOrderNo: res.nextOrderNo,
       nextFoamOrderNo: res.nextFoamOrderNo,
       nextMattressOrderNo: res.nextMattressOrderNo,
-      nextRorderNo: res.nextRorderNo
+      nextRorderNo: res.nextRorderNo,
+      lastFoamOrderNo: res.lastFoamOrderNo,
+      lastMattressOrderNo: res.lastMattressOrderNo,
+      lastRorderNo: res.lastRorderNo,
+      lastCompleteOrderNo: res.lastCompleteOrderNo
     });
   }
   refreshUI();
@@ -9427,6 +9580,58 @@ async function saveShowcaseTexts(btnEl) {
   }
 }
 
+function computeLastCodeFromList(list, field, rx) {
+  const arr = Array.isArray(list) ? list : [];
+  const curYr = String(new Date().getFullYear());
+  let maxCur = 0, bestCur = '', maxAny = 0, bestAny = '';
+  arr.forEach(item => {
+    const code = String((item && item[field]) || '').trim();
+    const m = rx.exec(code);
+    if (!m) return;
+    const yr = String(m[1]);
+    const num = parseInt(m[2], 10) || 0;
+    const score = (parseInt(yr, 10) || 0) * 1000000 + num;
+    if (yr === curYr && num >= maxCur) { maxCur = num; bestCur = code; }
+    if (score >= maxAny) { maxAny = score; bestAny = code; }
+  });
+  return bestCur || bestAny || '';
+}
+
+function refreshLastOrderHints() {
+  if (!sessionIsAdmin) return;
+  const fLast = window.serverLastFoamOrderNo !== undefined
+    ? (window.serverLastFoamOrderNo || computeLastCodeFromList(foamOrdersList, 'ordNo', /^FORD-(\d{4})-(\d+)$/i))
+    : computeLastCodeFromList(foamOrdersList, 'ordNo', /^FORD-(\d{4})-(\d+)$/i);
+  const mLast = window.serverLastMattressOrderNo !== undefined
+    ? (window.serverLastMattressOrderNo || computeLastCodeFromList(mattressOrdersList, 'ordNo', /^MORD-(\d{4})-(\d+)$/i))
+    : computeLastCodeFromList(mattressOrdersList, 'ordNo', /^MORD-(\d{4})-(\d+)$/i);
+  const fqLast = window.serverLastFoamQuotationNo !== undefined
+    ? (window.serverLastFoamQuotationNo || computeLastCodeFromList(window.quoListCache || [], 'quoNo', /^(?:FQORD|FORD)-(\d{4})-(\d+)$/i))
+    : computeLastCodeFromList(window.quoListCache || [], 'quoNo', /^(?:FQORD|FORD)-(\d{4})-(\d+)$/i);
+  const mqLast = window.serverLastMattressQuotationNo !== undefined
+    ? (window.serverLastMattressQuotationNo || computeLastCodeFromList(window.quoListCache || [], 'quoNo', /^(?:MQORD|MORD)-(\d{4})-(\d+)$/i))
+    : computeLastCodeFromList(window.quoListCache || [], 'quoNo', /^(?:MQORD|MORD)-(\d{4})-(\d+)$/i);
+  const rLast = window.serverLastRorderNo !== undefined
+    ? (window.serverLastRorderNo || computeLastCodeFromList(orderRequestsList, 'reqNo', /^RORD-(\d{4})-(\d+)$/i))
+    : computeLastCodeFromList(orderRequestsList, 'reqNo', /^RORD-(\d{4})-(\d+)$/i);
+  const cLast = window.serverLastCompleteOrderNo !== undefined
+    ? (window.serverLastCompleteOrderNo || computeLastCodeFromList(completeShipmentsList, 'cordNo', /^CORD-(\d{4})-(\d+)$/i))
+    : computeLastCodeFromList(completeShipmentsList, 'cordNo', /^CORD-(\d{4})-(\d+)$/i);
+
+  const hints = [
+    ['lastFoamOrdHint', fLast],
+    ['lastMattressOrdHint', mLast],
+    ['lastFoamQuoHint', fqLast],
+    ['lastMattressQuoHint', mqLast],
+    ['lastRorderHint', rLast],
+    ['lastCompleteOrdHint', cLast]
+  ];
+  hints.forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = 'Last: ' + (val || 'None');
+  });
+}
+
 function applyAdminSettingsToUI(settings) {
   const s = settings || {};
   if (s.whatsapp !== undefined) {
@@ -9457,8 +9662,12 @@ function applyAdminSettingsToUI(settings) {
   if (s.nextQuotationNo) window.serverNextQuotationNo = String(s.nextQuotationNo);
   if (s.nextFoamQuotationNo) window.serverNextFoamQuotationNo = String(s.nextFoamQuotationNo);
   if (s.nextMattressQuotationNo) window.serverNextMattressQuotationNo = String(s.nextMattressQuotationNo);
+  if (s.lastFoamOrderNo !== undefined) window.serverLastFoamOrderNo = String(s.lastFoamOrderNo || '');
+  if (s.lastMattressOrderNo !== undefined) window.serverLastMattressOrderNo = String(s.lastMattressOrderNo || '');
   if (s.lastFoamQuotationNo !== undefined) window.serverLastFoamQuotationNo = String(s.lastFoamQuotationNo || '');
   if (s.lastMattressQuotationNo !== undefined) window.serverLastMattressQuotationNo = String(s.lastMattressQuotationNo || '');
+  if (s.lastRorderNo !== undefined) window.serverLastRorderNo = String(s.lastRorderNo || '');
+  if (s.lastCompleteOrderNo !== undefined) window.serverLastCompleteOrderNo = String(s.lastCompleteOrderNo || '');
   if (typeof updateQuoRouteChip === 'function') updateQuoRouteChip();
   if (s.nextCompleteOrderNo) {
     window.serverNextCompleteOrderNo = String(s.nextCompleteOrderNo);
@@ -9493,10 +9702,7 @@ function applyAdminSettingsToUI(settings) {
       const el = document.getElementById(id);
       if (el && document.activeElement !== el) el.value = val;
     });
-    const lf = document.getElementById('lastFoamQuoHint');
-    if (lf) lf.textContent = 'Last: ' + (window.serverLastFoamQuotationNo || 'None');
-    const lm = document.getElementById('lastMattressQuoHint');
-    if (lm) lm.textContent = 'Last: ' + (window.serverLastMattressQuotationNo || 'None');
+    refreshLastOrderHints();
   }
 }
 
@@ -9599,9 +9805,13 @@ async function pullFromServer() {
       nextQuotationNo: r.nextQuotationNo || '',
       nextFoamQuotationNo: r.nextFoamQuotationNo || '',
       nextMattressQuotationNo: r.nextMattressQuotationNo || '',
-      lastFoamQuotationNo: r.lastFoamQuotationNo || '',
-      lastMattressQuotationNo: r.lastMattressQuotationNo || '',
-      nextCompleteOrderNo: r.nextCompleteOrderNo || ''
+      nextCompleteOrderNo: r.nextCompleteOrderNo || '',
+      lastFoamOrderNo: r.lastFoamOrderNo !== undefined ? String(r.lastFoamOrderNo || '') : '',
+      lastMattressOrderNo: r.lastMattressOrderNo !== undefined ? String(r.lastMattressOrderNo || '') : '',
+      lastFoamQuotationNo: r.lastFoamQuotationNo !== undefined ? String(r.lastFoamQuotationNo || '') : '',
+      lastMattressQuotationNo: r.lastMattressQuotationNo !== undefined ? String(r.lastMattressQuotationNo || '') : '',
+      lastRorderNo: r.lastRorderNo !== undefined ? String(r.lastRorderNo || '') : '',
+      lastCompleteOrderNo: r.lastCompleteOrderNo !== undefined ? String(r.lastCompleteOrderNo || '') : ''
     },
     r.settings || {}
   );
@@ -9640,6 +9850,7 @@ function refreshUI() {
   renderAllTables();
   updateDashboard();
   generateClientReport(false);
+  if (typeof refreshLastOrderHints === 'function') refreshLastOrderHints();
 }
 
 // Fast queueSync that never leaves "Saving…" stuck and coalesces bursts cleanly
@@ -9837,12 +10048,15 @@ async function submitNewOrderFile(file) {
       window.myReqMap[String(r.ordNo)] = r.request;
       _lastOrderReqFetchTs = Date.now();
     }
-    if (r.nextOrderNo || r.nextFoamOrderNo || r.nextMattressOrderNo || r.nextRorderNo) {
+    if (r.nextOrderNo || r.nextFoamOrderNo || r.nextMattressOrderNo || r.nextRorderNo || r.lastFoamOrderNo !== undefined || r.lastMattressOrderNo !== undefined || r.lastRorderNo !== undefined) {
       applyAdminSettingsToUI({
         nextOrderNo: r.nextOrderNo,
         nextFoamOrderNo: r.nextFoamOrderNo,
         nextMattressOrderNo: r.nextMattressOrderNo,
-        nextRorderNo: r.nextRorderNo
+        nextRorderNo: r.nextRorderNo,
+        lastFoamOrderNo: r.lastFoamOrderNo,
+        lastMattressOrderNo: r.lastMattressOrderNo,
+        lastRorderNo: r.lastRorderNo
       });
     }
     refreshUI();
@@ -9957,7 +10171,10 @@ async function saveNewOrder() {
       applyAdminSettingsToUI({
         nextOrderNo: r.nextOrderNo,
         nextFoamOrderNo: r.nextFoamOrderNo,
-        nextMattressOrderNo: r.nextMattressOrderNo
+        nextMattressOrderNo: r.nextMattressOrderNo,
+        lastFoamOrderNo: r.lastFoamOrderNo,
+        lastMattressOrderNo: r.lastMattressOrderNo,
+        lastRorderNo: r.lastRorderNo
       });
     }
     const noInput = document.getElementById('noNumber');
@@ -10614,8 +10831,11 @@ async function saveCompleteShipmentEntry(downloadPdf, downloadXlsx) {
         }
       }
     }
-    if (res.nextCompleteOrderNo) {
-      applyAdminSettingsToUI({ nextCompleteOrderNo: res.nextCompleteOrderNo });
+    if (res.nextCompleteOrderNo || res.lastCompleteOrderNo !== undefined) {
+      applyAdminSettingsToUI({
+        nextCompleteOrderNo: res.nextCompleteOrderNo,
+        lastCompleteOrderNo: res.lastCompleteOrderNo
+      });
     }
     if (downloadPdf && res.pdfBase64) downloadPdfBase64(res.cordNo + '.pdf', res.pdfBase64, 'application/pdf');
     if (downloadXlsx && res.xlsxBase64) downloadPdfBase64(res.cordNo + '.xlsx', res.xlsxBase64, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
@@ -10650,8 +10870,11 @@ async function deleteCompleteShipmentRecord(cordNo) {
     if (window.csEditing && String(window.csEditing).toUpperCase() === String(cordNo).toUpperCase()) {
       newCompleteShipmentForm();
     }
-    if (res && res.nextCompleteOrderNo) {
-      applyAdminSettingsToUI({ nextCompleteOrderNo: res.nextCompleteOrderNo });
+    if (res && (res.nextCompleteOrderNo || res.lastCompleteOrderNo !== undefined)) {
+      applyAdminSettingsToUI({
+        nextCompleteOrderNo: res.nextCompleteOrderNo,
+        lastCompleteOrderNo: res.lastCompleteOrderNo
+      });
     }
     refreshUI();
     setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
@@ -11217,12 +11440,15 @@ renderCompleteShipmentsTable();
           _lastOrderReqFetchTs = Date.now();
           renderSingleOrReqRow(res.request);
         }
-        if (res.nextOrderNo || res.nextFoamOrderNo || res.nextMattressOrderNo || res.nextRorderNo) {
+        if (res.nextOrderNo || res.nextFoamOrderNo || res.nextMattressOrderNo || res.nextRorderNo || res.lastFoamOrderNo !== undefined || res.lastMattressOrderNo !== undefined || res.lastRorderNo !== undefined) {
           applyAdminSettingsToUI({
             nextOrderNo: res.nextOrderNo,
             nextFoamOrderNo: res.nextFoamOrderNo,
             nextMattressOrderNo: res.nextMattressOrderNo,
-            nextRorderNo: res.nextRorderNo
+            nextRorderNo: res.nextRorderNo,
+            lastFoamOrderNo: res.lastFoamOrderNo,
+            lastMattressOrderNo: res.lastMattressOrderNo,
+            lastRorderNo: res.lastRorderNo
           });
         }
         refreshUI();
@@ -11379,12 +11605,16 @@ renderCompleteShipmentsTable();
           mattressOrdersList = (mattressOrdersList || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
           ['Orders', 'Foam', 'Mattress'].forEach(t => { if (serverBaseline[t]) serverBaseline[t].delete(normOrd); });
         }
-        if (res && (res.nextOrderNo || res.nextFoamOrderNo || res.nextMattressOrderNo || res.nextRorderNo)) {
+        if (res && (res.nextOrderNo || res.nextFoamOrderNo || res.nextMattressOrderNo || res.nextRorderNo || res.lastFoamOrderNo !== undefined || res.lastMattressOrderNo !== undefined || res.lastRorderNo !== undefined || res.lastCompleteOrderNo !== undefined)) {
           applyAdminSettingsToUI({
             nextOrderNo: res.nextOrderNo,
             nextFoamOrderNo: res.nextFoamOrderNo,
             nextMattressOrderNo: res.nextMattressOrderNo,
-            nextRorderNo: res.nextRorderNo
+            nextRorderNo: res.nextRorderNo,
+            lastFoamOrderNo: res.lastFoamOrderNo,
+            lastMattressOrderNo: res.lastMattressOrderNo,
+            lastRorderNo: res.lastRorderNo,
+            lastCompleteOrderNo: res.lastCompleteOrderNo
           });
         }
         refreshUI();
@@ -11454,12 +11684,16 @@ renderCompleteShipmentsTable();
         foamOrdersList = (foamOrdersList || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
         mattressOrdersList = (mattressOrdersList || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
         ['Orders', 'Foam', 'Mattress'].forEach(t => { if (serverBaseline[t]) serverBaseline[t].delete(String(ordNo)); });
-        if (res && (res.nextOrderNo || res.nextFoamOrderNo || res.nextMattressOrderNo || res.nextRorderNo)) {
+        if (res && (res.nextOrderNo || res.nextFoamOrderNo || res.nextMattressOrderNo || res.nextRorderNo || res.lastFoamOrderNo !== undefined || res.lastMattressOrderNo !== undefined || res.lastRorderNo !== undefined || res.lastCompleteOrderNo !== undefined)) {
           applyAdminSettingsToUI({
             nextOrderNo: res.nextOrderNo,
             nextFoamOrderNo: res.nextFoamOrderNo,
             nextMattressOrderNo: res.nextMattressOrderNo,
-            nextRorderNo: res.nextRorderNo
+            nextRorderNo: res.nextRorderNo,
+            lastFoamOrderNo: res.lastFoamOrderNo,
+            lastMattressOrderNo: res.lastMattressOrderNo,
+            lastRorderNo: res.lastRorderNo,
+            lastCompleteOrderNo: res.lastCompleteOrderNo
           });
         }
         renderSingleOrReqRow((res && res.latestRequest) || null);
