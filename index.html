@@ -8453,7 +8453,9 @@ function fillYearSelects() {
 function renderAllTables() {
   fillYearSelects();
   getCombinedOrders().forEach(o => syncOrderAutoStatus(o));
-  renderAdminOrderRequests();
+  if (typeof renderAdminOrderRequests === 'function') {
+    try { renderAdminOrderRequests(); } catch (err) { console.error(err); }
+  }
   renderTracking();
   renderProductionTable();
   fillClientSelects();
@@ -10531,6 +10533,7 @@ window.saveCompleteShipmentEntry = saveCompleteShipmentEntry;
 window.downloadCompleteShipmentFile = downloadCompleteShipmentFile;
 window.deleteCompleteShipmentRecord = deleteCompleteShipmentRecord;
 window.renderCompleteShipmentsTable = renderCompleteShipmentsTable;
+renderCompleteShipmentsTable();
 
 (function () {
 
@@ -11178,6 +11181,7 @@ window.renderCompleteShipmentsTable = renderCompleteShipmentsTable;
     window.renderAdminOrderRequests = renderAdminOrderRequests;
     window.refreshAdminOrderRequests = refreshAdminOrderRequests;
     window.deleteAdminOrderRequest = deleteAdminOrderRequest;
+    renderAdminOrderRequests();
 
     // EDIT ORDER: choose the corrected file; it replaces the old one in Google Drive, Google Sheets and on the site
     window.orEditReqNo = null;
