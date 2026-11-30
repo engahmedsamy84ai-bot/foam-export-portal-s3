@@ -603,95 +603,33 @@ html,body{
   margin-top:14px;
 }
 .dev-signature{
-  position:relative;
-  overflow:hidden;
-  background:linear-gradient(145deg, rgba(255,255,255,0.94), rgba(239,246,255,0.88));
-  backdrop-filter:blur(15px);
-  -webkit-backdrop-filter:blur(15px);
-  border:1px solid rgba(29,78,216,0.20);
-  padding:8px 14px 9px;
-  border-radius:15px;
+  background:rgba(255,255,255,0.84);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.95);
+  padding:6px 13px;
+  border-radius:999px;
   font-family:'Outfit','Plus Jakarta Sans',sans-serif;
+  font-size:10.5px;
+  font-weight:600;
   color:var(--ink-2);
-  box-shadow:0 10px 24px rgba(15,23,42,0.12), inset 0 1px 0 rgba(255,255,255,0.95);
-  display:inline-flex;
-  flex-direction:column;
-  align-items:flex-start;
-  gap:2.5px;
-  transition:transform .24s cubic-bezier(0.16,1,0.3,1), box-shadow .24s ease, border-color .24s ease;
-}
-.dev-signature::before{
-  content:'';
-  position:absolute;
-  top:0;
-  left:0;
-  right:0;
-  height:2.5px;
-  background:linear-gradient(90deg, #1d4ed8, #0284c7, #10b981, #7c3aed, #1d4ed8);
-  background-size:220% auto;
-  animation:devNameFlow 4.2s linear infinite;
-}
-.dev-signature::after{
-  content:'';
-  position:absolute;
-  top:0;
-  left:-120%;
-  width:55%;
-  height:100%;
-  background:linear-gradient(110deg, transparent, rgba(255,255,255,0.7), transparent);
-  transform:skewX(-18deg);
-  transition:left .6s ease;
-  pointer-events:none;
-}
-.dev-signature:hover{
-  transform:translateY(-2px) scale(1.015);
-  border-color:rgba(2,132,199,0.42);
-  box-shadow:0 14px 28px rgba(29,78,216,0.18);
-}
-.dev-signature:hover::after{left:140%}
-.ds-dev{
+  box-shadow:0 8px 24px rgba(15,23,42,0.12);
   display:inline-flex;
   align-items:center;
-  gap:5px;
-  font-size:11.2px;
-  font-weight:700;
-  letter-spacing:0.02em;
-  color:#334155;
-  line-height:1.2;
+  gap:6px;
+  transition:transform .2s cubic-bezier(0.16,1,0.3,1), box-shadow .2s ease;
 }
-.dev-signature i{
-  color:#1d4ed8;
-  font-size:14px;
-  animation:navIcoRock 3s ease-in-out infinite;
-}
-.dev-signature strong,
-.ds-name{
+.dev-signature:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(29,78,216,0.16)}
+.dev-signature i{color:var(--royal);font-size:13px;animation:navIcoRock 3.4s ease-in-out infinite}
+.dev-signature strong{
   font-family:'Outfit','Plus Jakarta Sans',sans-serif;
-  font-size:14.2px;
+  font-size:11.5px;
   font-weight:800;
-  letter-spacing:0.03em;
-  line-height:1.15;
-  background:linear-gradient(90deg, #071933, #1d4ed8, #0284c7, #7c3aed, #059669, #071933);
-  background-size:240% auto;
+  letter-spacing:0.02em;
+  background:linear-gradient(90deg, #0A2240, #1d4ed8, #0284c7, #059669, #0A2240);
+  background-size:220% auto;
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 1px 4px rgba(29,78,216,0.15));
-  animation:devNameFlow 4.2s linear infinite;
-}
-.ds-meta{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  margin-top:2px;
-  padding:2.5px 8.5px;
-  border-radius:999px;
-  background:linear-gradient(135deg, rgba(16,185,129,0.13), rgba(6,182,212,0.11));
-  border:1px solid rgba(5,150,105,0.25);
-  font-family:'JetBrains Mono','Outfit',monospace;
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:0.03em;
-  color:#065f46;
+  animation:devNameFlow 5s linear infinite;
 }
 
 /* ═══ 2. APP SHELL (TRANSLUCENT GLOBAL LOGISTICS THEME) ═══ */
@@ -2345,9 +2283,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   .lb-name{font-size:19px}
   .lb-sub{font-size:11.5px;margin-bottom:16px}
   .login-bottom-bar{justify-content:center;margin-top:12px}
-  .dev-signature{align-items:center;text-align:center;padding:7px 14px 8px}
-  .dev-signature strong,.ds-name{font-size:13.5px}
-  .ds-meta{font-size:9.8px}
+  .dev-signature{font-size:11px;padding:6px 13px}
 
   .topbar{height:58px;padding:0 12px;gap:8px}
   .topbar-logo{width:36px;height:34px}
@@ -3777,7 +3713,7 @@ tbody tr{transition:background-color .15s ease}
 #addUserModal .perm-table td{padding:6.5px 8px;font-size:11.5px}
 
 @media (prefers-reduced-motion:reduce){
-  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.btn-primary,.btn-whatsapp,.qt-glass-btn,.icon-btn,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i,.as-ico,.as-ico i,.pt-ico,.pt-ico i,.kpi .kpi-ico,.kpi .kpi-ico i,.search-box i,.sel-wrap i,.drive-box::before,.drive-box::after,.drive-box-head i,.sync-status::before,.drive-activity-line::after,.nav-footer::before,.nav-footer::after,.nf-ico,.nf-name,.nf-dot,.dev-signature::before,.dev-signature::after,.dev-signature i,.dev-signature strong,.ds-name,.ico-anim-pdf,.ico-anim-xlsx,.ico-anim-cloud,#page-tracking .trk-label-ico,.btn-sync-now i,.login-box,.login-accent-bar,.lb-logo,.lb-sub .dot,.lb-sub .sub-globe,.iw .ico,#bioLoginBtn i,.drive-pill i,.auth-tab.active i,.auth-pane-anim,#page-dashboard .kpi .kpi-ico i,.bar,.chart-auto-pill i,#page-orderrequest .or-up-ico,#page-orderrequest .or-hdr-ico,#page-messages .msg-ico i,#page-users .perm-legend .pl-icon i,#page-users .admin-settings-head .sec-title i,#page-packing .tbl-head .ti-bell{animation:none !important;transition:none !important}
+  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.btn-primary,.btn-whatsapp,.qt-glass-btn,.icon-btn,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i,.as-ico,.as-ico i,.pt-ico,.pt-ico i,.kpi .kpi-ico,.kpi .kpi-ico i,.search-box i,.sel-wrap i,.drive-box::before,.drive-box::after,.drive-box-head i,.sync-status::before,.drive-activity-line::after,.nav-footer::before,.nav-footer::after,.nf-ico,.nf-name,.nf-dot,.dev-signature i,.dev-signature strong,.ico-anim-pdf,.ico-anim-xlsx,.ico-anim-cloud,#page-tracking .trk-label-ico,.btn-sync-now i,.login-box,.login-accent-bar,.lb-logo,.lb-sub .dot,.lb-sub .sub-globe,.iw .ico,#bioLoginBtn i,.drive-pill i,.auth-tab.active i,.auth-pane-anim,#page-dashboard .kpi .kpi-ico i,.bar,.chart-auto-pill i,#page-orderrequest .or-up-ico,#page-orderrequest .or-hdr-ico,#page-messages .msg-ico i,#page-users .perm-legend .pl-icon i,#page-users .admin-settings-head .sec-title i,#page-packing .tbl-head .ti-bell{animation:none !important;transition:none !important}
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -3932,9 +3868,8 @@ tbody tr{transition:background-color .15s ease}
   <!-- Bottom-Left Developer Credit -->
   <div class="login-bottom-bar">
     <div class="dev-signature">
-      <div class="ds-dev"><i class="ti ti-code"></i><span>Developed By :</span></div>
-      <strong class="ds-name">AhmeD SamY</strong>
-      <div class="ds-meta"><span class="nf-dot"></span><span>Build S3 · Fast Sync</span></div>
+      <i class="ti ti-code"></i>
+      <span>Developed By : <strong>AhmeD SamY</strong></span>
     </div>
   </div>
 </div>
