@@ -775,28 +775,28 @@ html,body{
   flex-direction:column;
   overflow-y:auto;
 }
-.nav{padding:12px 10px;flex:1;display:flex;flex-direction:column}
+.nav{padding:9px 10px 4px;flex:1 0 auto;display:flex;flex-direction:column}
 .nav-section-lbl{
   font-size:10px;
   font-weight:800;
   text-transform:uppercase;
   letter-spacing:.08em;
   color:var(--ink-4);
-  padding:0 10px 8px;
+  padding:0 10px 6px;
 }
 .nav-item{
   display:flex;
   align-items:center;
   justify-content:space-between;
   width:100%;
-  min-height:42px;
-  padding:7px 10px;
-  border-radius:12px;
+  min-height:35px;
+  padding:5px 9px;
+  border-radius:11px;
   font-size:12px;
   font-weight:600;
   color:var(--ink-2);
   cursor:pointer;
-  margin-bottom:4px;
+  margin-bottom:3px;
   transition:transform .18s cubic-bezier(0.16,1,0.3,1), background .18s ease, color .18s ease, box-shadow .18s ease;
 }
 .nav-item-left{
@@ -926,9 +926,9 @@ html,body{
 .nav-submenu-inner{overflow:hidden;display:flex;flex-direction:column;gap:2px}
 .nav-group.open .nav-submenu{grid-template-rows:1fr;opacity:1;margin:2px 0 4px}
 .nav-subitem{
-  min-height:38px !important;
-  padding:5px 9px !important;
-  border-radius:11px !important;
+  min-height:32px !important;
+  padding:4px 8px !important;
+  border-radius:10px !important;
   border-left:2px solid rgba(99,102,241,0.22);
 }
 .nav-subitem .nav-ico{width:26px;height:26px;border-radius:8px;font-size:14px}
@@ -995,8 +995,9 @@ html,body{
 .drive-box{
   position:relative;
   overflow:hidden;
-  margin:8px 10px 10px;
-  padding:11px 11px 10px;
+  flex-shrink:0;
+  margin:6px 10px 8px;
+  padding:10px 10px 9px;
   border-radius:15px;
   background:linear-gradient(145deg, #071933 0%, #0d274d 52%, #0a365c 100%);
   border:1px solid rgba(56,189,248,0.32);
@@ -1184,8 +1185,10 @@ html,body{
   position:relative;
   z-index:1;
   overflow:hidden;
+  flex-shrink:0;
   width:100%;
-  padding:8px 10px;
+  min-height:34px;
+  padding:7px 10px;
   border-radius:9px;
   border:1px solid rgba(255,255,255,0.24);
   background:linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #0ea5e9 100%);
@@ -1226,8 +1229,9 @@ html,body{
 .btn-sync-now i.is-syncing{animation:navIcoSpin 1s linear infinite}
 
 .nav-footer{
-  margin:0 10px 10px;
-  padding:9px 11px;
+  flex-shrink:0;
+  margin:0 10px 8px;
+  padding:8px 11px;
   border-radius:12px;
   background:linear-gradient(135deg, rgba(248,250,252,0.92), rgba(224,242,254,0.65));
   border:1px solid rgba(15,23,42,0.08);
@@ -2498,10 +2502,10 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-myorder .tbl-wrap{background:rgba(255,255,255,.55) !important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.65);border-radius:12px;overflow:hidden}
 #page-myorder .tbl-scroll{overflow-x:visible;width:100%}
 #page-myorder table{min-width:0 !important;width:100%;table-layout:auto;border-collapse:collapse}
-#page-myorder table th{font-size:8.4px !important;padding:6px 4px !important;letter-spacing:0 !important;white-space:normal !important;line-height:1.18}
-#page-myorder table td{font-size:9.5px !important;padding:5px 4px !important;white-space:normal !important;word-break:break-word;line-height:1.22;vertical-align:middle}
-#page-myorder table td strong,#page-myorder table td.ord-no{font-size:9.5px !important;white-space:nowrap}
-#page-myorder table td .btn-outline{font-size:8.5px !important;padding:2px 5px !important;gap:3px !important;border-radius:6px;min-height:22px}
+#page-myorder table th{font-size:7.9px !important;padding:5px 3.5px !important;letter-spacing:0 !important;white-space:normal !important;line-height:1.15}
+#page-myorder table td{font-size:9px !important;padding:4.5px 3.5px !important;white-space:normal !important;word-break:break-word;line-height:1.2;vertical-align:middle}
+#page-myorder table td strong,#page-myorder table td.ord-no{font-size:9px !important;white-space:nowrap}
+#page-myorder table td .btn-outline{font-size:8.2px !important;padding:2px 5px !important;gap:3px !important;border-radius:6px;min-height:22px}
 #page-myorder table td .btn-outline i{font-size:11px !important}
 #page-myorder .st-anim{min-width:86px;padding:3px 6px;border-radius:8px;font-size:9px}
 #page-myorder .st-anim-top{font-size:8.8px;gap:4px}
@@ -4343,11 +4347,11 @@ tbody tr{transition:background-color .15s ease}
           </div>
           <div class="tbl-wrap"><div class="tbl-scroll"><table>
             <thead><tr>
-              <th>RORD NO.</th><th>ORD NO.</th><th>CORD NO.</th><th>B/L &amp; VESSEL</th><th>REQUEST DATE</th><th>EXPORT / ETA</th>
+              <th>RORD NO.</th><th>ORDER TYPE</th><th>ORD NO.</th><th>CORD NO.</th><th>B/L &amp; VESSEL</th><th>REQUEST DATE</th><th>EXPORT / ETA</th>
               <th>SHEETS / ROLLS</th><th>NET / GROSS (KG)</th>
               <th>DOCUMENTS</th><th>STATUS</th>
             </tr></thead>
-            <tbody id="myOrderBody"><tr><td colspan="10">No orders yet.</td></tr></tbody>
+            <tbody id="myOrderBody"><tr><td colspan="11">No orders yet.</td></tr></tbody>
           </table></div></div>
         </div>
       </div>
@@ -6224,6 +6228,105 @@ async function doLogin() {
   await enterPortal(loginRes);
 }
 
+const PORTAL_CACHE_PREFIX = 'foam_portal_cache_v2_';
+let _lastOrderReqFetchTs = 0;
+let _showcasePhotosLoaded = false;
+let _showcaseFetchPromise = null;
+
+function portalCacheKey(u) {
+  return PORTAL_CACHE_PREFIX + String(u || 'guest').trim().toLowerCase();
+}
+
+function savePortalCache(u) {
+  const userKey = portalCacheKey(u || currentLoggedUser);
+  if (!userKey || userKey.endsWith('_guest')) return;
+  try {
+    const snap = {
+      ts: Date.now(),
+      clientsList,
+      packingOrders,
+      foamOrdersList,
+      mattressOrdersList,
+      orderRequestsList,
+      completeShipmentsList,
+      systemUsers: (Array.isArray(systemUsers) ? systemUsers : []).slice(0, 60),
+      settings: {
+        whatsapp: companyWhatsAppNumber || '',
+        nextOrderNo: document.getElementById('setNextOrder')?.value || '',
+        nextFoamOrderNo: document.getElementById('setNextFoamOrder')?.value || '',
+        nextMattressOrderNo: document.getElementById('setNextMattressOrder')?.value || '',
+        nextRorderNo: document.getElementById('setNextRorder')?.value || '',
+        nextFoamQuotationNo: document.getElementById('setNextFoamQuotation')?.value || '',
+        nextMattressQuotationNo: document.getElementById('setNextMattressQuotation')?.value || '',
+        nextCompleteOrderNo: document.getElementById('setNextCompleteOrder')?.value || ''
+      }
+    };
+    localStorage.setItem(userKey, JSON.stringify(snap));
+  } catch (e) { /* storage quota ignored */ }
+}
+
+function hydratePortalCache(u) {
+  const userKey = portalCacheKey(u);
+  if (!userKey) return false;
+  try {
+    const raw = localStorage.getItem(userKey);
+    if (!raw) return false;
+    const snap = JSON.parse(raw);
+    if (!snap || !snap.ts) return false;
+    const norm = arr => (Array.isArray(arr) ? arr : []).map(o => {
+      const c = Object.assign({}, o);
+      syncOrderAutoStatus(c);
+      return c;
+    });
+    if (Array.isArray(snap.clientsList)) clientsList = snap.clientsList;
+    if (Array.isArray(snap.packingOrders)) packingOrders = norm(snap.packingOrders);
+    if (Array.isArray(snap.foamOrdersList)) foamOrdersList = norm(snap.foamOrdersList);
+    if (Array.isArray(snap.mattressOrdersList)) mattressOrdersList = norm(snap.mattressOrdersList);
+    if (Array.isArray(snap.orderRequestsList)) {
+      orderRequestsList = snap.orderRequestsList;
+      const reqMap = {};
+      orderRequestsList.forEach(q => { if (q && q.ordNo) reqMap[String(q.ordNo)] = q; });
+      window.myReqMap = reqMap;
+    }
+    if (Array.isArray(snap.completeShipmentsList)) completeShipmentsList = snap.completeShipmentsList;
+    if (Array.isArray(snap.systemUsers) && snap.systemUsers.length) systemUsers = snap.systemUsers;
+    if (snap.settings) applyAdminSettingsToUI(snap.settings);
+    for (const [table, cfg] of Object.entries(DIFF_TABLES)) {
+      serverBaseline[table] = snapshot(cfg.get(), cfg.key);
+    }
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function upsertOrderLocally(list, orderObj) {
+  if (!Array.isArray(list) || !orderObj || !orderObj.ordNo) return;
+  const key = String(orderObj.ordNo).trim().toUpperCase();
+  const idx = list.findIndex(o => String(o && o.ordNo || '').trim().toUpperCase() === key);
+  if (idx >= 0) {
+    Object.assign(list[idx], orderObj);
+  } else {
+    list.unshift(orderObj);
+  }
+}
+
+async function loadShowcasePhotosIfNeeded() {
+  if (_showcasePhotosLoaded || !sessionToken) return;
+  if (_showcaseFetchPromise) return _showcaseFetchPromise;
+  _showcaseFetchPromise = (async () => {
+    try {
+      const r = await api('getShowcase', {}, true);
+      if (r && r.showcase) {
+        applyShowcaseToUI(r.showcase);
+        if (r.showcase.photo1 || r.showcase.photo2) _showcasePhotosLoaded = true;
+      }
+    } catch (e) { /* keep defaults if Drive offline */ }
+    finally { _showcaseFetchPromise = null; }
+  })();
+  return _showcaseFetchPromise;
+}
+
 async function enterPortal(loginRes) {
   const u = loginRes.me.username;
   sessionToken = loginRes.token;
@@ -6232,10 +6335,8 @@ async function enterPortal(loginRes) {
   const matchedUser = systemUsers.find(x => String(x.username || '').toLowerCase() === String(u || '').toLowerCase());
   const selfFlag = Boolean(loginRes.me.clientSelfOnly || matchedUser?.clientSelfOnly || loginRes.me.title === 'Self-Registered Client' || matchedUser?.title === 'Self-Registered Client');
   isClientSelfAccount = selfFlag && !loginRes.me.admin;
-  clientSelfName = loginRes.me.clientScope || matchedUser?.clientScope || u;
+  clientSelfName = loginRes.me.clientScope || matchedUser?.clientScope || matchedUser?.clientName || u;
 
-  applyPermissions(loginRes.me);
-  if (isClientSelfAccount) setTimeout(() => goPage('quotation'), 0);
   currentLoggedUser = u;
   currentLoginTimestamp = new Date().toLocaleString('en-GB', {
     day: '2-digit', month: 'short', year: 'numeric',
@@ -6247,18 +6348,29 @@ async function enterPortal(loginRes) {
     localStorage.setItem('foam_bio_session', JSON.stringify({ token: loginRes.token, me: loginRes.me }));
   }
 
+  const hadCache = hydratePortalCache(u);
+  applyPermissions(loginRes.me);
+
   document.getElementById('loginPage').style.display = 'none';
   document.getElementById('appShell').style.display = 'flex';
   document.getElementById('topbarUser').textContent = u;
   document.getElementById('avatarInitial').textContent = u[0].toUpperCase();
 
-  await loadFromServer();
-
-  if (isClientSelfAccount) {
-    ensureClientSelfRecord(clientSelfName);
+  if (hadCache) {
+    if (isClientSelfAccount) ensureClientSelfRecord(clientSelfName);
     refreshUI();
-    generateClientReport(false);
-    goPage('clients');
+    if (isClientSelfAccount) {
+      goPage('orderrequest');
+    }
+    loadFromServer(true);
+  } else {
+    await loadFromServer(false);
+    if (isClientSelfAccount) {
+      ensureClientSelfRecord(clientSelfName);
+      refreshUI();
+      generateClientReport(false);
+      goPage('orderrequest');
+    }
   }
 
   dispatchEmailNotification(
@@ -7843,7 +7955,7 @@ function applyPermissions(me) {
       : 'Manage international client accounts, first registration dates, order statements, and Excel/PDF exports.';
   }
 
-  goPage(isClientSelfAccount ? 'clients' : 'dashboard');
+  goPage(isClientSelfAccount ? 'orderrequest' : 'dashboard');
 }
 
 function getModalOrderTargetYear() {
@@ -8685,12 +8797,18 @@ function renderPackingTable() {
 // ═══ MY ORDER PAGE ═══
 window.myReqMap = {};
 
-async function loadMyReqMap() {
+async function loadMyReqMap(force = false) {
+  if (!force && (Date.now() - _lastOrderReqFetchTs) < 25000 && Object.keys(window.myReqMap || {}).length > 0) {
+    return;
+  }
   try {
     const r = await api('listOrderRequests', {});
+    const list = Array.isArray(r.list) ? r.list : [];
+    orderRequestsList = list;
     const m = {};
-    (r.list || []).forEach(q => { m[String(q.ordNo)] = q; });
+    list.forEach(q => { if (q && q.ordNo) m[String(q.ordNo)] = q; });
     window.myReqMap = m;
+    _lastOrderReqFetchTs = Date.now();
   } catch (e) { /* the page still works without the request numbers */ }
 }
 
@@ -8708,10 +8826,12 @@ function renderMyOrder() {
   const list = q ? allList.filter(o => {
     const rq = window.myReqMap[String(o.ordNo)] || {};
     const cs = csList.find(x => String(x.ordNo || '').toUpperCase() === String(o.ordNo || '').toUpperCase()) || null;
+    const isMat = isMattressOrder(o) || /^mattress$/i.test(String(rq.category || '')) || /^MORD-/i.test(String(o.ordNo || ''));
+    const ordType = isMat ? 'mattress' : 'foam';
     const ord = String(o.ordNo || '').toLowerCase();
     const rord = String(rq.reqNo || (cs && cs.reqNo) || '').toLowerCase();
     const cord = String((cs && cs.cordNo) || '').toLowerCase();
-    return ord.includes(q) || rord.includes(q) || cord.includes(q);
+    return ord.includes(q) || rord.includes(q) || cord.includes(q) || ordType.includes(q);
   }) : allList;
 
   if (countLbl) {
@@ -8723,6 +8843,10 @@ function renderMyOrder() {
   tb.innerHTML = list.length ? list.map(o => {
     const rq = window.myReqMap[String(o.ordNo)] || {};
     const cs = csList.find(x => String(x.ordNo || '').toUpperCase() === String(o.ordNo || '').toUpperCase()) || null;
+    const isMat = isMattressOrder(o) || /^mattress$/i.test(String(rq.category || '')) || /^MORD-/i.test(String(o.ordNo || ''));
+    const ordTypeBadge = isMat
+      ? '<span class="badge bv"><i class="ti ti-bed"></i> Mattress</span>'
+      : '<span class="badge bi"><i class="ti ti-layers-intersect"></i> Foam</span>';
     const stage = syncOrderAutoStatus((cs && cs.status) ? Object.assign({}, o, { status: cs.status }) : o);
     const ready = o.packingPdfLink || o.packingLink || o.packingXlsxLink || o.packingName || Number(o.sheets) > 0 || Number(o.rolls) > 0;
     const sheets = (cs && cs.sheets) ? cs.sheets : (o.sheets || 0);
@@ -8740,6 +8864,7 @@ function renderMyOrder() {
       ' onclick="reportPackingFile(\'' + o.ordNo + '\')"><i class="ti ti-file-type-pdf"></i>Packing.pdf</button>';
     return '<tr>' +
       '<td data-label="RORD NO."><b>' + (rq.reqNo || (cs && cs.reqNo) || '—') + '</b></td>' +
+      '<td data-label="ORDER TYPE">' + ordTypeBadge + '</td>' +
       '<td data-label="ORD NO." class="ord-no">' + o.ordNo + '</td>' +
       '<td data-label="CORD NO."><strong style="color:var(--royal)">' + ((cs && cs.cordNo) || '—') + '</strong></td>' +
       '<td data-label="B/L &amp; VESSEL">' + blVessel + '</td>' +
@@ -8749,7 +8874,7 @@ function renderMyOrder() {
       '<td data-label="NET / GROSS (KG)"><strong>' + Number(foamKg).toLocaleString() + '</strong> / <strong>' + Number(grossKg).toLocaleString() + '</strong></td>' +
       '<td data-label="DOCUMENTS"><div style="display:flex;gap:3px;flex-wrap:wrap">' + docBtns + '</div></td>' +
       '<td data-label="STATUS">' + statusAnimHtml(stage) + '</td></tr>';
-  }).join('') : `<tr><td colspan="10">${q ? 'No orders match "' + q.replace(/</g, '&lt;') + '" (try ORD or RORD number).' : 'No orders yet.'}</td></tr>`;
+  }).join('') : `<tr><td colspan="11">${q ? 'No orders match "' + q.replace(/</g, '&lt;') + '" (try ORD, RORD, Foam or Mattress).' : 'No orders yet.'}</td></tr>`;
   runStatusCounters(tb);
 }
 
@@ -9449,6 +9574,7 @@ async function pullFromServer() {
     const reqMap = {};
     r.data.OrderRequests.forEach(q => { if (q && q.ordNo) reqMap[String(q.ordNo)] = q; });
     window.myReqMap = reqMap;
+    _lastOrderReqFetchTs = Date.now();
   }
   if (Array.isArray(r.data.CompleteShipments)) {
     completeShipmentsList = r.data.CompleteShipments;
@@ -9476,10 +9602,14 @@ async function pullFromServer() {
     r.settings || {}
   );
   applyAdminSettingsToUI(serverSettings);
-  if (r.showcase) applyShowcaseToUI(r.showcase);
+  if (r.showcase) {
+    applyShowcaseToUI(r.showcase);
+    if (r.showcase.photo1 || r.showcase.photo2) _showcasePhotosLoaded = true;
+  }
   for (const [table, cfg] of Object.entries(DIFF_TABLES)) {
     serverBaseline[table] = snapshot(cfg.get(), cfg.key);
   }
+  savePortalCache(currentLoggedUser);
 }
 
 async function saveAdminSettings() {
@@ -9541,16 +9671,20 @@ function queueSync(skipPull = false, forcePull = false, quietPoll = false) {
   return syncChain;
 }
 
-async function loadFromServer() {
-  setSyncStatus('saving', 'Loading from server…');
+async function loadFromServer(quietMode = false) {
+  setSyncStatus('saving', quietMode ? 'Syncing latest…' : 'Loading from server…');
   try {
     await pullFromServer();
     setSyncStatus('ok', 'Live · synced ' + new Date().toLocaleTimeString('en-GB'));
   } catch (e) {
     setSyncStatus('error', 'Load failed: ' + e.message);
-    showToast('Could not load data: ' + e.message, 'error');
+    if (!quietMode) showToast('Could not load data: ' + e.message, 'error');
   }
   refreshUI();
+  const activePg = document.querySelector('.page.active');
+  if (activePg && (activePg.id === 'page-orderrequest' || activePg.id === 'page-users')) {
+    loadShowcasePhotosIfNeeded();
+  }
   if (pollHandle) clearInterval(pollHandle);
   pollHandle = setInterval(() => {
     if (sessionToken && !isSyncRunning && !document.hidden && navigator.onLine) {
@@ -9587,6 +9721,47 @@ function onOrderFileChosen(input) {
   document.getElementById('noOrderFileName').textContent = f.name;
 }
 
+function syncReplacedOrderFileInUI(ordNo, fileName, r) {
+  const normOrd = String(ordNo || (r && r.ordNo) || '').trim().toUpperCase();
+  const finalName = (r && r.fileName) || fileName;
+  const finalUrl = (r && r.url) || '';
+  const hit = findOrderRecord(ordNo);
+  const o = hit ? hit.order : null;
+  if (o) {
+    o.orderFile = finalName;
+    o.driveLink = finalUrl;
+    if (serverBaseline[hit.table]) serverBaseline[hit.table].set(String(o.ordNo), JSON.stringify(o));
+  }
+  if (Array.isArray(r && r.updatedRequests) && r.updatedRequests.length) {
+    r.updatedRequests.forEach(upd => {
+      const idx = (orderRequestsList || []).findIndex(rq => String(rq.reqNo || '').toUpperCase() === String(upd.reqNo || '').toUpperCase());
+      if (idx >= 0) orderRequestsList[idx] = Object.assign({}, orderRequestsList[idx], upd);
+      else orderRequestsList.unshift(upd);
+      if (upd.ordNo) window.myReqMap[String(upd.ordNo)] = upd;
+    });
+  } else if (normOrd) {
+    (orderRequestsList || []).forEach(rq => {
+      if (String(rq && rq.ordNo || '').trim().toUpperCase() === normOrd) {
+        rq.fileName = finalName;
+        rq.fileLink = finalUrl;
+        window.myReqMap[String(rq.ordNo)] = rq;
+      }
+    });
+    if (window.myReqMap && window.myReqMap[String(ordNo)]) {
+      window.myReqMap[String(ordNo)].fileName = finalName;
+      window.myReqMap[String(ordNo)].fileLink = finalUrl;
+    }
+  }
+  _lastOrderReqFetchTs = Date.now();
+  renderOrdersTable();
+  if (typeof window.renderAdminOrderRequests === 'function') window.renderAdminOrderRequests();
+  if (typeof window.renderSingleOrReqRow === 'function' && Array.isArray(orderRequestsList) && orderRequestsList.length) {
+    window.renderSingleOrReqRow(orderRequestsList[0]);
+  }
+  renderMyOrder();
+  savePortalCache(currentLoggedUser);
+}
+
 function triggerReplaceFile(ordNo) {
   const input = document.createElement('input');
   input.type = 'file';
@@ -9597,16 +9772,9 @@ function triggerReplaceFile(ordNo) {
     try {
       const base64 = await blobToBase64(f);
       const r = await api('replaceOrderFile', { ordNo: ordNo, name: f.name, base64: base64 });
-      const hit = findOrderRecord(ordNo);
-      const o = hit ? hit.order : null;
-      if (o) {
-        o.orderFile = f.name;
-        o.driveLink = r.url;
-        if (serverBaseline[hit.table]) serverBaseline[hit.table].set(String(ordNo), JSON.stringify(o));
-      }
-      renderOrdersTable();
+      syncReplacedOrderFileInUI(ordNo, f.name, r);
       setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
-      showToast('Order file replaced.', 'success');
+      showToast('Order file replaced in Google Sheets, Drive & Order Request.', 'success');
     } catch (e) {
       setSyncStatus('error', 'Replace failed: ' + e.message);
       showToast('Replace failed: ' + e.message, 'error');
@@ -9634,16 +9802,9 @@ async function onUploadPicked(input) {
     try {
       const base64 = await blobToBase64(f);
       const r = await api('replaceOrderFile', { ordNo: ordNo, name: f.name, base64: base64 });
-      const hit = findOrderRecord(ordNo);
-      const o = hit ? hit.order : null;
-      if (o) {
-        o.orderFile = f.name;
-        o.driveLink = r.url;
-        if (serverBaseline[hit.table]) serverBaseline[hit.table].set(String(ordNo), JSON.stringify(o));
-      }
-      renderOrdersTable();
+      syncReplacedOrderFileInUI(ordNo, f.name, r);
       setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
-      showToast('Order file replaced.', 'success');
+      showToast('Order file replaced in Google Sheets, Drive & Order Request.', 'success');
     } catch (e) {
       setSyncStatus('error', 'Replace failed: ' + e.message);
       showToast('Replace failed: ' + e.message, 'error');
@@ -9662,13 +9823,26 @@ async function submitNewOrderFile(file) {
       (r.companyWaLink ? `<a class="btn-outline" href="${r.companyWaLink}" target="_blank" rel="noopener"><i class="ti ti-building"></i>Send company details on WhatsApp</a>` : '');
     if (r.order) {
       syncOrderAutoStatus(r.order);
-      packingOrders.unshift(r.order);
-      if (serverBaseline.Orders) serverBaseline.Orders.set(String(r.order.ordNo), JSON.stringify(r.order));
+      const tbl = r.targetTable || (/^MORD-/i.test(r.ordNo) ? 'Mattress' : (/^FORD-/i.test(r.ordNo) ? 'Foam' : 'Orders'));
+      const arr = tbl === 'Mattress' ? mattressOrdersList : (tbl === 'Foam' ? foamOrdersList : packingOrders);
+      upsertOrderLocally(arr, r.order);
+      if (serverBaseline[tbl]) serverBaseline[tbl].set(String(r.order.ordNo), JSON.stringify(r.order));
     }
-    if (r.nextOrderNo || r.nextRorderNo) {
-      applyAdminSettingsToUI({ nextOrderNo: r.nextOrderNo, nextRorderNo: r.nextRorderNo });
+    if (r.request) {
+      orderRequestsList = [r.request].concat((orderRequestsList || []).filter(x => String(x.reqNo) !== String(r.request.reqNo)));
+      window.myReqMap[String(r.ordNo)] = r.request;
+      _lastOrderReqFetchTs = Date.now();
+    }
+    if (r.nextOrderNo || r.nextFoamOrderNo || r.nextMattressOrderNo || r.nextRorderNo) {
+      applyAdminSettingsToUI({
+        nextOrderNo: r.nextOrderNo,
+        nextFoamOrderNo: r.nextFoamOrderNo,
+        nextMattressOrderNo: r.nextMattressOrderNo,
+        nextRorderNo: r.nextRorderNo
+      });
     }
     refreshUI();
+    savePortalCache(currentLoggedUser);
     setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
     showToast('Order ' + r.ordNo + ' created.', 'success');
   } catch (e) {
@@ -9720,13 +9894,13 @@ async function saveNewOrder() {
   const expDate = fmtDate(document.getElementById('noExpDate').value) || todayDisplay;
   const mainKg = parseFloat(document.getElementById('noMainKg')?.value || '0') || 0;
   const plasticKg = parseFloat(document.getElementById('noPlasticKg')?.value || '0') || 0;
-  const cObj = clientsList.find(c => c.name === client);
+  const cObj = clientsList.find(c => String(c.name || '').trim().toLowerCase() === String(client || '').trim().toLowerCase());
   const fileObj = pendingOrderFile;
   const fileName = fileObj ? fileObj.name : '';
 
   const newOrd = {
     ordNo,
-    client,
+    client: cObj ? cObj.name : client,
     dest: cObj ? cObj.country : 'Germany',
     reqDate,
     expDate,
@@ -9741,8 +9915,14 @@ async function saveNewOrder() {
   };
   syncOrderAutoStatus(newOrd);
 
-  targetList.unshift(newOrd);
+  upsertOrderLocally(targetList, newOrd);
   if (cObj) cObj.lastOrder = new Date().toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+
+  // Reset active search/status filters on that table so the newly created order is guaranteed visible immediately
+  const sInp = document.getElementById(isMat ? 'mattressOrdersSearchInput' : 'foamOrdersSearchInput');
+  const fSel = document.getElementById(isMat ? 'mattressOrdersStatusFilter' : 'foamOrdersStatusFilter');
+  if (sInp && sInp.value) sInp.value = '';
+  if (fSel && fSel.value !== 'ALL') fSel.value = 'ALL';
 
   document.getElementById('addOrderModal').classList.remove('open');
   pendingOrderFile = null;
@@ -9760,10 +9940,14 @@ async function saveNewOrder() {
       payload.fileBase64 = await blobToBase64(fileObj);
     }
     const r = await api('upsert', payload);
+    if (r && r.record) {
+      Object.assign(newOrd, r.record);
+    }
     if (r && r.driveLink) {
       newOrd.driveLink = r.driveLink;
-      renderOrdersTable();
     }
+    syncOrderAutoStatus(newOrd);
+    upsertOrderLocally(targetList, newOrd);
     if (serverBaseline[targetTable]) serverBaseline[targetTable].set(String(ordNo), JSON.stringify(newOrd));
     if (r) {
       applyAdminSettingsToUI({
@@ -9774,6 +9958,10 @@ async function saveNewOrder() {
     }
     const noInput = document.getElementById('noNumber');
     if (noInput) noInput.value = isMat ? nextMattressOrderNumber(yr) : nextFoamOrderNumber(yr);
+    renderOrdersTable();
+    updateDashboard();
+    generateClientReport(false);
+    savePortalCache(currentLoggedUser);
     scheduleDashboardAnalyticsSync(500);
     setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
   } catch (e) {
@@ -10934,13 +11122,14 @@ renderCompleteShipmentsTable();
 
     // ==================== SUBMIT ORDER REQUEST (saved to Google Sheets and Drive) ====================
     async function prefillOrderRequest() {
-      const me = (typeof currentLoggedUser !== 'undefined' && currentLoggedUser) || {};
-      const cl = (clientsList || []).find(c => String(c.name).toLowerCase() === String((typeof clientSelfName !== 'undefined' && clientSelfName) || me.username || '').toLowerCase()) || {};
+      const me = (typeof myPerms !== 'undefined' && myPerms) ? myPerms : {};
+      const userLabel = (typeof currentLoggedUser === 'string' && currentLoggedUser) || me.username || '';
+      const cl = (clientsList || []).find(c => String(c.name || '').trim().toLowerCase() === String((typeof clientSelfName !== 'undefined' && clientSelfName) || userLabel).trim().toLowerCase()) || {};
       const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
-      set('clientFullName', me.username || (typeof clientSelfName !== 'undefined' ? clientSelfName : '') || '');
+      set('clientFullName', cl.contact || userLabel || (typeof clientSelfName !== 'undefined' ? clientSelfName : '') || '');
       set('clientEmail', cl.email || me.email || '');
       set('clientMobile', cl.mobile || me.mobile || '');
-      set('clientCompany', cl.name || '');
+      set('clientCompany', cl.name || (typeof clientSelfName !== 'undefined' ? clientSelfName : '') || '');
       set('clientCountry', cl.country || '');
       set('clientCity', cl.region || '');
       const wa = document.getElementById('orCompanyWa');
@@ -10967,6 +11156,7 @@ renderCompleteShipmentsTable();
           ' onclick="deleteMyOrderRequest(\'' + q.reqNo + '\',\'' + q.ordNo + '\')"><i class="ti ti-trash"></i>Delete</button></td>' +
         '</tr>';
     }
+    window.renderSingleOrReqRow = renderSingleOrReqRow;
 
     document.getElementById('quotationForm').addEventListener('submit', async function (e) {
       e.preventDefault();
@@ -10980,6 +11170,7 @@ renderCompleteShipmentsTable();
       setSyncStatus('saving', 'Saving order request…');
       try {
         const clientRecord = {
+          company: document.getElementById('clientCompany')?.value.trim() || '',
           mobile: document.getElementById('clientMobile').value,
           email: document.getElementById('clientEmail').value,
           country: document.getElementById('clientCountry').value,
@@ -11003,16 +11194,23 @@ renderCompleteShipmentsTable();
           if (idx >= 0) clientsList[idx] = res.client;
           else clientsList.unshift(res.client);
           if (serverBaseline.Clients) serverBaseline.Clients.set(String(res.client.name), JSON.stringify(res.client));
+          if (isClientSelfAccount && !clientSelfName) clientSelfName = res.client.name;
         }
         if (res.order) {
           syncOrderAutoStatus(res.order);
           const tbl = res.targetTable || (/^MORD-/i.test(res.ordNo) ? 'Mattress' : (/^FORD-/i.test(res.ordNo) ? 'Foam' : 'Orders'));
           const arr = tbl === 'Mattress' ? mattressOrdersList : (tbl === 'Foam' ? foamOrdersList : packingOrders);
-          arr.unshift(res.order);
+          upsertOrderLocally(arr, res.order);
+          const sInp = document.getElementById(tbl === 'Mattress' ? 'mattressOrdersSearchInput' : 'foamOrdersSearchInput');
+          const fSel = document.getElementById(tbl === 'Mattress' ? 'mattressOrdersStatusFilter' : 'foamOrdersStatusFilter');
+          if (sInp && sInp.value) sInp.value = '';
+          if (fSel && fSel.value !== 'ALL') fSel.value = 'ALL';
           if (serverBaseline[tbl]) serverBaseline[tbl].set(String(res.order.ordNo), JSON.stringify(res.order));
         }
         if (res.request) {
           orderRequestsList = [res.request].concat((orderRequestsList || []).filter(x => String(x.reqNo) !== String(res.request.reqNo)));
+          if (res.ordNo) window.myReqMap[String(res.ordNo)] = res.request;
+          _lastOrderReqFetchTs = Date.now();
           renderSingleOrReqRow(res.request);
         }
         if (res.nextOrderNo || res.nextFoamOrderNo || res.nextMattressOrderNo || res.nextRorderNo) {
@@ -11024,7 +11222,11 @@ renderCompleteShipmentsTable();
           });
         }
         refreshUI();
+        renderMyOrder();
+        if (typeof window.renderAdminOrderRequests === 'function') window.renderAdminOrderRequests();
+        savePortalCache(currentLoggedUser);
         setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+        showToast(`${res.category || category} order ${res.ordNo} (${res.reqNo}) saved to Sheets, Drive & Site.`, 'success');
       } catch (err) {
         setSyncStatus('error', 'Save failed: ' + err.message);
         msg.textContent = 'Could not send the request: ' + err.message;
@@ -11042,14 +11244,25 @@ renderCompleteShipmentsTable();
     }
 
     // only the latest requested order is shown on client form, while full list powers admin Order Request view
-    async function loadOrderRequests() {
+    async function loadOrderRequests(force = false) {
       const tb = document.getElementById('orReqRows');
+      if (!force && (Date.now() - _lastOrderReqFetchTs) < 25000 && Array.isArray(orderRequestsList)) {
+        const sorted = orderRequestsList.slice().sort((a, b) => reqSeq(b) - reqSeq(a));
+        if (tb) renderSingleOrReqRow(sorted[0] || null);
+        renderAdminOrderRequests();
+        return;
+      }
       try {
         const r = await api('listOrderRequests', {});
         const list = (r.list || []).slice().sort((a, b) => reqSeq(b) - reqSeq(a));
         orderRequestsList = list;
+        const m = {};
+        list.forEach(q => { if (q && q.ordNo) m[String(q.ordNo)] = q; });
+        window.myReqMap = m;
+        _lastOrderReqFetchTs = Date.now();
         if (tb) renderSingleOrReqRow(list[0] || null);
         renderAdminOrderRequests();
+        savePortalCache(currentLoggedUser);
       } catch (e) {
         if (tb) tb.innerHTML = '<tr><td colspan="5">' + e.message + '</td></tr>';
       }
@@ -11142,7 +11355,7 @@ renderCompleteShipmentsTable();
     async function refreshAdminOrderRequests() {
       setSyncStatus('saving', 'Refreshing order requests…');
       try {
-        await loadOrderRequests();
+        await loadOrderRequests(true);
         setSyncStatus('ok', 'Live · synced ' + new Date().toLocaleTimeString('en-GB'));
       } catch (e) {
         setSyncStatus('error', 'Refresh failed: ' + e.message);
@@ -11262,9 +11475,10 @@ renderCompleteShipmentsTable();
     window.goPage = function (id) {
       __goPageOR(id);
       document.body.classList.toggle('on-orderrequest', id === 'orderrequest');
-      if (id === 'myorder') { renderMyOrder(); loadMyReqMap().then(renderMyOrder); }
-      if (id === 'orderrequest') { prefillOrderRequest(); loadOrderRequests(); }
-      if (id === 'clientrequests') { renderAdminOrderRequests(); loadOrderRequests(); }
+      if (id === 'myorder') { renderMyOrder(); loadMyReqMap(false).then(renderMyOrder); }
+      if (id === 'orderrequest') { prefillOrderRequest(); loadOrderRequests(false); loadShowcasePhotosIfNeeded(); }
+      if (id === 'clientrequests') { renderAdminOrderRequests(); loadOrderRequests(false); }
+      if (id === 'users') { loadShowcasePhotosIfNeeded(); }
     };
     (function initTopbarShowcase() {
       const pg = document.getElementById('page-orderrequest');
