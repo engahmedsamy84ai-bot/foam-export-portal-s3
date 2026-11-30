@@ -1682,15 +1682,19 @@ td:first-child{color:var(--ink);font-weight:700}
 @media (prefers-reduced-motion:reduce){.pg-fill,.pg-fill::after{animation:none}}
 @media print{.pg-fill,.pg-fill::after{animation:none!important}}
 /* ── Animated status (Client data) ── */
-.st-anim{display:inline-flex;flex-direction:column;gap:5px;min-width:170px;cursor:pointer;padding:6px 8px;border-radius:10px;transition:background .25s,transform .25s,box-shadow .25s}
-.st-anim:hover{background:rgba(15,23,42,.05);transform:translateY(-1px);box-shadow:0 4px 14px rgba(15,23,42,.10)}
+.st-anim{display:inline-flex;flex-direction:column;gap:5px;min-width:170px;cursor:pointer;padding:6px 8px;border-radius:10px;border:1px solid transparent;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+.st-anim:hover{background:rgba(15,23,42,.05);border-color:color-mix(in srgb,var(--c) 32%,transparent);transform:translateY(-1px);box-shadow:0 6px 16px rgba(15,23,42,.10)}
 .st-anim-top{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;color:var(--ink-2)}
 .st-pct{margin-left:auto;color:var(--c);font-variant-numeric:tabular-nums}
 .st-dot{position:relative;flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
 .st-dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--c);opacity:0;animation:stPulse 1.8s ease-out infinite}
-.st-bar{height:8px;border-radius:99px;background:rgba(15,23,42,.10);overflow:hidden;transition:height .25s}
-.st-anim:hover .st-bar{height:11px}
-.st-fill{position:relative;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,var(--c),var(--c));overflow:hidden;animation:stGrow 1.2s cubic-bezier(.22,.8,.3,1) both}
+.st-bar{height:8px;border-radius:99px;background:rgba(15,23,42,.10);overflow:hidden;box-shadow:inset 0 1px 2px rgba(15,23,42,.12);transition:height .25s,box-shadow .25s}
+.st-anim:hover .st-bar{height:11px;box-shadow:inset 0 1px 2px rgba(15,23,42,.16),0 0 10px -2px var(--c)}
+.st-fill{position:relative;height:100%;width:var(--w);border-radius:99px;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.26) 0 7px,transparent 7px 14px),linear-gradient(90deg,var(--c),var(--c));
+  background-size:28px 28px,100% 100%;
+  box-shadow:0 0 10px -2px var(--c);
+  overflow:hidden;animation:stGrow 1.2s cubic-bezier(.22,.8,.3,1) both,pgStripe 1.3s linear infinite}
 .st-fill::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:stShine 2.4s ease-in-out infinite}
 .st-chip{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:99px;font-size:11px;font-weight:800;cursor:pointer;color:var(--c);background:var(--bg);transition:transform .25s,box-shadow .25s}
 .st-chip:hover{transform:translateY(-1px) scale(1.04);box-shadow:0 4px 14px var(--bg)}
@@ -4363,7 +4367,7 @@ tbody tr{transition:background-color .15s ease}
             <div class="page-sub">Choose a client, prepare the quotation, then preview/print it or save it as PDF.</div>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <span id="qtDriveRouteChip" style="display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:10px;background:rgba(29,78,216,0.09);border:1px solid rgba(29,78,216,0.22);color:var(--royal);font-size:11px;font-weight:700"><i class="ti ti-folder-filled"></i><span>Drive: Quotation / Foam Order / 2026</span></span>
+            <span id="qtDriveRouteChip" style="display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:10px;background:rgba(29,78,216,0.09);border:1px solid rgba(29,78,216,0.22);color:var(--royal);font-size:11px;font-weight:700"><i class="ti ti-folder-filled"></i><span>Drive: Foam Quotation / 2026 / Quotation FQORD-2026-001</span></span>
             <img id="qtLogoPreview" alt="" style="height:38px;width:auto;max-width:160px;object-fit:contain;display:none;border-radius:6px">
             <input type="file" id="qtLogoInput" accept="image/*" style="display:none" onchange="uploadCompanyLogo(this)">
             <button class="qt-glass-btn" type="button" onclick="document.getElementById('qtLogoInput').click()" style="height:38px"><i class="ti ti-photo"></i>Company logo</button>
@@ -6490,10 +6494,7 @@ function renderTracking() {
   const pct = stagePercent(stage);
   const foam = Number(o.foamKg || o.mattressKg) || 0, plas = Number(o.plasticKg) || 0;
   body.innerHTML = `
-    <div style="margin:14px 0 6px;display:flex;justify-content:space-between;font-size:12px;font-weight:700"><span>${stage}</span><span>${pct}%</span></div>
-    <div style="height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden">
-      <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#34d399,#38bdf8);border-radius:999px;transition:width .4s"></div>
-    </div>
+    <div style="margin:12px 0 8px">${progressGraphicHtml(stage, pct)}</div>
     <div class="no-row" style="flex-wrap:wrap;gap:12px;margin-top:10px">
       <span>Foam weight: <strong>${foam.toLocaleString()} KG</strong></span>
       <span>Plastic weight: <strong>${plas.toLocaleString()} KG</strong></span>
@@ -6508,6 +6509,7 @@ function renderTracking() {
       <textarea class="fi" id="trkMsg" rows="3" style="width:100%;margin-top:4px" placeholder="Write your message"></textarea>
       <div class="no-actions"><button class="btn-blue" type="button" onclick="sendTrackingMessage('${o.ordNo}')"><i class="ti ti-send"></i>Send</button></div>
     </div>`;
+  runStatusCounters(body);
 }
 
 async function sendTrackingMessage(ordNo) {
@@ -6577,7 +6579,7 @@ const __goPageStatus = window.goPage;
 window.goPage = function (id) {
   __goPageStatus(id);
   if (id === 'dashboard') updateDashboard();
-  if (['clients', 'production', 'packing', 'myorder'].includes(id)) {
+  if (['clients', 'orders-foam', 'orders-mattress', 'clientrequests', 'production', 'packing', 'completeshipment', 'myorder', 'tracking'].includes(id)) {
     const page = document.getElementById('page-' + id);
     if (page) page.querySelectorAll('.st-anim, .pg').forEach(replayStatusAnim);
   }
@@ -6682,14 +6684,17 @@ function updateQuoRouteChip() {
   const chip = document.getElementById('qtDriveRouteChip');
   if (!chip) return;
   const cat = (document.getElementById('qtCategory')?.value || 'Foam').trim();
-  const folderName = /^mattress/i.test(cat) ? 'Mattress Order' : 'Foam Order';
+  const isMat = /^mattress/i.test(cat);
+  const folderName = isMat ? 'Mattress Quotation' : 'Foam Quotation';
   const dtVal = (document.getElementById('qtDate')?.value || '').trim();
   const yr = (/^(\d{4})-/.exec(dtVal) || [])[1] || String(new Date().getFullYear());
-  const prefix = /^mattress/i.test(cat) ? 'MQORD' : 'FQORD';
-  const nextNo = /^mattress/i.test(cat)
-    ? (window.serverNextMattressQuotationNo || (prefix + '-' + yr + '-001'))
-    : (window.serverNextFoamQuotationNo || (prefix + '-' + yr + '-001'));
-  chip.innerHTML = '<i class="ti ti-folder-filled"></i><span>Drive: Quotation / ' + folderName + ' / ' + yr + ' · ' + nextNo + '</span>';
+  const prefix = isMat ? 'MQORD' : 'FQORD';
+  const activeNo = window.quoEditing
+    || (isMat
+      ? (window.serverNextMattressQuotationNo || (prefix + '-' + yr + '-001'))
+      : (window.serverNextFoamQuotationNo || (prefix + '-' + yr + '-001')));
+  const subFolder = isMat ? activeNo : ('Quotation ' + activeNo);
+  chip.innerHTML = '<i class="ti ti-folder-filled"></i><span>Drive: ' + folderName + ' / ' + yr + ' / ' + subFolder + '</span>';
 }
 
 function onQuoCategoryChange() {
@@ -6699,9 +6704,9 @@ function onQuoCategoryChange() {
 
 function quoCategoryLabel(cat, quoNo) {
   const c = String(cat || '').trim().toLowerCase();
-  if (c === 'mattress' || c === 'mattress order') return 'Mattress Order';
-  if (c === 'foam' || c === 'foam order') return 'Foam Order';
-  return /^(?:MQORD|MORD)-/i.test(String(quoNo || '')) ? 'Mattress Order' : 'Foam Order';
+  if (c === 'mattress' || c === 'mattress order' || c === 'mattress quotation') return 'Mattress Quotation';
+  if (c === 'foam' || c === 'foam order' || c === 'foam quotation') return 'Foam Quotation';
+  return /^(?:MQORD|MORD)-/i.test(String(quoNo || '')) ? 'Mattress Quotation' : 'Foam Quotation';
 }
 
 function quotationHtml(meta) {
@@ -8670,8 +8675,6 @@ function renderOrdersCategoryBlock(cfg) {
   const canFullOrd = hasPageFull('orders') || hasPageFull('packing');
   tbody.innerHTML = filtered.length ? filtered.map(o => {
     const curStatus = syncOrderAutoStatus(o);
-    const pct = stagePercent(curStatus);
-    const badgeClass = (curStatus === 'Delivered' || curStatus === 'Sea Freight') ? 'ba' : (curStatus === 'Container Loading' ? 'bi' : 'bp');
     return `
       <tr>
         <td class="ord-no">${o.ordNo}</td>
@@ -8680,13 +8683,14 @@ function renderOrdersCategoryBlock(cfg) {
         <td>${canFullOrd
           ? `<input class="fi" type="date" value="${isoFromDisplay(o.expDate)}" style="padding:5px 8px;font-size:11.5px;width:150px" onchange="updateExportDate('${o.ordNo}', this.value)">`
           : o.expDate}</td>
-        <td><span class="badge ${badgeClass}">${pct}% ${curStatus}</span></td>
+        <td>${statusAnimHtml(curStatus)}</td>
         <td><button class="btn-outline" type="button" onclick="downloadOrder('${o.ordNo}')" title="Download the order file sent by the client" style="padding:5px 12px;font-size:11.5px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap"><i class="ti ti-file-download"></i>Download File</button></td>
         <td>${(hasPageWrite('orders') || hasPageWrite('packing')) ? `<button class="btn-outline" type="button" onclick="triggerReplaceFile('${o.ordNo}')" style="padding:5px 12px;font-size:11.5px"><i class="ti ti-upload"></i>Upload File</button>` : ''}</td>
         <td>${canFullOrd ? `<button class="btn-outline" type="button" onclick="deleteOrder('${o.ordNo}')" style="padding:5px 12px;font-size:11.5px;color:#e11d48;border-color:#fecdd3"><i class="ti ti-trash"></i>Delete</button>` : ''}</td>
       </tr>
     `;
   }).join('') : `<tr><td colspan="8">No ${cfg.category.toLowerCase()} orders yet.</td></tr>`;
+  runStatusCounters(tbody);
 }
 
 // ORDERS PAGES (Foam + Mattress): auto-numbered & auto-synced with Sheets & Drive
