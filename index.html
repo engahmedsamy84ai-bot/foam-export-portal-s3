@@ -885,6 +885,7 @@ html,body{
 .nav-item[data-page="orders"] .nav-ico,.mb-item[data-page="orders"] .mb-ico{background:linear-gradient(135deg,#e0e7ff,#a5b4fc);color:#4338ca}
 .nav-item[data-page="orders-foam"] .nav-ico{background:linear-gradient(135deg,#dbeafe,#60a5fa);color:#1d4ed8}
 .nav-item[data-page="orders-mattress"] .nav-ico{background:linear-gradient(135deg,#ede9fe,#c084fc);color:#6d28d9}
+.nav-item[data-page="clientrequests"] .nav-ico,.mb-item[data-page="clientrequests"] .mb-ico{background:linear-gradient(135deg,#fce7f3,#f9a8d4);color:#be185d}
 .nav-item[data-page="tracking"] .nav-ico,.mb-item[data-page="tracking"] .mb-ico{background:linear-gradient(135deg,#cffafe,#67e8f9);color:#0e7490}
 .nav-item[data-page="neworder"] .nav-ico,.mb-item[data-page="neworder"] .mb-ico{background:linear-gradient(135deg,#dcfce7,#86efac);color:#15803d}
 .nav-item[data-page="production"] .nav-ico,.mb-item[data-page="production"] .mb-ico{background:linear-gradient(135deg,#fef3c7,#fcd34d);color:#b45309}
@@ -901,6 +902,7 @@ html,body{
 .nav-item[data-page="orders"] .nav-ico i,.mb-item[data-page="orders"] .mb-ico i{animation:navIcoFloat 2.7s ease-in-out infinite}
 .nav-item[data-page="orders-foam"] .nav-ico i{animation:navIcoFloat 2.5s ease-in-out infinite}
 .nav-item[data-page="orders-mattress"] .nav-ico i{animation:navIcoPulse 2.6s ease-in-out infinite}
+.nav-item[data-page="clientrequests"] .nav-ico i,.mb-item[data-page="clientrequests"] .mb-ico i{animation:navIcoRock 2.9s ease-in-out infinite}
 .nav-item[data-page="tracking"] .nav-ico i,.mb-item[data-page="tracking"] .mb-ico i{animation:navIcoFloat 2.6s ease-in-out infinite}
 .nav-item[data-page="neworder"] .nav-ico i,.mb-item[data-page="neworder"] .mb-ico i{animation:navIcoPulse 2.5s ease-in-out infinite}
 .nav-item[data-page="production"] .nav-ico i,.mb-item[data-page="production"] .mb-ico i{animation:navIcoSpin 8s linear infinite}
@@ -2924,16 +2926,16 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-tracking .detail-item{ background: var(--glass-sub); min-height: 66px; padding: 0.55rem 0.72rem 0.78rem; border-radius: 10px; border: 1px solid var(--glass-border); display: flex; flex-direction: column; justify-content: flex-start; }
 #page-tracking .detail-label{ font-size: 0.63rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 0.18rem; }
 #page-tracking .detail-value{ font-size: 0.78rem; font-weight: 700; line-height: 1.25; }
-/* Unified sidebar & mobile nav style for Quotation, Orders (Foam & Mattress), Shipment Tracking, Order Request, and My Order */
-.nav-item[data-page="quotation"],.nav-item[data-page="orders"],.nav-item[data-page="orders-foam"],.nav-item[data-page="orders-mattress"],.nav-item[data-page="tracking"],.nav-item[data-page="orderrequest"],.nav-item[data-page="myorder"]{
+/* Unified sidebar & mobile nav style for Quotation, Orders (Foam & Mattress), Client Requests, Shipment Tracking, Order Request, and My Order */
+.nav-item[data-page="quotation"],.nav-item[data-page="orders"],.nav-item[data-page="orders-foam"],.nav-item[data-page="orders-mattress"],.nav-item[data-page="clientrequests"],.nav-item[data-page="tracking"],.nav-item[data-page="orderrequest"],.nav-item[data-page="myorder"]{
   background:transparent;border:none;border-radius:12px;box-shadow:none;color:var(--ink-2)}
-.nav-item[data-page="quotation"]:hover,.nav-item[data-page="orders"]:hover,.nav-item[data-page="orders-foam"]:hover,.nav-item[data-page="orders-mattress"]:hover,.nav-item[data-page="tracking"]:hover,.nav-item[data-page="orderrequest"]:hover,.nav-item[data-page="myorder"]:hover{
+.nav-item[data-page="quotation"]:hover,.nav-item[data-page="orders"]:hover,.nav-item[data-page="orders-foam"]:hover,.nav-item[data-page="orders-mattress"]:hover,.nav-item[data-page="clientrequests"]:hover,.nav-item[data-page="tracking"]:hover,.nav-item[data-page="orderrequest"]:hover,.nav-item[data-page="myorder"]:hover{
   background:rgba(255,255,255,0.9);color:var(--ink)}
-.nav-item.active[data-page="quotation"],.nav-item.active[data-page="orders"],.nav-item.active[data-page="orders-foam"],.nav-item.active[data-page="orders-mattress"],.nav-item.active[data-page="tracking"],.nav-item.active[data-page="orderrequest"],.nav-item.active[data-page="myorder"]{
+.nav-item.active[data-page="quotation"],.nav-item.active[data-page="orders"],.nav-item.active[data-page="orders-foam"],.nav-item.active[data-page="orders-mattress"],.nav-item.active[data-page="clientrequests"],.nav-item.active[data-page="tracking"],.nav-item.active[data-page="orderrequest"],.nav-item.active[data-page="myorder"]{
   background:linear-gradient(135deg, var(--royal) 0%, var(--cyan) 100%);color:#ffffff;font-weight:700;box-shadow:0 8px 20px rgba(29,78,216,0.28)}
-.mb-item[data-page="quotation"],.mb-item[data-page="orders"],.mb-item[data-page="tracking"],.mb-item[data-page="orderrequest"],.mb-item[data-page="myorder"]{
+.mb-item[data-page="quotation"],.mb-item[data-page="orders"],.mb-item[data-page="clientrequests"],.mb-item[data-page="tracking"],.mb-item[data-page="orderrequest"],.mb-item[data-page="myorder"]{
   background:transparent;border:none;border-radius:10px;box-shadow:none;color:var(--ink-3)}
-.mb-item.active[data-page="quotation"],.mb-item.active[data-page="orders"],.mb-item.active[data-page="tracking"],.mb-item.active[data-page="orderrequest"],.mb-item.active[data-page="myorder"]{
+.mb-item.active[data-page="quotation"],.mb-item.active[data-page="orders"],.mb-item.active[data-page="clientrequests"],.mb-item.active[data-page="tracking"],.mb-item.active[data-page="orderrequest"],.mb-item.active[data-page="myorder"]{
   color:var(--royal);background:#eff6ff}
 /* ===== Order Request page (scoped) ===== */
 #page-orderrequest{
@@ -3233,14 +3235,14 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 .admin-settings-head .sec-title i{font-size:16px;color:var(--royal)}
 .settings-sync-note{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--emerald)}
 .settings-sync-note i{font-size:14px}
-.admin-settings-grid{display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:8px}
+.admin-settings-grid{display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:7px}
 .admin-setting-card{
   position:relative;overflow:hidden;
   background:rgba(255,255,255,0.92);
   border:1px solid rgba(15,23,42,0.10);
   border-radius:12px;
-  padding:9px 8px;
-  display:flex;flex-direction:column;gap:7px;min-width:0;
+  padding:8px 7px;
+  display:flex;flex-direction:column;gap:6px;min-width:0;
   transition:transform .22s cubic-bezier(0.16,1,0.3,1), box-shadow .22s ease, border-color .22s ease;
 }
 .admin-setting-card::before{
@@ -3256,11 +3258,11 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 .admin-setting-card:hover::before,.admin-setting-card.is-dirty::before{opacity:1}
 .admin-setting-card.is-dirty{border-color:rgba(217,119,6,0.45);box-shadow:0 0 0 3px rgba(217,119,6,0.10)}
 .admin-setting-card.is-saved{border-color:rgba(5,150,105,0.5);box-shadow:0 0 0 3px rgba(5,150,105,0.12)}
-.as-top{display:flex;align-items:center;gap:6px;min-width:0;min-height:26px}
+.as-top{display:flex;align-items:center;gap:5px;min-width:0;min-height:26px}
 .as-ico{
-  width:25px;height:25px;border-radius:8px;flex-shrink:0;
+  width:24px;height:24px;border-radius:8px;flex-shrink:0;
   display:inline-flex;align-items:center;justify-content:center;
-  font-size:13.5px;color:#fff;
+  font-size:13px;color:#fff;
   box-shadow:0 4px 10px rgba(15,23,42,0.14);
   transition:transform .25s cubic-bezier(0.34,1.56,0.64,1), box-shadow .25s ease;
 }
@@ -3270,6 +3272,10 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 .as-ico.foam i{animation:asFoamAnim 2.5s ease-in-out infinite}
 .as-ico.mattress{background:linear-gradient(135deg,#7c3aed,#ec4899)}
 .as-ico.mattress i{animation:asMattressAnim 2.7s ease-in-out infinite}
+.as-ico.qfoam{background:linear-gradient(135deg,#4f46e5,#0ea5e9)}
+.as-ico.qfoam i{animation:asDocAnim 2.6s ease-in-out infinite}
+.as-ico.qmattress{background:linear-gradient(135deg,#9333ea,#f43f5e)}
+.as-ico.qmattress i{animation:asMattressAnim 2.5s ease-in-out infinite}
 .as-ico.rorder{background:linear-gradient(135deg,#0284c7,#10b981);box-shadow:0 4px 12px rgba(2,132,199,0.28)}
 .as-ico.rorder i{animation:asClipAnim 2.1s ease-in-out infinite}
 .admin-setting-card[data-setting="nextRorderNo"]:hover .as-ico.rorder{transform:scale(1.16) rotate(-6deg);box-shadow:0 6px 16px rgba(16,185,129,0.34)}
@@ -3279,6 +3285,8 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 .as-ico.complete i{animation:asBoxAnim 2.5s ease-in-out infinite}
 .as-ico.whatsapp{background:linear-gradient(135deg,#059669,#22c55e)}
 .as-ico.whatsapp i{animation:asWaAnim 2.3s ease-in-out infinite}
+.as-last{font-size:9px;font-weight:700;color:var(--ink-3);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:11px;padding-left:2px}
+.admin-setting-card .setting-save-btn{margin-top:auto}
 @keyframes asFoamAnim{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.10)}}
 @keyframes asMattressAnim{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(-6deg) scale(1.09)}}
 @keyframes asClipAnim{0%,100%{transform:translateY(0) scale(1) rotate(0deg)}45%{transform:translateY(-2px) scale(1.12) rotate(6deg)}75%{transform:translateY(0) scale(1.04) rotate(-3deg)}}
@@ -3467,10 +3475,10 @@ tbody tr{transition:background-color .15s ease}
 .mb-item{min-width:56px;min-height:44px;flex:1 0 auto;transition:transform .15s ease, background-color .18s ease, color .18s ease}
 .mb-item span{white-space:nowrap}
 
-@media (max-width:1020px){
-  .admin-settings-grid{grid-template-columns:repeat(3, minmax(0, 1fr))}
+@media (max-width:1180px){
+  .admin-settings-grid{grid-template-columns:repeat(4, minmax(0, 1fr))}
 }
-@media (max-width:720px){
+@media (max-width:780px){
   .admin-settings-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
 }
 @media (max-width:900px){
@@ -3745,6 +3753,10 @@ tbody tr{transition:background-color .15s ease}
               </div>
             </div>
           </div>
+        </div>
+        <div class="nav-item" data-page="clientrequests" onclick="goPage('clientrequests')">
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-clipboard-check"></i></span><span>Order Request</span></div>
+          <span class="nav-badge" id="reqOrdNavBadge" style="display:none">0</span>
         </div>
         <div class="nav-item" data-page="tracking" onclick="goPage('tracking')" style="display:none">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-truck"></i></span><span>Shipment Tracking</span></div>
@@ -4247,8 +4259,24 @@ tbody tr{transition:background-color .15s ease}
               </div>
             </div>
 
+            <div class="row-2">
+              <div class="form-group">
+                <label for="orOrderCategory">Order Type (Auto Numbering) *</label>
+                <select id="orOrderCategory" class="form-control" onchange="onClientOrCategoryChange()">
+                  <option value="Foam">Foam Order (Auto · FORD)</option>
+                  <option value="Mattress">Mattress Order (Auto · MORD)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Assigned Prefix Preview</label>
+                <div id="orCategoryAutoTag" class="form-control" style="display:flex;align-items:center;gap:6px;background:var(--input-readonly);font-weight:700;color:var(--primary)">
+                  <span>Auto after last Foam Order (FORD)</span>
+                </div>
+              </div>
+            </div>
+
             <div class="form-group">
-              <label for="orderNotes">Foam Specifications / Dimensions / Notes</label>
+              <label for="orderNotes">Foam / Mattress Specifications / Dimensions / Notes</label>
               <textarea id="orderNotes" class="form-control" rows="3" style="min-height:62px;height:62px;resize:vertical" placeholder="Specify foam type, density, roll thickness, block dimensions, Incoterms..."></textarea>
             </div>
 
@@ -4547,6 +4575,85 @@ tbody tr{transition:background-color .15s ease}
                 </tr>
               </thead>
               <tbody id="mattressOrdersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PAGE: CLIENT ORDER REQUESTS (ADMIN / STAFF) ── -->
+      <div class="page" id="page-clientrequests">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Order Request</div>
+            <div class="page-sub">Client-submitted order requests (RORD) automatically assigned after the last Foam (FORD) or Mattress (MORD) order, synced with Google Sheets &amp; Drive.</div>
+          </div>
+          <div class="header-btn-group">
+            <button class="btn-outline" type="button" onclick="refreshAdminOrderRequests()"><i class="ti ti-refresh"></i>Refresh</button>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-top"><span class="kpi-label">Total Order Requests</span><div class="kpi-ico blue"><i class="ti ti-clipboard-check"></i></div></div>
+            <div class="kpi-val blue" id="crTotalKpi">0</div>
+            <div class="kpi-unit">submitted from Order Request</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span class="kpi-label">Foam Requests (FORD)</span><div class="kpi-ico cyan"><i class="ti ti-layers-intersect"></i></div></div>
+            <div class="kpi-val" id="crFoamKpi">0</div>
+            <div class="kpi-unit">linked to Foam Orders</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span class="kpi-label">Mattress Requests (MORD)</span><div class="kpi-ico violet"><i class="ti ti-bed"></i></div></div>
+            <div class="kpi-val violet" id="crMattressKpi">0</div>
+            <div class="kpi-unit">linked to Mattress Orders</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span class="kpi-label">Latest Request</span><div class="kpi-ico emerald"><i class="ti ti-clock-check"></i></div></div>
+            <div class="kpi-val emerald" id="crLatestKpi" style="font-size:15px">—</div>
+            <div class="kpi-unit" id="crLatestSub">no requests yet</div>
+          </div>
+        </div>
+
+        <div class="sf-row">
+          <div class="search-box">
+            <i class="ti ti-search"></i>
+            <input type="text" id="crSearchInput" oninput="renderAdminOrderRequests()" placeholder="Search RORD, FORD, MORD, client, email, mobile, or file…">
+          </div>
+          <div class="sel-wrap">
+            <i class="ti ti-filter"></i>
+            <select id="crTypeFilter" onchange="renderAdminOrderRequests()">
+              <option value="ALL">All Types (Foam &amp; Mattress)</option>
+              <option value="Foam">Foam (FORD)</option>
+              <option value="Mattress">Mattress (MORD)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <div class="tbl-head">
+            <span class="tbl-head-title" id="crTableTitle">Client Order Requests — 0</span>
+            <span class="badge bi">Drive: /FOAM_INDUSTRIES/ReqOrder &amp; Foam/Mattress · Auto Sync</span>
+          </div>
+          <div class="tbl-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Request No.</th>
+                  <th>Order No.</th>
+                  <th>Type</th>
+                  <th>Client &amp; Contact</th>
+                  <th>Country / Mobile / Email</th>
+                  <th>Specifications / Notes</th>
+                  <th>Submitted</th>
+                  <th>Order File</th>
+                  <th>Status</th>
+                  <th>Delete</th>
+                </tr>
+              </thead>
+              <tbody id="crTableBody">
+                <tr><td colspan="10">No client order requests yet.</td></tr>
+              </tbody>
             </table>
           </div>
         </div>
@@ -5189,7 +5296,8 @@ tbody tr{transition:background-color .15s ease}
                 <span class="as-ico foam"><i class="ti ti-layers-intersect"></i></span>
                 <label class="as-lbl" for="setNextFoamOrder">Next Foam Order No.</label>
               </div>
-              <input class="fi" id="setNextFoamOrder" type="text" placeholder="FORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextFoamOrderNo',this.nextElementSibling);}">
+              <input class="fi" id="setNextFoamOrder" type="text" placeholder="FORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextFoamOrderNo',null);}">
+              <div class="as-last" id="lastFoamOrdHint">&nbsp;</div>
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextFoamOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
@@ -5198,17 +5306,29 @@ tbody tr{transition:background-color .15s ease}
                 <span class="as-ico mattress"><i class="ti ti-bed"></i></span>
                 <label class="as-lbl" for="setNextMattressOrder">Next Mattress Order No.</label>
               </div>
-              <input class="fi" id="setNextMattressOrder" type="text" placeholder="MORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextMattressOrderNo',this.nextElementSibling);}">
+              <input class="fi" id="setNextMattressOrder" type="text" placeholder="MORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextMattressOrderNo',null);}">
+              <div class="as-last" id="lastMattressOrdHint">&nbsp;</div>
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextMattressOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
-            <div class="admin-setting-card" data-setting="nextQuotationNo" style="--sc-accent:linear-gradient(90deg,#4f46e5,#3b82f6)">
+            <div class="admin-setting-card" data-setting="nextFoamQuotationNo" style="--sc-accent:linear-gradient(90deg,#4f46e5,#0ea5e9)">
               <div class="as-top">
-                <span class="as-ico quotation"><i class="ti ti-file-invoice"></i></span>
-                <label class="as-lbl" for="setNextQuotation">Next Quotation Number</label>
+                <span class="as-ico qfoam"><i class="ti ti-file-invoice"></i></span>
+                <label class="as-lbl" for="setNextFoamQuotation">Next Quotation Foam Number</label>
               </div>
-              <input class="fi" id="setNextQuotation" type="text" placeholder="FORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextQuotationNo',this.nextElementSibling);}">
-              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextQuotationNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
+              <input class="fi" id="setNextFoamQuotation" type="text" placeholder="FQORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextFoamQuotationNo',null);}">
+              <div class="as-last" id="lastFoamQuoHint">Last: None</div>
+              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextFoamQuotationNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
+            </div>
+
+            <div class="admin-setting-card" data-setting="nextMattressQuotationNo" style="--sc-accent:linear-gradient(90deg,#9333ea,#f43f5e)">
+              <div class="as-top">
+                <span class="as-ico qmattress"><i class="ti ti-file-text"></i></span>
+                <label class="as-lbl" for="setNextMattressQuotation">Next Quotation Mattress Number</label>
+              </div>
+              <input class="fi" id="setNextMattressQuotation" type="text" placeholder="MQORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextMattressQuotationNo',null);}">
+              <div class="as-last" id="lastMattressQuoHint">Last: None</div>
+              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextMattressQuotationNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
             <div class="admin-setting-card" data-setting="nextRorderNo" style="--sc-accent:linear-gradient(90deg,#0284c7,#10b981)">
@@ -5216,7 +5336,8 @@ tbody tr{transition:background-color .15s ease}
                 <span class="as-ico rorder"><i class="ti ti-clipboard-plus"></i></span>
                 <label class="as-lbl" for="setNextRorder">Next Request Order Number</label>
               </div>
-              <input class="fi" id="setNextRorder" type="text" placeholder="RORD-2026-003" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextRorderNo',this.nextElementSibling);}">
+              <input class="fi" id="setNextRorder" type="text" placeholder="RORD-2026-003" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextRorderNo',null);}">
+              <div class="as-last">&nbsp;</div>
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextRorderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
@@ -5225,7 +5346,8 @@ tbody tr{transition:background-color .15s ease}
                 <span class="as-ico complete"><i class="ti ti-package-export"></i></span>
                 <label class="as-lbl" for="setNextCompleteOrder">Next Complete Order No.</label>
               </div>
-              <input class="fi" id="setNextCompleteOrder" type="text" placeholder="CORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextCompleteOrderNo',this.nextElementSibling);}">
+              <input class="fi" id="setNextCompleteOrder" type="text" placeholder="CORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextCompleteOrderNo',null);}">
+              <div class="as-last">&nbsp;</div>
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextCompleteOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
@@ -5234,7 +5356,8 @@ tbody tr{transition:background-color .15s ease}
                 <span class="as-ico whatsapp"><i class="ti ti-brand-whatsapp"></i></span>
                 <label class="as-lbl" for="setWhatsApp">WhatsApp number (with country code)</label>
               </div>
-              <input class="fi" id="setWhatsApp" type="text" placeholder="201xxxxxxxxx" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('whatsapp',this.nextElementSibling);}">
+              <input class="fi" id="setWhatsApp" type="text" placeholder="201xxxxxxxxx" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('whatsapp',null);}">
+              <div class="as-last">&nbsp;</div>
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('whatsapp', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
           </div>
@@ -5356,6 +5479,10 @@ tbody tr{transition:background-color .15s ease}
     <div class="mb-item" data-page="orders" onclick="toggleMobileOrdersMenu(event)">
       <span class="mb-ico"><i class="ti ti-truck-delivery"></i></span>
       <span>Orders</span>
+    </div>
+    <div class="mb-item" data-page="clientrequests" onclick="goPage('clientrequests')">
+      <span class="mb-ico"><i class="ti ti-clipboard-check"></i></span>
+      <span>Requests</span>
     </div>
     <div class="mb-item" data-page="tracking" onclick="goPage('tracking')" style="display:none">
       <span class="mb-ico"><i class="ti ti-truck"></i></span>
@@ -5636,6 +5763,7 @@ let clientsList = [];
 let packingOrders = [];
 let foamOrdersList = [];
 let mattressOrdersList = [];
+let orderRequestsList = [];
 let completeShipmentsList = [];
 window.activeOrderCategory = 'Foam';
 window.chartSeriesVisible = { foam: true, mattress: true, plas: true };
@@ -6445,7 +6573,7 @@ function updateQuoRouteChip() {
   const folderName = /^mattress/i.test(cat) ? 'Mattress Order' : 'Foam Order';
   const dtVal = (document.getElementById('qtDate')?.value || '').trim();
   const yr = (/^(\d{4})-/.exec(dtVal) || [])[1] || String(new Date().getFullYear());
-  const prefix = /^mattress/i.test(cat) ? 'MORD' : 'FORD';
+  const prefix = /^mattress/i.test(cat) ? 'MQORD' : 'FQORD';
   const nextNo = /^mattress/i.test(cat)
     ? (window.serverNextMattressQuotationNo || (prefix + '-' + yr + '-001'))
     : (window.serverNextFoamQuotationNo || (prefix + '-' + yr + '-001'));
@@ -6461,7 +6589,7 @@ function quoCategoryLabel(cat, quoNo) {
   const c = String(cat || '').trim().toLowerCase();
   if (c === 'mattress' || c === 'mattress order') return 'Mattress Order';
   if (c === 'foam' || c === 'foam order') return 'Foam Order';
-  return /^MORD-/i.test(String(quoNo || '')) ? 'Mattress Order' : 'Foam Order';
+  return /^(?:MQORD|MORD)-/i.test(String(quoNo || '')) ? 'Mattress Order' : 'Foam Order';
 }
 
 function quotationHtml(meta) {
@@ -6570,7 +6698,7 @@ function loadQuotationToForm(quoNo) {
   const pick = k => (meta[k] != null && meta[k] !== '') ? meta[k] : (known[k] || '');
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? '' : v; };
 
-  const cat = q.category || meta.category || (/^MORD-/i.test(q.quoNo) ? 'Mattress' : 'Foam');
+  const cat = q.category || meta.category || (/^(?:MQORD|MORD)-/i.test(q.quoNo) ? 'Mattress' : 'Foam');
   set('qtClient', q.clientName);
   set('qtContact', pick('contact'));
   set('qtMobile', pick('mobile'));
@@ -6625,11 +6753,13 @@ async function submitQuotation(downloadPdf) {
       window.quoListCache = cache;
       window.quoSelected = res.quoNo;
     }
-    if (res.nextQuotationNo || res.nextFoamQuotationNo || res.nextMattressQuotationNo) {
+    if (res.nextQuotationNo || res.nextFoamQuotationNo || res.nextMattressQuotationNo || res.lastFoamQuotationNo !== undefined || res.lastMattressQuotationNo !== undefined) {
       applyAdminSettingsToUI({
         nextQuotationNo: res.nextQuotationNo,
         nextFoamQuotationNo: res.nextFoamQuotationNo,
-        nextMattressQuotationNo: res.nextMattressQuotationNo
+        nextMattressQuotationNo: res.nextMattressQuotationNo,
+        lastFoamQuotationNo: res.lastFoamQuotationNo,
+        lastMattressQuotationNo: res.lastMattressQuotationNo
       });
     }
     setQuoEditing(res.quoNo);
@@ -6781,7 +6911,15 @@ async function deleteSavedQuotation(quoNo) {
     window.quoListCache = (window.quoListCache || []).filter(q => String(q.quoNo) !== String(quoNo));
     if (window.quoEditing === quoNo) window.quoEditing = null;
     if (window.quoSelected === quoNo) window.quoSelected = null;
-    if (res && res.nextQuotationNo) applyAdminSettingsToUI({ nextQuotationNo: res.nextQuotationNo });
+    if (res && (res.nextQuotationNo || res.nextFoamQuotationNo || res.nextMattressQuotationNo || res.lastFoamQuotationNo !== undefined || res.lastMattressQuotationNo !== undefined)) {
+      applyAdminSettingsToUI({
+        nextQuotationNo: res.nextQuotationNo,
+        nextFoamQuotationNo: res.nextFoamQuotationNo,
+        nextMattressQuotationNo: res.nextMattressQuotationNo,
+        lastFoamQuotationNo: res.lastFoamQuotationNo,
+        lastMattressQuotationNo: res.lastMattressQuotationNo
+      });
+    }
     setQuoEditing(window.quoEditing);
     setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
     showToast(quoNo + ' deleted.', 'success');
@@ -7204,12 +7342,14 @@ async function deleteOrder(ordNo) {
   packingOrders = packingOrders.filter(o => String(o.ordNo || '').trim().toUpperCase() !== norm);
   foamOrdersList = foamOrdersList.filter(o => String(o.ordNo || '').trim().toUpperCase() !== norm);
   mattressOrdersList = mattressOrdersList.filter(o => String(o.ordNo || '').trim().toUpperCase() !== norm);
+  orderRequestsList = (orderRequestsList || []).filter(rq => String(rq.ordNo || '').trim().toUpperCase() !== norm);
   if (serverBaseline[hit.table]) serverBaseline[hit.table].delete(String(ordNo));
   if (res) {
     applyAdminSettingsToUI({
       nextOrderNo: res.nextOrderNo,
       nextFoamOrderNo: res.nextFoamOrderNo,
-      nextMattressOrderNo: res.nextMattressOrderNo
+      nextMattressOrderNo: res.nextMattressOrderNo,
+      nextRorderNo: res.nextRorderNo
     });
   }
   refreshUI();
@@ -7645,6 +7785,7 @@ function applyPermissions(me) {
     dashboard: !isClientSelfAccount,
     clients: hasPageRead('clients'),
     orders: hasPageRead('orders'),
+    clientrequests: !isClientSelfAccount && (hasPageRead('orders') || !!(myPerms && myPerms.admin)),
     production: hasPageRead('production') || hasPageRead('orders') || hasPageRead('packing'),
     packing: hasPageRead('packing'),
     completeshipment: !isClientSelfAccount && (hasPageRead('packing') || hasPageRead('orders')),
@@ -7662,7 +7803,7 @@ function applyPermissions(me) {
     pageVisible.production = false;
   }
   if (isClientSelfAccount && !(myPerms && myPerms.admin)) {
-    ['dashboard', 'clients', 'orders', 'production', 'packing', 'completeshipment', 'messages', 'users', 'neworder'].forEach(k => { pageVisible[k] = false; });
+    ['dashboard', 'clients', 'orders', 'clientrequests', 'production', 'packing', 'completeshipment', 'messages', 'users', 'neworder'].forEach(k => { pageVisible[k] = false; });
     pageVisible.quotation = false;
     pageVisible.orderrequest = true;
     pageVisible.myorder = true;
@@ -8312,6 +8453,7 @@ function fillYearSelects() {
 function renderAllTables() {
   fillYearSelects();
   getCombinedOrders().forEach(o => syncOrderAutoStatus(o));
+  renderAdminOrderRequests();
   renderTracking();
   renderProductionTable();
   fillClientSelects();
@@ -9184,6 +9326,8 @@ function applyAdminSettingsToUI(settings) {
   if (s.nextQuotationNo) window.serverNextQuotationNo = String(s.nextQuotationNo);
   if (s.nextFoamQuotationNo) window.serverNextFoamQuotationNo = String(s.nextFoamQuotationNo);
   if (s.nextMattressQuotationNo) window.serverNextMattressQuotationNo = String(s.nextMattressQuotationNo);
+  if (s.lastFoamQuotationNo !== undefined) window.serverLastFoamQuotationNo = String(s.lastFoamQuotationNo || '');
+  if (s.lastMattressQuotationNo !== undefined) window.serverLastMattressQuotationNo = String(s.lastMattressQuotationNo || '');
   if (typeof updateQuoRouteChip === 'function') updateQuoRouteChip();
   if (s.nextCompleteOrderNo) {
     window.serverNextCompleteOrderNo = String(s.nextCompleteOrderNo);
@@ -9204,11 +9348,13 @@ function applyAdminSettingsToUI(settings) {
   const shc = document.getElementById('adminShowcaseCard');
   if (shc) shc.style.display = sessionIsAdmin ? '' : 'none';
   if (sessionIsAdmin) {
+    const yrNow = String(new Date().getFullYear());
     const map = {
       setNextFoamOrder: s.nextFoamOrderNo || window.serverNextFoamOrderNo || nextFoamOrderNumber(),
       setNextMattressOrder: s.nextMattressOrderNo || window.serverNextMattressOrderNo || nextMattressOrderNumber(),
+      setNextFoamQuotation: s.nextFoamQuotationNo || window.serverNextFoamQuotationNo || ('FQORD-' + yrNow + '-001'),
+      setNextMattressQuotation: s.nextMattressQuotationNo || window.serverNextMattressQuotationNo || ('MQORD-' + yrNow + '-001'),
       setNextRorder: s.nextRorderNo || window.serverNextRorderNo || '',
-      setNextQuotation: s.nextQuotationNo || window.serverNextQuotationNo || '',
       setNextCompleteOrder: s.nextCompleteOrderNo || window.serverNextCompleteOrderNo || nextCompleteOrderNumberClient(),
       setWhatsApp: s.whatsapp !== undefined ? String(s.whatsapp || '') : String(window.companyWhatsAppNumber || '')
     };
@@ -9216,6 +9362,10 @@ function applyAdminSettingsToUI(settings) {
       const el = document.getElementById(id);
       if (el && document.activeElement !== el) el.value = val;
     });
+    const lf = document.getElementById('lastFoamQuoHint');
+    if (lf) lf.textContent = 'Last: ' + (window.serverLastFoamQuotationNo || 'None');
+    const lm = document.getElementById('lastMattressQuoHint');
+    if (lm) lm.textContent = 'Last: ' + (window.serverLastMattressQuotationNo || 'None');
   }
 }
 
@@ -9230,8 +9380,9 @@ async function saveSingleAdminSetting(settingKey, btnEl) {
   const fieldMap = {
     nextFoamOrderNo: { id: 'setNextFoamOrder', label: 'Next Foam Order No.' },
     nextMattressOrderNo: { id: 'setNextMattressOrder', label: 'Next Mattress Order No.' },
+    nextFoamQuotationNo: { id: 'setNextFoamQuotation', label: 'Next Quotation Foam Number' },
+    nextMattressQuotationNo: { id: 'setNextMattressQuotation', label: 'Next Quotation Mattress Number' },
     nextRorderNo: { id: 'setNextRorder', label: 'Next Request Order Number' },
-    nextQuotationNo: { id: 'setNextQuotation', label: 'Next Quotation Number' },
     nextCompleteOrderNo: { id: 'setNextCompleteOrder', label: 'Next Complete Order No.' },
     whatsapp: { id: 'setWhatsApp', label: 'WhatsApp number' }
   };
@@ -9291,6 +9442,12 @@ async function pullFromServer() {
   packingOrders = normalizeRows(r.data.Orders);
   foamOrdersList = normalizeRows(r.data.Foam);
   mattressOrdersList = normalizeRows(r.data.Mattress);
+  if (Array.isArray(r.data.OrderRequests)) {
+    orderRequestsList = r.data.OrderRequests;
+    const reqMap = {};
+    r.data.OrderRequests.forEach(q => { if (q && q.ordNo) reqMap[String(q.ordNo)] = q; });
+    window.myReqMap = reqMap;
+  }
   if (Array.isArray(r.data.CompleteShipments)) {
     completeShipmentsList = r.data.CompleteShipments;
   }
@@ -9310,6 +9467,8 @@ async function pullFromServer() {
       nextQuotationNo: r.nextQuotationNo || '',
       nextFoamQuotationNo: r.nextFoamQuotationNo || '',
       nextMattressQuotationNo: r.nextMattressQuotationNo || '',
+      lastFoamQuotationNo: r.lastFoamQuotationNo || '',
+      lastMattressQuotationNo: r.lastMattressQuotationNo || '',
       nextCompleteOrderNo: r.nextCompleteOrderNo || ''
     },
     r.settings || {}
@@ -9325,8 +9484,9 @@ async function saveAdminSettings() {
   const payload = {
     nextFoamOrderNo: document.getElementById('setNextFoamOrder')?.value.trim() || '',
     nextMattressOrderNo: document.getElementById('setNextMattressOrder')?.value.trim() || '',
+    nextFoamQuotationNo: document.getElementById('setNextFoamQuotation')?.value.trim() || '',
+    nextMattressQuotationNo: document.getElementById('setNextMattressQuotation')?.value.trim() || '',
     nextRorderNo: document.getElementById('setNextRorder')?.value.trim() || '',
-    nextQuotationNo: document.getElementById('setNextQuotation')?.value.trim() || '',
     nextCompleteOrderNo: document.getElementById('setNextCompleteOrder')?.value.trim() || '',
     whatsapp: document.getElementById('setWhatsApp')?.value.trim() || ''
   };
@@ -10751,6 +10911,24 @@ window.renderCompleteShipmentsTable = renderCompleteShipmentsTable;
       window.open(`https://wa.me/${num}?text=${message}`, '_blank', 'noopener');
     }
 
+    function onClientOrCategoryChange() {
+      const catEl = document.getElementById('orOrderCategory');
+      const tag = document.getElementById('orCategoryAutoTag');
+      const notes = document.getElementById('orderNotes');
+      const isMat = catEl && catEl.value === 'Mattress';
+      if (tag) {
+        tag.innerHTML = isMat
+          ? '<span style="color:#6d28d9"><i class="ti ti-bed"></i> Auto after last Mattress Order (MORD)</span>'
+          : '<span style="color:#1d4ed8"><i class="ti ti-layers-intersect"></i> Auto after last Foam Order (FORD)</span>';
+      }
+      if (notes) {
+        notes.placeholder = isMat
+          ? 'Specify mattress sizes, core layers, cover fabric, vacuum/roll packing, Incoterms...'
+          : 'Specify foam type, density, roll thickness, block dimensions, Incoterms...';
+      }
+    }
+    window.onClientOrCategoryChange = onClientOrCategoryChange;
+
     // ==================== SUBMIT ORDER REQUEST (saved to Google Sheets and Drive) ====================
     async function prefillOrderRequest() {
       const me = (typeof currentLoggedUser !== 'undefined' && currentLoggedUser) || {};
@@ -10764,6 +10942,7 @@ window.renderCompleteShipmentsTable = renderCompleteShipmentsTable;
       set('clientCity', cl.region || '');
       const wa = document.getElementById('orCompanyWa');
       if (wa && companyWA()) wa.href = 'https://wa.me/' + companyWA();
+      onClientOrCategoryChange();
     }
     window.prefillOrderRequest = prefillOrderRequest;
 
@@ -10771,7 +10950,8 @@ window.renderCompleteShipmentsTable = renderCompleteShipmentsTable;
       const tb = document.getElementById('orReqRows');
       if (!tb) return;
       if (!q) { tb.innerHTML = '<tr><td colspan="5">No requests yet.</td></tr>'; return; }
-      const ord = (packingOrders || []).find(o => String(o.ordNo) === String(q.ordNo));
+      const hit = findOrderRecord(q.ordNo);
+      const ord = hit ? hit.order : null;
       const locked = (typeof isClientSelfAccount !== 'undefined' && isClientSelfAccount) && ord && normalizeStage(ord.status) !== 'Order Confirmed';
       const lockTitle = locked ? 'This order is already in progress. Contact Foam Industries to change it.' : '';
       tb.innerHTML = '<tr>' +
@@ -10791,19 +10971,28 @@ window.renderCompleteShipmentsTable = renderCompleteShipmentsTable;
       const msg = document.getElementById('quotationToastMsg');
       toast.style.display = 'flex';
       if (!window.orPendingFile) { msg.textContent = 'Attach the order file first.'; return; }
-      msg.textContent = 'Sending your order request…';
+      const category = document.getElementById('orOrderCategory')?.value || 'Foam';
+      const notes = document.getElementById('orderNotes')?.value.trim() || '';
+      msg.textContent = 'Sending your ' + category + ' order request…';
       setSyncStatus('saving', 'Saving order request…');
       try {
         const clientRecord = {
           mobile: document.getElementById('clientMobile').value,
+          email: document.getElementById('clientEmail').value,
           country: document.getElementById('clientCountry').value,
           region: document.getElementById('clientCity').value,
           contact: document.getElementById('clientFullName').value,
           address: document.getElementById('expAddress') ? document.getElementById('expAddress').value : ''
         };
         const base64 = await blobToBase64(window.orPendingFile);
-        const res = await api('createClientOrder', { name: window.orPendingFile.name, base64: base64, clientRecord: clientRecord });
-        msg.textContent = '✅ Request No: ' + res.reqNo + '  ·  Order No: ' + res.ordNo;
+        const res = await api('createClientOrder', {
+          name: window.orPendingFile.name,
+          base64: base64,
+          category: category,
+          notes: notes,
+          clientRecord: clientRecord
+        });
+        msg.textContent = '✅ Request No: ' + res.reqNo + '  ·  Order No: ' + res.ordNo + ' (' + (res.category || category) + ')';
         window.orPendingFile = null;
         clearUploadedFile();
         if (res.client) {
@@ -10814,13 +11003,23 @@ window.renderCompleteShipmentsTable = renderCompleteShipmentsTable;
         }
         if (res.order) {
           syncOrderAutoStatus(res.order);
-          packingOrders.unshift(res.order);
-          if (serverBaseline.Orders) serverBaseline.Orders.set(String(res.order.ordNo), JSON.stringify(res.order));
+          const tbl = res.targetTable || (/^MORD-/i.test(res.ordNo) ? 'Mattress' : (/^FORD-/i.test(res.ordNo) ? 'Foam' : 'Orders'));
+          const arr = tbl === 'Mattress' ? mattressOrdersList : (tbl === 'Foam' ? foamOrdersList : packingOrders);
+          arr.unshift(res.order);
+          if (serverBaseline[tbl]) serverBaseline[tbl].set(String(res.order.ordNo), JSON.stringify(res.order));
         }
-        if (res.nextOrderNo || res.nextRorderNo) {
-          applyAdminSettingsToUI({ nextOrderNo: res.nextOrderNo, nextRorderNo: res.nextRorderNo });
+        if (res.request) {
+          orderRequestsList = [res.request].concat((orderRequestsList || []).filter(x => String(x.reqNo) !== String(res.request.reqNo)));
+          renderSingleOrReqRow(res.request);
         }
-        if (res.request) renderSingleOrReqRow(res.request);
+        if (res.nextOrderNo || res.nextFoamOrderNo || res.nextMattressOrderNo || res.nextRorderNo) {
+          applyAdminSettingsToUI({
+            nextOrderNo: res.nextOrderNo,
+            nextFoamOrderNo: res.nextFoamOrderNo,
+            nextMattressOrderNo: res.nextMattressOrderNo,
+            nextRorderNo: res.nextRorderNo
+          });
+        }
         refreshUI();
         setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
       } catch (err) {
@@ -10839,18 +11038,146 @@ window.renderCompleteShipmentsTable = renderCompleteShipmentsTable;
       return m ? (+m[1]) * 1000000 + (+m[2]) : 0;
     }
 
-    // only the latest requested order is shown (not every previous order)
+    // only the latest requested order is shown on client form, while full list powers admin Order Request view
     async function loadOrderRequests() {
       const tb = document.getElementById('orReqRows');
-      if (!tb) return;
       try {
         const r = await api('listOrderRequests', {});
         const list = (r.list || []).slice().sort((a, b) => reqSeq(b) - reqSeq(a));
-        renderSingleOrReqRow(list[0] || null);
+        orderRequestsList = list;
+        if (tb) renderSingleOrReqRow(list[0] || null);
+        renderAdminOrderRequests();
       } catch (e) {
-        tb.innerHTML = '<tr><td colspan="5">' + e.message + '</td></tr>';
+        if (tb) tb.innerHTML = '<tr><td colspan="5">' + e.message + '</td></tr>';
       }
     }
+
+    function renderAdminOrderRequests() {
+      const tbody = document.getElementById('crTableBody');
+      const badge = document.getElementById('reqOrdNavBadge');
+      const all = (Array.isArray(orderRequestsList) ? orderRequestsList : []).slice().sort((a, b) => reqSeq(b) - reqSeq(a));
+      if (badge) {
+        badge.textContent = String(all.length);
+        badge.style.display = all.length ? '' : 'none';
+      }
+
+      const foamCnt = all.filter(r => /^mattress$/i.test(String(r.category || '')) === false && (/^FORD-/i.test(String(r.ordNo || '')) || /^foam$/i.test(String(r.category || '')) || !/^MORD-/i.test(String(r.ordNo || '')))).length;
+      const matCnt = all.filter(r => /^mattress$/i.test(String(r.category || '')) || /^MORD-/i.test(String(r.ordNo || ''))).length;
+      const totEl = document.getElementById('crTotalKpi');
+      const fEl = document.getElementById('crFoamKpi');
+      const mEl = document.getElementById('crMattressKpi');
+      const lEl = document.getElementById('crLatestKpi');
+      const lsEl = document.getElementById('crLatestSub');
+      if (totEl) totEl.textContent = String(all.length);
+      if (fEl) fEl.textContent = String(foamCnt);
+      if (mEl) mEl.textContent = String(matCnt);
+      if (lEl) lEl.textContent = all[0] ? all[0].reqNo : '—';
+      if (lsEl) lsEl.textContent = all[0] ? ((all[0].ordNo || '') + ' · ' + (all[0].client || '')) : 'no requests yet';
+
+      if (!tbody) return;
+      const q = (document.getElementById('crSearchInput')?.value || '').trim().toLowerCase();
+      const typeF = document.getElementById('crTypeFilter')?.value || 'ALL';
+      const filtered = all.filter(r => {
+        const isMat = /^mattress$/i.test(String(r.category || '')) || /^MORD-/i.test(String(r.ordNo || ''));
+        const cat = isMat ? 'Mattress' : 'Foam';
+        if (typeF !== 'ALL' && cat !== typeF) return false;
+        if (!q) return true;
+        const clObj = (clientsList || []).find(c => String(c.name || '').toLowerCase() === String(r.client || '').toLowerCase()) || {};
+        const hay = [
+          r.reqNo, r.ordNo, cat, r.client, r.contact || clObj.contact, r.mobile || clObj.mobile,
+          r.email || clObj.email, r.country || clObj.country, r.region || clObj.region, r.notes, r.fileName, r.createdBy
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      const titleEl = document.getElementById('crTableTitle');
+      if (titleEl) titleEl.textContent = `Client Order Requests — ${filtered.length}${filtered.length !== all.length ? ' of ' + all.length : ''}`;
+
+      const canDel = !isClientSelfAccount && (hasPageWrite('orders') || hasPageWrite('packing') || !!sessionIsAdmin);
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="10">${all.length ? 'No order requests match your search.' : 'No client order requests yet.'}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const isMat = /^mattress$/i.test(String(r.category || '')) || /^MORD-/i.test(String(r.ordNo || ''));
+        const cat = isMat ? 'Mattress' : 'Foam';
+        const hit = findOrderRecord(r.ordNo);
+        const ord = hit ? hit.order : null;
+        const stage = ord ? syncOrderAutoStatus(ord) : 'Order Confirmed';
+        const clObj = (clientsList || []).find(c => String(c.name || '').toLowerCase() === String(r.client || '').toLowerCase()) || {};
+        const contact = r.contact || clObj.contact || r.createdBy || '—';
+        const country = [r.country || clObj.country, r.region || clObj.region].filter(Boolean).join(' / ') || '—';
+        const mobile = r.mobile || clObj.mobile || '—';
+        const email = r.email || clObj.email || '—';
+        const notes = r.notes || '—';
+        const typeBadge = isMat
+          ? '<span class="badge bv"><i class="ti ti-bed"></i> Mattress</span>'
+          : '<span class="badge bi"><i class="ti ti-layers-intersect"></i> Foam</span>';
+        const fileHtml = r.fileLink
+          ? `<a class="btn-outline" href="${r.fileLink}" target="_blank" rel="noopener" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-download"></i>${r.fileName || 'Order File'}</a>`
+          : (r.fileName || '—');
+        const delBtn = canDel
+          ? `<button class="icon-btn del" type="button" onclick="deleteAdminOrderRequest('${r.reqNo}','${r.ordNo || ''}')" title="Delete order request, linked order, files &amp; number"><i class="ti ti-trash"></i></button>`
+          : '—';
+        return `<tr>
+          <td><strong style="color:var(--royal)">${r.reqNo}</strong></td>
+          <td class="ord-no">${r.ordNo || '—'}</td>
+          <td>${typeBadge}</td>
+          <td><strong>${r.client || '—'}</strong><div style="font-size:10.5px;color:var(--ink-3)">${contact}</div></td>
+          <td><div>${country}</div><div style="font-size:10.5px;color:var(--ink-3)">${mobile} · ${email}</div></td>
+          <td style="max-width:210px;white-space:normal;font-size:11px;line-height:1.35">${notes}</td>
+          <td>${r.createdAt || '—'}</td>
+          <td>${fileHtml}</td>
+          <td>${statusAnimHtml(stage)}</td>
+          <td>${delBtn}</td>
+        </tr>`;
+      }).join('');
+      runStatusCounters(tbody);
+    }
+
+    async function refreshAdminOrderRequests() {
+      setSyncStatus('saving', 'Refreshing order requests…');
+      try {
+        await loadOrderRequests();
+        setSyncStatus('ok', 'Live · synced ' + new Date().toLocaleTimeString('en-GB'));
+      } catch (e) {
+        setSyncStatus('error', 'Refresh failed: ' + e.message);
+      }
+    }
+
+    async function deleteAdminOrderRequest(reqNo, ordNo) {
+      if (!confirm(`Delete Order Request ${reqNo}${ordNo ? ' & Order ' + ordNo : ''}?\n\nThis removes the request, the linked order, all Google Drive files/folders, and deletes its number everywhere (Google Sheets, Drive & Site).`)) return;
+      setSyncStatus('saving', 'Deleting order request & files…');
+      try {
+        const res = await api('deleteClientOrder', { reqNo: reqNo });
+        const normOrd = String(ordNo || (res && res.ordNo) || '').trim().toUpperCase();
+        orderRequestsList = (orderRequestsList || []).filter(rq => String(rq.reqNo) !== String(reqNo));
+        if (normOrd) {
+          packingOrders = (packingOrders || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
+          foamOrdersList = (foamOrdersList || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
+          mattressOrdersList = (mattressOrdersList || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
+          ['Orders', 'Foam', 'Mattress'].forEach(t => { if (serverBaseline[t]) serverBaseline[t].delete(normOrd); });
+        }
+        if (res && (res.nextOrderNo || res.nextFoamOrderNo || res.nextMattressOrderNo || res.nextRorderNo)) {
+          applyAdminSettingsToUI({
+            nextOrderNo: res.nextOrderNo,
+            nextFoamOrderNo: res.nextFoamOrderNo,
+            nextMattressOrderNo: res.nextMattressOrderNo,
+            nextRorderNo: res.nextRorderNo
+          });
+        }
+        refreshUI();
+        setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+        showToast(`Deleted ${reqNo}${normOrd ? ' (' + normOrd + ')' : ''} & cleaned up all files and numbers.`, 'success');
+      } catch (err) {
+        setSyncStatus('error', 'Delete failed: ' + err.message);
+        showToast('Could not delete request: ' + err.message, 'error');
+      }
+    }
+    window.renderAdminOrderRequests = renderAdminOrderRequests;
+    window.refreshAdminOrderRequests = refreshAdminOrderRequests;
+    window.deleteAdminOrderRequest = deleteAdminOrderRequest;
 
     // EDIT ORDER: choose the corrected file; it replaces the old one in Google Drive, Google Sheets and on the site
     window.orEditReqNo = null;
@@ -10870,14 +11197,21 @@ window.renderCompleteShipmentsTable = renderCompleteShipmentsTable;
         const base64 = await blobToBase64(file);
         const res = await api('updateClientOrder', { reqNo: reqNo, name: file.name, base64: base64 });
         if (res.order) {
-          const idx = packingOrders.findIndex(o => String(o.ordNo) === String(res.ordNo));
+          const hit = findOrderRecord(res.ordNo);
+          const tbl = res.targetTable || (hit ? hit.table : (/^MORD-/i.test(res.ordNo) ? 'Mattress' : (/^FORD-/i.test(res.ordNo) ? 'Foam' : 'Orders')));
+          const arr = tbl === 'Mattress' ? mattressOrdersList : (tbl === 'Foam' ? foamOrdersList : packingOrders);
+          const idx = arr.findIndex(o => String(o.ordNo) === String(res.ordNo));
           if (idx >= 0) {
-            Object.assign(packingOrders[idx], res.order);
-            syncOrderAutoStatus(packingOrders[idx]);
-            if (serverBaseline.Orders) serverBaseline.Orders.set(String(res.ordNo), JSON.stringify(packingOrders[idx]));
+            Object.assign(arr[idx], res.order);
+            syncOrderAutoStatus(arr[idx]);
+            if (serverBaseline[tbl]) serverBaseline[tbl].set(String(res.ordNo), JSON.stringify(arr[idx]));
           }
         }
-        if (res.request) renderSingleOrReqRow(res.request);
+        if (res.request) {
+          const rIdx = (orderRequestsList || []).findIndex(rq => String(rq.reqNo) === String(res.request.reqNo));
+          if (rIdx >= 0) orderRequestsList[rIdx] = res.request;
+          renderSingleOrReqRow(res.request);
+        }
         refreshUI();
         setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
         showToast('Order ' + res.ordNo + ' updated (Google Drive and Sheets).', 'success');
@@ -10887,16 +11221,25 @@ window.renderCompleteShipmentsTable = renderCompleteShipmentsTable;
       }
     }
 
-    // DELETE ORDER: removed from the site, Google Sheets and Google Drive
+    // DELETE ORDER: removed from the site, Google Sheets and Google Drive (including its number)
     async function deleteMyOrderRequest(reqNo, ordNo) {
       if (!confirm('Delete request ' + reqNo + ' and order ' + ordNo + '?\n\nIt is removed from the site, from Google Sheets and from Google Drive.')) return;
       setSyncStatus('saving', 'Deleting order…');
       try {
         const res = await api('deleteClientOrder', { reqNo: reqNo });
-        packingOrders = (packingOrders || []).filter(o => String(o.ordNo) !== String(ordNo));
-        if (serverBaseline.Orders) serverBaseline.Orders.delete(String(ordNo));
-        if (res && (res.nextOrderNo || res.nextRorderNo)) {
-          applyAdminSettingsToUI({ nextOrderNo: res.nextOrderNo, nextRorderNo: res.nextRorderNo });
+        const normOrd = String(ordNo || (res && res.ordNo) || '').trim().toUpperCase();
+        orderRequestsList = (orderRequestsList || []).filter(rq => String(rq.reqNo) !== String(reqNo));
+        packingOrders = (packingOrders || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
+        foamOrdersList = (foamOrdersList || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
+        mattressOrdersList = (mattressOrdersList || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
+        ['Orders', 'Foam', 'Mattress'].forEach(t => { if (serverBaseline[t]) serverBaseline[t].delete(String(ordNo)); });
+        if (res && (res.nextOrderNo || res.nextFoamOrderNo || res.nextMattressOrderNo || res.nextRorderNo)) {
+          applyAdminSettingsToUI({
+            nextOrderNo: res.nextOrderNo,
+            nextFoamOrderNo: res.nextFoamOrderNo,
+            nextMattressOrderNo: res.nextMattressOrderNo,
+            nextRorderNo: res.nextRorderNo
+          });
         }
         renderSingleOrReqRow((res && res.latestRequest) || null);
         refreshUI();
@@ -10917,6 +11260,7 @@ window.renderCompleteShipmentsTable = renderCompleteShipmentsTable;
       document.body.classList.toggle('on-orderrequest', id === 'orderrequest');
       if (id === 'myorder') { renderMyOrder(); loadMyReqMap().then(renderMyOrder); }
       if (id === 'orderrequest') { prefillOrderRequest(); loadOrderRequests(); }
+      if (id === 'clientrequests') { renderAdminOrderRequests(); loadOrderRequests(); }
     };
     (function initTopbarShowcase() {
       const pg = document.getElementById('page-orderrequest');
