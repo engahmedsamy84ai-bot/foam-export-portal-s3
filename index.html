@@ -3900,20 +3900,93 @@ tbody tr{transition:background-color .15s ease}
 }
 .cw-unread-alert{
   display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  padding:7px 10px;
-  border-radius:10px;
+  flex-direction:column;
+  align-items:stretch;
+  gap:4px;
+  padding:8px 10px;
+  border-radius:11px;
   background:linear-gradient(135deg, rgba(244,63,94,0.10), rgba(29,78,216,0.10));
-  border:1px solid rgba(244,63,94,0.28);
-  color:#9f1239;
+  border:1px solid rgba(244,63,94,0.30);
+  color:#881337;
   font-size:11px;
-  font-weight:800;
+  font-weight:700;
   cursor:pointer;
   transition:transform .15s, background .15s;
 }
 .cw-unread-alert:hover{transform:translateY(-1px);background:linear-gradient(135deg, rgba(244,63,94,0.16), rgba(29,78,216,0.16))}
+.cw-unread-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800}
+.cw-unread-preview{font-size:10.5px;font-weight:600;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-mode-bar{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 9px;
+  background:#eef2ff;
+  border-bottom:1px solid rgba(29,78,216,0.14);
+  flex-shrink:0;
+}
+.cw-mode-btn{
+  flex:1;
+  border:1px solid rgba(29,78,216,0.18);
+  background:rgba(255,255,255,0.85);
+  color:var(--ink-2);
+  border-radius:8px;
+  padding:4.5px 7px;
+  font-size:10.5px;
+  font-weight:700;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  transition:all .16s ease;
+}
+.cw-mode-btn.active{
+  background:linear-gradient(135deg, #1d4ed8, #0284c7);
+  color:#fff;
+  border-color:transparent;
+  box-shadow:0 3px 10px rgba(29,78,216,0.24);
+}
+.cw-mode-btn.staff.active{
+  background:linear-gradient(135deg, #059669, #0284c7);
+  box-shadow:0 3px 10px rgba(5,150,105,0.24);
+}
+.cw-msg.bot{align-self:flex-start;align-items:flex-start}
+.cw-msg.bot .cw-bubble{
+  background:linear-gradient(135deg, #f8faff 0%, #eef2ff 100%);
+  color:var(--ink);
+  border:1px solid rgba(79,70,229,0.22);
+  border-bottom-left-radius:4px;
+}
+.cw-handoff-inline{
+  margin-top:6px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 9px;
+  border-radius:8px;
+  border:1px solid rgba(5,150,105,0.32);
+  background:rgba(16,185,129,0.12);
+  color:#065f46;
+  font-size:10px;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .14s, background .14s;
+}
+.cw-handoff-inline:hover{background:#059669;color:#fff;transform:translateY(-1px)}
+.cw-error-banner{
+  padding:8px 10px;
+  border-radius:10px;
+  background:#fff1f2;
+  border:1px solid #fecdd3;
+  color:#9f1239;
+  font-size:10.5px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
 
 /* Compact, crisp top-right dropdown chat window (never covers bottom page buttons) */
 #chatWidget{
@@ -4570,7 +4643,7 @@ tbody tr{transition:background-color .15s ease}
         </div>
         <div class="nav-item" data-page="messages" onclick="goPage('messages')">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-mail-bolt"></i></span><span>Messages</span></div>
-          <span class="nav-badge" id="msgNavBadge">1</span>
+          <span class="nav-badge" id="msgNavBadge" style="display:none">0</span>
         </div>
         <div class="nav-item" data-page="users" onclick="goPage('users')">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-shield-lock"></i></span><span>User management</span></div>
@@ -6380,7 +6453,7 @@ tbody tr{transition:background-color .15s ease}
     <div class="mb-item" data-page="messages" onclick="goPage('messages')">
       <span class="mb-ico"><i class="ti ti-mail-bolt"></i></span>
       <span>Messages</span>
-      <span class="mb-badge" id="mbMsgBadge">1</span>
+      <span class="mb-badge" id="mbMsgBadge" style="display:none">0</span>
     </div>
     <div class="mb-item" data-page="users" onclick="goPage('users')">
       <span class="mb-ico"><i class="ti ti-shield-lock"></i></span>
@@ -6419,10 +6492,19 @@ tbody tr{transition:background-color .15s ease}
     <select id="cwThreadSelect" onchange="selectWidgetThread(this.value)"></select>
   </div>
 
+  <div class="cw-mode-bar" id="chatModeBar" style="display:none">
+    <button type="button" class="cw-mode-btn active" id="cwModeAiBtn" onclick="setChatMode('ai')">
+      <i class="ti ti-sparkles"></i><span>AI Assistant</span>
+    </button>
+    <button type="button" class="cw-mode-btn staff" id="cwModeStaffBtn" onclick="setChatMode('staff')">
+      <i class="ti ti-headset"></i><span>Company Staff</span>
+    </button>
+  </div>
+
   <div class="cw-chips" id="chatQuickChips">
-    <button type="button" class="cw-chip" onclick="sendQuickChatTopic('Order status update request')"><i class="ti ti-package"></i> Order Status</button>
-    <button type="button" class="cw-chip" onclick="sendQuickChatTopic('New Foam / Mattress quotation request')"><i class="ti ti-file-invoice"></i> Request Quote</button>
-    <button type="button" class="cw-chip" onclick="sendQuickChatTopic('Shipping &amp; ETA inquiry')"><i class="ti ti-truck-delivery"></i> Delivery ETA</button>
+    <button type="button" class="cw-chip" onclick="sendQuickChatTopic('كم عدد الأوردرات المطلوبة والمنفذة وحالة كل أوردر؟')"><i class="ti ti-package"></i> Orders Summary</button>
+    <button type="button" class="cw-chip" onclick="sendQuickChatTopic('ما حالة الأوردرات الحالية ومراحل الشحن والتسليم؟')"><i class="ti ti-truck-delivery"></i> Order Status</button>
+    <button type="button" class="cw-chip" onclick="requestHumanStaffHandoff()"><i class="ti ti-user-share"></i> Talk to Staff</button>
     <button type="button" class="cw-chip" onclick="document.getElementById('chatWidgetFileInput').click()"><i class="ti ti-paperclip"></i> Attach</button>
   </div>
 
@@ -6436,7 +6518,7 @@ tbody tr{transition:background-color .15s ease}
   <div class="cw-composer">
     <input type="file" id="chatWidgetFileInput" hidden onchange="onChatFilePicked(this, 'widget')">
     <button type="button" class="cw-attach-btn" title="Upload file in chat" onclick="document.getElementById('chatWidgetFileInput').click()"><i class="ti ti-paperclip"></i></button>
-    <textarea class="cw-input" id="chatWidgetInput" rows="1" placeholder="Write your message… (Enter to send)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChatMsg('widget');}"></textarea>
+    <textarea class="cw-input" id="chatWidgetInput" rows="1" placeholder="Ask AI about your orders or message staff…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChatMsg('widget');}"></textarea>
     <button type="button" class="cw-send-btn" id="chatWidgetSendBtn" title="Send" onclick="sendChatMsg('widget')"><i class="ti ti-send"></i></button>
   </div>
 </div>
@@ -6637,6 +6719,9 @@ var chatState = {
   pendingWidgetFile: null,
   pendingPanelFile: null,
   activeMsgTab: 'chat',
+  chatMode: 'ai',
+  aiBusy: false,
+  lastError: '',
   heartbeatTimer: null,
   activePollTimer: null,
   busyFetch: false,
@@ -6644,6 +6729,8 @@ var chatState = {
   queuedMarkRead: false,
   queuedAutoSelect: false,
   latestMsgId: '',
+  latestSender: '',
+  latestPreview: '',
   totalMessages: 0
 };
 window.chatState = chatState;
@@ -7000,8 +7087,16 @@ function renderMessagesFeed() {
   const mbBadge = document.getElementById('mbMsgBadge');
   const auditTabBadge = document.getElementById('auditTabBadge');
   const totalUnreadChat = (window.chatState && Number(window.chatState.unreadCount)) || 0;
-  if (badge) badge.textContent = String(emailAuditLogs.length + totalUnreadChat);
-  if (mbBadge) mbBadge.textContent = String(emailAuditLogs.length + totalUnreadChat);
+  const realAuditCount = emailAuditLogs.filter(x => Number(x && x.id) !== 1).length;
+  const navTotal = totalUnreadChat > 0 ? totalUnreadChat : realAuditCount;
+  if (badge) {
+    badge.textContent = String(navTotal);
+    badge.style.display = navTotal > 0 ? '' : 'none';
+  }
+  if (mbBadge) {
+    mbBadge.textContent = String(navTotal);
+    mbBadge.style.display = navTotal > 0 ? '' : 'none';
+  }
   if (auditTabBadge) auditTabBadge.textContent = String(emailAuditLogs.length);
 
   const delAllBtn = document.getElementById('btnDeleteAllMessages');
@@ -10618,11 +10713,15 @@ async function pullFromServer() {
     applyShowcaseToUI(r.showcase);
     if (r.showcase.photo1 || r.showcase.photo2) _showcasePhotosLoaded = true;
   }
-  if (r.chatPresence && typeof updateChatPresenceUI === 'function') {
-    updateChatPresenceUI(r.chatPresence);
-  }
-  if (r.chatUnreadCount !== undefined && typeof updateChatBadgesUI === 'function') {
-    updateChatBadgesUI(r.chatUnreadCount);
+  if (r.chatData && typeof applyChatPayload === 'function') {
+    applyChatPayload(r.chatData);
+  } else {
+    if (r.chatPresence && typeof updateChatPresenceUI === 'function') {
+      updateChatPresenceUI(r.chatPresence);
+    }
+    if (r.chatUnreadCount !== undefined && typeof updateChatBadgesUI === 'function') {
+      updateChatBadgesUI(r.chatUnreadCount);
+    }
   }
   for (const [table, cfg] of Object.entries(DIFF_TABLES)) {
     serverBaseline[table] = snapshot(cfg.get(), cfg.key);
@@ -12559,7 +12658,7 @@ function updateChatPresenceUI(presence) {
   });
   const fabEl = document.getElementById('chatFab');
   if (fabEl) {
-    fabEl.title = (isClientSelfAccount ? 'Live Support Chat · ' : 'Client Live Chat · ') +
+    fabEl.title = (isClientSelfAccount ? 'AI & Live Support Chat · ' : 'Client Live Chat · ') +
       repName + (isOnline ? ' (Online)' : ' (Offline)');
   }
   ['chatHeaderLed', 'chatFabLed', 'msgChatOnlineLed'].forEach(id => {
@@ -12586,17 +12685,35 @@ function updateChatBadgesUI(unread) {
   if (typeof renderMessagesFeed === 'function') renderMessagesFeed();
 }
 
+function setChatMode(mode) {
+  const next = mode === 'staff' ? 'staff' : 'ai';
+  chatState.chatMode = next;
+  const aiBtn = document.getElementById('cwModeAiBtn');
+  const stBtn = document.getElementById('cwModeStaffBtn');
+  const inp = document.getElementById('chatWidgetInput');
+  if (aiBtn) aiBtn.classList.toggle('active', next === 'ai');
+  if (stBtn) stBtn.classList.toggle('active', next === 'staff');
+  if (inp) {
+    inp.placeholder = next === 'ai'
+      ? (isClientSelfAccount ? 'Ask AI about your orders or say "talk to staff"…' : 'Ask AI about orders/clients or switch to Company Staff…')
+      : (isClientSelfAccount ? 'Message Company Staff directly… (Enter to send)' : 'Reply to selected client… (Enter to send)');
+  }
+}
+
 function updateChatVisibilityForRole() {
   const fab = document.getElementById('chatFab');
   const staffBar = document.getElementById('chatStaffThreadBar');
+  const modeBar = document.getElementById('chatModeBar');
   const chips = document.getElementById('chatQuickChips');
   const fabTitle = document.getElementById('chatFabTitle');
   const canStaffChat = !isClientSelfAccount && (sessionIsAdmin || hasPageRead('messages') || hasPageRead('orders'));
   const showFab = !!sessionToken && (isClientSelfAccount || canStaffChat);
   if (fab) fab.style.display = showFab ? 'inline-flex' : 'none';
   if (staffBar) staffBar.style.display = canStaffChat ? 'flex' : 'none';
+  if (modeBar) modeBar.style.display = showFab ? 'flex' : 'none';
   if (chips) chips.style.display = isClientSelfAccount ? 'flex' : 'none';
-  if (fabTitle) fabTitle.textContent = isClientSelfAccount ? 'Live Chat' : 'Client Chat';
+  if (fabTitle) fabTitle.textContent = isClientSelfAccount ? 'AI & Live Chat' : 'Client Chat';
+  setChatMode(isClientSelfAccount ? (chatState.chatMode || 'ai') : 'staff');
 }
 
 function populateStaffChatClientDropdown() {
@@ -12623,6 +12740,155 @@ function onTopbarUserClick() {
   showToast(`Signed in as ${who} (${roleLbl})`, 'info');
 }
 
+function normalizeClientKeyChat(name) {
+  return String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function buildChatAiContext() {
+  const scopeClient = isClientSelfAccount
+    ? (clientSelfName || currentLoggedUser || '')
+    : (chatState.clientName || '');
+  const scopeNorm = normalizeClientKeyChat(scopeClient);
+
+  const visibleOrders = typeof getVisibleOrders === 'function' ? getVisibleOrders() : getCombinedOrders();
+  const scopedOrders = (isClientSelfAccount || !scopeNorm)
+    ? visibleOrders
+    : visibleOrders.filter(o => normalizeClientKeyChat(o.client) === scopeNorm);
+
+  const scopedRequests = (orderRequestsList || []).filter(rq => {
+    if (!rq) return false;
+    if (isClientSelfAccount) {
+      const target = normalizeClientKeyChat(clientSelfName || currentLoggedUser);
+      const rqCl = normalizeClientKeyChat(rq.client);
+      const rqBy = normalizeClientKeyChat(rq.createdBy);
+      return rqCl === target || rqBy === normalizeClientKeyChat(currentLoggedUser);
+    }
+    return !scopeNorm || normalizeClientKeyChat(rq.client) === scopeNorm;
+  });
+
+  const scopedComplete = (completeShipmentsList || []).filter(cs => {
+    if (!cs) return false;
+    if (isClientSelfAccount) {
+      return normalizeClientKeyChat(cs.client) === normalizeClientKeyChat(clientSelfName || currentLoggedUser);
+    }
+    return !scopeNorm || normalizeClientKeyChat(cs.client) === scopeNorm;
+  });
+
+  const scopedQuotations = (Array.isArray(window.quoListCache) ? window.quoListCache : []).filter(q => {
+    if (!q) return false;
+    if (isClientSelfAccount) {
+      return normalizeClientKeyChat(q.clientName || q.client) === normalizeClientKeyChat(clientSelfName || currentLoggedUser);
+    }
+    return !scopeNorm || normalizeClientKeyChat(q.clientName || q.client) === scopeNorm;
+  });
+
+  const isDone = (o) => String(o.status || '').toLowerCase() === 'delivered' || Number(o.progress || 0) >= 100;
+  const completedOrders = scopedOrders.filter(isDone);
+  const inProgressOrders = scopedOrders.filter(o => !isDone(o));
+
+  const clientProfile = (clientsList || []).find(c =>
+    normalizeClientKeyChat(c.name) === (scopeNorm || normalizeClientKeyChat(clientSelfName || currentLoggedUser))
+  ) || null;
+
+  return {
+    scopeClient: scopeClient || 'All Clients',
+    summary: {
+      requestedOrdersCount: scopedRequests.length,
+      totalOrdersCount: scopedOrders.length,
+      completedOrdersCount: completedOrders.length,
+      inProgressOrdersCount: inProgressOrders.length,
+      completeShipmentsCount: scopedComplete.length,
+      quotationsCount: scopedQuotations.length
+    },
+    clientProfile: clientProfile ? {
+      name: clientProfile.name,
+      country: clientProfile.country,
+      region: clientProfile.region,
+      contact: clientProfile.contact,
+      mobile: clientProfile.mobile,
+      email: clientProfile.email,
+      status: clientProfile.status,
+      qtyKg2026: clientProfile.qtyKg2026,
+      qtyKg2025: clientProfile.qtyKg2025,
+      lastOrder: clientProfile.lastOrder
+    } : null,
+    orderRequests: scopedRequests.slice(0, 25).map(r => ({
+      reqNo: r.reqNo,
+      ordNo: r.ordNo,
+      client: r.client,
+      category: r.category,
+      createdAt: r.createdAt,
+      fileName: r.fileName,
+      notes: r.notes
+    })),
+    orders: scopedOrders.slice(0, 40).map(o => ({
+      ordNo: o.ordNo,
+      client: o.client,
+      dest: o.dest,
+      reqDate: o.reqDate,
+      expDate: o.expDate,
+      deliveryDate: o.deliveryDate,
+      status: o.status,
+      progress: o.progress,
+      foamKg: o.foamKg,
+      mattressKg: o.mattressKg,
+      plasticKg: o.plasticKg,
+      grossKg: o.grossKg,
+      sheets: o.sheets,
+      rolls: o.rolls
+    })),
+    completeShipments: scopedComplete.slice(0, 25).map(c => ({
+      cordNo: c.cordNo,
+      ordNo: c.ordNo,
+      reqNo: c.reqNo,
+      client: c.client,
+      dest: c.dest,
+      blNo: c.blNo,
+      vessel: c.vessel,
+      eta: c.eta,
+      deliveryDate: c.deliveryDate,
+      status: c.status,
+      progress: c.progress,
+      grossKg: c.grossKg
+    })),
+    quotations: scopedQuotations.slice(0, 15).map(q => ({
+      quoNo: q.quoNo,
+      clientName: q.clientName,
+      category: q.category,
+      quoDate: q.quoDate,
+      validUntil: q.validUntil,
+      currency: q.currency,
+      total: q.total
+    })),
+    supportInfo: {
+      companyRep: chatState.presence?.primaryName || 'Foam Support Team',
+      staffOnline: Boolean(chatState.presence?.online),
+      whatsapp: window.companyWhatsAppNumber || ''
+    }
+  };
+}
+
+function isHumanHandoffIntent(text) {
+  const s = String(text || '').toLowerCase();
+  return /(تحدث مع موظف|اكلم موظف|كلم موظف|التحدث مع مستخدم|مع مستخدم|موظف الشركة|خدمة العملاء|بشري|انسان|مسؤول|حولني ل|talk to (?:a )?(?:human|person|agent|staff|rep|representative|someone)|speak to (?:a )?(?:human|staff|agent|rep)|connect me to)/i.test(s);
+}
+
+function applyChatPayload(r) {
+  if (!r) return;
+  chatState.lastError = '';
+  if (r.convId !== undefined) chatState.convId = r.convId || chatState.convId;
+  if (r.clientName !== undefined) chatState.clientName = r.clientName || chatState.clientName;
+  if (Array.isArray(r.messages)) chatState.messages = r.messages;
+  if (Array.isArray(r.threads)) chatState.threads = r.threads;
+  if (r.folderLink !== undefined) chatState.folderLink = r.folderLink || '';
+  if (r.transcriptLink !== undefined) chatState.transcriptLink = r.transcriptLink || '';
+  if (r.latestMsgId) chatState.latestMsgId = r.latestMsgId;
+  if (r.totalMessages !== undefined) chatState.totalMessages = Number(r.totalMessages) || 0;
+  if (r.presence) chatState.presence = r.presence;
+  if (r.unreadCount !== undefined) chatState.unreadCount = Number(r.unreadCount) || 0;
+  renderAllChatViews();
+}
+
 function renderChatMessagesInto(containerId) {
   const box = document.getElementById(containerId);
   if (!box) return;
@@ -12630,37 +12896,92 @@ function renderChatMessagesInto(containerId) {
   const repName = escapeChatHtml(chatState.presence?.primaryName || 'Foam Team');
   const statusLine = chatState.presence?.online
     ? `<span style="color:#059669;font-weight:800">● Online now</span> (${repName})`
-    : `<span style="color:#d97706;font-weight:800">● Offline</span> — leave a message and it will be saved immediately.`;
+    : `<span style="color:#d97706;font-weight:800">● Offline</span> — leave a message and it will be delivered to ${repName}.`;
 
   let html = `<div class="cw-welcome">
-    <strong>Welcome to Foam Industries Live Support!</strong><br>
+    <strong>Foam Industries AI &amp; Live Support</strong><br>
     ${statusLine}
+    ${isClientSelfAccount ? `<div style="margin-top:4px;font-size:10px;color:#334155">Ask AI about your orders, status &amp; shipments — or switch to <strong>Company Staff</strong> anytime.</div>` : ''}
   </div>`;
 
-  if (!isClientSelfAccount && containerId === 'chatWidgetMessages') {
-    const unreadOthers = (chatState.threads || []).filter(t => t.unread > 0 && t.convId !== chatState.convId);
-    unreadOthers.forEach(t => {
-      html += `<div class="cw-unread-alert" onclick="selectWidgetThread('${escapeChatHtml(t.convId)}')">
-        <span><i class="ti ti-bell-ringing"></i> New message from ${escapeChatHtml(t.clientName)} (${t.unread})</span>
-        <span style="text-decoration:underline">Open</span>
+  if (chatState.lastError) {
+    html += `<div class="cw-error-banner">
+      <span><i class="ti ti-alert-triangle"></i> ${escapeChatHtml(chatState.lastError)}</span>
+      <button type="button" class="cw-mini-btn" onclick="refreshChatData(true,{autoSelectUnread:true})"><i class="ti ti-refresh"></i> Retry</button>
+    </div>`;
+  }
+
+  if (!isClientSelfAccount) {
+    const unreadThreads = (chatState.threads || []).filter(t => Number(t.unread) > 0 && t.convId !== chatState.convId);
+    unreadThreads.forEach(t => {
+      const clickFn = containerId === 'chatWidgetMessages'
+        ? `selectWidgetThread('${escapeChatHtml(t.convId)}')`
+        : `selectStaffThread('${escapeChatHtml(t.convId)}','${escapeChatHtml(t.clientName)}')`;
+      html += `<div class="cw-unread-alert" onclick="${clickFn}">
+        <div class="cw-unread-top">
+          <span><i class="ti ti-bell-ringing"></i> ${escapeChatHtml(t.clientName)} (${t.unread} new)</span>
+          <span style="text-decoration:underline">Open</span>
+        </div>
+        ${t.lastMessage ? `<div class="cw-unread-preview">${escapeChatHtml(t.lastSender || t.clientName)}: ${escapeChatHtml(t.lastMessage)}</div>` : ''}
       </div>`;
     });
   }
 
   if (!msgs.length) {
-    html += `<div style="text-align:center;padding:22px 10px;color:var(--ink-4);font-size:11.5px;font-weight:600">No messages yet. Say hello or attach a file below!</div>`;
+    if (!isClientSelfAccount && Number(chatState.unreadCount) > 0 && (chatState.threads || []).length > 0) {
+      const firstT = chatState.threads.find(t => Number(t.unread) > 0) || chatState.threads[0];
+      if (firstT && firstT.lastMessage) {
+        const clickFn = containerId === 'chatWidgetMessages'
+          ? `selectWidgetThread('${escapeChatHtml(firstT.convId)}')`
+          : `selectStaffThread('${escapeChatHtml(firstT.convId)}','${escapeChatHtml(firstT.clientName)}')`;
+        html += `<div class="cw-unread-alert" onclick="${clickFn}">
+          <div class="cw-unread-top">
+            <span><i class="ti ti-message-circle"></i> ${escapeChatHtml(firstT.clientName)}</span>
+            <span style="text-decoration:underline">Load conversation</span>
+          </div>
+          <div class="cw-unread-preview">${escapeChatHtml(firstT.lastSender || firstT.clientName)}: ${escapeChatHtml(firstT.lastMessage)}</div>
+        </div>`;
+      }
+    } else if (!isClientSelfAccount && Number(chatState.unreadCount) > 0 && chatState.latestPreview) {
+      html += `<div class="cw-unread-alert" onclick="refreshChatData(true,{autoSelectUnread:true})">
+        <div class="cw-unread-top">
+          <span><i class="ti ti-bell-ringing"></i> ${escapeChatHtml(chatState.latestSender || 'Client')}</span>
+          <span style="text-decoration:underline">Load</span>
+        </div>
+        <div class="cw-unread-preview">${escapeChatHtml(chatState.latestPreview)}</div>
+      </div>`;
+    } else {
+      html += `<div style="text-align:center;padding:20px 10px;color:var(--ink-4);font-size:11.5px;font-weight:600">No messages yet. Ask AI about your orders or attach a file below!</div>`;
+    }
   } else {
     html += msgs.map(m => {
-      const isMine = isClientSelfAccount ? (m.senderRole === 'client') : (m.senderRole !== 'client');
-      const roleIcon = m.senderRole === 'client' ? 'ti-building-store' : 'ti-headset';
-      const senderLabel = escapeChatHtml(m.senderName || m.senderUser || (m.senderRole === 'client' ? m.clientName : 'Company Rep'));
+      const role = String(m.senderRole || 'client');
+      const isBot = role === 'bot';
+      const isClientMsg = role === 'client';
+      const isMine = isBot ? false : (isClientSelfAccount ? isClientMsg : !isClientMsg);
+      const cls = isBot ? 'bot' : (isMine ? 'mine' : 'theirs');
+      const roleIcon = isBot ? 'ti-sparkles' : (isClientMsg ? 'ti-building-store' : 'ti-headset');
+      const baseSender = String(m.senderName || m.senderUser || (isClientMsg ? (m.clientName || chatState.clientName) : 'Company Rep')).trim();
+      const companyTag = (!isClientSelfAccount && isClientMsg && m.clientName && baseSender.toLowerCase() !== String(m.clientName).toLowerCase())
+        ? `${baseSender} · ${m.clientName}`
+        : baseSender;
+      const senderLabel = escapeChatHtml(companyTag || (isBot ? 'Foam AI Assistant' : 'Client'));
       const fileHtml = m.fileName
         ? `<button type="button" class="cw-file-pill" onclick="downloadChatItem('${escapeChatHtml(m.msgId)}','file')" title="Download ${escapeChatHtml(m.fileName)}"><i class="ti ti-paperclip"></i><span>${escapeChatHtml(m.fileName)}</span><i class="ti ti-download"></i></button>`
         : '';
-      return `<div class="cw-msg ${isMine ? 'mine' : 'theirs'}">
+      const handoffBtn = (isBot && isClientSelfAccount && chatState.chatMode === 'ai' && !m.isError)
+        ? `<div><button type="button" class="cw-handoff-inline" onclick="requestHumanStaffHandoff()"><i class="ti ti-user-share"></i> Talk to Company Staff</button></div>`
+        : '';
+      const retryStaffBtn = (m.isError && isClientSelfAccount)
+        ? `<div><button type="button" class="cw-handoff-inline" onclick="requestHumanStaffHandoff('${escapeChatHtml(m.retryText || '')}')"><i class="ti ti-send"></i> Send directly to Company Staff</button></div>`
+        : '';
+      const msgText = (m.message !== undefined && m.message !== null && String(m.message) !== '')
+        ? escapeChatHtml(String(m.message))
+        : (!fileHtml ? '<em style="opacity:.7">(empty message)</em>' : '');
+      return `<div class="cw-msg ${cls}">
         <div class="cw-msg-sender"><i class="ti ${roleIcon}"></i><span>${senderLabel}</span></div>
-        <div class="cw-bubble">${m.message ? escapeChatHtml(m.message) : ''}${fileHtml}</div>
-        <div class="cw-msg-time">${escapeChatHtml(m.timestamp || (m.date + ' ' + m.time))}</div>
+        <div class="cw-bubble">${msgText}${fileHtml}${handoffBtn}${retryStaffBtn}</div>
+        <div class="cw-msg-time">${escapeChatHtml(m.timestamp || ((m.date || '') + ' ' + (m.time || '')))}</div>
       </div>`;
     }).join('');
   }
@@ -12687,8 +13008,8 @@ function renderStaffThreadsUI() {
       opts.push(`<option value="${escapeChatHtml(t.convId)}"${t.convId === chatState.convId ? ' selected' : ''}>${escapeChatHtml(t.clientName)}${t.unread ? ` (${t.unread} new)` : ''}</option>`);
     });
     clientNames.forEach(name => {
-      const cid = name.toLowerCase().replace(/\s+/g, ' ');
-      if (!seen.has(cid)) {
+      const cid = normalizeClientKeyChat(name);
+      if (cid && !seen.has(cid)) {
         seen.add(cid);
         opts.push(`<option value="${escapeChatHtml(cid)}"${cid === chatState.convId ? ' selected' : ''}>${escapeChatHtml(name)}</option>`);
       }
@@ -12750,7 +13071,6 @@ async function refreshChatData(markRead = false, opts = {}) {
   try {
     let r = await api('listChatMessages', { convId: chatState.convId || '', markRead: shouldMark }, true);
     if (r) {
-      // Auto-focus the unread client conversation if staff currently has no messages or an unread thread arrived
       if (!isClientSelfAccount && Array.isArray(r.threads) && r.threads.length) {
         const unreadThread = r.threads.find(t => Number(t.unread) > 0);
         const curEmpty = !Array.isArray(r.messages) || r.messages.length === 0;
@@ -12759,20 +13079,12 @@ async function refreshChatData(markRead = false, opts = {}) {
           if (r2) r = r2;
         }
       }
-      chatState.convId = r.convId || chatState.convId;
-      chatState.clientName = r.clientName || chatState.clientName;
-      chatState.messages = Array.isArray(r.messages) ? r.messages : [];
-      chatState.threads = Array.isArray(r.threads) ? r.threads : [];
-      chatState.folderLink = r.folderLink || '';
-      chatState.transcriptLink = r.transcriptLink || '';
-      if (r.latestMsgId) chatState.latestMsgId = r.latestMsgId;
-      if (r.totalMessages !== undefined) chatState.totalMessages = Number(r.totalMessages) || 0;
-      if (r.presence) chatState.presence = r.presence;
-      if (r.unreadCount !== undefined) chatState.unreadCount = r.unreadCount;
-      renderAllChatViews();
+      applyChatPayload(r);
     }
-  } catch (e) { /* keep current chat view if offline */ }
-  finally {
+  } catch (e) {
+    chatState.lastError = e && e.message ? e.message : 'Unable to sync chat messages.';
+    renderAllChatViews();
+  } finally {
     chatState.busyFetch = false;
     if (chatState.queuedRefresh) {
       const qMark = chatState.queuedMarkRead;
@@ -12794,18 +13106,23 @@ async function pollChatHeartbeat() {
     const r = await api('chatHeartbeat', {}, true);
     if (!r) return;
     if (r.presence) updateChatPresenceUI(r.presence);
+    if (r.latestSender !== undefined) chatState.latestSender = String(r.latestSender || '');
+    if (r.latestPreview !== undefined) chatState.latestPreview = String(r.latestPreview || '');
     const nextUnread = r.unreadCount !== undefined ? Number(r.unreadCount) : prevUnread;
     const nextLatest = r.latestMsgId ? String(r.latestMsgId) : prevLatest;
     const nextTotal = r.totalMessages !== undefined ? Number(r.totalMessages) : prevTotal;
     if (r.unreadCount !== undefined) updateChatBadgesUI(nextUnread);
-    const hasNewActivity = (nextUnread !== prevUnread) || (nextLatest && nextLatest !== prevLatest) || (nextTotal !== prevTotal);
+    const missingDisplayedMsgs = nextUnread > 0 && (!Array.isArray(chatState.messages) || chatState.messages.length === 0);
+    const hasNewActivity = (nextUnread !== prevUnread) || (nextLatest && nextLatest !== prevLatest) || (nextTotal !== prevTotal) || missingDisplayedMsgs;
     if (hasNewActivity) {
       chatState.latestMsgId = nextLatest;
       chatState.totalMessages = nextTotal;
-      await refreshChatData(false, { autoSelectUnread: !isClientSelfAccount && !chatState.open });
+      await refreshChatData(false, { autoSelectUnread: !isClientSelfAccount && (!chatState.open || missingDisplayedMsgs) });
       if (!isClientSelfAccount && nextUnread > prevUnread && !chatState.open) {
-        const who = (chatState.threads || []).find(t => t.unread > 0)?.clientName || 'a client';
-        showToast(`New live chat message from ${who}!`, 'info');
+        const tUnread = (chatState.threads || []).find(t => t.unread > 0);
+        const who = (tUnread && tUnread.clientName) || chatState.latestSender || 'a client';
+        const prev = (tUnread && tUnread.lastMessage) || chatState.latestPreview || '';
+        showToast(prev ? `${who}: ${prev.slice(0, 70)}` : `New message from ${who}`, 'info');
       }
     }
   } catch (e) {}
@@ -12843,12 +13160,12 @@ function switchMessagesTab(tab) {
   if (pAudit) pAudit.style.display = chatState.activeMsgTab === 'audit' ? '' : 'none';
   if (bChat) bChat.classList.toggle('active', chatState.activeMsgTab === 'chat');
   if (bAudit) bAudit.classList.toggle('active', chatState.activeMsgTab === 'audit');
-  if (chatState.activeMsgTab === 'chat') refreshChatData(true);
+  if (chatState.activeMsgTab === 'chat') refreshChatData(true, { autoSelectUnread: !isClientSelfAccount });
 }
 
 function onOpenMessagesPage() {
   renderMessagesFeed();
-  if (chatState.activeMsgTab === 'chat') refreshChatData(true);
+  if (chatState.activeMsgTab === 'chat') refreshChatData(true, { autoSelectUnread: !isClientSelfAccount });
 }
 
 function selectStaffThread(convId, clientName) {
@@ -12860,7 +13177,7 @@ function selectStaffThread(convId, clientName) {
 function selectWidgetThread(convId) {
   if (!convId) return;
   const t = (chatState.threads || []).find(x => x.convId === convId);
-  const cl = (clientsList || []).find(c => String(c.name || '').trim().toLowerCase().replace(/\s+/g, ' ') === convId);
+  const cl = (clientsList || []).find(c => normalizeClientKeyChat(c.name) === convId);
   chatState.convId = convId;
   chatState.clientName = (t && t.clientName) || (cl && cl.name) || convId;
   refreshChatData(true);
@@ -12868,7 +13185,7 @@ function selectWidgetThread(convId) {
 
 function startStaffChatWithClient(clientName) {
   if (!clientName) return;
-  chatState.convId = clientName.trim().toLowerCase().replace(/\s+/g, ' ');
+  chatState.convId = normalizeClientKeyChat(clientName);
   chatState.clientName = clientName;
   refreshChatData(true);
   const sel = document.getElementById('scNewChatClientSel');
@@ -12917,6 +13234,175 @@ function sendQuickChatTopic(text) {
   sendChatMsg('widget');
 }
 
+async function requestHumanStaffHandoff(optionalMessage) {
+  setChatMode('staff');
+  const repName = chatState.presence?.primaryName || 'Company Representative';
+  const note = String(optionalMessage || '').trim() ||
+    `[Client requested live transfer to ${repName}] أريد التحدث مباشرة مع موظف الشركة.`;
+  if (!isClientSelfAccount) {
+    showToast('Switched to direct Company Staff messaging.', 'info');
+    document.getElementById('chatWidgetInput')?.focus();
+    return;
+  }
+  const nowStr = new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+  const optMsg = {
+    msgId: 'tmp-' + Date.now(),
+    senderRole: 'client',
+    senderName: currentLoggedUser,
+    message: note,
+    timestamp: nowStr + ' · Sending to staff…'
+  };
+  chatState.messages.push(optMsg);
+  renderChatMessagesInto('chatWidgetMessages');
+  try {
+    const r = await api('sendChatMessage', {
+      convId: chatState.convId || '',
+      clientName: chatState.clientName || '',
+      message: note,
+      handoff: true
+    });
+    if (r) applyChatPayload(r);
+    showToast(`Transferred to ${repName}. Staff notified.`, 'success');
+  } catch (e) {
+    chatState.messages = chatState.messages.filter(m => m.msgId !== optMsg.msgId);
+    renderAllChatViews();
+    showToast('Transfer failed: ' + e.message, 'error');
+  }
+}
+
+async function askAiAssistant(userText, fileObj) {
+  const nowStr = new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+  const userMsgId = 'tmp-u-' + Date.now();
+  const thinkMsgId = 'tmp-ai-' + (Date.now() + 1);
+  const myRole = isClientSelfAccount ? 'client' : 'staff';
+
+  chatState.messages.push({
+    msgId: userMsgId,
+    senderRole: myRole,
+    senderName: currentLoggedUser,
+    message: userText,
+    fileName: fileObj ? fileObj.name : '',
+    timestamp: nowStr
+  });
+  chatState.messages.push({
+    msgId: thinkMsgId,
+    senderRole: 'bot',
+    senderName: 'Foam AI Assistant',
+    message: 'Thinking…',
+    timestamp: nowStr
+  });
+  chatState.aiBusy = true;
+  renderChatMessagesInto('chatWidgetMessages');
+  renderChatMessagesInto('scConvMessages');
+
+  try {
+    const history = (chatState.messages || [])
+      .filter(m => !String(m.msgId || '').startsWith('tmp-'))
+      .slice(-10)
+      .map(m => ({
+        role: m.senderRole || 'client',
+        senderName: m.senderName || m.senderUser || '',
+        text: m.message || ''
+      }));
+
+    const aiResp = await fetch('/api/chat-ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: userText,
+        history,
+        portalContext: buildChatAiContext(),
+        clientName: isClientSelfAccount ? (clientSelfName || currentLoggedUser) : (chatState.clientName || ''),
+        username: currentLoggedUser || '',
+        isClient: isClientSelfAccount,
+        companyRep: chatState.presence?.primaryName || 'Foam Support Team',
+        staffOnline: Boolean(chatState.presence?.online)
+      })
+    });
+    const aiData = await aiResp.json().catch(() => ({ ok: false, error: 'Invalid AI server response.' }));
+    if (!aiResp.ok || !aiData.ok) {
+      throw new Error(aiData.error || `AI request failed (${aiResp.status})`);
+    }
+
+    const aiReplyText = String(aiData.reply || '').trim();
+    const wantsHuman = Boolean(aiData.handoffToHuman) || isHumanHandoffIntent(userText);
+
+    // Replace typing indicator with AI reply
+    chatState.messages = chatState.messages.map(m =>
+      m.msgId === thinkMsgId
+        ? {
+            msgId: 'tmp-bot-' + Date.now(),
+            senderRole: 'bot',
+            senderName: 'Foam AI Assistant',
+            message: aiReplyText,
+            timestamp: nowStr
+          }
+        : m
+    );
+    renderChatMessagesInto('chatWidgetMessages');
+
+    if (isClientSelfAccount) {
+      if (wantsHuman) {
+        setChatMode('staff');
+        const repName = chatState.presence?.primaryName || 'Company Staff';
+        const staffText = aiData.handoffSummary
+          ? `${userText}\n\n[AI Handoff Summary]: ${aiData.handoffSummary}`
+          : userText;
+        await api('sendChatMessage', {
+          convId: chatState.convId || '',
+          clientName: chatState.clientName || '',
+          message: staffText,
+          handoff: true
+        });
+        const rBot = await api('sendChatMessage', {
+          convId: chatState.convId || '',
+          clientName: chatState.clientName || '',
+          message: aiReplyText,
+          isBotReply: true,
+          botName: 'Foam AI Assistant'
+        });
+        if (rBot) applyChatPayload(rBot);
+        showToast(`Transferred to ${repName}.`, 'success');
+      } else {
+        await api('sendChatMessage', {
+          convId: chatState.convId || '',
+          clientName: chatState.clientName || '',
+          message: userText,
+          aiHandled: true
+        });
+        const rBot = await api('sendChatMessage', {
+          convId: chatState.convId || '',
+          clientName: chatState.clientName || '',
+          message: aiReplyText,
+          isBotReply: true,
+          botName: 'Foam AI Assistant'
+        });
+        if (rBot) applyChatPayload(rBot);
+      }
+    } else if (wantsHuman) {
+      setChatMode('staff');
+      showToast('Switched to direct Company Staff messaging.', 'info');
+    }
+  } catch (err) {
+    chatState.messages = chatState.messages.map(m =>
+      m.msgId === thinkMsgId
+        ? {
+            msgId: 'tmp-err-' + Date.now(),
+            senderRole: 'bot',
+            senderName: 'Foam AI Assistant',
+            message: 'AI Error: ' + (err && err.message ? err.message : 'Unable to reach AI service.'),
+            isError: true,
+            retryText: userText,
+            timestamp: nowStr
+          }
+        : m
+    );
+    renderChatMessagesInto('chatWidgetMessages');
+  } finally {
+    chatState.aiBusy = false;
+  }
+}
+
 async function sendChatMsg(source) {
   if (!sessionToken) return;
   const isPanel = source === 'panel';
@@ -12925,6 +13411,26 @@ async function sendChatMsg(source) {
   const text = (inp ? inp.value : '').trim();
   const fileObj = isPanel ? chatState.pendingPanelFile : chatState.pendingWidgetFile;
   if (!text && !fileObj) return;
+
+  // Use AI Assistant when widget is in AI mode and no file is attached
+  if (!isPanel && chatState.chatMode === 'ai' && !fileObj) {
+    if (isClientSelfAccount && isHumanHandoffIntent(text)) {
+      if (inp) inp.value = '';
+      await requestHumanStaffHandoff(text);
+      if (inp) inp.focus();
+      return;
+    }
+    if (sendBtn) sendBtn.disabled = true;
+    if (inp) inp.value = '';
+    try {
+      await askAiAssistant(text, null);
+    } finally {
+      if (sendBtn) sendBtn.disabled = false;
+      if (inp) inp.focus();
+    }
+    return;
+  }
+
   if (!isClientSelfAccount && !chatState.convId && !chatState.clientName) {
     showToast('Select a client conversation first.', 'error');
     return;
@@ -12934,7 +13440,6 @@ async function sendChatMsg(source) {
   if (inp) inp.value = '';
   clearChatPendingFile(source);
 
-  // Optimistic bubble
   const nowStr = new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
   const optMsg = {
     msgId: 'tmp-' + Date.now(),
@@ -12959,17 +13464,7 @@ async function sendChatMsg(source) {
       payload.fileBase64 = await blobToBase64(fileObj);
     }
     const r = await api('sendChatMessage', payload);
-    if (r) {
-      chatState.convId = r.convId || chatState.convId;
-      chatState.clientName = r.clientName || chatState.clientName;
-      chatState.messages = Array.isArray(r.messages) ? r.messages : chatState.messages;
-      chatState.threads = Array.isArray(r.threads) ? r.threads : chatState.threads;
-      chatState.folderLink = r.folderLink || chatState.folderLink;
-      chatState.transcriptLink = r.transcriptLink || chatState.transcriptLink;
-      if (r.presence) chatState.presence = r.presence;
-      if (r.unreadCount !== undefined) chatState.unreadCount = r.unreadCount;
-      renderAllChatViews();
-    }
+    if (r) applyChatPayload(r);
   } catch (e) {
     chatState.messages = chatState.messages.filter(m => m.msgId !== optMsg.msgId);
     renderAllChatViews();
@@ -13026,7 +13521,7 @@ function initPortalChat() {
   chatState.activePollTimer = setInterval(() => {
     if (!sessionToken || document.hidden || !navigator.onLine) return;
     const msgPageOpen = document.getElementById('page-messages')?.classList.contains('active') && chatState.activeMsgTab === 'chat';
-    if (chatState.open || msgPageOpen) refreshChatData(true);
+    if (chatState.open || msgPageOpen) refreshChatData(true, { autoSelectUnread: !isClientSelfAccount });
   }, 5000);
 }
 
@@ -13040,6 +13535,9 @@ function stopPortalChat() {
   chatState.threads = [];
   chatState.unreadCount = 0;
   chatState.latestMsgId = '';
+  chatState.latestSender = '';
+  chatState.latestPreview = '';
+  chatState.lastError = '';
   chatState.totalMessages = 0;
   chatState.queuedRefresh = false;
   const w = document.getElementById('chatWidget');
@@ -13062,6 +13560,9 @@ document.addEventListener('keydown', (ev) => {
 window.refreshChatData = refreshChatData;
 window.sendChatMsg = sendChatMsg;
 window.sendQuickChatTopic = sendQuickChatTopic;
+window.setChatMode = setChatMode;
+window.requestHumanStaffHandoff = requestHumanStaffHandoff;
+window.applyChatPayload = applyChatPayload;
 window.onChatFilePicked = onChatFilePicked;
 window.clearChatPendingFile = clearChatPendingFile;
 window.selectStaffThread = selectStaffThread;
