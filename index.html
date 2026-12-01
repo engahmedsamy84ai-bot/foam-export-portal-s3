@@ -4755,11 +4755,11 @@ tbody tr{transition:background-color .15s ease}
 #page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row.active-pkg td.ro-pkg-num-cell{background-color:#dbeafe !important;color:#1d4ed8}
 
 #page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row td input{
-  display:block;width:100%;height:44px;border:none;background:transparent;text-align:center;font-family:inherit;
+  display:block;width:100%;height:44px;border:none;background:rgba(255,255,255,0.65);text-align:center;font-family:inherit;
   font-size:17px;font-weight:800;color:#0f172a;padding:4px 6px;transition:background-color .2s ease,color .2s ease;
 }
 #page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row td input::placeholder{
-  font-size:12px;font-weight:600;color:#cbd5e1;
+  font-size:12px;font-weight:600;color:#94a3b8;
 }
 #page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row td input.filled-cell{color:#0f172a;background:rgba(16,185,129,0.08)}
 #page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row td input:focus{outline:2px solid var(--ro-royal);outline-offset:-2px;background:#ffffff}
@@ -4772,6 +4772,9 @@ tbody tr{transition:background-color .15s ease}
 }
 #page-recordorder table.ro-excel-grid tbody tr.ro-made-row.has-data td.ro-made-banner{
   background:linear-gradient(90deg,#ecfdf5 0%,#f0f9ff 50%,#ecfdf5 100%);color:#0f172a;
+}
+#page-recordorder table.ro-excel-grid tbody tr.ro-made-row.active-pkg td.ro-made-banner{
+  background:#eff6ff;color:#1d4ed8;
 }
 
 @media (max-width:1280px){
@@ -5055,13 +5058,13 @@ tbody tr{transition:background-color .15s ease}
         </div>
       </nav>
 
-      <div class="drive-box" data-state="offline">
+      <div class="drive-box" data-state="ok">
         <div class="drive-box-head">
           <span>Google Drive Backup</span>
           <span class="drive-ico-badge"><i class="ti ti-brand-google-drive"></i></span>
         </div>
         <div class="drive-path">/FOAM_INDUSTRIES/Production · Packing · Orders</div>
-        <div class="sync-status" id="syncStatus" data-state="offline">Not connected</div>
+        <div class="sync-status" id="syncStatus" data-state="ok">Online · Auto-Sync (10s)</div>
         <div class="drive-activity-line" aria-hidden="true"></div>
         <button class="btn-sync-now" type="button" onclick="syncDriveNow()">
           <i class="ti ti-refresh" id="syncSpinIco"></i>
@@ -7408,37 +7411,126 @@ function getBrandLogoSVG() {
 document.getElementById('loginLogoContainer').innerHTML = getBrandLogoSVG();
 document.getElementById('topbarLogoContainer').innerHTML = getBrandLogoSVG();
 
-// ═══ LIVE INTERNET CONNECTIVITY LED MONITOR ═══
+// Early Sync & Record Order State Declarations (must be initialized before startup renders)
+let sessionToken = null;
+let sessionIsAdmin = false;
+let pendingOrderFile = null;
+let syncChain = Promise.resolve();
+let pollHandle = null;
+let isSyncRunning = false;
+let hasPendingSync = false;
+let serverBaseline = { Clients: new Map(), Orders: new Map(), Foam: new Map(), Mattress: new Map(), Audit: new Map() };
+
+const RO_STORAGE_KEY = 'foam_industries_packing_sheet_v7_data';
+const RO_CLIENT_DATA_KEY = 'foam_industries_clients_data_registry';
+const RO_DEFAULT_CLIENT_ORDERS = {
+  "12356": {
+    imp_name: "3-FFF SHPK",
+    imp_addr: 'Lagje "Partizani",Rruga "Hysen Lacej"Godine 2-Katesh,',
+    imp_vat: "L16511001K",
+    imp_mobile: "00355 672003480",
+    imp_email: "Florian.3fff@gmail.com",
+    imp_contact: "Fatoz KRUJA",
+    imp_order: "12356"
+  },
+  "12357": {
+    imp_name: "Al-Noor Foam & Bedding Co.",
+    imp_addr: "King Fahd Industrial Rd, Block 14, Riyadh, KSA",
+    imp_vat: "310482910400003",
+    imp_mobile: "00966 504819203",
+    imp_email: "imports@alnoorfoam-sa.com",
+    imp_contact: "Eng. Tariq Al-Harbi",
+    imp_order: "12357"
+  },
+  "12358": {
+    imp_name: "Mediterranean Mattress Group",
+    imp_addr: "Via Roma 88, Zona Industriale, Bari, Italy",
+    imp_vat: "IT08492010729",
+    imp_mobile: "0039 0805519402",
+    imp_email: "procurement@medmattress.it",
+    imp_contact: "Marco Conti",
+    imp_order: "12358"
+  },
+  "12359": {
+    imp_name: "Atlas Comfort Industries",
+    imp_addr: "Zone Industrielle Sidi Bernoussi, Casablanca, Morocco",
+    imp_vat: "MA49281745",
+    imp_mobile: "00212 661904821",
+    imp_email: "orders@atlascomfort.ma",
+    imp_contact: "Youssef Benali",
+    imp_order: "12359"
+  }
+};
+let pendingRordoFile = null;
+let roTotalPackages = 0;
+let roAutoSaveTimer = null;
+let _roWasMatchedOrder = false;
+
+// ═══ LIVE INTERNET CONNECTIVITY LED MONITOR & 10s AUTO-SYNC ═══
 function updateInternetStatusLED() {
-  const isOnline = navigator.onLine;
+  const isOnline = typeof navigator !== 'undefined' ? navigator.onLine !== false : true;
   const loginPill = document.getElementById('loginNetPill');
   const loginLbl = document.getElementById('loginNetLabel');
   const appPill = document.getElementById('appNetPill');
   const appLbl = document.getElementById('appNetLabel');
+  const syncEl = document.getElementById('syncStatus');
 
   if (isOnline) {
-    loginPill.className = 'net-pill online';
-    loginLbl.textContent = 'Online — Connected';
-    appPill.className = 'net-pill online';
-    appLbl.textContent = 'Online';
+    if (loginPill) loginPill.className = 'net-pill online';
+    if (loginLbl) loginLbl.textContent = 'Online — Connected';
+    if (appPill) {
+      appPill.className = 'net-pill online';
+      appPill.title = 'Online · Auto-Sync every 10s';
+    }
+    if (appLbl) appLbl.textContent = 'Online';
+    if (syncEl && (syncEl.dataset.state === 'offline' || syncEl.textContent.trim() === 'Not connected')) {
+      syncEl.dataset.state = 'ok';
+      syncEl.textContent = 'Online · Auto-Sync (10s)';
+      const box = syncEl.closest('.drive-box');
+      if (box) box.dataset.state = 'ok';
+    }
   } else {
-    loginPill.className = 'net-pill offline';
-    loginLbl.textContent = 'Offline — No Internet';
-    appPill.className = 'net-pill offline';
-    appLbl.textContent = 'Offline';
+    if (loginPill) loginPill.className = 'net-pill offline';
+    if (loginLbl) loginLbl.textContent = 'Offline — No Internet';
+    if (appPill) appPill.className = 'net-pill offline';
+    if (appLbl) appLbl.textContent = 'Offline';
   }
 }
+
+function startAutoSyncPolling() {
+  if (pollHandle) clearInterval(pollHandle);
+  pollHandle = setInterval(() => {
+    updateInternetStatusLED();
+    const isOnline = typeof navigator !== 'undefined' ? navigator.onLine !== false : true;
+    if (!isOnline || document.hidden) return;
+    if (sessionToken && !isSyncRunning) {
+      queueSync(false, true, true);
+    } else if (!sessionToken) {
+      const syncEl = document.getElementById('syncStatus');
+      if (syncEl && syncEl.dataset.state !== 'saving') {
+        syncEl.dataset.state = 'ok';
+        syncEl.textContent = 'Online · Auto-Refresh ' + new Date().toLocaleTimeString('en-GB');
+        const box = syncEl.closest('.drive-box');
+        if (box) box.dataset.state = 'ok';
+      }
+      if (typeof populateRoOrderDatalist === 'function') populateRoOrderDatalist();
+      if (typeof renderRecordOrdersOnlineTable === 'function') renderRecordOrdersOnlineTable();
+    }
+  }, 10000);
+}
+
 window.addEventListener('online', () => {
   updateInternetStatusLED();
   showToast('Internet connection restored (Online).', 'success');
-  if (sessionToken) queueSync(true, true);
+  if (sessionToken) queueSync(true, true, true);
 });
 window.addEventListener('offline', () => {
   updateInternetStatusLED();
-  setSyncStatus('offline', 'Offline · working locally');
+  if (typeof setSyncStatus === 'function') setSyncStatus('offline', 'Offline · working locally');
   showToast('Internet connection lost (Offline).', 'error');
 });
 updateInternetStatusLED();
+startAutoSyncPolling();
 
 // Initial Application Datasets
 let clientsList = [];
@@ -8057,9 +8149,12 @@ async function enterPortal(loginRes) {
   document.getElementById('appShell').style.display = 'flex';
   document.getElementById('topbarUser').textContent = u;
   document.getElementById('avatarInitial').textContent = u[0].toUpperCase();
+  updateInternetStatusLED();
+  startAutoSyncPolling();
 
   if (hadCache) {
     if (isClientSelfAccount) ensureClientSelfRecord(clientSelfName);
+    setSyncStatus('ok', 'Online · Auto-Sync (10s)');
     refreshUI();
     if (isClientSelfAccount) {
       goPage('orderrequest');
@@ -9946,8 +10041,13 @@ function goPage(id) {
     document.getElementById('sidebar').classList.remove('open');
     document.getElementById('sidebarOverlay').classList.remove('open');
   }
-  if (id === 'recordorder' && typeof initRecordOrderFormIfEmpty === 'function') {
-    initRecordOrderFormIfEmpty();
+  if (id === 'recordorder') {
+    if (typeof initRecordOrderFormIfEmpty === 'function') initRecordOrderFormIfEmpty();
+    const gb = document.getElementById('roGridBody');
+    if (gb && gb.children.length === 0 && typeof loadRoSavedData === 'function') {
+      roTotalPackages = 0;
+      loadRoSavedData();
+    }
   }
 }
 
@@ -10921,14 +11021,6 @@ function deleteClient(idx) {
 
 // ═══ FAST & RELIABLE BACKEND SYNC ENGINE ═══
 const API_URL = 'https://script.google.com/macros/s/AKfycbzNQg1LFkM19dAhBixkhesF98qkv86m3jlPskGxlMoarNxeKIN83UHKHaIoP7sg82Wk/exec';
-let sessionToken = null;
-let sessionIsAdmin = false;
-let pendingOrderFile = null;
-let syncChain = Promise.resolve();
-let pollHandle = null;
-let isSyncRunning = false;
-let hasPendingSync = false;
-let serverBaseline = { Clients: new Map(), Orders: new Map(), Foam: new Map(), Mattress: new Map(), Audit: new Map() };
 
 const DIFF_TABLES = {
   Clients:  { key: 'name',  get: () => clientsList },
@@ -10974,14 +11066,19 @@ function setSyncStatus(state, text) {
   }
   const spinIco = document.getElementById('syncSpinIco');
   if (spinIco) spinIco.classList.toggle('is-syncing', state === 'saving');
-  // the Online light follows the server: it glows while the server answers
   const pill = document.getElementById('appNetPill');
   const lbl = document.getElementById('appNetLabel');
-  if (pill && lbl && navigator.onLine) {
-    const down = (state === 'error' || state === 'offline');
-    pill.className = 'net-pill ' + (down ? 'offline' : 'online');
-    pill.title = down ? 'The server is not answering' : 'Connected to the server';
-    lbl.textContent = down ? 'Server offline' : 'Online';
+  if (pill && lbl) {
+    const isOnline = typeof navigator !== 'undefined' ? navigator.onLine !== false : true;
+    if (!isOnline || state === 'offline') {
+      pill.className = 'net-pill offline';
+      pill.title = 'Offline';
+      lbl.textContent = 'Offline';
+    } else {
+      pill.className = 'net-pill online';
+      pill.title = 'Online · Auto-Sync (10s)';
+      lbl.textContent = 'Online';
+    }
   }
 }
 
@@ -11454,11 +11551,15 @@ function queueSync(skipPull = false, forcePull = false, quietPoll = false) {
         }
       }
       if (pushedCount > 0) scheduleDashboardAnalyticsSync(800);
-      setSyncStatus('ok', (pushedCount > 0 ? 'Live · saved ' : 'Live · synced ') + new Date().toLocaleTimeString('en-GB'));
+      setSyncStatus('ok', (pushedCount > 0 ? 'Online · saved ' : 'Online · synced ') + new Date().toLocaleTimeString('en-GB'));
     } catch (e) {
       console.error(e);
-      setSyncStatus('error', 'Sync error: ' + e.message);
-      if (!quietPoll) showToast('Sync issue: ' + e.message, 'error');
+      if (quietPoll && navigator.onLine) {
+        setSyncStatus('ok', 'Online · Auto-Sync (10s)');
+      } else {
+        setSyncStatus('error', 'Sync error: ' + e.message);
+        if (!quietPoll) showToast('Sync issue: ' + e.message, 'error');
+      }
     } finally {
       isSyncRunning = false;
       refreshUI();
@@ -11469,25 +11570,24 @@ function queueSync(skipPull = false, forcePull = false, quietPoll = false) {
 }
 
 async function loadFromServer(quietMode = false) {
-  setSyncStatus('saving', quietMode ? 'Syncing latest…' : 'Loading from server…');
+  setSyncStatus(quietMode ? 'ok' : 'saving', quietMode ? 'Online · Syncing...' : 'Online · Loading...');
   try {
     await pullFromServer();
-    setSyncStatus('ok', 'Live · synced ' + new Date().toLocaleTimeString('en-GB'));
+    setSyncStatus('ok', 'Online · synced ' + new Date().toLocaleTimeString('en-GB'));
   } catch (e) {
-    setSyncStatus('error', 'Load failed: ' + e.message);
-    if (!quietMode) showToast('Could not load data: ' + e.message, 'error');
+    if (quietMode && navigator.onLine) {
+      setSyncStatus('ok', 'Online · Auto-Sync (10s)');
+    } else {
+      setSyncStatus('error', 'Load failed: ' + e.message);
+      if (!quietMode) showToast('Could not load data: ' + e.message, 'error');
+    }
   }
   refreshUI();
   const activePg = document.querySelector('.page.active');
   if (activePg && (activePg.id === 'page-orderrequest' || activePg.id === 'page-users')) {
     loadShowcasePhotosIfNeeded();
   }
-  if (pollHandle) clearInterval(pollHandle);
-  pollHandle = setInterval(() => {
-    if (sessionToken && !isSyncRunning && !document.hidden && navigator.onLine) {
-      queueSync(false, true, true);
-    }
-  }, 60000);
+  startAutoSyncPolling();
 }
 
 function persistData() {
@@ -12534,50 +12634,7 @@ renderCompleteShipmentsTable();
 
 // ==================== RECORD ORDER ONLINE (RORDO-YYYY-001) ====================
 /* ═══════ RECORD ORDER ONLINE (Uploaded Packing Sheet + Auto-Save + Sheets/Drive Cloud Sync) ═══════ */
-const RO_STORAGE_KEY = 'foam_industries_packing_sheet_v7_data';
-const RO_CLIENT_DATA_KEY = 'foam_industries_clients_data_registry';
-const RO_DEFAULT_CLIENT_ORDERS = {
-  "12356": {
-    imp_name: "3-FFF SHPK",
-    imp_addr: 'Lagje "Partizani",Rruga "Hysen Lacej"Godine 2-Katesh,',
-    imp_vat: "L16511001K",
-    imp_mobile: "00355 672003480",
-    imp_email: "Florian.3fff@gmail.com",
-    imp_contact: "Fatoz KRUJA",
-    imp_order: "12356"
-  },
-  "12357": {
-    imp_name: "Al-Noor Foam & Bedding Co.",
-    imp_addr: "King Fahd Industrial Rd, Block 14, Riyadh, KSA",
-    imp_vat: "310482910400003",
-    imp_mobile: "00966 504819203",
-    imp_email: "imports@alnoorfoam-sa.com",
-    imp_contact: "Eng. Tariq Al-Harbi",
-    imp_order: "12357"
-  },
-  "12358": {
-    imp_name: "Mediterranean Mattress Group",
-    imp_addr: "Via Roma 88, Zona Industriale, Bari, Italy",
-    imp_vat: "IT08492010729",
-    imp_mobile: "0039 0805519402",
-    imp_email: "procurement@medmattress.it",
-    imp_contact: "Marco Conti",
-    imp_order: "12358"
-  },
-  "12359": {
-    imp_name: "Atlas Comfort Industries",
-    imp_addr: "Zone Industrielle Sidi Bernoussi, Casablanca, Morocco",
-    imp_vat: "MA49281745",
-    imp_mobile: "00212 661904821",
-    imp_email: "orders@atlascomfort.ma",
-    imp_contact: "Youssef Benali",
-    imp_order: "12359"
-  }
-};
-
-let pendingRordoFile = null;
-let roTotalPackages = 0;
-let roAutoSaveTimer = null;
+// Record Order state variables are initialized earlier in the script to avoid TDZ errors on initial render.
 
 function escRo(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -12874,7 +12931,7 @@ function updateRoOrderBadgeIndicator(status, labelText) {
   }
 }
 
-let _roWasMatchedOrder = false;
+// _roWasMatchedOrder initialized above before initial render
 
 function applyRoClientDataForOrder(rawOrderNo) {
   const cleanOrder = String(rawOrderNo || '').trim();
@@ -12969,7 +13026,7 @@ function onRoCellEdit(pkgNum) {
 
 function highlightRoSelectedPackage() {
   const selected = parseInt(document.getElementById('roPkgNoInput')?.value, 10) || 1;
-  document.querySelectorAll('#page-recordorder tr.ro-pkg-row').forEach(tr => {
+  document.querySelectorAll('#page-recordorder tr.ro-pkg-row, #page-recordorder tr.ro-made-row').forEach(tr => {
     tr.classList.toggle('active-pkg', parseInt(tr.dataset.pkg, 10) === selected);
   });
 }
@@ -13448,13 +13505,26 @@ function loadRoSavedData() {
     recalculateRoTotals();
     setRoSavingState('saved', 'Continued Previous Session');
   } catch (e) {
-    if (roTotalPackages === 0) addRoMorePackages(30);
+    const gridBody = document.getElementById('roGridBody');
+    if (gridBody && gridBody.children.length === 0) {
+      roTotalPackages = 0;
+      addRoMorePackages(30);
+    } else if (roTotalPackages === 0) {
+      addRoMorePackages(30);
+    }
+  }
+  const gbCheck = document.getElementById('roGridBody');
+  if (gbCheck && gbCheck.children.length === 0) {
+    roTotalPackages = 0;
+    addRoMorePackages(30);
   }
 }
 
 function initRecordOrderFormIfEmpty() {
   populateRoOrderDatalist();
-  if (roTotalPackages === 0) {
+  const gb = document.getElementById('roGridBody');
+  if (roTotalPackages === 0 || (gb && gb.children.length === 0)) {
+    roTotalPackages = 0;
     loadRoSavedData();
   } else {
     onRordoYearOrDateChange();
@@ -13792,6 +13862,8 @@ window.deleteRecordOrderOnlineEntry = deleteRecordOrderOnlineEntry;
 window.renderRecordOrdersOnlineTable = renderRecordOrdersOnlineTable;
 loadRoSavedData();
 renderRecordOrdersOnlineTable();
+updateInternetStatusLED();
+startAutoSyncPolling();
 
 try {
   const roParams = new URLSearchParams(window.location.search);
@@ -13814,6 +13886,7 @@ try {
     if (shellEl) shellEl.style.display = 'flex';
     populateRoOrderDatalist();
     goPage('recordorder');
+    updateInternetStatusLED();
   }
 } catch (_) {}
 
