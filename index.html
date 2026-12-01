@@ -6502,6 +6502,7 @@ tbody tr{transition:background-color .15s ease}
   </div>
 
   <div class="cw-chips" id="chatQuickChips">
+    <button type="button" class="cw-chip" onclick="sendQuickChatTopic('اعرض لي كل بيانات حسابي وتفاصيل التواصل والأوزان والطلبات')"><i class="ti ti-id"></i> Account Info</button>
     <button type="button" class="cw-chip" onclick="sendQuickChatTopic('كم عدد الأوردرات المطلوبة والمنفذة وحالة كل أوردر؟')"><i class="ti ti-package"></i> Orders Summary</button>
     <button type="button" class="cw-chip" onclick="sendQuickChatTopic('ما حالة الأوردرات الحالية ومراحل الشحن والتسليم؟')"><i class="ti ti-truck-delivery"></i> Order Status</button>
     <button type="button" class="cw-chip" onclick="requestHumanStaffHandoff()"><i class="ti ti-user-share"></i> Talk to Staff</button>
@@ -6725,13 +6726,15 @@ var chatState = {
   heartbeatTimer: null,
   activePollTimer: null,
   busyFetch: false,
+  busyHeartbeat: false,
   queuedRefresh: false,
   queuedMarkRead: false,
   queuedAutoSelect: false,
   latestMsgId: '',
   latestSender: '',
   latestPreview: '',
-  totalMessages: 0
+  totalMessages: 0,
+  archiveChain: null
 };
 window.chatState = chatState;
 
@@ -12750,6 +12753,10 @@ function buildChatAiContext() {
     : (chatState.clientName || '');
   const scopeNorm = normalizeClientKeyChat(scopeClient);
 
+  const matchedUser = (typeof systemUsers !== 'undefined' && Array.isArray(systemUsers))
+    ? (systemUsers.find(u => normalizeClientKeyChat(u.username) === normalizeClientKeyChat(currentLoggedUser)) || null)
+    : null;
+
   const visibleOrders = typeof getVisibleOrders === 'function' ? getVisibleOrders() : getCombinedOrders();
   const scopedOrders = (isClientSelfAccount || !scopeNorm)
     ? visibleOrders
@@ -12785,6 +12792,24 @@ function buildChatAiContext() {
   const isDone = (o) => String(o.status || '').toLowerCase() === 'delivered' || Number(o.progress || 0) >= 100;
   const completedOrders = scopedOrders.filter(isDone);
   const inProgressOrders = scopedOrders.filter(o => !isDone(o));
+  const checkMattress = (o) => (typeof isMattressOrder === 'function')
+    ? isMattressOrder(o)
+    : (/^MORD-/i.test(String(o.ordNo || '')) || Number(o.mattressKg || 0) > 0);
+
+  const foamOrdersCount = scopedOrders.filter(o => !checkMattress(o)).length;
+  const mattressOrdersCount = scopedOrders.filter(o => checkMattress(o)).length;
+  const num = (v) => Number(v) || 0;
+  const totalFoamKg = scopedOrders.reduce((s, o) => s + num(o.foamKg), 0);
+  const totalMattressKg = scopedOrders.reduce((s, o) => s + num(o.mattressKg), 0);
+  const totalPlasticKg = scopedOrders.reduce((s, o) => s + num(o.plasticKg), 0);
+  const totalGrossKg = scopedOrders.reduce((s, o) => s + num(o.grossKg), 0);
+  const totalSheets = scopedOrders.reduce((s, o) => s + num(o.sheets), 0);
+  const totalRolls = scopedOrders.reduce((s, o) => s + num(o.rolls), 0);
+  const stageCounts = {};
+  scopedOrders.forEach(o => {
+    const st = String(o.status || 'Unknown');
+    stageCounts[st] = (stageCounts[st] || 0) + 1;
+  });
 
   const clientProfile = (clientsList || []).find(c =>
     normalizeClientKeyChat(c.name) === (scopeNorm || normalizeClientKeyChat(clientSelfName || currentLoggedUser))
@@ -12792,73 +12817,126 @@ function buildChatAiContext() {
 
   return {
     scopeClient: scopeClient || 'All Clients',
+    accountUser: {
+      username: currentLoggedUser || '',
+      title: (matchedUser && matchedUser.title) || '',
+      email: (matchedUser && matchedUser.email) || (clientProfile && clientProfile.email) || '',
+      mobile: (matchedUser && matchedUser.mobile) || (clientProfile && clientProfile.mobile) || '',
+      isClientAccount: Boolean(isClientSelfAccount),
+      isAdmin: Boolean(typeof sessionIsAdmin !== 'undefined' && sessionIsAdmin),
+      permissions: matchedUser ? {
+        dash: matchedUser.dash,
+        clients: matchedUser.clients,
+        orders: matchedUser.orders,
+        production: matchedUser.production,
+        packing: matchedUser.packing,
+        messages: matchedUser.messages,
+        users: matchedUser.users
+      } : null
+    },
     summary: {
       requestedOrdersCount: scopedRequests.length,
       totalOrdersCount: scopedOrders.length,
       completedOrdersCount: completedOrders.length,
       inProgressOrdersCount: inProgressOrders.length,
+      foamOrdersCount: foamOrdersCount,
+      mattressOrdersCount: mattressOrdersCount,
       completeShipmentsCount: scopedComplete.length,
-      quotationsCount: scopedQuotations.length
+      quotationsCount: scopedQuotations.length,
+      totalFoamKg: totalFoamKg,
+      totalMattressKg: totalMattressKg,
+      totalPlasticKg: totalPlasticKg,
+      totalGrossKg: totalGrossKg,
+      totalSheets: totalSheets,
+      totalRolls: totalRolls,
+      stageCounts: stageCounts
     },
     clientProfile: clientProfile ? {
-      name: clientProfile.name,
-      country: clientProfile.country,
-      region: clientProfile.region,
-      contact: clientProfile.contact,
-      mobile: clientProfile.mobile,
-      email: clientProfile.email,
-      status: clientProfile.status,
-      qtyKg2026: clientProfile.qtyKg2026,
-      qtyKg2025: clientProfile.qtyKg2025,
-      lastOrder: clientProfile.lastOrder
+      name: clientProfile.name || '',
+      country: clientProfile.country || '',
+      region: clientProfile.region || '',
+      vat: clientProfile.vat || '',
+      address: clientProfile.address || '',
+      firstRegistered: clientProfile.firstRegistered || '',
+      contact: clientProfile.contact || '',
+      mobile: clientProfile.mobile || '',
+      email: clientProfile.email || '',
+      status: clientProfile.status || '',
+      qtyKg2026: clientProfile.qtyKg2026 || 0,
+      qtyKg2025: clientProfile.qtyKg2025 || 0,
+      lastOrder: clientProfile.lastOrder || ''
     } : null,
-    orderRequests: scopedRequests.slice(0, 25).map(r => ({
+    orderRequests: scopedRequests.slice(0, 30).map(r => ({
       reqNo: r.reqNo,
       ordNo: r.ordNo,
       client: r.client,
       category: r.category,
+      year: r.year,
+      country: r.country,
+      region: r.region,
+      contact: r.contact,
+      mobile: r.mobile,
+      email: r.email,
+      createdBy: r.createdBy,
       createdAt: r.createdAt,
       fileName: r.fileName,
       notes: r.notes
     })),
-    orders: scopedOrders.slice(0, 40).map(o => ({
+    orders: scopedOrders.slice(0, 50).map(o => ({
       ordNo: o.ordNo,
+      reqNo: o.reqNo || '',
+      category: checkMattress(o) ? 'Mattress' : 'Foam',
       client: o.client,
       dest: o.dest,
       reqDate: o.reqDate,
       expDate: o.expDate,
       deliveryDate: o.deliveryDate,
       status: o.status,
+      stage: o.stage || '',
       progress: o.progress,
       foamKg: o.foamKg,
       mattressKg: o.mattressKg,
       plasticKg: o.plasticKg,
       grossKg: o.grossKg,
       sheets: o.sheets,
-      rolls: o.rolls
+      rolls: o.rolls,
+      size: o.size || '',
+      orderFile: o.orderFile || '',
+      packingName: o.packingName || '',
+      notes: o.notes || ''
     })),
-    completeShipments: scopedComplete.slice(0, 25).map(c => ({
+    completeShipments: scopedComplete.slice(0, 30).map(c => ({
       cordNo: c.cordNo,
       ordNo: c.ordNo,
       reqNo: c.reqNo,
       client: c.client,
+      exporter: c.exporter || '',
       dest: c.dest,
       blNo: c.blNo,
+      container: c.container || '',
       vessel: c.vessel,
+      cargoDesc: c.cargoDesc || '',
+      incoterms: c.incoterms || '',
       eta: c.eta,
       deliveryDate: c.deliveryDate,
       status: c.status,
       progress: c.progress,
-      grossKg: c.grossKg
+      foamKg: c.foamKg || 0,
+      plasticKg: c.plasticKg || 0,
+      grossKg: c.grossKg || 0,
+      sheets: c.sheets || 0,
+      rolls: c.rolls || 0,
+      notes: c.notes || ''
     })),
-    quotations: scopedQuotations.slice(0, 15).map(q => ({
+    quotations: scopedQuotations.slice(0, 20).map(q => ({
       quoNo: q.quoNo,
       clientName: q.clientName,
       category: q.category,
       quoDate: q.quoDate,
       validUntil: q.validUntil,
       currency: q.currency,
-      total: q.total
+      total: q.total,
+      items: Array.isArray(q.items) ? q.items.slice(0, 10) : []
     })),
     supportInfo: {
       companyRep: chatState.presence?.primaryName || 'Foam Support Team',
@@ -13098,13 +13176,25 @@ async function refreshChatData(markRead = false, opts = {}) {
 }
 
 async function pollChatHeartbeat() {
-  if (!sessionToken || document.hidden || !navigator.onLine) return;
+  if (!sessionToken || document.hidden || !navigator.onLine || chatState.busyHeartbeat || chatState.busyFetch) return;
+  chatState.busyHeartbeat = true;
   try {
     const prevUnread = Number(chatState.unreadCount) || 0;
     const prevLatest = String(chatState.latestMsgId || '');
     const prevTotal = Number(chatState.totalMessages) || 0;
-    const r = await api('chatHeartbeat', {}, true);
+    const msgPageOpen = Boolean(document.getElementById('page-messages')?.classList.contains('active') && chatState.activeMsgTab === 'chat');
+    const shouldMark = Boolean(chatState.open || msgPageOpen);
+    const needInitialLoad = !Array.isArray(chatState.messages) || chatState.messages.length === 0;
+
+    const r = await api('chatHeartbeat', {
+      lastMsgId: prevLatest,
+      lastTotal: prevTotal,
+      convId: chatState.convId || '',
+      markRead: shouldMark,
+      includeData: needInitialLoad
+    }, true);
     if (!r) return;
+
     if (r.presence) updateChatPresenceUI(r.presence);
     if (r.latestSender !== undefined) chatState.latestSender = String(r.latestSender || '');
     if (r.latestPreview !== undefined) chatState.latestPreview = String(r.latestPreview || '');
@@ -13112,20 +13202,27 @@ async function pollChatHeartbeat() {
     const nextLatest = r.latestMsgId ? String(r.latestMsgId) : prevLatest;
     const nextTotal = r.totalMessages !== undefined ? Number(r.totalMessages) : prevTotal;
     if (r.unreadCount !== undefined) updateChatBadgesUI(nextUnread);
-    const missingDisplayedMsgs = nextUnread > 0 && (!Array.isArray(chatState.messages) || chatState.messages.length === 0);
-    const hasNewActivity = (nextUnread !== prevUnread) || (nextLatest && nextLatest !== prevLatest) || (nextTotal !== prevTotal) || missingDisplayedMsgs;
-    if (hasNewActivity) {
+
+    const hasNewActivity = (nextUnread !== prevUnread) || (nextLatest && nextLatest !== prevLatest) || (nextTotal !== prevTotal) || (nextUnread > 0 && needInitialLoad);
+
+    if (r.chatData) {
+      applyChatPayload(r.chatData);
+    } else if (hasNewActivity) {
       chatState.latestMsgId = nextLatest;
       chatState.totalMessages = nextTotal;
-      await refreshChatData(false, { autoSelectUnread: !isClientSelfAccount && (!chatState.open || missingDisplayedMsgs) });
-      if (!isClientSelfAccount && nextUnread > prevUnread && !chatState.open) {
-        const tUnread = (chatState.threads || []).find(t => t.unread > 0);
-        const who = (tUnread && tUnread.clientName) || chatState.latestSender || 'a client';
-        const prev = (tUnread && tUnread.lastMessage) || chatState.latestPreview || '';
-        showToast(prev ? `${who}: ${prev.slice(0, 70)}` : `New message from ${who}`, 'info');
-      }
+      await refreshChatData(shouldMark, { autoSelectUnread: !isClientSelfAccount && (!chatState.open || needInitialLoad) });
     }
-  } catch (e) {}
+
+    if (!isClientSelfAccount && nextUnread > prevUnread && !chatState.open) {
+      const tUnread = (chatState.threads || []).find(t => t.unread > 0);
+      const who = (tUnread && tUnread.clientName) || chatState.latestSender || 'a client';
+      const prev = (tUnread && tUnread.lastMessage) || chatState.latestPreview || '';
+      showToast(prev ? `${who}: ${prev.slice(0, 70)}` : `New message from ${who}`, 'info');
+    }
+  } catch (e) {
+  } finally {
+    chatState.busyHeartbeat = false;
+  }
 }
 
 function toggleChatWidget(force) {
@@ -13270,6 +13367,94 @@ async function requestHumanStaffHandoff(optionalMessage) {
   }
 }
 
+async function callChatAiApi(payload) {
+  const endpoints = [];
+  if (typeof window !== 'undefined' && window.location && /^https?:$/i.test(window.location.protocol)) {
+    endpoints.push('/api/chat-ai');
+  }
+  endpoints.push('https://ais-pre-cmi36h5i3j3gga2etwgrf6-288351526755.europe-west3.run.app/api/chat-ai');
+  endpoints.push('https://ais-dev-cmi36h5i3j3gga2etwgrf6-288351526755.europe-west3.run.app/api/chat-ai');
+
+  let lastErr = new Error('Unable to reach AI service.');
+  for (let i = 0; i < endpoints.length; i++) {
+    const url = endpoints[i];
+    try {
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await resp.json().catch(() => ({ ok: false, error: `HTTP ${resp.status}` }));
+      if (resp.ok && data && data.ok) {
+        return data;
+      }
+      lastErr = new Error((data && data.error) || `AI request failed (${resp.status})`);
+      // Only fall back to remote URLs when same-origin /api/chat-ai is missing (e.g. static host 404/405)
+      if (resp.status !== 404 && resp.status !== 405) {
+        break;
+      }
+    } catch (netErr) {
+      lastErr = netErr instanceof Error ? netErr : new Error('Network error contacting AI service.');
+    }
+  }
+  throw lastErr;
+}
+
+function enqueueAiArchiveToServer(userText, aiReplyText, wantsHuman, handoffSummary) {
+  if (!isClientSelfAccount) return;
+  const runSave = async () => {
+    try {
+      if (wantsHuman) {
+        const staffText = handoffSummary
+          ? `${userText}\n\n[AI Handoff Summary]: ${handoffSummary}`
+          : userText;
+        await api('sendChatMessage', {
+          convId: chatState.convId || '',
+          clientName: chatState.clientName || '',
+          message: staffText,
+          handoff: true
+        }, true);
+      } else {
+        await api('sendChatMessage', {
+          convId: chatState.convId || '',
+          clientName: chatState.clientName || '',
+          message: userText,
+          aiHandled: true
+        }, true);
+      }
+      const rBot = await api('sendChatMessage', {
+        convId: chatState.convId || '',
+        clientName: chatState.clientName || '',
+        message: aiReplyText,
+        isBotReply: true,
+        botName: 'Foam AI Assistant'
+      }, true);
+      if (rBot) {
+        // Merge server state while preserving any newer optimistic messages typed in parallel
+        const serverMsgs = Array.isArray(rBot.messages) ? rBot.messages : [];
+        const unsentLocal = (chatState.messages || []).filter(m =>
+          String(m.msgId || '').startsWith('tmp-') &&
+          m.message &&
+          m.message !== userText &&
+          m.message !== aiReplyText &&
+          m.message !== 'Thinking…'
+        );
+        if (rBot.convId !== undefined) chatState.convId = rBot.convId || chatState.convId;
+        if (rBot.clientName !== undefined) chatState.clientName = rBot.clientName || chatState.clientName;
+        if (rBot.latestMsgId) chatState.latestMsgId = rBot.latestMsgId;
+        if (rBot.totalMessages !== undefined) chatState.totalMessages = Number(rBot.totalMessages) || 0;
+        if (rBot.presence) chatState.presence = rBot.presence;
+        if (rBot.threads) chatState.threads = rBot.threads;
+        if (rBot.folderLink !== undefined) chatState.folderLink = rBot.folderLink || '';
+        if (rBot.transcriptLink !== undefined) chatState.transcriptLink = rBot.transcriptLink || '';
+        chatState.messages = serverMsgs.concat(unsentLocal);
+        renderAllChatViews();
+      }
+    } catch (e) {}
+  };
+  chatState.archiveChain = (chatState.archiveChain || Promise.resolve()).then(runSave, runSave);
+}
+
 async function askAiAssistant(userText, fileObj) {
   const nowStr = new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
   const userMsgId = 'tmp-u-' + Date.now();
@@ -13305,29 +13490,21 @@ async function askAiAssistant(userText, fileObj) {
         text: m.message || ''
       }));
 
-    const aiResp = await fetch('/api/chat-ai', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        message: userText,
-        history,
-        portalContext: buildChatAiContext(),
-        clientName: isClientSelfAccount ? (clientSelfName || currentLoggedUser) : (chatState.clientName || ''),
-        username: currentLoggedUser || '',
-        isClient: isClientSelfAccount,
-        companyRep: chatState.presence?.primaryName || 'Foam Support Team',
-        staffOnline: Boolean(chatState.presence?.online)
-      })
+    const aiData = await callChatAiApi({
+      message: userText,
+      history,
+      portalContext: buildChatAiContext(),
+      clientName: isClientSelfAccount ? (clientSelfName || currentLoggedUser) : (chatState.clientName || ''),
+      username: currentLoggedUser || '',
+      isClient: isClientSelfAccount,
+      companyRep: chatState.presence?.primaryName || 'Foam Support Team',
+      staffOnline: Boolean(chatState.presence?.online)
     });
-    const aiData = await aiResp.json().catch(() => ({ ok: false, error: 'Invalid AI server response.' }));
-    if (!aiResp.ok || !aiData.ok) {
-      throw new Error(aiData.error || `AI request failed (${aiResp.status})`);
-    }
 
     const aiReplyText = String(aiData.reply || '').trim();
     const wantsHuman = Boolean(aiData.handoffToHuman) || isHumanHandoffIntent(userText);
 
-    // Replace typing indicator with AI reply
+    // Replace typing indicator immediately with AI reply
     chatState.messages = chatState.messages.map(m =>
       m.msgId === thinkMsgId
         ? {
@@ -13341,48 +13518,14 @@ async function askAiAssistant(userText, fileObj) {
     );
     renderChatMessagesInto('chatWidgetMessages');
 
-    if (isClientSelfAccount) {
-      if (wantsHuman) {
-        setChatMode('staff');
-        const repName = chatState.presence?.primaryName || 'Company Staff';
-        const staffText = aiData.handoffSummary
-          ? `${userText}\n\n[AI Handoff Summary]: ${aiData.handoffSummary}`
-          : userText;
-        await api('sendChatMessage', {
-          convId: chatState.convId || '',
-          clientName: chatState.clientName || '',
-          message: staffText,
-          handoff: true
-        });
-        const rBot = await api('sendChatMessage', {
-          convId: chatState.convId || '',
-          clientName: chatState.clientName || '',
-          message: aiReplyText,
-          isBotReply: true,
-          botName: 'Foam AI Assistant'
-        });
-        if (rBot) applyChatPayload(rBot);
-        showToast(`Transferred to ${repName}.`, 'success');
-      } else {
-        await api('sendChatMessage', {
-          convId: chatState.convId || '',
-          clientName: chatState.clientName || '',
-          message: userText,
-          aiHandled: true
-        });
-        const rBot = await api('sendChatMessage', {
-          convId: chatState.convId || '',
-          clientName: chatState.clientName || '',
-          message: aiReplyText,
-          isBotReply: true,
-          botName: 'Foam AI Assistant'
-        });
-        if (rBot) applyChatPayload(rBot);
-      }
-    } else if (wantsHuman) {
+    if (wantsHuman) {
       setChatMode('staff');
-      showToast('Switched to direct Company Staff messaging.', 'info');
+      const repName = chatState.presence?.primaryName || 'Company Staff';
+      showToast(isClientSelfAccount ? `Transferred to ${repName}.` : 'Switched to direct Company Staff messaging.', isClientSelfAccount ? 'success' : 'info');
     }
+
+    // Archive client question + AI reply to Sheets/Drive and trigger instant admin email without blocking UI
+    enqueueAiArchiveToServer(userText, aiReplyText, wantsHuman, aiData.handoffSummary);
   } catch (err) {
     chatState.messages = chatState.messages.map(m =>
       m.msgId === thinkMsgId
@@ -13516,13 +13659,14 @@ function initPortalChat() {
   renderAllChatViews();
   refreshChatData(false, { autoSelectUnread: !isClientSelfAccount });
   if (chatState.heartbeatTimer) clearInterval(chatState.heartbeatTimer);
-  if (chatState.activePollTimer) clearInterval(chatState.activePollTimer);
-  chatState.heartbeatTimer = setInterval(pollChatHeartbeat, 8000);
-  chatState.activePollTimer = setInterval(() => {
-    if (!sessionToken || document.hidden || !navigator.onLine) return;
-    const msgPageOpen = document.getElementById('page-messages')?.classList.contains('active') && chatState.activeMsgTab === 'chat';
-    if (chatState.open || msgPageOpen) refreshChatData(true, { autoSelectUnread: !isClientSelfAccount });
-  }, 5000);
+  if (chatState.activePollTimer) { clearInterval(chatState.activePollTimer); chatState.activePollTimer = null; }
+  chatState.heartbeatTimer = setInterval(pollChatHeartbeat, 2200);
+  if (!window._chatVisBound) {
+    window._chatVisBound = true;
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && sessionToken) pollChatHeartbeat();
+    });
+  }
 }
 
 function stopPortalChat() {
@@ -13539,7 +13683,9 @@ function stopPortalChat() {
   chatState.latestPreview = '';
   chatState.lastError = '';
   chatState.totalMessages = 0;
+  chatState.busyHeartbeat = false;
   chatState.queuedRefresh = false;
+  chatState.archiveChain = null;
   const w = document.getElementById('chatWidget');
   const fab = document.getElementById('chatFab');
   if (w) { w.classList.remove('open'); w.style.display = 'none'; }
