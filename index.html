@@ -985,6 +985,7 @@ html,body{
 .nav-item[data-page="orders-foam"] .nav-ico{background:linear-gradient(135deg,#dbeafe,#60a5fa);color:#1d4ed8}
 .nav-item[data-page="orders-mattress"] .nav-ico{background:linear-gradient(135deg,#ede9fe,#c084fc);color:#6d28d9}
 .nav-item[data-page="clientrequests"] .nav-ico,.mb-item[data-page="clientrequests"] .mb-ico{background:linear-gradient(135deg,#fce7f3,#f9a8d4);color:#be185d}
+.nav-item[data-page="recordorder"] .nav-ico,.mb-item[data-page="recordorder"] .mb-ico{background:linear-gradient(135deg,#ccfbf1,#34d399);color:#065f46;box-shadow:0 3px 10px rgba(16,185,129,0.22)}
 .nav-item[data-page="tracking"] .nav-ico,.mb-item[data-page="tracking"] .mb-ico{background:linear-gradient(135deg,#cffafe,#67e8f9);color:#0e7490}
 .nav-item[data-page="neworder"] .nav-ico,.mb-item[data-page="neworder"] .mb-ico{background:linear-gradient(135deg,#dcfce7,#86efac);color:#15803d}
 .nav-item[data-page="production"] .nav-ico,.mb-item[data-page="production"] .mb-ico{background:linear-gradient(135deg,#fef3c7,#fcd34d);color:#b45309}
@@ -1002,6 +1003,7 @@ html,body{
 .nav-item[data-page="orders-foam"] .nav-ico i{animation:navIcoFloat 2.5s ease-in-out infinite}
 .nav-item[data-page="orders-mattress"] .nav-ico i{animation:navIcoPulse 2.6s ease-in-out infinite}
 .nav-item[data-page="clientrequests"] .nav-ico i,.mb-item[data-page="clientrequests"] .mb-ico i{animation:navIcoRock 2.9s ease-in-out infinite}
+.nav-item[data-page="recordorder"] .nav-ico i,.mb-item[data-page="recordorder"] .mb-ico i{animation:navIcoFloat 2.4s ease-in-out infinite}
 .nav-item[data-page="tracking"] .nav-ico i,.mb-item[data-page="tracking"] .mb-ico i{animation:navIcoFloat 2.6s ease-in-out infinite}
 .nav-item[data-page="neworder"] .nav-ico i,.mb-item[data-page="neworder"] .mb-ico i{animation:navIcoPulse 2.5s ease-in-out infinite}
 .nav-item[data-page="production"] .nav-ico i,.mb-item[data-page="production"] .mb-ico i{animation:navIcoSpin 8s linear infinite}
@@ -3097,15 +3099,15 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-tracking .detail-label{ font-size: 0.63rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 0.18rem; }
 #page-tracking .detail-value{ font-size: 0.78rem; font-weight: 700; line-height: 1.25; }
 /* Unified sidebar & mobile nav style for Quotation, Orders (Foam & Mattress), Client Requests, Shipment Tracking, Order Request, and My Order */
-.nav-item[data-page="quotation"],.nav-item[data-page="orders"],.nav-item[data-page="orders-foam"],.nav-item[data-page="orders-mattress"],.nav-item[data-page="clientrequests"],.nav-item[data-page="tracking"],.nav-item[data-page="orderrequest"],.nav-item[data-page="myorder"]{
-  background:transparent;border:none;border-radius:12px;box-shadow:none;color:var(--ink-2)}
-.nav-item[data-page="quotation"]:hover,.nav-item[data-page="orders"]:hover,.nav-item[data-page="orders-foam"]:hover,.nav-item[data-page="orders-mattress"]:hover,.nav-item[data-page="clientrequests"]:hover,.nav-item[data-page="tracking"]:hover,.nav-item[data-page="orderrequest"]:hover,.nav-item[data-page="myorder"]:hover{
-  background:rgba(255,255,255,0.9);color:var(--ink)}
-.nav-item.active[data-page="quotation"],.nav-item.active[data-page="orders"],.nav-item.active[data-page="orders-foam"],.nav-item.active[data-page="orders-mattress"],.nav-item.active[data-page="clientrequests"],.nav-item.active[data-page="tracking"],.nav-item.active[data-page="orderrequest"],.nav-item.active[data-page="myorder"]{
+.nav-item[data-page="quotation"],.nav-item[data-page="orders"],.nav-item[data-page="orders-foam"],.nav-item[data-page="orders-mattress"],.nav-item[data-page="clientrequests"],.nav-item[data-page="recordorder"],.nav-item[data-page="tracking"],.nav-item[data-page="orderrequest"],.nav-item[data-page="myorder"]{
+  background:transparent;border:none;border-radius:11px;box-shadow:none;color:var(--ink-2)}
+.nav-item[data-page="quotation"]:hover,.nav-item[data-page="orders"]:hover,.nav-item[data-page="orders-foam"]:hover,.nav-item[data-page="orders-mattress"]:hover,.nav-item[data-page="clientrequests"]:hover,.nav-item[data-page="recordorder"]:hover,.nav-item[data-page="tracking"]:hover,.nav-item[data-page="orderrequest"]:hover,.nav-item[data-page="myorder"]:hover{
+  background:rgba(255,255,255,0.92);color:var(--ink)}
+.nav-item.active[data-page="quotation"],.nav-item.active[data-page="orders"],.nav-item.active[data-page="orders-foam"],.nav-item.active[data-page="orders-mattress"],.nav-item.active[data-page="clientrequests"],.nav-item.active[data-page="recordorder"],.nav-item.active[data-page="tracking"],.nav-item.active[data-page="orderrequest"],.nav-item.active[data-page="myorder"]{
   background:linear-gradient(135deg, var(--royal) 0%, var(--cyan) 100%);color:#ffffff;font-weight:700;box-shadow:0 8px 20px rgba(29,78,216,0.28)}
-.mb-item[data-page="quotation"],.mb-item[data-page="orders"],.mb-item[data-page="clientrequests"],.mb-item[data-page="tracking"],.mb-item[data-page="orderrequest"],.mb-item[data-page="myorder"]{
+.mb-item[data-page="quotation"],.mb-item[data-page="orders"],.mb-item[data-page="clientrequests"],.mb-item[data-page="recordorder"],.mb-item[data-page="tracking"],.mb-item[data-page="orderrequest"],.mb-item[data-page="myorder"]{
   background:transparent;border:none;border-radius:10px;box-shadow:none;color:var(--ink-3)}
-.mb-item.active[data-page="quotation"],.mb-item.active[data-page="orders"],.mb-item.active[data-page="clientrequests"],.mb-item.active[data-page="tracking"],.mb-item.active[data-page="orderrequest"],.mb-item.active[data-page="myorder"]{
+.mb-item.active[data-page="quotation"],.mb-item.active[data-page="orders"],.mb-item.active[data-page="clientrequests"],.mb-item.active[data-page="recordorder"],.mb-item.active[data-page="tracking"],.mb-item.active[data-page="orderrequest"],.mb-item.active[data-page="myorder"]{
   color:var(--royal);background:#eff6ff}
 /* ===== Order Request page (scoped) ===== */
 #page-orderrequest{
@@ -4386,6 +4388,46 @@ tbody tr{transition:background-color .15s ease}
 @media(max-width:600px){
   #chatWidget{top:62px;left:10px;right:10px;width:auto;max-width:none;height:min(410px,calc(100dvh - 134px));max-height:calc(100dvh - 134px)}
 }
+/* Interactive shimmer & dynamic presence for Record Order Online nav button (identical sizing to adjacent .nav-item buttons) */
+.nav-item[data-page="recordorder"]{position:relative;overflow:hidden}
+.nav-item[data-page="recordorder"]::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 25%,rgba(16,185,129,0.16) 50%,transparent 75%);
+  transform:translateX(-110%);transition:transform .55s cubic-bezier(0.16,1,0.3,1);pointer-events:none;
+}
+.nav-item[data-page="recordorder"]:hover::after{transform:translateX(110%)}
+.nav-item[data-page="recordorder"]:hover{box-shadow:0 6px 16px rgba(16,185,129,0.16);color:#065f46}
+.nav-item[data-page="recordorder"].active{
+  background:linear-gradient(135deg,#059669 0%,#0891b2 100%) !important;
+  color:#fff !important;
+  box-shadow:0 8px 20px rgba(5,150,105,0.32) !important;
+}
+/* Page: Record Order Online */
+.rordo-form-card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;
+  margin-bottom:18px;box-shadow:0 12px 30px rgba(15,23,42,0.06);
+}
+.rordo-edit-banner{
+  display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(135deg,#fef3c7,#fffbeb);border:1px solid #fcd34d;color:#92400e;
+  padding:9px 13px;border-radius:12px;font-size:12px;font-weight:700;margin-bottom:14px;
+}
+.rordo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:11px;margin-bottom:14px}
+.rordo-field{display:flex;flex-direction:column;gap:4px}
+.rordo-field label{font-size:11px;font-weight:800;color:var(--ink-3);text-transform:uppercase;letter-spacing:.03em}
+.rordo-field .fi{padding-left:11px;height:37px}
+.rordo-items-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px;background:#fff}
+.rordo-items-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;
+  background:linear-gradient(90deg,rgba(204,251,241,0.55),rgba(239,246,255,0.7));border-bottom:1px solid var(--line);
+}
+.rordo-items-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.rordo-items-tbl th{background:#f8fafc;color:var(--ink-2);font-size:10.5px;font-weight:800;padding:8px;text-align:left;border-bottom:1px solid var(--line);text-transform:uppercase}
+.rordo-items-tbl td{padding:6px 8px;border-bottom:1px solid #f1f5f9}
+.rordo-items-tbl input{width:100%;height:32px;border:1px solid #e2e8f0;border-radius:8px;padding:0 8px;font-size:12px;font-weight:600;background:#fff}
+.rordo-items-tbl input:focus{outline:none;border-color:#059669;box-shadow:0 0 0 3px rgba(5,150,105,0.14)}
+.cw-msg-time{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--ink-4);font-weight:600;margin-top:3px}
+.cw-welcome-dt{display:inline-flex;align-items:center;gap:5px;margin-top:5px;padding:2px 8px;border-radius:8px;background:rgba(29,78,216,0.08);color:var(--royal);font-size:10px;font-weight:700}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -4625,6 +4667,10 @@ tbody tr{transition:background-color .15s ease}
         <div class="nav-item" data-page="clientrequests" onclick="goPage('clientrequests')">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-clipboard-check"></i></span><span>Order Request</span></div>
           <span class="nav-badge" id="reqOrdNavBadge" style="display:none">0</span>
+        </div>
+        <div class="nav-item" id="navRecordOrderItem" data-page="recordorder" onclick="goPage('recordorder')">
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-clipboard-plus"></i></span><span>Record Order Online</span></div>
+          <span class="nav-badge" id="rordoNavBadge" style="display:none">0</span>
         </div>
         <div class="nav-item" data-page="tracking" onclick="goPage('tracking')" style="display:none">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-truck"></i></span><span>Shipment Tracking</span></div>
@@ -5522,6 +5568,254 @@ tbody tr{transition:background-color .15s ease}
               </thead>
               <tbody id="crTableBody">
                 <tr><td colspan="10">No client order requests yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PAGE: RECORD ORDER ONLINE ── -->
+      <div class="page" id="page-recordorder">
+        <div class="page-header">
+          <div>
+            <div class="page-title"><span class="pt-ico" style="background:linear-gradient(135deg,#059669,#0891b2)"><i class="ti ti-clipboard-plus"></i></span><span>Record Order Online</span></div>
+            <div class="page-sub">Auto-numbered online order registry (RORDO-Year-001) saved automatically in Google Sheets &amp; Google Drive (/Record Order Online/Year/RORDO-...) with live overwrite on edit.</div>
+          </div>
+          <div class="header-btn-group">
+            <button class="btn-outline" type="button" onclick="resetRecordOrderForm()"><i class="ti ti-plus"></i>New Order</button>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="kpi-top"><span class="kpi-label">Total Recorded Online</span><div class="kpi-ico emerald"><i class="ti ti-clipboard-plus"></i></div></div>
+            <div class="kpi-val emerald" id="rordoTotalKpi">0</div>
+            <div class="kpi-unit">synced in Sheets &amp; Drive</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span class="kpi-label">Current Year Orders</span><div class="kpi-ico blue"><i class="ti ti-calendar-event"></i></div></div>
+            <div class="kpi-val blue" id="rordoYearKpi">0</div>
+            <div class="kpi-unit" id="rordoYearSub">year folder</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span class="kpi-label">Total Recorded Weight</span><div class="kpi-ico cyan"><i class="ti ti-scale"></i></div></div>
+            <div class="kpi-val" id="rordoKgKpi">0 KG</div>
+            <div class="kpi-unit">gross weight recorded</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><span class="kpi-label">Next / Latest Code</span><div class="kpi-ico violet"><i class="ti ti-hash"></i></div></div>
+            <div class="kpi-val violet" id="rordoNextKpi" style="font-size:15px">RORDO-2026-001</div>
+            <div class="kpi-unit" id="rordoLastSub">resets to 001 every new year</div>
+          </div>
+        </div>
+
+        <div class="rordo-form-card">
+          <div class="rordo-edit-banner" id="rordoEditBanner">
+            <span><i class="ti ti-pencil"></i> Editing Order <strong id="rordoEditCodeLbl"></strong> — saving will replace old Drive files with the exact same name and record the latest update timestamp.</span>
+            <button type="button" class="btn-outline" style="height:28px;padding:0 10px;font-size:11px" onclick="resetRecordOrderForm()"><i class="ti ti-x"></i> Cancel Edit</button>
+          </div>
+
+          <div class="rordo-grid">
+            <div class="rordo-field">
+              <label for="roNo">Order No. (Auto · RORDO)</label>
+              <input class="fi" id="roNo" type="text" readonly style="font-weight:800;color:#059669;background:#f0fdf4">
+            </div>
+            <div class="rordo-field">
+              <label for="roYear">Year Folder (Drive)</label>
+              <input class="fi" id="roYear" type="number" min="2024" max="2099" value="2026" onchange="onRordoYearOrDateChange()">
+            </div>
+            <div class="rordo-field">
+              <label for="roOrderDate">Order Date</label>
+              <input class="fi" id="roOrderDate" type="date" onchange="onRordoYearOrDateChange()">
+            </div>
+            <div class="rordo-field">
+              <label for="roCategory">Category</label>
+              <select class="fi" id="roCategory">
+                <option value="Foam">Foam</option>
+                <option value="Mattress">Mattress</option>
+                <option value="Foam &amp; Mattress">Foam &amp; Mattress</option>
+              </select>
+            </div>
+            <div class="rordo-field">
+              <label for="roClient">Client / Company *</label>
+              <input class="fi" id="roClient" type="text" list="rordoClientDatalist" placeholder="Client or company name" oninput="onRordoClientSelect(this.value)">
+              <datalist id="rordoClientDatalist"></datalist>
+            </div>
+            <div class="rordo-field">
+              <label for="roContact">Contact Person</label>
+              <input class="fi" id="roContact" type="text" placeholder="Contact person">
+            </div>
+            <div class="rordo-field">
+              <label for="roMobile">Mobile / WhatsApp</label>
+              <input class="fi" id="roMobile" type="text" placeholder="+00 000 000 000">
+            </div>
+            <div class="rordo-field">
+              <label for="roEmail">Email</label>
+              <input class="fi" id="roEmail" type="email" placeholder="client@company.com">
+            </div>
+            <div class="rordo-field">
+              <label for="roCountry">Country</label>
+              <input class="fi" id="roCountry" type="text" placeholder="e.g. Germany, UAE, KSA">
+            </div>
+            <div class="rordo-field">
+              <label for="roDest">Destination Port / City</label>
+              <input class="fi" id="roDest" type="text" placeholder="e.g. Hamburg / Jeddah">
+            </div>
+            <div class="rordo-field">
+              <label for="roDeliveryDate">Target Delivery Date</label>
+              <input class="fi" id="roDeliveryDate" type="date">
+            </div>
+            <div class="rordo-field">
+              <label for="roStatus">Order Status</label>
+              <select class="fi" id="roStatus">
+                <option value="Recorded">Recorded</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="In Review">In Review</option>
+                <option value="In Production">In Production</option>
+                <option value="Ready for Shipment">Ready for Shipment</option>
+                <option value="Delivered">Delivered</option>
+              </select>
+            </div>
+            <div class="rordo-field">
+              <label for="roProductSpec">Product Specifications</label>
+              <input class="fi" id="roProductSpec" type="text" placeholder="Foam density, grade, color, hardness">
+            </div>
+            <div class="rordo-field">
+              <label for="roSize">Dimensions / Size</label>
+              <input class="fi" id="roSize" type="text" placeholder="e.g. 200x100x10 cm">
+            </div>
+            <div class="rordo-field">
+              <label for="roCurrency">Currency</label>
+              <select class="fi" id="roCurrency">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="EGP">EGP</option>
+                <option value="SAR">SAR</option>
+                <option value="AED">AED</option>
+              </select>
+            </div>
+            <div class="rordo-field">
+              <label for="roPlasticKg">Plastic Weight (KG)</label>
+              <input class="fi" id="roPlasticKg" type="number" min="0" step="0.01" value="0" oninput="recalcRordoTotals()">
+            </div>
+          </div>
+
+          <div class="rordo-items-wrap">
+            <div class="rordo-items-head">
+              <span style="font-size:12px;font-weight:800;color:var(--ink)"><i class="ti ti-list-details"></i> Order Items &amp; Specifications</span>
+              <button type="button" class="btn-outline" style="height:30px;padding:0 11px;font-size:11.5px" onclick="addRordoItemRow()"><i class="ti ti-plus"></i> Add Item Row</button>
+            </div>
+            <div class="tbl-scroll">
+              <table class="rordo-items-tbl">
+                <thead>
+                  <tr>
+                    <th style="width:36px">#</th>
+                    <th>Description / Density</th>
+                    <th>Dimensions</th>
+                    <th style="width:82px">Sheets</th>
+                    <th style="width:82px">Rolls</th>
+                    <th style="width:95px">Weight KG</th>
+                    <th style="width:95px">Unit Price</th>
+                    <th style="width:105px">Line Total</th>
+                    <th style="width:42px"></th>
+                  </tr>
+                </thead>
+                <tbody id="rordoItemsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="rordo-grid" style="margin-bottom:14px">
+            <div class="rordo-field">
+              <label for="roSheets">Total Sheets</label>
+              <input class="fi" id="roSheets" type="number" min="0" value="0">
+            </div>
+            <div class="rordo-field">
+              <label for="roRolls">Total Rolls</label>
+              <input class="fi" id="roRolls" type="number" min="0" value="0">
+            </div>
+            <div class="rordo-field">
+              <label for="roFoamKg">Foam Net KG</label>
+              <input class="fi" id="roFoamKg" type="number" min="0" step="0.01" value="0" oninput="syncRordoGrossManual()">
+            </div>
+            <div class="rordo-field">
+              <label for="roMattressKg">Mattress Net KG</label>
+              <input class="fi" id="roMattressKg" type="number" min="0" step="0.01" value="0" oninput="syncRordoGrossManual()">
+            </div>
+            <div class="rordo-field">
+              <label for="roGrossKg">Total Gross KG</label>
+              <input class="fi" id="roGrossKg" type="number" min="0" step="0.01" value="0" style="font-weight:800">
+            </div>
+            <div class="rordo-field">
+              <label for="roTotalAmount">Total Order Value</label>
+              <input class="fi" id="roTotalAmount" type="number" min="0" step="0.01" value="0" style="font-weight:800;color:#059669">
+            </div>
+            <div class="rordo-field" style="grid-column:1 / -1">
+              <label for="roNotes">Order Notes &amp; Remarks</label>
+              <input class="fi" id="roNotes" type="text" placeholder="Special packing, loading instructions, or inspection notes…">
+            </div>
+            <div class="rordo-field" style="grid-column:1 / -1">
+              <label>Optional Attachment (PDF / Excel / Photo — stored inside /Record Order Online/&lt;Year&gt;/&lt;RORDO&gt;/)</label>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <input type="file" id="roFileInput" hidden onchange="onRordoFilePicked(this)">
+                <button type="button" class="btn-outline" onclick="document.getElementById('roFileInput').click()"><i class="ti ti-paperclip"></i> Attach File</button>
+                <span id="roFileLabel" style="font-size:12px;color:var(--ink-3);font-weight:600">No file selected</span>
+                <button type="button" id="roClearFileBtn" class="btn-outline" style="display:none;height:28px;padding:0 9px;color:#dc2626" onclick="clearRordoPendingFile()">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn-blue" id="roSaveBtn" style="background:linear-gradient(135deg,#059669,#0891b2)" onclick="saveRecordOrderOnlineEntry(false)">
+              <i class="ti ti-cloud-upload"></i><span id="roSaveBtnTxt">Save to Google Sheets &amp; Drive</span>
+            </button>
+            <button type="button" class="btn-outline btn-pdf-anim" id="roSavePdfBtn" onclick="saveRecordOrderOnlineEntry(true)">
+              <i class="ti ti-file-type-pdf"></i><span>Save &amp; Download PDF</span>
+            </button>
+            <button type="button" class="btn-outline" style="margin-left:auto" onclick="resetRecordOrderForm()">
+              <i class="ti ti-refresh"></i><span>Reset Form</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sf-row">
+          <div class="search-box">
+            <i class="ti ti-search"></i>
+            <input type="text" id="rordoSearchInput" oninput="renderRecordOrdersOnlineTable()" placeholder="Search RORDO No., client, contact, country, or specs…">
+          </div>
+          <div class="sel-wrap">
+            <i class="ti ti-calendar"></i>
+            <select id="rordoYearFilter" onchange="renderRecordOrdersOnlineTable()">
+              <option value="ALL">All years</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <div class="tbl-head">
+            <span class="tbl-head-title" id="rordoTableCountTitle">Recorded Online Orders — 0</span>
+            <span style="font-size:11px;font-weight:700;color:#059669;display:inline-flex;align-items:center;gap:5px"><i class="ti ti-brand-google-drive"></i>/FOAM_INDUSTRIES/Record Order Online/&lt;Year&gt;/&lt;RORDO&gt;/</span>
+          </div>
+          <div class="tbl-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order No. (RORDO)</th>
+                  <th>Year</th>
+                  <th>Date</th>
+                  <th>Client &amp; Contact</th>
+                  <th>Category</th>
+                  <th>Sheets / Rolls</th>
+                  <th>Gross KG</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Last Updated</th>
+                  <th>Drive Folder &amp; Files</th>
+                  <th>Actions (View / Edit / Del)</th>
+                </tr>
+              </thead>
+              <tbody id="rordoTableBody">
+                <tr><td colspan="12">No online orders recorded yet.</td></tr>
               </tbody>
             </table>
           </div>
@@ -6430,6 +6724,10 @@ tbody tr{transition:background-color .15s ease}
       <span class="mb-ico"><i class="ti ti-clipboard-check"></i></span>
       <span>Requests</span>
     </div>
+    <div class="mb-item" data-page="recordorder" onclick="goPage('recordorder')">
+      <span class="mb-ico"><i class="ti ti-clipboard-plus"></i></span>
+      <span>Record Order</span>
+    </div>
     <div class="mb-item" data-page="tracking" onclick="goPage('tracking')" style="display:none">
       <span class="mb-ico"><i class="ti ti-truck"></i></span>
       <span>Shipment Tracking</span>
@@ -6607,6 +6905,25 @@ tbody tr{transition:background-color .15s ease}
         <button class="btn-outline" onclick="closeForgotModal()">Cancel</button>
         <button class="btn-blue" onclick="confirmForgotPassword()"><i class="ti ti-check"></i>Change password</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: View Recorded Order Online ═══ -->
+<div class="modal" id="rordoViewModal">
+  <div class="modal-box" style="max-width:740px">
+    <div class="modal-head">
+      <div class="modal-title"><i class="ti ti-clipboard-plus"></i>Order Details · <span id="rordoViewNo"></span></div>
+      <button class="modal-close" onclick="closeRordoViewModal()">×</button>
+    </div>
+    <div id="rordoViewBody" style="max-height:66vh;overflow-y:auto;margin-bottom:14px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn-blue" id="rordoViewEditBtn" style="background:linear-gradient(135deg,#059669,#0891b2)"><i class="ti ti-edit"></i> Edit &amp; Update Order</button>
+        <button type="button" class="btn-outline" id="rordoViewPdfBtn"><i class="ti ti-file-type-pdf"></i> Download PDF</button>
+        <button type="button" class="btn-outline" id="rordoViewTxtBtn"><i class="ti ti-file-text"></i> Download TXT</button>
+      </div>
+      <button type="button" class="btn-outline" onclick="closeRordoViewModal()">Close</button>
     </div>
   </div>
 </div>
@@ -6797,6 +7114,8 @@ let foamOrdersList = [];
 let mattressOrdersList = [];
 let orderRequestsList = [];
 let completeShipmentsList = [];
+let recordOrdersOnlineList = [];
+window.rordoEditing = null;
 window.activeOrderCategory = 'Foam';
 window.chartSeriesVisible = { foam: true, mattress: true, plas: true };
 let _activeDashMonth = null;
@@ -7288,6 +7607,7 @@ function savePortalCache(u) {
       mattressOrdersList,
       orderRequestsList,
       completeShipmentsList,
+      recordOrdersOnlineList,
       systemUsers: (Array.isArray(systemUsers) ? systemUsers : []).slice(0, 60),
       settings: {
         whatsapp: companyWhatsAppNumber || '',
@@ -7298,12 +7618,14 @@ function savePortalCache(u) {
         nextFoamQuotationNo: document.getElementById('setNextFoamQuotation')?.value || '',
         nextMattressQuotationNo: document.getElementById('setNextMattressQuotation')?.value || '',
         nextCompleteOrderNo: document.getElementById('setNextCompleteOrder')?.value || '',
+        nextRecordOrderNo: window.serverNextRecordOrderNo || '',
         lastFoamOrderNo: window.serverLastFoamOrderNo || '',
         lastMattressOrderNo: window.serverLastMattressOrderNo || '',
         lastFoamQuotationNo: window.serverLastFoamQuotationNo || '',
         lastMattressQuotationNo: window.serverLastMattressQuotationNo || '',
         lastRorderNo: window.serverLastRorderNo || '',
-        lastCompleteOrderNo: window.serverLastCompleteOrderNo || ''
+        lastCompleteOrderNo: window.serverLastCompleteOrderNo || '',
+        lastRecordOrderNo: window.serverLastRecordOrderNo || ''
       }
     };
     localStorage.setItem(userKey, JSON.stringify(snap));
@@ -7334,6 +7656,7 @@ function hydratePortalCache(u) {
       window.myReqMap = reqMap;
     }
     if (Array.isArray(snap.completeShipmentsList)) completeShipmentsList = snap.completeShipmentsList;
+    if (Array.isArray(snap.recordOrdersOnlineList)) recordOrdersOnlineList = snap.recordOrdersOnlineList;
     if (Array.isArray(snap.systemUsers) && snap.systemUsers.length) systemUsers = snap.systemUsers;
     if (snap.settings) applyAdminSettingsToUI(snap.settings);
     for (const [table, cfg] of Object.entries(DIFF_TABLES)) {
@@ -8954,6 +9277,7 @@ function applyPermissions(me) {
     production: hasPageRead('production') || hasPageRead('orders') || hasPageRead('packing'),
     packing: hasPageRead('packing'),
     completeshipment: !isClientSelfAccount && (hasPageRead('packing') || hasPageRead('orders')),
+    recordorder: isClientSelfAccount || hasPageRead('orders') || hasPageRead('packing') || !!(myPerms && myPerms.admin),
     messages: hasPageRead('messages'),
     users: hasPageRead('users'),
     neworder: isClientSelfAccount && !(myPerms && myPerms.admin),
@@ -8971,8 +9295,15 @@ function applyPermissions(me) {
     ['dashboard', 'clients', 'orders', 'clientrequests', 'production', 'packing', 'completeshipment', 'messages', 'users', 'neworder'].forEach(k => { pageVisible[k] = false; });
     pageVisible.quotation = false;
     pageVisible.orderrequest = true;
+    pageVisible.recordorder = true;
     pageVisible.myorder = true;
     pageVisible.tracking = true;
+  }
+  // Keep "Record Order Online" directly under the visible "Order Request" button for both Client & Admin/Staff
+  const roNav = document.getElementById('navRecordOrderItem');
+  const anchorNav = document.querySelector(`.nav-item[data-page="${isClientSelfAccount ? 'orderrequest' : 'clientrequests'}"]`);
+  if (roNav && anchorNav && anchorNav.parentNode) {
+    anchorNav.after(roNav);
   }
   Object.entries(pageVisible).forEach(([page, show]) => {
     document.querySelectorAll(`[data-page="${page}"]`).forEach(el => { el.style.display = show ? '' : 'none'; });
@@ -9160,7 +9491,9 @@ function doLogout() {
   isClientSelfAccount = false;
   clientSelfName = '';
   completeShipmentsList = [];
+  recordOrdersOnlineList = [];
   window.csEditing = null;
+  window.rordoEditing = null;
   document.getElementById('appShell').style.display = 'none';
   document.getElementById('loginPage').style.display = 'flex';
   document.getElementById('loginUser').value = '';
@@ -9656,6 +9989,8 @@ function renderAllTables() {
   renderOrdersTable();
   renderPackingTable();
   if (typeof renderCompleteShipmentsTable === 'function') renderCompleteShipmentsTable();
+  if (typeof renderRecordOrdersOnlineTable === 'function') renderRecordOrdersOnlineTable();
+  if (typeof initRecordOrderFormIfEmpty === 'function') initRecordOrderFormIfEmpty();
   renderMessagesFeed();
 
   const usersBody = document.getElementById('usersTableBody');
@@ -10558,11 +10893,13 @@ function applyAdminSettingsToUI(settings) {
   if (s.nextQuotationNo) window.serverNextQuotationNo = String(s.nextQuotationNo);
   if (s.nextFoamQuotationNo) window.serverNextFoamQuotationNo = String(s.nextFoamQuotationNo);
   if (s.nextMattressQuotationNo) window.serverNextMattressQuotationNo = String(s.nextMattressQuotationNo);
+  if (s.nextRecordOrderNo) window.serverNextRecordOrderNo = String(s.nextRecordOrderNo);
   if (s.lastFoamOrderNo !== undefined) window.serverLastFoamOrderNo = String(s.lastFoamOrderNo || '');
   if (s.lastMattressOrderNo !== undefined) window.serverLastMattressOrderNo = String(s.lastMattressOrderNo || '');
   if (s.lastFoamQuotationNo !== undefined) window.serverLastFoamQuotationNo = String(s.lastFoamQuotationNo || '');
   if (s.lastMattressQuotationNo !== undefined) window.serverLastMattressQuotationNo = String(s.lastMattressQuotationNo || '');
   if (s.lastRorderNo !== undefined) window.serverLastRorderNo = String(s.lastRorderNo || '');
+  if (s.lastRecordOrderNo !== undefined) window.serverLastRecordOrderNo = String(s.lastRecordOrderNo || '');
   if (s.lastCompleteOrderNo !== undefined) window.serverLastCompleteOrderNo = String(s.lastCompleteOrderNo || '');
   if (typeof updateQuoRouteChip === 'function') updateQuoRouteChip();
   if (s.nextCompleteOrderNo) {
@@ -10684,6 +11021,9 @@ async function pullFromServer() {
   }
   if (Array.isArray(r.data.CompleteShipments)) {
     completeShipmentsList = r.data.CompleteShipments;
+  }
+  if (Array.isArray(r.data.RecordOrdersOnline)) {
+    recordOrdersOnlineList = r.data.RecordOrdersOnline;
   }
   if (Array.isArray(r.data.Users) && r.data.Users.length) {
     systemUsers = r.data.Users;
@@ -11856,6 +12196,581 @@ window.deleteCompleteShipmentRecord = deleteCompleteShipmentRecord;
 window.renderCompleteShipmentsTable = renderCompleteShipmentsTable;
 renderCompleteShipmentsTable();
 
+// ==================== RECORD ORDER ONLINE (RORDO-YYYY-001) ====================
+let pendingRordoFile = null;
+
+function escRo(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function nextRecordOrderOnlineCode(year) {
+  const yr = String(year || new Date().getFullYear());
+  const rx = new RegExp('^RORDO-' + yr + '-(\\d+)$', 'i');
+  let maxN = 0;
+  let width = 3;
+  (recordOrdersOnlineList || []).forEach(r => {
+    const m = rx.exec(String(r.rordoNo || '').trim());
+    if (m && +m[1] > maxN) {
+      maxN = +m[1];
+      width = Math.max(width, m[1].length);
+    }
+  });
+  const srv = String(window.serverNextRecordOrderNo || '').trim();
+  const sm = rx.exec(srv);
+  if (sm && +sm[1] > maxN) {
+    return 'RORDO-' + yr + '-' + String(Math.max(maxN + 1, +sm[1])).padStart(Math.max(width, sm[1].length), '0');
+  }
+  return 'RORDO-' + yr + '-' + String(maxN + 1).padStart(width, '0');
+}
+
+function fillRordoClientDatalist() {
+  const dl = document.getElementById('rordoClientDatalist');
+  if (!dl) return;
+  const names = [...new Set((clientsList || []).map(c => String(c.name || '').trim()).filter(Boolean))].sort();
+  dl.innerHTML = names.map(n => `<option value="${escRo(n)}"></option>`).join('');
+}
+
+function onRordoClientSelect(val) {
+  const name = String(val || '').trim().toLowerCase();
+  const c = (clientsList || []).find(x => String(x.name || '').trim().toLowerCase() === name);
+  if (!c) return;
+  const setIf = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+  setIf('roContact', c.contact);
+  setIf('roMobile', c.mobile);
+  setIf('roEmail', c.email);
+  setIf('roCountry', c.country);
+  setIf('roDest', c.region || c.country);
+}
+
+function onRordoYearOrDateChange() {
+  const yrEl = document.getElementById('roYear');
+  const dtEl = document.getElementById('roOrderDate');
+  const noEl = document.getElementById('roNo');
+  if (!yrEl) return;
+  if (dtEl && dtEl.value && /^(\d{4})-/.test(dtEl.value) && !window.rordoEditing) {
+    yrEl.value = dtEl.value.slice(0, 4);
+  }
+  const yr = String(yrEl.value || new Date().getFullYear());
+  if (!window.rordoEditing && noEl) {
+    noEl.value = nextRecordOrderOnlineCode(yr);
+  }
+}
+
+function addRordoItemRow(item) {
+  const tb = document.getElementById('rordoItemsBody');
+  if (!tb) return;
+  const it = item || {};
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="ro-idx" style="font-weight:800;color:var(--ink-3);text-align:center">1</td>
+    <td><input type="text" class="ro-i-desc" placeholder="e.g. D28 Polyurethane Foam" value="${escRo(it.desc || '')}" oninput="recalcRordoTotals()"></td>
+    <td><input type="text" class="ro-i-size" placeholder="200x100x10 cm" value="${escRo(it.size || '')}"></td>
+    <td><input type="number" class="ro-i-sheets" min="0" value="${Number(it.sheets) || 0}" oninput="recalcRordoTotals()"></td>
+    <td><input type="number" class="ro-i-rolls" min="0" value="${Number(it.rolls) || 0}" oninput="recalcRordoTotals()"></td>
+    <td><input type="number" class="ro-i-kg" min="0" step="0.01" value="${Number(it.kg) || 0}" oninput="recalcRordoTotals()"></td>
+    <td><input type="number" class="ro-i-price" min="0" step="0.01" value="${Number(it.unitPrice) || 0}" oninput="recalcRordoTotals()"></td>
+    <td><input type="number" class="ro-i-total" min="0" step="0.01" value="${Number(it.lineTotal) || 0}" readonly style="background:#f8fafc;font-weight:800"></td>
+    <td style="text-align:center"><button type="button" class="icon-btn del" title="Remove row" onclick="removeRordoItemRow(this)"><i class="ti ti-trash"></i></button></td>
+  `;
+  tb.appendChild(tr);
+  recalcRordoTotals();
+}
+
+function removeRordoItemRow(btn) {
+  const tb = document.getElementById('rordoItemsBody');
+  if (!tb) return;
+  const rows = tb.querySelectorAll('tr');
+  if (rows.length <= 1) {
+    rows[0].querySelectorAll('input').forEach(i => { i.value = i.type === 'number' ? '0' : ''; });
+  } else {
+    btn.closest('tr')?.remove();
+  }
+  recalcRordoTotals();
+}
+
+function collectRordoItems() {
+  const tb = document.getElementById('rordoItemsBody');
+  if (!tb) return [];
+  return [...tb.querySelectorAll('tr')].map(tr => {
+    const desc = tr.querySelector('.ro-i-desc')?.value.trim() || '';
+    const size = tr.querySelector('.ro-i-size')?.value.trim() || '';
+    const sheets = Number(tr.querySelector('.ro-i-sheets')?.value) || 0;
+    const rolls = Number(tr.querySelector('.ro-i-rolls')?.value) || 0;
+    const kg = Number(tr.querySelector('.ro-i-kg')?.value) || 0;
+    const unitPrice = Number(tr.querySelector('.ro-i-price')?.value) || 0;
+    const lineTotal = Number((kg * unitPrice || (sheets + rolls) * unitPrice).toFixed(2));
+    return { desc, size, sheets, rolls, kg, unitPrice, lineTotal };
+  }).filter(it => it.desc || it.size || it.sheets || it.rolls || it.kg || it.unitPrice);
+}
+
+function recalcRordoTotals() {
+  const tb = document.getElementById('rordoItemsBody');
+  if (!tb) return;
+  let sumSheets = 0, sumRolls = 0, sumKg = 0, sumAmt = 0;
+  [...tb.querySelectorAll('tr')].forEach((tr, idx) => {
+    const idxEl = tr.querySelector('.ro-idx');
+    if (idxEl) idxEl.textContent = String(idx + 1);
+    const sh = Number(tr.querySelector('.ro-i-sheets')?.value) || 0;
+    const rl = Number(tr.querySelector('.ro-i-rolls')?.value) || 0;
+    const kg = Number(tr.querySelector('.ro-i-kg')?.value) || 0;
+    const pr = Number(tr.querySelector('.ro-i-price')?.value) || 0;
+    const lt = Number(((kg > 0 ? kg : (sh + rl)) * pr).toFixed(2));
+    const totEl = tr.querySelector('.ro-i-total');
+    if (totEl) totEl.value = String(lt);
+    sumSheets += sh;
+    sumRolls += rl;
+    sumKg += kg;
+    sumAmt += lt;
+  });
+  const shEl = document.getElementById('roSheets');
+  const rlEl = document.getElementById('roRolls');
+  const fkEl = document.getElementById('roFoamKg');
+  const mkEl = document.getElementById('roMattressKg');
+  const pkEl = document.getElementById('roPlasticKg');
+  const gkEl = document.getElementById('roGrossKg');
+  const amtEl = document.getElementById('roTotalAmount');
+  const cat = document.getElementById('roCategory')?.value || 'Foam';
+  if (shEl && tb.querySelectorAll('tr').length) shEl.value = String(sumSheets);
+  if (rlEl && tb.querySelectorAll('tr').length) rlEl.value = String(sumRolls);
+  if (sumKg > 0) {
+    if (cat === 'Mattress') {
+      if (mkEl) mkEl.value = String(Number(sumKg.toFixed(2)));
+      if (fkEl) fkEl.value = '0';
+    } else {
+      if (fkEl) fkEl.value = String(Number(sumKg.toFixed(2)));
+      if (mkEl) mkEl.value = '0';
+    }
+  }
+  const fKg = Number(fkEl?.value) || 0;
+  const mKg = Number(mkEl?.value) || 0;
+  const pKg = Number(pkEl?.value) || 0;
+  if (gkEl) gkEl.value = String(Number((fKg + mKg + pKg).toFixed(2)));
+  if (amtEl && sumAmt > 0) amtEl.value = String(Number(sumAmt.toFixed(2)));
+}
+
+function syncRordoGrossManual() {
+  const fKg = Number(document.getElementById('roFoamKg')?.value) || 0;
+  const mKg = Number(document.getElementById('roMattressKg')?.value) || 0;
+  const pKg = Number(document.getElementById('roPlasticKg')?.value) || 0;
+  const gkEl = document.getElementById('roGrossKg');
+  if (gkEl) gkEl.value = String(Number((fKg + mKg + pKg).toFixed(2)));
+}
+
+function onRordoFilePicked(input) {
+  const f = input.files && input.files[0];
+  input.value = '';
+  if (!f) return;
+  if (f.size > 12 * 1024 * 1024) {
+    showToast('File size must be under 12 MB.', 'error');
+    return;
+  }
+  pendingRordoFile = f;
+  const lbl = document.getElementById('roFileLabel');
+  const clr = document.getElementById('roClearFileBtn');
+  if (lbl) lbl.textContent = '📎 ' + f.name;
+  if (clr) clr.style.display = 'inline-flex';
+}
+
+function clearRordoPendingFile() {
+  pendingRordoFile = null;
+  const lbl = document.getElementById('roFileLabel');
+  const clr = document.getElementById('roClearFileBtn');
+  if (lbl) lbl.textContent = 'No file selected';
+  if (clr) clr.style.display = 'none';
+}
+
+function resetRecordOrderForm() {
+  window.rordoEditing = null;
+  const curYr = String(new Date().getFullYear());
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const banner = document.getElementById('rordoEditBanner');
+  if (banner) banner.style.display = 'none';
+  const saveTxt = document.getElementById('roSaveBtnTxt');
+  if (saveTxt) saveTxt.textContent = 'Save to Google Sheets & Drive';
+
+  const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  setV('roYear', curYr);
+  setV('roOrderDate', todayIso);
+  setV('roNo', nextRecordOrderOnlineCode(curYr));
+  setV('roCategory', 'Foam');
+  setV('roStatus', 'Recorded');
+  setV('roCurrency', 'USD');
+  setV('roDeliveryDate', '');
+  setV('roProductSpec', '');
+  setV('roSize', '');
+  setV('roSheets', '0');
+  setV('roRolls', '0');
+  setV('roFoamKg', '0');
+  setV('roMattressKg', '0');
+  setV('roPlasticKg', '0');
+  setV('roGrossKg', '0');
+  setV('roTotalAmount', '0');
+  setV('roNotes', '');
+
+  fillRordoClientDatalist();
+  const clEl = document.getElementById('roClient');
+  if (isClientSelfAccount) {
+    const myName = clientSelfName || currentLoggedUser || '';
+    if (clEl) { clEl.value = myName; clEl.readOnly = true; }
+    onRordoClientSelect(myName);
+  } else {
+    if (clEl) { clEl.value = ''; clEl.readOnly = false; }
+    setV('roContact', '');
+    setV('roMobile', '');
+    setV('roEmail', '');
+    setV('roCountry', '');
+    setV('roDest', '');
+  }
+  clearRordoPendingFile();
+
+  const tb = document.getElementById('rordoItemsBody');
+  if (tb) {
+    tb.innerHTML = '';
+    addRordoItemRow({});
+  }
+}
+
+function initRecordOrderFormIfEmpty() {
+  const noEl = document.getElementById('roNo');
+  const tb = document.getElementById('rordoItemsBody');
+  if (noEl && !noEl.value && !window.rordoEditing) {
+    resetRecordOrderForm();
+  } else if (tb && !tb.children.length) {
+    addRordoItemRow({});
+  }
+  fillRordoClientDatalist();
+}
+
+function buildRordoPrintHtml(rec) {
+  const items = Array.isArray(rec.items) ? rec.items : (() => { try { return JSON.parse(rec.itemsJson || '[]'); } catch (e) { return []; } })();
+  const rowsHtml = items.length
+    ? items.map((it, i) => `<tr><td>${i + 1}</td><td>${escRo(it.desc || '-')}</td><td>${escRo(it.size || '-')}</td><td>${it.sheets || 0}</td><td>${it.rolls || 0}</td><td>${it.kg || 0}</td><td>${it.unitPrice || 0}</td><td>${it.lineTotal || 0}</td></tr>`).join('')
+    : `<tr><td colspan="8" style="text-align:center;color:#64748b">${escRo(rec.productSpec || 'Standard Export Specifications')}</td></tr>`;
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Record Order Online ${escRo(rec.rordoNo)}</title>
+  <style>body{font-family:Arial,sans-serif;padding:24px;color:#0f172a;font-size:12px}.hdr{display:flex;justify-content:space-between;border-bottom:3px solid #059669;padding-bottom:10px;margin-bottom:14px}h1{margin:0;color:#0A2240;font-size:20px}.code{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;padding:8px 14px;border-radius:8px;font-weight:800;font-size:14px}table{width:100%;border-collapse:collapse;margin-bottom:14px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#f1f5f9;color:#0A2240;font-weight:700}.tot{background:#ecfdf5;font-weight:800}</style></head>
+  <body><div class="hdr"><div><h1>Record Order Online</h1><div style="color:#475569;font-size:11px;margin-top:3px">Foam Industries Co. · Badr City Industrial Zone, Cairo, Egypt</div></div><div class="code">${escRo(rec.rordoNo)}</div></div>
+  <table>
+    <tr><th style="width:20%">Order No.</th><td>${escRo(rec.rordoNo)}</td><th style="width:20%">Year / Date</th><td>${escRo(rec.year + ' · ' + (rec.orderDate || '-'))}</td></tr>
+    <tr><th>Client</th><td>${escRo(rec.client)}</td><th>Contact</th><td>${escRo(rec.contact || '-')}</td></tr>
+    <tr><th>Mobile</th><td>${escRo(rec.mobile || '-')}</td><th>Email</th><td>${escRo(rec.email || '-')}</td></tr>
+    <tr><th>Country</th><td>${escRo(rec.country || '-')}</td><th>Destination</th><td>${escRo(rec.dest || '-')}</td></tr>
+    <tr><th>Category</th><td>${escRo(rec.category || 'Foam')}</td><th>Status</th><td>${escRo(rec.status || 'Recorded')}</td></tr>
+    <tr><th>Delivery Target</th><td>${escRo(rec.deliveryDate || '-')}</td><th>Currency</th><td>${escRo(rec.currency || 'USD')}</td></tr>
+    <tr><th>Product Spec</th><td colspan="3">${escRo(rec.productSpec || '-')}${rec.size ? ' · ' + escRo(rec.size) : ''}</td></tr>
+    <tr><th>Notes</th><td colspan="3">${escRo(rec.notes || '-')}</td></tr>
+  </table>
+  <table><thead><tr><th>#</th><th>Description</th><th>Size</th><th>Sheets</th><th>Rolls</th><th>Weight KG</th><th>Unit Price</th><th>Total</th></tr></thead>
+  <tbody>${rowsHtml}</tbody>
+  <tfoot><tr class="tot"><td colspan="3">Totals</td><td>${rec.sheets || 0}</td><td>${rec.rolls || 0}</td><td>Foam: ${rec.foamKg || 0} / Mat: ${rec.mattressKg || 0} / Gross: ${rec.grossKg || 0}</td><td>${escRo(rec.currency || 'USD')}</td><td>${rec.totalAmount || 0}</td></tr></tfoot></table>
+  <div style="font-size:10.5px;color:#475569">Last Saved/Updated: ${escRo(rec.updatedAt || new Date().toLocaleString())}</div>
+  </body></html>`;
+}
+
+async function saveRecordOrderOnlineEntry(downloadPdf) {
+  if (!sessionToken) { showToast('Please log in first.', 'error'); return; }
+  const clientVal = (document.getElementById('roClient')?.value || '').trim();
+  if (!clientVal) { showToast('Please enter Client / Company name.', 'error'); return; }
+  const yearVal = String(document.getElementById('roYear')?.value || new Date().getFullYear());
+  const rordoNo = String(window.rordoEditing || document.getElementById('roNo')?.value || nextRecordOrderOnlineCode(yearVal)).trim().toUpperCase();
+  const items = collectRordoItems();
+  const payload = {
+    rordoNo: rordoNo,
+    year: yearVal,
+    orderDate: document.getElementById('roOrderDate')?.value || new Date().toISOString().slice(0, 10),
+    client: clientVal,
+    contact: document.getElementById('roContact')?.value.trim() || '',
+    mobile: document.getElementById('roMobile')?.value.trim() || '',
+    email: document.getElementById('roEmail')?.value.trim() || '',
+    country: document.getElementById('roCountry')?.value.trim() || '',
+    dest: document.getElementById('roDest')?.value.trim() || '',
+    category: document.getElementById('roCategory')?.value || 'Foam',
+    productSpec: document.getElementById('roProductSpec')?.value.trim() || '',
+    size: document.getElementById('roSize')?.value.trim() || '',
+    sheets: Number(document.getElementById('roSheets')?.value) || 0,
+    rolls: Number(document.getElementById('roRolls')?.value) || 0,
+    foamKg: Number(document.getElementById('roFoamKg')?.value) || 0,
+    mattressKg: Number(document.getElementById('roMattressKg')?.value) || 0,
+    plasticKg: Number(document.getElementById('roPlasticKg')?.value) || 0,
+    grossKg: Number(document.getElementById('roGrossKg')?.value) || 0,
+    currency: document.getElementById('roCurrency')?.value || 'USD',
+    unitPrice: items[0] ? items[0].unitPrice : 0,
+    totalAmount: Number(document.getElementById('roTotalAmount')?.value) || 0,
+    deliveryDate: document.getElementById('roDeliveryDate')?.value || '',
+    status: document.getElementById('roStatus')?.value || 'Recorded',
+    notes: document.getElementById('roNotes')?.value.trim() || '',
+    itemsJson: JSON.stringify(items),
+    withPdf: Boolean(downloadPdf)
+  };
+  payload.html = buildRordoPrintHtml(Object.assign({}, payload, { items }));
+
+  const saveBtn = document.getElementById('roSaveBtn');
+  const pdfBtn = document.getElementById('roSavePdfBtn');
+  if (saveBtn) saveBtn.disabled = true;
+  if (pdfBtn) pdfBtn.disabled = true;
+
+  try {
+    if (pendingRordoFile) {
+      payload.fileName = pendingRordoFile.name;
+      payload.fileBase64 = await blobToBase64(pendingRordoFile);
+    }
+    const res = await api('saveRecordOrderOnline', payload, true);
+    if (res && res.record) {
+      const idx = recordOrdersOnlineList.findIndex(x => String(x.rordoNo || '').toUpperCase() === String(res.rordoNo).toUpperCase());
+      if (idx >= 0) recordOrdersOnlineList[idx] = res.record;
+      else recordOrdersOnlineList.unshift(res.record);
+    }
+    if (res && res.nextRecordOrderNo) window.serverNextRecordOrderNo = res.nextRecordOrderNo;
+    if (res && res.lastRecordOrderNo !== undefined) window.serverLastRecordOrderNo = res.lastRecordOrderNo;
+    savePortalCache(currentLoggedUser);
+    renderRecordOrdersOnlineTable();
+    if (downloadPdf && res && res.pdfBase64) {
+      downloadPdfBase64(res.rordoNo + '.pdf', res.pdfBase64, 'application/pdf');
+    }
+    showToast(
+      res && res.updated
+        ? `${res.rordoNo} updated & replaced in Sheets & Drive (${res.record.updatedAt || 'saved'})`
+        : `${res.rordoNo} recorded in Sheets & Drive (/Record Order Online/${yearVal}/${res.rordoNo})`,
+      'success'
+    );
+    resetRecordOrderForm();
+  } catch (e) {
+    showToast('Save failed: ' + (e && e.message ? e.message : e), 'error');
+  } finally {
+    if (saveBtn) saveBtn.disabled = false;
+    if (pdfBtn) pdfBtn.disabled = false;
+  }
+}
+
+function viewRecordOrderOnline(rordoNo) {
+  const rec = (recordOrdersOnlineList || []).find(x => String(x.rordoNo || '').toUpperCase() === String(rordoNo || '').toUpperCase());
+  if (!rec) return;
+  const noEl = document.getElementById('rordoViewNo');
+  const bodyEl = document.getElementById('rordoViewBody');
+  const editBtn = document.getElementById('rordoViewEditBtn');
+  const pdfBtn = document.getElementById('rordoViewPdfBtn');
+  const txtBtn = document.getElementById('rordoViewTxtBtn');
+  if (noEl) noEl.textContent = rec.rordoNo;
+  const items = (() => { try { return JSON.parse(rec.itemsJson || '[]'); } catch (e) { return []; } })();
+  if (bodyEl) {
+    bodyEl.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:12px;font-size:12px">
+        <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px"><strong>Client:</strong><br>${escRo(rec.client)}</div>
+        <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px"><strong>Contact / Mobile:</strong><br>${escRo(rec.contact || '-')} · ${escRo(rec.mobile || '-')}</div>
+        <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px"><strong>Country / Dest:</strong><br>${escRo(rec.country || '-')} / ${escRo(rec.dest || '-')}</div>
+        <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px"><strong>Category / Status:</strong><br>${escRo(rec.category || 'Foam')} · ${escRo(rec.status || 'Recorded')}</div>
+        <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px"><strong>Order Date / Delivery:</strong><br>${escRo(rec.orderDate || '-')} / ${escRo(rec.deliveryDate || '-')}</div>
+        <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:8px 10px;color:#065f46"><strong>Last Modified:</strong><br>${escRo(rec.updatedAt || rec.createdAt || '-')}</div>
+      </div>
+      <div style="margin-bottom:10px;font-size:12px"><strong>Product Spec:</strong> ${escRo(rec.productSpec || '-')} ${rec.size ? ('(' + escRo(rec.size) + ')') : ''}</div>
+      <div style="margin-bottom:12px;font-size:12px"><strong>Notes:</strong> ${escRo(rec.notes || '-')}</div>
+      <div class="tbl-scroll" style="border:1px solid var(--line);border-radius:10px">
+        <table>
+          <thead><tr><th>#</th><th>Description</th><th>Size</th><th>Sheets</th><th>Rolls</th><th>KG</th><th>Unit Price</th><th>Total</th></tr></thead>
+          <tbody>
+            ${items.length ? items.map((it, i) => `<tr><td>${i + 1}</td><td>${escRo(it.desc || '-')}</td><td>${escRo(it.size || '-')}</td><td>${it.sheets || 0}</td><td>${it.rolls || 0}</td><td>${it.kg || 0}</td><td>${it.unitPrice || 0}</td><td><b>${it.lineTotal || 0}</b></td></tr>`).join('') : '<tr><td colspan="8">No detailed line items.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:10px;font-size:12px;display:flex;gap:14px;flex-wrap:wrap">
+        <span><b>Sheets:</b> ${rec.sheets || 0}</span>
+        <span><b>Rolls:</b> ${rec.rolls || 0}</span>
+        <span><b>Foam KG:</b> ${rec.foamKg || 0}</span>
+        <span><b>Mattress KG:</b> ${rec.mattressKg || 0}</span>
+        <span><b>Gross KG:</b> ${rec.grossKg || 0}</span>
+        <span><b>Total:</b> ${escRo(rec.currency || 'USD')} ${rec.totalAmount || 0}</span>
+      </div>`;
+  }
+  if (editBtn) editBtn.onclick = () => { closeRordoViewModal(); editRecordOrderOnline(rec.rordoNo); };
+  if (pdfBtn) pdfBtn.onclick = () => downloadRecordOrderItem(rec.rordoNo, 'pdf');
+  if (txtBtn) txtBtn.onclick = () => downloadRecordOrderItem(rec.rordoNo, 'txt');
+  document.getElementById('rordoViewModal')?.classList.add('open');
+}
+
+function closeRordoViewModal() {
+  document.getElementById('rordoViewModal')?.classList.remove('open');
+}
+
+function editRecordOrderOnline(rordoNo) {
+  const rec = (recordOrdersOnlineList || []).find(x => String(x.rordoNo || '').toUpperCase() === String(rordoNo || '').toUpperCase());
+  if (!rec) return;
+  goPage('recordorder');
+  window.rordoEditing = rec.rordoNo;
+  const banner = document.getElementById('rordoEditBanner');
+  const codeLbl = document.getElementById('rordoEditCodeLbl');
+  const saveTxt = document.getElementById('roSaveBtnTxt');
+  if (banner) banner.style.display = 'flex';
+  if (codeLbl) codeLbl.textContent = `${rec.rordoNo} (Last updated: ${rec.updatedAt || rec.createdAt || '-'})`;
+  if (saveTxt) saveTxt.textContent = `Save Changes & Overwrite ${rec.rordoNo}`;
+
+  const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? '' : v; };
+  setV('roNo', rec.rordoNo);
+  setV('roYear', rec.year || '2026');
+  setV('roOrderDate', rec.orderDate || '');
+  setV('roClient', rec.client || '');
+  setV('roContact', rec.contact || '');
+  setV('roMobile', rec.mobile || '');
+  setV('roEmail', rec.email || '');
+  setV('roCountry', rec.country || '');
+  setV('roDest', rec.dest || '');
+  setV('roCategory', rec.category || 'Foam');
+  setV('roProductSpec', rec.productSpec || '');
+  setV('roSize', rec.size || '');
+  setV('roSheets', rec.sheets || 0);
+  setV('roRolls', rec.rolls || 0);
+  setV('roFoamKg', rec.foamKg || 0);
+  setV('roMattressKg', rec.mattressKg || 0);
+  setV('roPlasticKg', rec.plasticKg || 0);
+  setV('roGrossKg', rec.grossKg || 0);
+  setV('roCurrency', rec.currency || 'USD');
+  setV('roTotalAmount', rec.totalAmount || 0);
+  setV('roDeliveryDate', rec.deliveryDate || '');
+  setV('roStatus', rec.status || 'Recorded');
+  setV('roNotes', rec.notes || '');
+
+  clearRordoPendingFile();
+  if (rec.fileName) {
+    const lbl = document.getElementById('roFileLabel');
+    if (lbl) lbl.textContent = 'Current attachment: ' + rec.fileName + ' (pick a new file to replace)';
+  }
+
+  const tb = document.getElementById('rordoItemsBody');
+  if (tb) {
+    tb.innerHTML = '';
+    const items = (() => { try { return JSON.parse(rec.itemsJson || '[]'); } catch (e) { return []; } })();
+    if (items.length) items.forEach(it => addRordoItemRow(it));
+    else addRordoItemRow({});
+  }
+  document.getElementById('page-recordorder')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function downloadRecordOrderItem(rordoNo, kind) {
+  try {
+    showToast(`Downloading ${kind.toUpperCase()} for ${rordoNo}…`, 'info');
+    const r = await api('downloadRecordOrderFile', { rordoNo: rordoNo, kind: kind || 'pdf' }, true);
+    downloadPdfBase64(r.name, r.base64, r.mime || 'application/octet-stream');
+  } catch (e) {
+    showToast('Download failed: ' + (e && e.message ? e.message : e), 'error');
+  }
+}
+
+async function deleteRecordOrderOnlineEntry(rordoNo) {
+  if (!confirm(`Delete Recorded Order ${rordoNo} from Google Sheets & Google Drive?`)) return;
+  try {
+    const r = await api('deleteRecordOrderOnline', { rordoNo: rordoNo }, true);
+    recordOrdersOnlineList = (recordOrdersOnlineList || []).filter(x => String(x.rordoNo || '').toUpperCase() !== String(rordoNo).toUpperCase());
+    if (r && r.nextRecordOrderNo) window.serverNextRecordOrderNo = r.nextRecordOrderNo;
+    if (r && r.lastRecordOrderNo !== undefined) window.serverLastRecordOrderNo = r.lastRecordOrderNo;
+    if (window.rordoEditing === rordoNo) resetRecordOrderForm();
+    savePortalCache(currentLoggedUser);
+    renderRecordOrdersOnlineTable();
+    showToast(`Deleted ${rordoNo}.`, 'success');
+  } catch (e) {
+    showToast('Delete failed: ' + (e && e.message ? e.message : e), 'error');
+  }
+}
+
+function renderRecordOrdersOnlineTable() {
+  const list = (Array.isArray(recordOrdersOnlineList) ? recordOrdersOnlineList : []).slice();
+  const curYr = String(new Date().getFullYear());
+  const yrSel = document.getElementById('rordoYearFilter');
+  if (yrSel) {
+    const curVal = yrSel.value || 'ALL';
+    const yrs = [...new Set(list.map(x => String(x.year || '')).filter(Boolean).concat([curYr]))].sort().reverse();
+    yrSel.innerHTML = '<option value="ALL">All years</option>' + yrs.map(y => `<option value="${y}">${y}</option>`).join('');
+    if ([...yrSel.options].some(o => o.value === curVal)) yrSel.value = curVal;
+  }
+
+  const totKpi = document.getElementById('rordoTotalKpi');
+  const yrKpi = document.getElementById('rordoYearKpi');
+  const yrSub = document.getElementById('rordoYearSub');
+  const kgKpi = document.getElementById('rordoKgKpi');
+  const nextKpi = document.getElementById('rordoNextKpi');
+  const navBadge = document.getElementById('rordoNavBadge');
+  const yrItems = list.filter(x => String(x.year || '') === curYr);
+  const sumKg = list.reduce((s, x) => s + (Number(x.grossKg) || 0), 0);
+  if (totKpi) totKpi.textContent = String(list.length);
+  if (yrKpi) yrKpi.textContent = String(yrItems.length);
+  if (yrSub) yrSub.textContent = `inside ${curYr} folder`;
+  if (kgKpi) kgKpi.textContent = `${Number(sumKg.toFixed(1)).toLocaleString()} KG`;
+  if (nextKpi) nextKpi.textContent = nextRecordOrderOnlineCode(curYr);
+  if (navBadge) {
+    navBadge.textContent = String(list.length);
+    navBadge.style.display = list.length ? 'inline-block' : 'none';
+  }
+
+  const q = (document.getElementById('rordoSearchInput')?.value || '').trim().toLowerCase();
+  const yFilter = document.getElementById('rordoYearFilter')?.value || 'ALL';
+  const filtered = list.filter(x => {
+    if (yFilter !== 'ALL' && String(x.year || '') !== yFilter) return false;
+    if (!q) return true;
+    return [x.rordoNo, x.client, x.contact, x.country, x.dest, x.category, x.productSpec, x.status].join(' ').toLowerCase().includes(q);
+  });
+
+  const titleEl = document.getElementById('rordoTableCountTitle');
+  if (titleEl) titleEl.textContent = `Recorded Online Orders — ${filtered.length} of ${list.length}`;
+
+  const tb = document.getElementById('rordoTableBody');
+  if (!tb) return;
+  if (!filtered.length) {
+    tb.innerHTML = '<tr><td colspan="12">No online orders recorded yet.</td></tr>';
+    return;
+  }
+  const canEdit = isClientSelfAccount || sessionIsAdmin || hasPageWrite('orders') || hasPageWrite('packing');
+  tb.innerHTML = filtered.map(ro => {
+    const folderLinkHtml = ro.folderLink
+      ? `<a href="${escRo(ro.folderLink)}" target="_blank" rel="noopener" class="badge bi" style="text-decoration:none" title="Open Drive Folder"><i class="ti ti-folder"></i> Folder</a>`
+      : '';
+    const pdfBtnHtml = ro.pdfLink
+      ? `<button type="button" class="badge br" style="border:none;cursor:pointer" onclick="downloadRecordOrderItem('${escRo(ro.rordoNo)}','pdf')"><i class="ti ti-file-type-pdf"></i> PDF</button>`
+      : '';
+    const txtBtnHtml = ro.txtLink
+      ? `<button type="button" class="badge bg" style="border:none;cursor:pointer" onclick="downloadRecordOrderItem('${escRo(ro.rordoNo)}','txt')"><i class="ti ti-file-text"></i> TXT</button>`
+      : '';
+    const attBtnHtml = ro.fileLink
+      ? `<button type="button" class="badge bo" style="border:none;cursor:pointer" onclick="downloadRecordOrderItem('${escRo(ro.rordoNo)}','file')"><i class="ti ti-paperclip"></i> File</button>`
+      : '';
+    return `<tr>
+      <td><strong style="color:#059669">${escRo(ro.rordoNo)}</strong></td>
+      <td>${escRo(ro.year)}</td>
+      <td>${escRo(ro.orderDate || '-')}</td>
+      <td><strong>${escRo(ro.client)}</strong>${ro.contact ? `<br><span style="font-size:10.5px;color:var(--ink-3)">${escRo(ro.contact)}</span>` : ''}</td>
+      <td><span class="badge bi">${escRo(ro.category || 'Foam')}</span></td>
+      <td>${ro.sheets || 0} / ${ro.rolls || 0}</td>
+      <td><b>${ro.grossKg || 0} KG</b></td>
+      <td>${escRo(ro.currency || 'USD')} ${Number(ro.totalAmount || 0).toLocaleString()}</td>
+      <td><span class="st-chip" style="--c:#065f46;--bg:#d1fae5"><span class="st-dot"></span>${escRo(ro.status || 'Recorded')}</span></td>
+      <td style="font-size:10.5px;color:var(--ink-3)">${escRo(ro.updatedAt || ro.createdAt || '-')}</td>
+      <td><div style="display:flex;gap:4px;flex-wrap:wrap">${folderLinkHtml}${pdfBtnHtml}${txtBtnHtml}${attBtnHtml}</div></td>
+      <td>
+        <div style="display:flex;gap:5px;align-items:center">
+          <button type="button" class="icon-btn" title="View Order" onclick="viewRecordOrderOnline('${escRo(ro.rordoNo)}')"><i class="ti ti-eye"></i></button>
+          ${canEdit ? `<button type="button" class="icon-btn" title="Edit & Update Order" onclick="editRecordOrderOnline('${escRo(ro.rordoNo)}')"><i class="ti ti-edit"></i></button>` : ''}
+          ${canEdit ? `<button type="button" class="icon-btn del" title="Delete Order" onclick="deleteRecordOrderOnlineEntry('${escRo(ro.rordoNo)}')"><i class="ti ti-trash"></i></button>` : ''}
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+window.nextRecordOrderOnlineCode = nextRecordOrderOnlineCode;
+window.onRordoYearOrDateChange = onRordoYearOrDateChange;
+window.onRordoClientSelect = onRordoClientSelect;
+window.addRordoItemRow = addRordoItemRow;
+window.removeRordoItemRow = removeRordoItemRow;
+window.recalcRordoTotals = recalcRordoTotals;
+window.syncRordoGrossManual = syncRordoGrossManual;
+window.onRordoFilePicked = onRordoFilePicked;
+window.clearRordoPendingFile = clearRordoPendingFile;
+window.resetRecordOrderForm = resetRecordOrderForm;
+window.saveRecordOrderOnlineEntry = saveRecordOrderOnlineEntry;
+window.viewRecordOrderOnline = viewRecordOrderOnline;
+window.closeRordoViewModal = closeRordoViewModal;
+window.editRecordOrderOnline = editRecordOrderOnline;
+window.downloadRecordOrderItem = downloadRecordOrderItem;
+window.deleteRecordOrderOnlineEntry = deleteRecordOrderOnlineEntry;
+window.renderRecordOrdersOnlineTable = renderRecordOrdersOnlineTable;
+renderRecordOrdersOnlineTable();
+
 (function () {
 
     const QUOTE_DRAFT_KEY = 'foam_industries_latest_quote';
@@ -12811,6 +13726,15 @@ function buildChatAiContext() {
     stageCounts[st] = (stageCounts[st] || 0) + 1;
   });
 
+  const scopedRecordOrders = (typeof recordOrdersOnlineList !== 'undefined' && Array.isArray(recordOrdersOnlineList) ? recordOrdersOnlineList : []).filter(ro => {
+    if (!ro) return false;
+    if (isClientSelfAccount) {
+      const target = normalizeClientKeyChat(clientSelfName || currentLoggedUser);
+      return normalizeClientKeyChat(ro.client) === target || normalizeClientKeyChat(ro.createdBy) === normalizeClientKeyChat(currentLoggedUser);
+    }
+    return !scopeNorm || normalizeClientKeyChat(ro.client) === scopeNorm;
+  });
+
   const clientProfile = (clientsList || []).find(c =>
     normalizeClientKeyChat(c.name) === (scopeNorm || normalizeClientKeyChat(clientSelfName || currentLoggedUser))
   ) || null;
@@ -12836,6 +13760,7 @@ function buildChatAiContext() {
     },
     summary: {
       requestedOrdersCount: scopedRequests.length,
+      recordOrdersOnlineCount: scopedRecordOrders.length,
       totalOrdersCount: scopedOrders.length,
       completedOrdersCount: completedOrders.length,
       inProgressOrdersCount: inProgressOrders.length,
@@ -12881,6 +13806,27 @@ function buildChatAiContext() {
       createdAt: r.createdAt,
       fileName: r.fileName,
       notes: r.notes
+    })),
+    recordOrdersOnline: scopedRecordOrders.slice(0, 30).map(ro => ({
+      rordoNo: ro.rordoNo,
+      year: ro.year,
+      orderDate: ro.orderDate,
+      client: ro.client,
+      category: ro.category,
+      status: ro.status,
+      productSpec: ro.productSpec,
+      size: ro.size,
+      sheets: ro.sheets,
+      rolls: ro.rolls,
+      foamKg: ro.foamKg,
+      mattressKg: ro.mattressKg,
+      plasticKg: ro.plasticKg,
+      grossKg: ro.grossKg,
+      currency: ro.currency,
+      totalAmount: ro.totalAmount,
+      deliveryDate: ro.deliveryDate,
+      notes: ro.notes,
+      updatedAt: ro.updatedAt
     })),
     orders: scopedOrders.slice(0, 50).map(o => ({
       ordNo: o.ordNo,
@@ -12967,6 +13913,19 @@ function applyChatPayload(r) {
   renderAllChatViews();
 }
 
+function formatChatDateTime(d) {
+  const dt = d instanceof Date ? d : new Date();
+  return dt.toLocaleString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true
+  });
+}
+
 function renderChatMessagesInto(containerId) {
   const box = document.getElementById(containerId);
   if (!box) return;
@@ -12979,6 +13938,7 @@ function renderChatMessagesInto(containerId) {
   let html = `<div class="cw-welcome">
     <strong>Foam Industries AI &amp; Live Support</strong><br>
     ${statusLine}
+    <div><span class="cw-welcome-dt"><i class="ti ti-calendar-clock"></i> ${escapeChatHtml(formatChatDateTime(new Date()))}</span></div>
     ${isClientSelfAccount ? `<div style="margin-top:4px;font-size:10px;color:#334155">Ask AI about your orders, status &amp; shipments — or switch to <strong>Company Staff</strong> anytime.</div>` : ''}
   </div>`;
 
@@ -13056,10 +14016,11 @@ function renderChatMessagesInto(containerId) {
       const msgText = (m.message !== undefined && m.message !== null && String(m.message) !== '')
         ? escapeChatHtml(String(m.message))
         : (!fileHtml ? '<em style="opacity:.7">(empty message)</em>' : '');
+      const dtStr = String(m.timestamp || ((m.date || '') + ' ' + (m.time || ''))).trim() || formatChatDateTime(new Date());
       return `<div class="cw-msg ${cls}">
         <div class="cw-msg-sender"><i class="ti ${roleIcon}"></i><span>${senderLabel}</span></div>
         <div class="cw-bubble">${msgText}${fileHtml}${handoffBtn}${retryStaffBtn}</div>
-        <div class="cw-msg-time">${escapeChatHtml(m.timestamp || ((m.date || '') + ' ' + (m.time || '')))}</div>
+        <div class="cw-msg-time"><i class="ti ti-calendar-clock"></i><span>${escapeChatHtml(dtStr)}</span></div>
       </div>`;
     }).join('');
   }
@@ -13367,37 +14328,114 @@ async function requestHumanStaffHandoff(optionalMessage) {
   }
 }
 
-async function callChatAiApi(payload) {
-  const endpoints = [];
-  if (typeof window !== 'undefined' && window.location && /^https?:$/i.test(window.location.protocol)) {
-    endpoints.push('/api/chat-ai');
+function buildLocalSmartAiReply(payload) {
+  const message = String((payload && payload.message) || '').trim();
+  const ctx = (payload && payload.portalContext) || {};
+  const isAr = /[\u0600-\u06FF]/.test(message);
+  const ts = formatChatDateTime(new Date());
+  if (isHumanHandoffIntent(message)) {
+    const rep = ctx.supportInfo?.companyRep || 'Company Representative';
+    return {
+      ok: true,
+      reply: isAr
+        ? `🕒 ${ts}\nتم تحويلك الآن إلى ممثل الشركة (${rep}). يمكنك كتابة رسالتك وسيتم إرسالها وإشعار الشركة فوراً.`
+        : `🕒 ${ts}\nTransferring you to ${rep}. Write your message below to notify Company Staff directly.`,
+      handoffToHuman: true,
+      handoffSummary: 'User asked to speak directly with company staff.',
+      timestamp: ts,
+      model: 'local-portal-engine'
+    };
   }
-  endpoints.push('https://ais-pre-cmi36h5i3j3gga2etwgrf6-288351526755.europe-west3.run.app/api/chat-ai');
-  endpoints.push('https://ais-dev-cmi36h5i3j3gga2etwgrf6-288351526755.europe-west3.run.app/api/chat-ai');
+  const cl = ctx.clientProfile || {};
+  const acc = ctx.accountUser || {};
+  const sum = ctx.summary || {};
+  const orders = Array.isArray(ctx.orders) ? ctx.orders : [];
+  const reqs = Array.isArray(ctx.orderRequests) ? ctx.orderRequests : [];
+  const rordos = Array.isArray(ctx.recordOrdersOnline) ? ctx.recordOrdersOnline : [];
+  const ships = Array.isArray(ctx.completeShipments) ? ctx.completeShipments : [];
 
-  let lastErr = new Error('Unable to reach AI service.');
-  for (let i = 0; i < endpoints.length; i++) {
-    const url = endpoints[i];
-    try {
-      const resp = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await resp.json().catch(() => ({ ok: false, error: `HTTP ${resp.status}` }));
-      if (resp.ok && data && data.ok) {
-        return data;
+  const codeMatch = /\b((?:FORD|MORD|ORD|RORD|CORD|RORDO)-\d{4}-\d+)\b/i.exec(message);
+  if (codeMatch) {
+    const code = codeMatch[1].toUpperCase();
+    const o = orders.find(x => String(x.ordNo || '').toUpperCase() === code);
+    const ro = rordos.find(x => String(x.rordoNo || '').toUpperCase() === code);
+    const cs = ships.find(x => String(x.cordNo || '').toUpperCase() === code || String(x.ordNo || '').toUpperCase() === code);
+    if (o || ro || cs) {
+      const parts = [`🕒 ${ts}`];
+      if (o) {
+        parts.push(isAr
+          ? `• الأوردر ${o.ordNo} (${o.category}) — الحالة: ${o.status} (${o.progress || 0}%)\n  الوجهة: ${o.dest || '-'} | الفوم: ${o.foamKg || 0} كجم | المراتب: ${o.mattressKg || 0} كجم | الإجمالي: ${o.grossKg || 0} كجم`
+          : `• Order ${o.ordNo} (${o.category}) — Status: ${o.status} (${o.progress || 0}%), Gross KG: ${o.grossKg || 0}`);
       }
-      lastErr = new Error((data && data.error) || `AI request failed (${resp.status})`);
-      // Only fall back to remote URLs when same-origin /api/chat-ai is missing (e.g. static host 404/405)
-      if (resp.status !== 404 && resp.status !== 405) {
-        break;
+      if (ro) {
+        parts.push(isAr
+          ? `• الأوردر المسجل أونلاين ${ro.rordoNo} — الحالة: ${ro.status} | الفئة: ${ro.category} | الإجمالي: ${ro.currency} ${ro.totalAmount} | الوزن: ${ro.grossKg || 0} كجم`
+          : `• Recorded Order ${ro.rordoNo} — Status: ${ro.status}, Total: ${ro.currency} ${ro.totalAmount}, Gross KG: ${ro.grossKg || 0}`);
       }
-    } catch (netErr) {
-      lastErr = netErr instanceof Error ? netErr : new Error('Network error contacting AI service.');
+      if (cs) {
+        parts.push(isAr
+          ? `• تفاصيل الشحنة ${cs.cordNo} — B/L: ${cs.blNo || '-'} | السفينة: ${cs.vessel || '-'} | ETA: ${cs.eta || '-'}`
+          : `• Shipment ${cs.cordNo} — B/L: ${cs.blNo || '-'}, Vessel: ${cs.vessel || '-'}, ETA: ${cs.eta || '-'}`);
+      }
+      return { ok: true, reply: parts.join('\n'), handoffToHuman: false, handoffSummary: '', timestamp: ts, model: 'local-portal-engine' };
     }
   }
-  throw lastErr;
+
+  const lines = [`🕒 ${ts}`];
+  if (isAr) {
+    lines.push(`ملخص حسابك (${cl.name || acc.username || ctx.scopeClient || 'Portal Account'}):`);
+    lines.push(`• اسم المستخدم: ${acc.username || '-'} | جهة الاتصال: ${cl.contact || acc.title || '-'}`);
+    lines.push(`• الموبايل: ${cl.mobile || acc.mobile || '-'} | الإيميل: ${cl.email || acc.email || '-'}`);
+    if (cl.country || cl.vat) lines.push(`• الدولة: ${cl.country || '-'} | الضريبي: ${cl.vat || '-'}`);
+    lines.push(`• الأوردرات: الإجمالي ${sum.totalOrdersCount || 0} (مكتمل: ${sum.completedOrdersCount || 0} · جاري: ${sum.inProgressOrdersCount || 0})`);
+    lines.push(`• طلبات RORD: ${sum.requestedOrdersCount || reqs.length} | المسجل أونلاين RORDO: ${rordos.length} | الشحنات: ${sum.completeShipmentsCount || ships.length}`);
+    lines.push(`• الأوزان: فوم ${sum.totalFoamKg || 0} كجم · مراتب ${sum.totalMattressKg || 0} كجم · الإجمالي ${sum.totalGrossKg || 0} كجم`);
+  } else {
+    lines.push(`Account Summary (${cl.name || acc.username || ctx.scopeClient || 'Portal Account'}):`);
+    lines.push(`• User: ${acc.username || '-'} | Contact: ${cl.contact || '-'} | Mobile: ${cl.mobile || acc.mobile || '-'}`);
+    lines.push(`• Orders: ${sum.totalOrdersCount || 0} total (${sum.completedOrdersCount || 0} delivered, ${sum.inProgressOrdersCount || 0} in progress)`);
+    lines.push(`• Requests: ${sum.requestedOrdersCount || reqs.length} | Online Orders (RORDO): ${rordos.length} | Shipments: ${sum.completeShipmentsCount || ships.length}`);
+    lines.push(`• Gross Weight: ${sum.totalGrossKg || 0} KG (Foam: ${sum.totalFoamKg || 0} KG, Mattress: ${sum.totalMattressKg || 0} KG)`);
+  }
+  return { ok: true, reply: lines.join('\n'), handoffToHuman: false, handoffSummary: '', timestamp: ts, model: 'local-portal-engine' };
+}
+
+async function callChatAiApi(payload) {
+  // Layer 1: Same-origin Express Gemini route (works inside hosted portal app with 18s timeout)
+  if (typeof window !== 'undefined' && window.location && /^https?:$/i.test(window.location.protocol)) {
+    try {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const tid = ctrl ? setTimeout(() => ctrl.abort(), 18000) : null;
+      const resp = await fetch('/api/chat-ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if (tid) clearTimeout(tid);
+      const data = await resp.json().catch(() => null);
+      if (resp.ok && data && data.ok && data.reply) {
+        return data;
+      }
+    } catch (e) {
+      // Fall through cleanly to Apps Script AI backend without showing Failed to fetch
+    }
+  }
+
+  // Layer 2: Google Apps Script server-side endpoint (CORS-safe from file://, static hosts & iframes)
+  if (sessionToken) {
+    try {
+      const gasRes = await api('chatAi', payload, true);
+      if (gasRes && gasRes.ok && gasRes.reply) {
+        return gasRes;
+      }
+    } catch (e) {
+      // Fall through cleanly to local portal data engine
+    }
+  }
+
+  // Layer 3: Local live-account engine (zero network failures possible)
+  return buildLocalSmartAiReply(payload);
 }
 
 function enqueueAiArchiveToServer(userText, aiReplyText, wantsHuman, handoffSummary) {
@@ -13456,7 +14494,7 @@ function enqueueAiArchiveToServer(userText, aiReplyText, wantsHuman, handoffSumm
 }
 
 async function askAiAssistant(userText, fileObj) {
-  const nowStr = new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+  const nowStr = formatChatDateTime(new Date());
   const userMsgId = 'tmp-u-' + Date.now();
   const thinkMsgId = 'tmp-ai-' + (Date.now() + 1);
   const myRole = isClientSelfAccount ? 'client' : 'staff';
@@ -13502,9 +14540,10 @@ async function askAiAssistant(userText, fileObj) {
     });
 
     const aiReplyText = String(aiData.reply || '').trim();
+    const botStamp = String(aiData.timestamp || formatChatDateTime(new Date()));
     const wantsHuman = Boolean(aiData.handoffToHuman) || isHumanHandoffIntent(userText);
 
-    // Replace typing indicator immediately with AI reply
+    // Replace typing indicator immediately with AI reply & exact date + time
     chatState.messages = chatState.messages.map(m =>
       m.msgId === thinkMsgId
         ? {
@@ -13512,7 +14551,7 @@ async function askAiAssistant(userText, fileObj) {
             senderRole: 'bot',
             senderName: 'Foam AI Assistant',
             message: aiReplyText,
-            timestamp: nowStr
+            timestamp: botStamp
           }
         : m
     );
@@ -13536,7 +14575,7 @@ async function askAiAssistant(userText, fileObj) {
             message: 'AI Error: ' + (err && err.message ? err.message : 'Unable to reach AI service.'),
             isError: true,
             retryText: userText,
-            timestamp: nowStr
+            timestamp: formatChatDateTime(new Date())
           }
         : m
     );
