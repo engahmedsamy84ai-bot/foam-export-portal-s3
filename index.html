@@ -2294,7 +2294,10 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   .topbar-title{font-size:13px}
   .topbar-title span.sub-portal{font-size:10px}
   .net-pill .net-text-detail{display:none}
-  .net-pill{padding:5px 9px;font-size:10.5px;gap:5px}
+  .net-pill{padding:5px 8px;font-size:10.5px;gap:5px}
+  #chatFab{height:31px;padding:3px 8px 3px 4px;gap:5px;border-radius:10px}
+  #chatFab .chat-fab-ico{width:22px;height:22px;font-size:13px}
+  #chatFab .chat-fab-title{font-size:10.5px}
   .topbar-user .user-name-txt{display:none}
   .btn-logout .logout-txt{display:none}
   .btn-logout{padding:7px 9px}
@@ -2326,6 +2329,10 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   .doc-ci{gap:12px}
   .doc-totals{justify-content:space-between}
   .dt-item{text-align:left}
+}
+@media(max-width:480px){
+  #chatFab{padding:3px 7px 3px 4px;gap:4px}
+  #chatFab .chat-fab-title{display:none}
 }
 
 @media(min-width:901px){.menu-btn{display:none!important}}
@@ -3717,22 +3724,38 @@ tbody tr{transition:background-color .15s ease}
 #addUserModal .perm-table td{padding:6.5px 8px;font-size:11.5px}
 
 @media (prefers-reduced-motion:reduce){
-  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.btn-primary,.btn-whatsapp,.qt-glass-btn,.icon-btn,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i,.as-ico,.as-ico i,.pt-ico,.pt-ico i,.kpi .kpi-ico,.kpi .kpi-ico i,.search-box i,.sel-wrap i,.drive-box::before,.drive-box::after,.drive-box-head i,.sync-status::before,.drive-activity-line::after,.nav-footer::before,.nav-footer::after,.nf-ico,.nf-name,.nf-dot,.dev-signature i,.dev-signature strong,.ico-anim-pdf,.ico-anim-xlsx,.ico-anim-cloud,#page-tracking .trk-label-ico,.btn-sync-now i,.login-box,.login-accent-bar,.lb-logo,.lb-sub .dot,.lb-sub .sub-globe,.iw .ico,#bioLoginBtn i,.drive-pill i,.auth-tab.active i,.auth-pane-anim,#page-dashboard .kpi .kpi-ico i,.bar,.chart-auto-pill i,#page-orderrequest .or-up-ico,#page-orderrequest .or-hdr-ico,#page-messages .msg-ico i,#page-users .perm-legend .pl-icon i,#page-users .admin-settings-head .sec-title i,#page-packing .tbl-head .ti-bell,#chatFab,.chat-led.online,.chat-fab-ico i,.chat-bot-avatar i{animation:none !important;transition:none !important}
+  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.btn-primary,.btn-whatsapp,.qt-glass-btn,.icon-btn,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i,.as-ico,.as-ico i,.pt-ico,.pt-ico i,.kpi .kpi-ico,.kpi .kpi-ico i,.search-box i,.sel-wrap i,.drive-box::before,.drive-box::after,.drive-box-head i,.sync-status::before,.drive-activity-line::after,.nav-footer::before,.nav-footer::after,.nf-ico,.nf-name,.nf-dot,.dev-signature i,.dev-signature strong,.ico-anim-pdf,.ico-anim-xlsx,.ico-anim-cloud,#page-tracking .trk-label-ico,.btn-sync-now i,.login-box,.login-accent-bar,.lb-logo,.lb-sub .dot,.lb-sub .sub-globe,.iw .ico,#bioLoginBtn i,.drive-pill i,.auth-tab.active i,.auth-pane-anim,#page-dashboard .kpi .kpi-ico i,.bar,.chart-auto-pill i,#page-orderrequest .or-up-ico,#page-orderrequest .or-hdr-ico,#page-messages .msg-ico i,#page-users .perm-legend .pl-icon i,#page-users .admin-settings-head .sec-title i,#page-packing .tbl-head .ti-bell,#chatFab,.chat-led.online,.chat-fab-ico i,.chat-bot-avatar i,#chatWidget,.cw-msg,.cw-head::after{animation:none !important;transition:none !important}
 }
 
 /* ═══ LIVE CLIENT CHAT BOT & STAFF CHAT CONSOLE ═══ */
 @keyframes chatLedPulse{
-  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(16,185,129,0.72)}
-  50%{transform:scale(1.25);box-shadow:0 0 0 6px rgba(16,185,129,0)}
+  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(34,197,94,0.75)}
+  50%{transform:scale(1.26);box-shadow:0 0 0 5px rgba(34,197,94,0)}
 }
-@keyframes chatFabBounce{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-4px)}
+@keyframes chatBtnFlow{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+@keyframes chatBadgePop{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.16)}
+}
+@keyframes chatWidgetOpen{
+  0%{opacity:0;transform:translateY(-10px) scale(0.94)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes chatMsgIn{
+  0%{opacity:0;transform:translateY(6px) scale(0.97)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes cwHeadSheen{
+  0%{transform:translateX(-120%) skewX(-18deg)}
+  60%,100%{transform:translateX(220%) skewX(-18deg)}
 }
 .chat-led{
   display:inline-block;
-  width:9px;
-  height:9px;
+  width:7.5px;
+  height:7.5px;
   border-radius:50%;
   background:#94a3b8;
   flex-shrink:0;
@@ -3740,114 +3763,144 @@ tbody tr{transition:background-color .15s ease}
 }
 .chat-led.online{
   background:#22c55e;
-  box-shadow:0 0 10px rgba(34,197,94,0.85);
-  animation:chatLedPulse 1.8s ease-in-out infinite;
+  box-shadow:0 0 8px rgba(34,197,94,0.9);
+  animation:chatLedPulse 1.7s ease-in-out infinite;
 }
 .chat-led.offline{
   background:#f59e0b;
-  box-shadow:0 0 6px rgba(245,158,11,0.5);
+  box-shadow:0 0 6px rgba(245,158,11,0.55);
 }
 
+/* Compact, non-overlapping animated launcher inside .topbar-actions */
 #chatFab{
-  position:fixed;
-  right:22px;
-  bottom:22px;
-  z-index:88;
+  position:relative;
+  height:34px;
   display:inline-flex;
   align-items:center;
-  gap:10px;
-  padding:10px 16px 10px 12px;
-  border-radius:999px;
-  border:1.5px solid rgba(255,255,255,0.65);
-  background:linear-gradient(135deg, #0A2240 0%, #1d4ed8 55%, #0284c7 100%);
+  gap:7px;
+  padding:4px 11px 4px 5px;
+  border-radius:11px;
+  border:1px solid rgba(255,255,255,0.45);
+  background:linear-gradient(125deg, #0A2240 0%, #1d4ed8 45%, #0284c7 80%, #1d4ed8 100%);
+  background-size:220% 220%;
   color:#fff;
   cursor:pointer;
+  flex-shrink:0;
   font-family:'Outfit','Plus Jakarta Sans',sans-serif;
-  box-shadow:0 16px 34px rgba(10,34,64,0.34), 0 0 0 1px rgba(29,78,216,0.22);
-  transition:transform .24s cubic-bezier(0.16,1,0.3,1), box-shadow .24s ease;
-  animation:chatFabBounce 3.6s ease-in-out infinite;
+  box-shadow:0 6px 16px rgba(29,78,216,0.24), inset 0 1px 0 rgba(255,255,255,0.24);
+  transition:transform .2s cubic-bezier(0.16,1,0.3,1), box-shadow .2s ease, filter .2s ease;
+  animation:chatBtnFlow 6s ease infinite;
 }
 #chatFab:hover{
-  transform:translateY(-3px) scale(1.03);
-  box-shadow:0 20px 40px rgba(29,78,216,0.42);
+  transform:translateY(-1.5px) scale(1.03);
+  box-shadow:0 10px 22px rgba(29,78,216,0.34), inset 0 1px 0 rgba(255,255,255,0.35);
+}
+#chatFab:active{transform:scale(0.97)}
+#chatFab.is-open{
+  box-shadow:0 0 0 3px rgba(2,132,199,0.28), 0 8px 20px rgba(29,78,216,0.32);
+  filter:brightness(1.05);
 }
 .chat-fab-ico{
-  width:34px;
-  height:34px;
-  border-radius:50%;
+  width:24px;
+  height:24px;
+  border-radius:8px;
   background:linear-gradient(135deg, #38bdf8, #10b981);
-  display:flex;
+  display:inline-flex;
   align-items:center;
   justify-content:center;
-  font-size:18px;
+  font-size:14px;
   color:#fff;
-  box-shadow:0 4px 12px rgba(16,185,129,0.35);
+  flex-shrink:0;
+  box-shadow:0 2px 8px rgba(16,185,129,0.35);
+  transition:transform .2s cubic-bezier(0.16,1,0.3,1);
 }
-.chat-fab-ico i{animation:navIcoRock 2.8s ease-in-out infinite}
-.chat-fab-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.18;text-align:left}
-.chat-fab-title{font-size:12.5px;font-weight:800;letter-spacing:0.02em}
-.chat-fab-sub{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;color:rgba(224,242,254,0.95)}
+#chatFab:hover .chat-fab-ico{transform:rotate(-8deg) scale(1.08)}
+.chat-fab-ico i{animation:navIcoRock 3s ease-in-out infinite}
+.chat-fab-title{
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:0.01em;
+  white-space:nowrap;
+}
 .chat-fab-badge{
   position:absolute;
   top:-6px;
-  right:-4px;
-  min-width:21px;
-  height:21px;
-  padding:0 6px;
+  right:-5px;
+  min-width:17px;
+  height:17px;
+  padding:0 5px;
   border-radius:999px;
   background:linear-gradient(135deg, #f43f5e, #e11d48);
   color:#fff;
-  font-size:10.5px;
+  font-size:9.5px;
   font-weight:800;
   display:none;
   align-items:center;
   justify-content:center;
   border:2px solid #fff;
-  box-shadow:0 4px 10px rgba(225,29,72,0.45);
+  box-shadow:0 3px 8px rgba(225,29,72,0.45);
+  animation:chatBadgePop 1.8s ease-in-out infinite;
 }
 
+/* Compact, crisp top-right dropdown chat window (never covers bottom page buttons) */
 #chatWidget{
   position:fixed;
-  right:22px;
-  bottom:86px;
-  width:392px;
+  top:68px;
+  right:16px;
+  bottom:auto;
+  width:336px;
   max-width:calc(100vw - 24px);
-  height:560px;
-  max-height:calc(100dvh - 110px);
-  z-index:92;
+  height:438px;
+  max-height:calc(100dvh - 84px);
+  z-index:1200;
   display:none;
   flex-direction:column;
-  border-radius:20px;
+  border-radius:16px;
   overflow:hidden;
-  background:rgba(255,255,255,0.96);
+  transform-origin:top right;
+  background:rgba(255,255,255,0.97);
   backdrop-filter:blur(22px);
   -webkit-backdrop-filter:blur(22px);
   border:1.5px solid rgba(29,78,216,0.22);
-  box-shadow:0 24px 60px rgba(10,34,64,0.30), 0 0 0 1px rgba(255,255,255,0.85) inset;
+  box-shadow:0 22px 54px rgba(10,34,64,0.28), 0 0 0 1px rgba(255,255,255,0.9) inset;
 }
-#chatWidget.open{display:flex;animation:authPaneIn .24s cubic-bezier(0.16,1,0.3,1)}
+#chatWidget.open{
+  display:flex;
+  animation:chatWidgetOpen .24s cubic-bezier(0.16,1,0.3,1);
+}
 
 .cw-head{
-  padding:12px 14px;
+  position:relative;
+  overflow:hidden;
+  padding:9px 12px;
   background:linear-gradient(135deg, #071933 0%, #1d4ed8 65%, #0284c7 100%);
   color:#fff;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
+  gap:8px;
   flex-shrink:0;
 }
-.cw-head-left{display:flex;align-items:center;gap:10px;min-width:0}
+.cw-head::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  width:45%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent);
+  pointer-events:none;
+  animation:cwHeadSheen 5.5s ease-in-out infinite;
+}
+.cw-head-left{display:flex;align-items:center;gap:9px;min-width:0;position:relative;z-index:1}
 .chat-bot-avatar{
-  width:38px;
-  height:38px;
-  border-radius:12px;
-  background:linear-gradient(135deg, rgba(56,189,248,0.28), rgba(16,185,129,0.32));
-  border:1px solid rgba(255,255,255,0.35);
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  background:linear-gradient(135deg, rgba(56,189,248,0.30), rgba(16,185,129,0.34));
+  border:1px solid rgba(255,255,255,0.38);
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:20px;
+  font-size:17px;
   color:#fff;
   flex-shrink:0;
 }
@@ -3855,7 +3908,7 @@ tbody tr{transition:background-color .15s ease}
 .cw-agent-wrap{min-width:0}
 .cw-agent-name{
   font-family:'Outfit','Plus Jakarta Sans',sans-serif;
-  font-size:13.5px;
+  font-size:12.5px;
   font-weight:800;
   white-space:nowrap;
   overflow:hidden;
@@ -3865,21 +3918,21 @@ tbody tr{transition:background-color .15s ease}
 .cw-agent-status{
   display:inline-flex;
   align-items:center;
-  gap:6px;
+  gap:5px;
   margin-top:2px;
-  padding:2px 8px;
+  padding:1.5px 7px;
   border-radius:999px;
   background:rgba(7,25,51,0.42);
   border:1px solid rgba(255,255,255,0.20);
-  font-size:10.5px;
+  font-size:9.5px;
   font-weight:700;
   color:#e0f2fe;
 }
-.cw-head-btns{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.cw-head-btns{display:flex;align-items:center;gap:4px;flex-shrink:0;position:relative;z-index:1}
 .cw-head-btn{
-  width:30px;
-  height:30px;
-  border-radius:9px;
+  width:27px;
+  height:27px;
+  border-radius:8px;
   border:1px solid rgba(255,255,255,0.25);
   background:rgba(255,255,255,0.14);
   color:#fff;
@@ -3887,31 +3940,32 @@ tbody tr{transition:background-color .15s ease}
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  font-size:15px;
+  font-size:14px;
   transition:background .15s, transform .15s;
 }
-.cw-head-btn:hover{background:rgba(255,255,255,0.26);transform:scale(1.06)}
+.cw-head-btn:hover{background:rgba(255,255,255,0.28);transform:scale(1.08)}
+.cw-head-btn:active{transform:scale(0.94)}
 
 .cw-staff-bar{
-  padding:8px 12px;
+  padding:6px 10px;
   background:#f1f5f9;
   border-bottom:1px solid var(--line);
   display:flex;
   align-items:center;
-  gap:8px;
+  gap:7px;
   flex-shrink:0;
 }
-.cw-staff-bar label{font-size:10.5px;font-weight:800;color:var(--ink-3);white-space:nowrap}
-.cw-staff-bar select{flex:1;min-width:0;padding:5px 8px;border-radius:8px;border:1px solid rgba(15,23,42,0.14);font-size:11.5px;font-weight:700;background:#fff;color:var(--ink)}
+.cw-staff-bar label{font-size:10px;font-weight:800;color:var(--ink-3);white-space:nowrap}
+.cw-staff-bar select{flex:1;min-width:0;padding:4px 7px;border-radius:7px;border:1px solid rgba(15,23,42,0.14);font-size:11px;font-weight:700;background:#fff;color:var(--ink)}
 
 .cw-chips{
-  padding:8px 12px 6px;
+  padding:6px 10px;
   display:flex;
-  gap:6px;
+  gap:5px;
   overflow-x:auto;
   scrollbar-width:none;
   border-bottom:1px solid var(--line);
-  background:linear-gradient(180deg, rgba(239,246,255,0.7), rgba(255,255,255,0.9));
+  background:linear-gradient(180deg, rgba(239,246,255,0.75), rgba(255,255,255,0.92));
   flex-shrink:0;
 }
 .cw-chips::-webkit-scrollbar{display:none}
@@ -3920,45 +3974,50 @@ tbody tr{transition:background-color .15s ease}
   border:1px solid rgba(29,78,216,0.22);
   background:#fff;
   color:var(--royal);
-  font-size:10.5px;
+  font-size:10px;
   font-weight:700;
-  padding:5px 10px;
-  border-radius:999px;
+  padding:4px 8px;
+  border-radius:8px;
   cursor:pointer;
-  transition:all .16s ease;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  transition:transform .16s cubic-bezier(0.16,1,0.3,1), background .16s, color .16s, box-shadow .16s;
   flex-shrink:0;
 }
-.cw-chip:hover{background:var(--royal);color:#fff;transform:translateY(-1px)}
+.cw-chip:hover{background:linear-gradient(135deg,#1d4ed8,#0284c7);color:#fff;transform:translateY(-1.5px);box-shadow:0 4px 10px rgba(29,78,216,0.2)}
+.cw-chip:active{transform:scale(0.96)}
 
 .cw-msgs{
   flex:1;
   min-height:0;
   overflow-y:auto;
-  padding:12px;
+  padding:9px 10px;
   display:flex;
   flex-direction:column;
-  gap:9px;
+  gap:7px;
   background:linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
 }
 .cw-welcome{
-  padding:10px 12px;
-  border-radius:14px;
+  padding:8px 10px;
+  border-radius:11px;
   background:linear-gradient(135deg, rgba(29,78,216,0.08), rgba(6,182,212,0.09));
   border:1px solid rgba(29,78,216,0.16);
-  font-size:11.5px;
-  line-height:1.45;
+  font-size:10.5px;
+  line-height:1.42;
   color:var(--ink-2);
 }
 .cw-msg{
-  max-width:85%;
+  max-width:86%;
   display:flex;
   flex-direction:column;
-  gap:3px;
+  gap:2px;
+  animation:chatMsgIn .22s cubic-bezier(0.16,1,0.3,1);
 }
 .cw-msg.mine{align-self:flex-end;align-items:flex-end}
 .cw-msg.theirs{align-self:flex-start;align-items:flex-start}
 .cw-msg-sender{
-  font-size:10px;
+  font-size:9.5px;
   font-weight:700;
   color:var(--ink-4);
   padding:0 4px;
@@ -3967,14 +4026,16 @@ tbody tr{transition:background-color .15s ease}
   gap:4px;
 }
 .cw-bubble{
-  padding:9px 12px;
-  border-radius:14px;
-  font-size:12px;
-  line-height:1.45;
+  padding:7px 10px;
+  border-radius:12px;
+  font-size:11.5px;
+  line-height:1.42;
   word-break:break-word;
   white-space:pre-wrap;
-  box-shadow:0 4px 12px rgba(15,23,42,0.06);
+  box-shadow:0 3px 10px rgba(15,23,42,0.06);
+  transition:transform .15s ease;
 }
+.cw-bubble:hover{transform:translateY(-1px)}
 .cw-msg.mine .cw-bubble{
   background:linear-gradient(135deg, #1d4ed8, #0284c7);
   color:#fff;
@@ -3987,79 +4048,80 @@ tbody tr{transition:background-color .15s ease}
   border-bottom-left-radius:4px;
 }
 .cw-file-pill{
-  margin-top:5px;
+  margin-top:4px;
   display:inline-flex;
   align-items:center;
-  gap:6px;
-  padding:5px 9px;
-  border-radius:9px;
-  font-size:11px;
+  gap:5px;
+  padding:4px 8px;
+  border-radius:8px;
+  font-size:10.5px;
   font-weight:700;
   cursor:pointer;
   border:none;
   transition:transform .15s, opacity .15s;
 }
-.cw-msg.mine .cw-file-pill{background:rgba(255,255,255,0.20);color:#fff}
+.cw-msg.mine .cw-file-pill{background:rgba(255,255,255,0.22);color:#fff}
 .cw-msg.theirs .cw-file-pill{background:#eff6ff;color:var(--royal);border:1px solid rgba(29,78,216,0.20)}
 .cw-file-pill:hover{transform:translateY(-1px);opacity:.92}
-.cw-msg-time{font-size:9.5px;color:var(--ink-4);padding:0 4px}
+.cw-msg-time{font-size:9px;color:var(--ink-4);padding:0 4px}
 
 .cw-archive-bar{
-  padding:6px 12px;
+  padding:5px 10px;
   background:#f8fafc;
   border-top:1px solid var(--line);
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:6px;
-  font-size:10px;
+  font-size:9.5px;
   color:var(--ink-3);
   font-weight:600;
   flex-shrink:0;
 }
-.cw-archive-links{display:inline-flex;align-items:center;gap:6px}
+.cw-archive-links{display:inline-flex;align-items:center;gap:5px}
 .cw-mini-btn{
   border:1px solid rgba(29,78,216,0.22);
   background:#fff;
   color:var(--royal);
   border-radius:7px;
-  padding:2.5px 7px;
-  font-size:10px;
+  padding:2px 6px;
+  font-size:9.5px;
   font-weight:700;
   cursor:pointer;
   text-decoration:none;
   display:inline-flex;
   align-items:center;
-  gap:4px;
+  gap:3px;
+  transition:transform .14s, background .14s;
 }
-.cw-mini-btn:hover{background:#eff6ff}
+.cw-mini-btn:hover{background:#eff6ff;transform:translateY(-1px)}
 
 .cw-file-preview{
-  padding:6px 12px;
+  padding:5px 10px;
   background:#eff6ff;
   border-top:1px solid rgba(29,78,216,0.16);
   display:none;
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  font-size:11px;
+  font-size:10.5px;
   font-weight:700;
   color:var(--royal);
   flex-shrink:0;
 }
 .cw-composer{
-  padding:9px 10px;
+  padding:7px 9px;
   background:#fff;
   border-top:1px solid var(--line);
   display:flex;
   align-items:flex-end;
-  gap:7px;
+  gap:6px;
   flex-shrink:0;
 }
 .cw-attach-btn{
-  width:36px;
-  height:36px;
-  border-radius:10px;
+  width:32px;
+  height:32px;
+  border-radius:9px;
   border:1px solid rgba(15,23,42,0.14);
   background:#f8fafc;
   color:var(--royal);
@@ -4067,31 +4129,32 @@ tbody tr{transition:background-color .15s ease}
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  font-size:17px;
+  font-size:16px;
   flex-shrink:0;
-  transition:all .16s;
+  transition:transform .16s, background .16s, border-color .16s;
 }
-.cw-attach-btn:hover{background:#eff6ff;border-color:var(--royal);transform:scale(1.05)}
+.cw-attach-btn:hover{background:#eff6ff;border-color:var(--royal);transform:rotate(-10deg) scale(1.06)}
 .cw-input{
   flex:1;
   min-width:0;
-  min-height:36px;
-  max-height:92px;
+  min-height:32px;
+  max-height:80px;
   resize:none;
   border:1px solid rgba(15,23,42,0.14);
-  border-radius:11px;
-  padding:8px 10px;
+  border-radius:9px;
+  padding:7px 9px;
   font-family:'Plus Jakarta Sans','Cairo','Inter',sans-serif;
-  font-size:12px;
+  font-size:11.5px;
   line-height:1.35;
   color:var(--ink);
   background:#f8fafc;
+  transition:border-color .15s, background .15s, box-shadow .15s;
 }
-.cw-input:focus{outline:none;border-color:var(--royal);background:#fff}
+.cw-input:focus{outline:none;border-color:var(--royal);background:#fff;box-shadow:0 0 0 3px rgba(29,78,216,0.12)}
 .cw-send-btn{
-  width:38px;
-  height:36px;
-  border-radius:10px;
+  width:34px;
+  height:32px;
+  border-radius:9px;
   border:none;
   background:linear-gradient(135deg, #1d4ed8, #0284c7);
   color:#fff;
@@ -4099,12 +4162,13 @@ tbody tr{transition:background-color .15s ease}
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  font-size:17px;
+  font-size:15px;
   flex-shrink:0;
-  box-shadow:0 6px 14px rgba(29,78,216,0.28);
+  box-shadow:0 4px 12px rgba(29,78,216,0.28);
   transition:transform .16s, box-shadow .16s;
 }
-.cw-send-btn:hover{transform:translateY(-1px) scale(1.04);box-shadow:0 8px 18px rgba(29,78,216,0.36)}
+.cw-send-btn:hover{transform:translateY(-1px) scale(1.06);box-shadow:0 7px 16px rgba(29,78,216,0.36)}
+.cw-send-btn:active{transform:scale(0.95)}
 .cw-send-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 
 /* Staff Inbox Workspace inside #page-messages */
@@ -4168,11 +4232,13 @@ tbody tr{transition:background-color .15s ease}
   gap:10px;
 }
 @media(max-width:900px){
-  #chatFab{bottom:72px;right:14px;padding:9px 13px 9px 10px}
-  #chatWidget{right:10px;left:10px;bottom:72px;width:auto;max-width:none;height:74dvh;max-height:74dvh}
+  #chatWidget{top:64px;right:12px;left:auto;width:min(336px,calc(100vw - 24px));height:min(425px,calc(100dvh - 138px));max-height:calc(100dvh - 138px)}
   .staff-chat-shell{grid-template-columns:1fr;min-height:0}
   .sc-threads-list{max-height:210px}
   .sc-conv-card{min-height:420px}
+}
+@media(max-width:600px){
+  #chatWidget{top:62px;left:10px;right:10px;width:auto;max-width:none;height:min(410px,calc(100dvh - 134px));max-height:calc(100dvh - 134px)}
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -4345,6 +4411,13 @@ tbody tr{transition:background-color .15s ease}
       <span class="sub-portal">Global Export Portal</span>
     </div>
     <div class="topbar-actions">
+      <button type="button" id="chatFab" onclick="toggleChatWidget()" aria-label="Open Live Support Chat" aria-expanded="false" style="display:none" title="Live Support Chat">
+        <span class="chat-fab-ico"><i class="ti ti-message-chatbot"></i></span>
+        <span class="chat-fab-title" id="chatFabTitle">Live Chat</span>
+        <span class="chat-led online" id="chatFabLed"></span>
+        <span class="chat-fab-badge" id="chatFabBadge">0</span>
+      </button>
+
       <div class="net-pill online" id="appNetPill" style="padding:5px 12px;font-size:11px" title="Connected to the server">
         <span class="net-led" style="width:10px;height:10px"></span>
         <span id="appNetLabel">Online</span>
@@ -6247,73 +6320,61 @@ tbody tr{transition:background-color .15s ease}
     <button type="button" class="mb-ord-choice mattress" onclick="closeMobileOrdersMenu();goPage('orders-mattress')"><span class="ch-ico"><i class="ti ti-bed"></i></span><span>Mattress</span></button>
   </div>
 
-  <!-- FLOATING LIVE CLIENT SUPPORT CHAT BUTTON & WIDGET -->
-  <button type="button" id="chatFab" onclick="toggleChatWidget()" aria-label="Open Live Support Chat">
-    <span class="chat-fab-ico"><i class="ti ti-message-chatbot"></i></span>
-    <span class="chat-fab-text">
-      <span class="chat-fab-title" id="chatFabTitle">Live Support Chat</span>
-      <span class="chat-fab-sub">
-        <span class="chat-led online" id="chatFabLed"></span>
-        <span id="chatFabAgentTxt">Online</span>
-      </span>
-    </span>
-    <span class="chat-fab-badge" id="chatFabBadge">0</span>
-  </button>
+</div><!-- /appShell -->
 
-  <div id="chatWidget" role="dialog" aria-label="Foam Industries Live Support Chat">
-    <div class="cw-head">
-      <div class="cw-head-left">
-        <div class="chat-bot-avatar"><i class="ti ti-message-chatbot"></i></div>
-        <div class="cw-agent-wrap">
-          <div class="cw-agent-name" id="chatHeaderAgentName">Foam Support Team</div>
-          <div class="cw-agent-status">
-            <span class="chat-led online" id="chatHeaderLed"></span>
-            <span id="chatHeaderStatus">Online</span>
-          </div>
+<!-- COMPACT TOP-RIGHT LIVE CLIENT SUPPORT CHAT WIDGET (outside #appShell so never clipped) -->
+<div id="chatWidget" role="dialog" aria-label="Foam Industries Live Support Chat">
+  <div class="cw-head">
+    <div class="cw-head-left">
+      <div class="chat-bot-avatar"><i class="ti ti-message-chatbot"></i></div>
+      <div class="cw-agent-wrap">
+        <div class="cw-agent-name" id="chatHeaderAgentName">Foam Support Team</div>
+        <div class="cw-agent-status">
+          <span class="chat-led online" id="chatHeaderLed"></span>
+          <span id="chatHeaderStatus">Online</span>
         </div>
       </div>
-      <div class="cw-head-btns">
-        <button type="button" class="cw-head-btn" onclick="refreshChatData(true)" title="Sync Chat"><i class="ti ti-refresh"></i></button>
-        <button type="button" class="cw-head-btn" onclick="toggleChatWidget(false)" title="Close Chat"><i class="ti ti-x"></i></button>
-      </div>
     </div>
-
-    <div class="cw-staff-bar" id="chatStaffThreadBar" style="display:none">
-      <label for="cwThreadSelect"><i class="ti ti-users"></i> Client:</label>
-      <select id="cwThreadSelect" onchange="selectWidgetThread(this.value)"></select>
-    </div>
-
-    <div class="cw-chips" id="chatQuickChips">
-      <button type="button" class="cw-chip" onclick="sendQuickChatTopic('📦 I would like an update on my current order status.')">📦 Order Status</button>
-      <button type="button" class="cw-chip" onclick="sendQuickChatTopic('💬 I would like to request a new Foam / Mattress quotation.')">💬 Request Quote</button>
-      <button type="button" class="cw-chip" onclick="sendQuickChatTopic('🚚 Please share shipping &amp; ETA details for my shipment.')">🚚 Delivery ETA</button>
-      <button type="button" class="cw-chip" onclick="document.getElementById('chatWidgetFileInput').click()">📎 Attach File</button>
-    </div>
-
-    <div class="cw-msgs" id="chatWidgetMessages"></div>
-
-    <div class="cw-archive-bar">
-      <span><i class="ti ti-brand-google-drive" style="color:#0284c7"></i> Auto-saved: Sheets &amp; Drive (.txt)</span>
-      <span class="cw-archive-links">
-        <a class="cw-mini-btn" id="cwFolderLink" href="#" target="_blank" rel="noopener" style="display:none"><i class="ti ti-folder"></i>Folder</a>
-        <button type="button" class="cw-mini-btn" id="cwTxtBtn" onclick="downloadActiveChatTxt()" style="display:none"><i class="ti ti-file-text"></i>.txt</button>
-      </span>
-    </div>
-
-    <div class="cw-file-preview" id="chatWidgetFilePreview">
-      <span id="chatWidgetFileName"></span>
-      <button type="button" onclick="clearChatPendingFile('widget')" style="border:none;background:none;color:#e11d48;cursor:pointer;font-weight:800">×</button>
-    </div>
-
-    <div class="cw-composer">
-      <input type="file" id="chatWidgetFileInput" hidden onchange="onChatFilePicked(this, 'widget')">
-      <button type="button" class="cw-attach-btn" title="Upload file in chat" onclick="document.getElementById('chatWidgetFileInput').click()"><i class="ti ti-paperclip"></i></button>
-      <textarea class="cw-input" id="chatWidgetInput" rows="1" placeholder="Write your message… (Enter to send)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChatMsg('widget');}"></textarea>
-      <button type="button" class="cw-send-btn" id="chatWidgetSendBtn" title="Send" onclick="sendChatMsg('widget')"><i class="ti ti-send"></i></button>
+    <div class="cw-head-btns">
+      <button type="button" class="cw-head-btn" onclick="refreshChatData(true)" title="Sync Chat"><i class="ti ti-refresh"></i></button>
+      <button type="button" class="cw-head-btn" onclick="toggleChatWidget(false)" title="Close Chat"><i class="ti ti-x"></i></button>
     </div>
   </div>
 
-</div><!-- /appShell -->
+  <div class="cw-staff-bar" id="chatStaffThreadBar" style="display:none">
+    <label for="cwThreadSelect"><i class="ti ti-users"></i> Client:</label>
+    <select id="cwThreadSelect" onchange="selectWidgetThread(this.value)"></select>
+  </div>
+
+  <div class="cw-chips" id="chatQuickChips">
+    <button type="button" class="cw-chip" onclick="sendQuickChatTopic('Order status update request')"><i class="ti ti-package"></i> Order Status</button>
+    <button type="button" class="cw-chip" onclick="sendQuickChatTopic('New Foam / Mattress quotation request')"><i class="ti ti-file-invoice"></i> Request Quote</button>
+    <button type="button" class="cw-chip" onclick="sendQuickChatTopic('Shipping &amp; ETA inquiry')"><i class="ti ti-truck-delivery"></i> Delivery ETA</button>
+    <button type="button" class="cw-chip" onclick="document.getElementById('chatWidgetFileInput').click()"><i class="ti ti-paperclip"></i> Attach</button>
+  </div>
+
+  <div class="cw-msgs" id="chatWidgetMessages"></div>
+
+  <div class="cw-archive-bar">
+    <span><i class="ti ti-brand-google-drive" style="color:#0284c7"></i> Auto-saved: Sheets &amp; Drive (.txt)</span>
+    <span class="cw-archive-links">
+      <a class="cw-mini-btn" id="cwFolderLink" href="#" target="_blank" rel="noopener" style="display:none"><i class="ti ti-folder"></i>Folder</a>
+      <button type="button" class="cw-mini-btn" id="cwTxtBtn" onclick="downloadActiveChatTxt()" style="display:none"><i class="ti ti-file-text"></i>.txt</button>
+    </span>
+  </div>
+
+  <div class="cw-file-preview" id="chatWidgetFilePreview">
+    <span id="chatWidgetFileName"></span>
+    <button type="button" onclick="clearChatPendingFile('widget')" style="border:none;background:none;color:#e11d48;cursor:pointer;font-weight:800">×</button>
+  </div>
+
+  <div class="cw-composer">
+    <input type="file" id="chatWidgetFileInput" hidden onchange="onChatFilePicked(this, 'widget')">
+    <button type="button" class="cw-attach-btn" title="Upload file in chat" onclick="document.getElementById('chatWidgetFileInput').click()"><i class="ti ti-paperclip"></i></button>
+    <textarea class="cw-input" id="chatWidgetInput" rows="1" placeholder="Write your message… (Enter to send)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChatMsg('widget');}"></textarea>
+    <button type="button" class="cw-send-btn" id="chatWidgetSendBtn" title="Send" onclick="sendChatMsg('widget')"><i class="ti ti-send"></i></button>
+  </div>
+</div>
 
 <!-- ═══ MODAL: Edit Client ═══ -->
 <div class="modal" id="editClientModal">
@@ -6498,6 +6559,24 @@ let currentLoggedUser = '';
 let currentLoginTimestamp = '';
 let isClientSelfAccount = false;
 let clientSelfName = '';
+var chatState = {
+  open: false,
+  convId: '',
+  clientName: '',
+  messages: [],
+  threads: [],
+  presence: { online: false, primaryUser: 'admin', primaryName: 'admin', staff: [] },
+  unreadCount: 0,
+  folderLink: '',
+  transcriptLink: '',
+  pendingWidgetFile: null,
+  pendingPanelFile: null,
+  activeMsgTab: 'chat',
+  heartbeatTimer: null,
+  activePollTimer: null,
+  busyFetch: false
+};
+window.chatState = chatState;
 
 // Exact FOAM INDUSTRIES Brand Logo Vector
 function getBrandLogoSVG() {
@@ -6850,7 +6929,7 @@ function renderMessagesFeed() {
   const badge = document.getElementById('msgNavBadge');
   const mbBadge = document.getElementById('mbMsgBadge');
   const auditTabBadge = document.getElementById('auditTabBadge');
-  const totalUnreadChat = (typeof chatState !== 'undefined' && Number(chatState.unreadCount)) || 0;
+  const totalUnreadChat = (window.chatState && Number(window.chatState.unreadCount)) || 0;
   if (badge) badge.textContent = String(emailAuditLogs.length + totalUnreadChat);
   if (mbBadge) mbBadge.textContent = String(emailAuditLogs.length + totalUnreadChat);
   if (auditTabBadge) auditTabBadge.textContent = String(emailAuditLogs.length);
@@ -7148,6 +7227,7 @@ async function enterPortal(loginRes) {
 
   const hadCache = hydratePortalCache(u);
   applyPermissions(loginRes.me);
+  if (typeof updateChatVisibilityForRole === 'function') updateChatVisibilityForRole();
 
   document.getElementById('loginPage').style.display = 'none';
   document.getElementById('appShell').style.display = 'flex';
@@ -12381,24 +12461,6 @@ renderCompleteShipmentsTable();
 })();
 
 // ═══ LIVE CLIENT CHAT BOT + SHEETS & DRIVE ARCHIVE ═══
-const chatState = {
-  open: false,
-  convId: '',
-  clientName: '',
-  messages: [],
-  threads: [],
-  presence: { online: false, primaryUser: 'admin', primaryName: 'admin', staff: [] },
-  unreadCount: 0,
-  folderLink: '',
-  transcriptLink: '',
-  pendingWidgetFile: null,
-  pendingPanelFile: null,
-  activeMsgTab: 'chat',
-  heartbeatTimer: null,
-  activePollTimer: null,
-  busyFetch: false
-};
-
 function escapeChatHtml(v) {
   return String(v == null ? '' : v)
     .replace(/&/g, '&amp;')
@@ -12418,7 +12480,6 @@ function updateChatPresenceUI(presence) {
   const els = [
     ['chatHeaderAgentName', repName],
     ['chatHeaderStatus', statusTxt],
-    ['chatFabAgentTxt', isOnline ? (String(presence.primaryUser || 'Support') + ' · Online') : 'Offline · Leave message'],
     ['msgChatOnlineName', repName],
     ['msgChatOnlineStatus', statusTxt]
   ];
@@ -12426,6 +12487,11 @@ function updateChatPresenceUI(presence) {
     const el = document.getElementById(id);
     if (el) el.textContent = txt;
   });
+  const fabEl = document.getElementById('chatFab');
+  if (fabEl) {
+    fabEl.title = (isClientSelfAccount ? 'Live Support Chat · ' : 'Client Live Chat · ') +
+      repName + (isOnline ? ' (Online)' : ' (Offline)');
+  }
   ['chatHeaderLed', 'chatFabLed', 'msgChatOnlineLed'].forEach(id => {
     const led = document.getElementById(id);
     if (!led) return;
@@ -12460,7 +12526,7 @@ function updateChatVisibilityForRole() {
   if (fab) fab.style.display = showFab ? 'inline-flex' : 'none';
   if (staffBar) staffBar.style.display = canStaffChat ? 'flex' : 'none';
   if (chips) chips.style.display = isClientSelfAccount ? 'flex' : 'none';
-  if (fabTitle) fabTitle.textContent = isClientSelfAccount ? 'Live Support Chat' : 'Client Live Chat';
+  if (fabTitle) fabTitle.textContent = isClientSelfAccount ? 'Live Chat' : 'Client Chat';
 }
 
 function populateStaffChatClientDropdown() {
@@ -12622,16 +12688,23 @@ async function pollChatHeartbeat() {
 
 function toggleChatWidget(force) {
   const w = document.getElementById('chatWidget');
+  const fab = document.getElementById('chatFab');
   if (!w) return;
   const next = typeof force === 'boolean' ? force : !chatState.open;
   chatState.open = next;
   w.classList.toggle('open', next);
+  w.style.display = next ? 'flex' : 'none';
+  if (fab) {
+    fab.classList.toggle('is-open', next);
+    fab.setAttribute('aria-expanded', next ? 'true' : 'false');
+  }
   if (next) {
-    renderAllChatViews();
+    try { renderAllChatViews(); } catch (e) {}
     refreshChatData(true);
-    setTimeout(() => document.getElementById('chatWidgetInput')?.focus(), 80);
+    setTimeout(() => document.getElementById('chatWidgetInput')?.focus(), 90);
   }
 }
+window.toggleChatWidget = toggleChatWidget;
 
 function switchMessagesTab(tab) {
   chatState.activeMsgTab = tab === 'audit' ? 'audit' : 'chat';
@@ -12841,9 +12914,33 @@ function stopPortalChat() {
   chatState.unreadCount = 0;
   const w = document.getElementById('chatWidget');
   const fab = document.getElementById('chatFab');
-  if (w) w.classList.remove('open');
-  if (fab) fab.style.display = 'none';
+  if (w) { w.classList.remove('open'); w.style.display = 'none'; }
+  if (fab) { fab.classList.remove('is-open'); fab.style.display = 'none'; fab.setAttribute('aria-expanded', 'false'); }
 }
+
+document.addEventListener('click', (ev) => {
+  if (!chatState.open) return;
+  const w = document.getElementById('chatWidget');
+  const fab = document.getElementById('chatFab');
+  if (w && !w.contains(ev.target) && (!fab || !fab.contains(ev.target))) {
+    toggleChatWidget(false);
+  }
+});
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape' && chatState.open) toggleChatWidget(false);
+});
+window.refreshChatData = refreshChatData;
+window.sendChatMsg = sendChatMsg;
+window.sendQuickChatTopic = sendQuickChatTopic;
+window.onChatFilePicked = onChatFilePicked;
+window.clearChatPendingFile = clearChatPendingFile;
+window.selectStaffThread = selectStaffThread;
+window.selectWidgetThread = selectWidgetThread;
+window.startStaffChatWithClient = startStaffChatWithClient;
+window.switchMessagesTab = switchMessagesTab;
+window.downloadChatItem = downloadChatItem;
+window.downloadActiveChatTxt = downloadActiveChatTxt;
+window.deleteActiveStaffThread = deleteActiveStaffThread;
 </script>
 </body>
 </html>
