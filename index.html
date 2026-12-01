@@ -5545,11 +5545,16 @@ tbody tr{transition:background-color .15s ease}
                 </select>
               </div>
               <div class="form-group">
-                <label>Assigned Prefix Preview</label>
+                <label>Assigned Prefix &amp; Order List</label>
                 <div id="orCategoryAutoTag" class="form-control" style="display:flex;align-items:center;gap:6px;background:var(--input-readonly);font-weight:700;color:var(--primary)">
-                  <span>Auto after last Foam Order (FORD)</span>
+                  <span>Auto after last Foam Order (FORD) → Foam Orders</span>
                 </div>
               </div>
+            </div>
+
+            <div class="form-group">
+              <label for="orOrderSpec">Order Statement / Item Summary (بيان الأوردر)</label>
+              <input type="text" id="orOrderSpec" class="form-control" placeholder="e.g. High-Density Foam Blocks D28 · 500 Sheets  or  Bonnell Spring Mattresses 120×200" />
             </div>
 
             <div class="form-group">
@@ -5767,6 +5772,7 @@ tbody tr{transition:background-color .15s ease}
                   <th>Order No.</th>
                   <th>Client</th>
                   <th>Destination</th>
+                  <th>Order Details / بيان الأوردر</th>
                   <th>Export date</th>
                   <th>Status</th>
                   <th>ORDER</th>
@@ -5844,6 +5850,7 @@ tbody tr{transition:background-color .15s ease}
                   <th>Order No.</th>
                   <th>Client</th>
                   <th>Destination</th>
+                  <th>Order Details / بيان الأوردر</th>
                   <th>Export date</th>
                   <th>Status</th>
                   <th>ORDER</th>
@@ -7313,6 +7320,7 @@ tbody tr{transition:background-color .15s ease}
       <div><label>Export date</label><input class="fi" id="noExpDate" type="date" onchange="syncAddOrderYearPrefix()"></div>
       <div><label id="noMainKgLabel">Foam KG (optional)</label><input class="fi" id="noMainKg" type="number" min="0" step="0.01" placeholder="0"></div>
       <div><label>Plastic KG (optional)</label><input class="fi" id="noPlasticKg" type="number" min="0" step="0.01" placeholder="0"></div>
+      <div style="grid-column:1/-1"><label>Order Statement / بيان الأوردر (optional)</label><input class="fi" id="noOrderSpec" type="text" placeholder="e.g. Foam Blocks D28 / Spring Mattresses 120×200"></div>
       <div class="order-file-field">
         <label>Order</label>
         <input type="file" id="noOrderFile" style="display:none" onchange="onOrderFileChosen(this)">
@@ -8083,6 +8091,7 @@ function hydratePortalCache(u) {
       orderRequestsList.forEach(q => { if (q && q.ordNo) reqMap[String(q.ordNo)] = q; });
       window.myReqMap = reqMap;
     }
+    syncOrderRequestsIntoOrderLists();
     if (Array.isArray(snap.completeShipmentsList)) completeShipmentsList = snap.completeShipmentsList;
     if (Array.isArray(snap.recordOrdersOnlineList)) recordOrdersOnlineList = snap.recordOrdersOnlineList;
     if (Array.isArray(snap.systemUsers) && snap.systemUsers.length) systemUsers = snap.systemUsers;
@@ -8094,6 +8103,59 @@ function hydratePortalCache(u) {
   } catch (e) {
     return false;
   }
+}
+
+function syncOrderRequestsIntoOrderLists() {
+  if (!Array.isArray(orderRequestsList) || !orderRequestsList.length) return;
+  const reqMap = window.myReqMap || {};
+  orderRequestsList.forEach(rq => {
+    if (!rq) return;
+    const ordNo = String(rq.ordNo || '').trim();
+    if (!ordNo) return;
+    reqMap[ordNo] = rq;
+    const isMat = /^mattress$/i.test(String(rq.category || '').trim()) || /^MORD-/i.test(ordNo);
+    const targetList = isMat ? mattressOrdersList : foamOrdersList;
+    const key = ordNo.toUpperCase();
+    const specText = String(rq.notes || '').trim() || `${isMat ? 'Mattress' : 'Foam'} Order Request (${rq.reqNo || ordNo})${rq.fileName ? ' · ' + rq.fileName : ''}`;
+    const destText = [rq.country, rq.region].map(v => String(v || '').trim()).filter(Boolean).join(' / ');
+
+    let existing = targetList.find(o => String(o && o.ordNo || '').trim().toUpperCase() === key);
+    if (!existing) {
+      const fromOther = (packingOrders || []).find(o => String(o && o.ordNo || '').trim().toUpperCase() === key);
+      if (fromOther) {
+        existing = fromOther;
+        targetList.unshift(existing);
+      }
+    }
+    if (existing) {
+      if (!existing.reqNo && rq.reqNo) existing.reqNo = rq.reqNo;
+      if (!existing.orderSpec && specText) existing.orderSpec = specText;
+      if (!existing.dest && destText) existing.dest = destText;
+      if (!existing.orderFile && rq.fileName) existing.orderFile = rq.fileName;
+      if (!existing.driveLink && rq.fileLink) existing.driveLink = rq.fileLink;
+      return;
+    }
+    const synthesized = {
+      ordNo: ordNo,
+      reqNo: String(rq.reqNo || '').trim(),
+      client: String(rq.client || '').trim(),
+      dest: destText,
+      reqDate: String(rq.createdAt || '').split(',')[0].trim(),
+      expDate: '',
+      foamKg: 0,
+      mattressKg: 0,
+      plasticKg: 0,
+      size: '',
+      progress: 15,
+      status: 'Order Confirmed',
+      orderFile: String(rq.fileName || '').trim(),
+      driveLink: String(rq.fileLink || '').trim(),
+      orderSpec: specText
+    };
+    syncOrderAutoStatus(synthesized);
+    targetList.unshift(synthesized);
+  });
+  window.myReqMap = reqMap;
 }
 
 function upsertOrderLocally(list, orderObj) {
@@ -9815,6 +9877,8 @@ function openAddOrderModal(category = 'Foam') {
   if (kgLbl) kgLbl.textContent = isMat ? 'Mattress KG (optional)' : 'Foam KG (optional)';
   if (kgInp) kgInp.value = '';
   if (pInp) pInp.value = '';
+  const specInp = document.getElementById('noOrderSpec');
+  if (specInp) specInp.value = '';
   if (saveTxt) saveTxt.textContent = isMat ? 'Save Mattress Order' : 'Save Foam Order';
 
   const todayIso = new Date().toISOString().slice(0, 10);
@@ -10466,7 +10530,17 @@ function renderAllTables() {
   }
 }
 
+function updateOrderSpec(ordNo, newSpec) {
+  const hit = findOrderRecord(ordNo);
+  const order = hit ? hit.order : null;
+  if (!order) return;
+  order.orderSpec = String(newSpec || '').trim();
+  persistData();
+  showToast(`Order ${ordNo} statement updated.`);
+}
+
 function renderOrdersCategoryBlock(cfg) {
+  syncOrderRequestsIntoOrderLists();
   const tbody = document.getElementById(cfg.tbodyId);
   const visOrders = getVisibleOrders(cfg.category);
   const badge = document.getElementById(cfg.badgeId);
@@ -10485,26 +10559,50 @@ function renderOrdersCategoryBlock(cfg) {
   if (!tbody) return;
   const q = (document.getElementById(cfg.searchId)?.value || '').trim().toLowerCase();
   const st = document.getElementById(cfg.filterId)?.value || 'ALL';
+  const reqList = Array.isArray(orderRequestsList) ? orderRequestsList : [];
+  const findReqForOrder = (o) => {
+    const k = String(o.ordNo || '').trim().toUpperCase();
+    const rk = String(o.reqNo || '').trim().toUpperCase();
+    return (window.myReqMap && window.myReqMap[String(o.ordNo)]) ||
+      reqList.find(r => (k && String(r.ordNo || '').trim().toUpperCase() === k) || (rk && String(r.reqNo || '').trim().toUpperCase() === rk)) ||
+      null;
+  };
 
   const filtered = visOrders.filter(o => {
     const autoSt = syncOrderAutoStatus(o);
     const matchesStatus = st === 'ALL' || autoSt === st;
+    const rq = findReqForOrder(o);
+    const reqNoVal = o.reqNo || (rq && rq.reqNo) || '';
+    const specVal = o.orderSpec || (rq && rq.notes) || o.cargoDesc || '';
     const matchesQuery = !q ||
       String(o.ordNo || '').toLowerCase().includes(q) ||
+      String(reqNoVal).toLowerCase().includes(q) ||
       String(o.client || '').toLowerCase().includes(q) ||
       String(o.dest || '').toLowerCase().includes(q) ||
+      String(specVal).toLowerCase().includes(q) ||
       autoSt.toLowerCase().includes(q);
     return matchesStatus && matchesQuery;
   });
 
   const canFullOrd = hasPageFull('orders') || hasPageFull('packing');
+  const canEditOrd = canFullOrd || hasPageWrite('orders') || hasPageWrite('packing');
   tbody.innerHTML = filtered.length ? filtered.map(o => {
     const curStatus = syncOrderAutoStatus(o);
+    const rq = findReqForOrder(o);
+    const reqNoVal = String(o.reqNo || (rq && rq.reqNo) || '').trim();
+    const specVal = String(o.orderSpec || (rq && rq.notes) || o.cargoDesc || (o.size && o.size !== "1×40' HC" ? o.size : '') || '').trim();
+    const reqBadge = reqNoVal
+      ? `<div style="margin-bottom:3px"><span class="badge bi" style="font-size:10px;padding:2px 6px"><i class="ti ti-file-description"></i> ${escAttr(reqNoVal)}</span></div>`
+      : '';
+    const specCell = canEditOrd
+      ? `${reqBadge}<input class="fi" type="text" value="${escAttr(specVal)}" placeholder="بيان الأوردر / Specs…" title="${escAttr(specVal || 'Enter order details')}" style="padding:4px 7px;font-size:11.5px;min-width:170px;max-width:260px" onchange="updateOrderSpec('${escAttr(o.ordNo)}', this.value)">`
+      : `${reqBadge}<div style="font-size:11.5px;max-width:250px;white-space:normal;line-height:1.35">${escAttr(specVal || '—')}</div>`;
     return `
       <tr>
         <td class="ord-no">${o.ordNo}</td>
         <td>${o.client}</td>
         <td>${o.dest}</td>
+        <td>${specCell}</td>
         <td>${canFullOrd
           ? `<input class="fi" type="date" value="${isoFromDisplay(o.expDate)}" style="padding:5px 8px;font-size:11.5px;width:150px" onchange="updateExportDate('${o.ordNo}', this.value)">`
           : o.expDate}</td>
@@ -10514,7 +10612,7 @@ function renderOrdersCategoryBlock(cfg) {
         <td>${canFullOrd ? `<button class="btn-outline" type="button" onclick="deleteOrder('${o.ordNo}')" style="padding:5px 12px;font-size:11.5px;color:#e11d48;border-color:#fecdd3"><i class="ti ti-trash"></i>Delete</button>` : ''}</td>
       </tr>
     `;
-  }).join('') : `<tr><td colspan="8">No ${cfg.category.toLowerCase()} orders yet.</td></tr>`;
+  }).join('') : `<tr><td colspan="9">No ${cfg.category.toLowerCase()} orders yet.</td></tr>`;
   runStatusCounters(tbody);
 }
 
@@ -11457,6 +11555,7 @@ async function pullFromServer() {
     window.myReqMap = reqMap;
     _lastOrderReqFetchTs = Date.now();
   }
+  syncOrderRequestsIntoOrderLists();
   if (Array.isArray(r.data.CompleteShipments)) {
     completeShipmentsList = r.data.CompleteShipments;
   }
@@ -11803,6 +11902,7 @@ async function saveNewOrder() {
   const fileObj = pendingOrderFile;
   const fileName = fileObj ? fileObj.name : '';
 
+  const orderSpec = (document.getElementById('noOrderSpec')?.value || '').trim();
   const newOrd = {
     ordNo,
     client: cObj ? cObj.name : client,
@@ -11816,7 +11916,9 @@ async function saveNewOrder() {
     progress: 15,
     status: 'Order Confirmed',
     orderFile: fileName,
-    driveLink: ''
+    driveLink: '',
+    reqNo: '',
+    orderSpec
   };
   syncOrderAutoStatus(newOrd);
 
@@ -12172,10 +12274,12 @@ function onCompleteOrderSelect(ordNo) {
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? '' : v; };
   const rq = (window.myReqMap && window.myReqMap[String(o.ordNo)]) || null;
   set('csOrdNo', o.ordNo || '');
-  set('csReqNo', (rq && rq.reqNo) || document.getElementById('csReqNo').value || '');
+  set('csReqNo', o.reqNo || (rq && rq.reqNo) || document.getElementById('csReqNo').value || '');
   set('csClient', o.client || '');
   set('csDest', o.dest || '');
   set('csOrderFile', o.orderFile || '');
+  const specVal = o.orderSpec || (rq && rq.notes) || '';
+  if (specVal) set('csCargoDesc', specVal);
   set('csReqDate', fmtDate(o.reqDate) === '—' ? (o.reqDate || '') : fmtDate(o.reqDate));
   set('csExpDate', fmtDate(o.expDate) === '—' ? (o.expDate || '') : fmtDate(o.expDate));
   set('csDeliveryDate', fmtDate(o.deliveryDate) === '—' ? (o.deliveryDate || '') : fmtDate(o.deliveryDate));
@@ -12723,7 +12827,7 @@ function getRoClientOrdersMap() {
   };
   const buildOrderPackages = (o) => {
     if (!o) return [];
-    const itemLabel = String(o.cargoDesc || o.productSpec || o.category || o.notes || '').trim();
+    const itemLabel = String(o.orderSpec || o.cargoDesc || o.productSpec || o.category || o.notes || '').trim();
     const dimLabel = String(o.size || '').trim();
     const sheetsVal = o.sheets ? String(o.sheets) : '';
     const netVal = (o.mattressKg || o.foamKg) ? String(o.mattressKg || o.foamKg) : '';
@@ -14551,11 +14655,21 @@ try {
       const catEl = document.getElementById('orOrderCategory');
       const tag = document.getElementById('orCategoryAutoTag');
       const notes = document.getElementById('orderNotes');
+      const specEl = document.getElementById('orOrderSpec');
       const isMat = catEl && catEl.value === 'Mattress';
+      const yr = String(new Date().getFullYear());
+      const nextPreview = isMat
+        ? (window.serverNextMattressOrderNo || (typeof nextMattressOrderNumber === 'function' ? nextMattressOrderNumber(yr) : `MORD-${yr}-001`))
+        : (window.serverNextFoamOrderNo || (typeof nextFoamOrderNumber === 'function' ? nextFoamOrderNumber(yr) : `FORD-${yr}-001`));
       if (tag) {
         tag.innerHTML = isMat
-          ? '<span style="color:#6d28d9"><i class="ti ti-bed"></i> Auto after last Mattress Order (MORD)</span>'
-          : '<span style="color:#1d4ed8"><i class="ti ti-layers-intersect"></i> Auto after last Foam Order (FORD)</span>';
+          ? `<span style="color:#6d28d9"><i class="ti ti-bed"></i> ${nextPreview} → Auto to Mattress Orders</span>`
+          : `<span style="color:#1d4ed8"><i class="ti ti-layers-intersect"></i> ${nextPreview} → Auto to Foam Orders</span>`;
+      }
+      if (specEl) {
+        specEl.placeholder = isMat
+          ? 'e.g. Bonnell / Pocket Spring Mattresses · Size & Quantity'
+          : 'e.g. Polyurethane Foam Blocks D28 · Density, Dimensions & Quantity';
       }
       if (notes) {
         notes.placeholder = isMat
@@ -14610,7 +14724,11 @@ try {
       toast.style.display = 'flex';
       if (!window.orPendingFile) { msg.textContent = 'Attach the order file first.'; return; }
       const category = document.getElementById('orOrderCategory')?.value || 'Foam';
-      const notes = document.getElementById('orderNotes')?.value.trim() || '';
+      const specLine = document.getElementById('orOrderSpec')?.value.trim() || '';
+      const rawNotes = document.getElementById('orderNotes')?.value.trim() || '';
+      const combinedNotes = specLine && rawNotes && specLine !== rawNotes
+        ? `${specLine} — ${rawNotes}`
+        : (specLine || rawNotes);
       msg.textContent = 'Sending your ' + category + ' order request…';
       setSyncStatus('saving', 'Saving order request…');
       try {
@@ -14628,12 +14746,15 @@ try {
           name: window.orPendingFile.name,
           base64: base64,
           category: category,
-          notes: notes,
+          notes: combinedNotes,
+          orderSpec: combinedNotes,
           clientRecord: clientRecord
         });
         msg.textContent = '✅ Request No: ' + res.reqNo + '  ·  Order No: ' + res.ordNo + ' (' + (res.category || category) + ')';
         window.orPendingFile = null;
         clearUploadedFile();
+        if (document.getElementById('orOrderSpec')) document.getElementById('orOrderSpec').value = '';
+        if (document.getElementById('orderNotes')) document.getElementById('orderNotes').value = '';
         if (res.client) {
           const idx = clientsList.findIndex(c => String(c.name).toLowerCase() === String(res.client.name).toLowerCase());
           if (idx >= 0) clientsList[idx] = res.client;
@@ -14642,6 +14763,8 @@ try {
           if (isClientSelfAccount && !clientSelfName) clientSelfName = res.client.name;
         }
         if (res.order) {
+          if (!res.order.reqNo && res.reqNo) res.order.reqNo = res.reqNo;
+          if (!res.order.orderSpec && combinedNotes) res.order.orderSpec = combinedNotes;
           syncOrderAutoStatus(res.order);
           const tbl = res.targetTable || (/^MORD-/i.test(res.ordNo) ? 'Mattress' : (/^FORD-/i.test(res.ordNo) ? 'Foam' : 'Orders'));
           const arr = tbl === 'Mattress' ? mattressOrdersList : (tbl === 'Foam' ? foamOrdersList : packingOrders);
@@ -14658,6 +14781,7 @@ try {
           _lastOrderReqFetchTs = Date.now();
           renderSingleOrReqRow(res.request);
         }
+        syncOrderRequestsIntoOrderLists();
         if (res.nextOrderNo || res.nextFoamOrderNo || res.nextMattressOrderNo || res.nextRorderNo || res.lastFoamOrderNo !== undefined || res.lastMattressOrderNo !== undefined || res.lastRorderNo !== undefined) {
           applyAdminSettingsToUI({
             nextOrderNo: res.nextOrderNo,
@@ -14669,12 +14793,13 @@ try {
             lastRorderNo: res.lastRorderNo
           });
         }
+        onClientOrCategoryChange();
         refreshUI();
         renderMyOrder();
         if (typeof window.renderAdminOrderRequests === 'function') window.renderAdminOrderRequests();
         savePortalCache(currentLoggedUser);
         setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
-        showToast(`${res.category || category} order ${res.ordNo} (${res.reqNo}) saved to Sheets, Drive & Site.`, 'success');
+        showToast(`${res.category || category} order ${res.ordNo} (${res.reqNo}) saved to Sheets, Drive & ${res.category === 'Mattress' ? 'Mattress Orders' : 'Foam Orders'}.`, 'success');
       } catch (err) {
         setSyncStatus('error', 'Save failed: ' + err.message);
         msg.textContent = 'Could not send the request: ' + err.message;
