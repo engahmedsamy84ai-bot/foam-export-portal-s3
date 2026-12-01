@@ -2039,35 +2039,35 @@ td:first-child{color:var(--ink);font-weight:700}
 }
 
 @media print{
-  body:not(.printing-all-clients){
+  body:not(.printing-all-clients):not(.printing-rordo-sheet){
     background:#ffffff !important;
     color:#090d16 !important;
     overflow:visible !important;
   }
-  body:not(.printing-all-clients) .global-backdrop,
-  body:not(.printing-all-clients) .login-backdrop,
-  body:not(.printing-all-clients) #loginPage,
-  body:not(.printing-all-clients) .topbar,
-  body:not(.printing-all-clients) .sidebar,
-  body:not(.printing-all-clients) .mobile-bottom-nav,
-  body:not(.printing-all-clients) .toast-wrap,
-  body:not(.printing-all-clients) .modal,
-  body:not(.printing-all-clients) #chatFab,
-  body:not(.printing-all-clients) #chatWidget,
-  body:not(.printing-all-clients) #page-clients > .page-header,
-  body:not(.printing-all-clients) #page-clients > .card > .c-title,
-  body:not(.printing-all-clients) #page-clients > .card > .sf-row,
-  body:not(.printing-all-clients) #page-clients > .card > .rep-actions-bar,
-  body:not(.printing-all-clients) #page-clients > .sec-title,
-  body:not(.printing-all-clients) #page-clients > .tbl-wrap,
-  body:not(.printing-all-clients) .page:not(#page-clients){
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) .global-backdrop,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) .login-backdrop,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) #loginPage,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) .topbar,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) .sidebar,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) .mobile-bottom-nav,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) .toast-wrap,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) .modal,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) #chatFab,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) #chatWidget,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) #page-clients > .page-header,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) #page-clients > .card > .c-title,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) #page-clients > .card > .sf-row,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) #page-clients > .card > .rep-actions-bar,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) #page-clients > .sec-title,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) #page-clients > .tbl-wrap,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) .page:not(#page-clients){
     display:none !important;
   }
-  body:not(.printing-all-clients) #appShell,
-  body:not(.printing-all-clients) .body-row,
-  body:not(.printing-all-clients) .content,
-  body:not(.printing-all-clients) #page-clients.active,
-  body:not(.printing-all-clients) #page-clients > .card{
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) #appShell,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) .body-row,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) .content,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) #page-clients.active,
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) #page-clients > .card{
     display:block !important;
     position:static !important;
     height:auto !important;
@@ -2078,12 +2078,78 @@ td:first-child{color:var(--ink);font-weight:700}
     padding:0 !important;
     margin:0 !important;
   }
-  body:not(.printing-all-clients) .report-doc{
+  body:not(.printing-all-clients):not(.printing-rordo-sheet) .report-doc{
     margin:0 !important;
     border:1.5px solid #0A2240 !important;
     border-radius:12px !important;
     box-shadow:none !important;
     page-break-inside:avoid;
+  }
+
+  /* ── Print mode for Record Order Online (Packing Sheet: Header + Selected Pkg Row + MADE IN EGYPT) ── */
+  body.printing-rordo-sheet{
+    background:#ffffff !important;
+    color:#0f172a !important;
+    overflow:visible !important;
+    padding:0 !important;
+  }
+  body.printing-rordo-sheet .global-backdrop,
+  body.printing-rordo-sheet .login-backdrop,
+  body.printing-rordo-sheet #loginPage,
+  body.printing-rordo-sheet .topbar,
+  body.printing-rordo-sheet .sidebar,
+  body.printing-rordo-sheet .mobile-bottom-nav,
+  body.printing-rordo-sheet .toast-wrap,
+  body.printing-rordo-sheet .modal,
+  body.printing-rordo-sheet #chatFab,
+  body.printing-rordo-sheet #chatWidget,
+  body.printing-rordo-sheet .page:not(#page-recordorder),
+  body.printing-rordo-sheet #page-recordorder .ro-right-control-grid,
+  body.printing-rordo-sheet #page-recordorder .ro-change-logo-btn,
+  body.printing-rordo-sheet #page-recordorder .rordo-cloud-bar,
+  body.printing-rordo-sheet #page-recordorder .rordo-registry-wrap,
+  body.printing-rordo-sheet #page-recordorder .ro-edit-banner{
+    display:none !important;
+  }
+  body.printing-rordo-sheet #appShell,
+  body.printing-rordo-sheet .body-row,
+  body.printing-rordo-sheet .content,
+  body.printing-rordo-sheet #page-recordorder.active,
+  body.printing-rordo-sheet #page-recordorder .ro-sheet-wrapper,
+  body.printing-rordo-sheet #page-recordorder .ro-sheet-container{
+    display:block !important;
+    position:static !important;
+    height:auto !important;
+    max-width:100% !important;
+    overflow:visible !important;
+    background:#ffffff !important;
+    box-shadow:none !important;
+    border:none !important;
+    padding:0 !important;
+    margin:0 !important;
+  }
+  body.printing-rordo-sheet #page-recordorder .ro-top-hero-section{
+    grid-template-columns:1fr !important;
+    border-bottom:2px solid #94a3b8 !important;
+  }
+  body.printing-rordo-sheet #page-recordorder .ro-table-viewport{
+    max-height:none !important;
+    overflow:visible !important;
+  }
+  body.printing-rordo-sheet #page-recordorder .ro-freeze-col-a,
+  body.printing-rordo-sheet #page-recordorder .ro-freeze-col-b,
+  body.printing-rordo-sheet #page-recordorder table.ro-excel-grid thead th{
+    position:static !important;
+    box-shadow:none !important;
+  }
+  body.printing-rordo-sheet #page-recordorder tbody tr.ro-pkg-row:not(.print-target),
+  body.printing-rordo-sheet #page-recordorder tbody tr.ro-made-row:not(.print-target){
+    display:none !important;
+  }
+  body.printing-rordo-sheet #page-recordorder table.ro-excel-grid tbody tr.ro-made-row td.ro-made-banner{
+    font-size:40px !important;
+    height:72px !important;
+    background:#ffffff !important;
   }
 
   body.printing-all-clients{
@@ -4402,30 +4468,268 @@ tbody tr{transition:background-color .15s ease}
   color:#fff !important;
   box-shadow:0 8px 20px rgba(5,150,105,0.32) !important;
 }
-/* Page: Record Order Online */
-.rordo-form-card{
-  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;
-  margin-bottom:18px;box-shadow:0 12px 30px rgba(15,23,42,0.06);
+/* Page: Record Order Online — Synchronized Packing Sheet + Cloud Registry */
+@keyframes roFloatSlow{0%,100%{transform:translateY(0px) rotate(0deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}
+@keyframes roPulseRing{0%{box-shadow:0 0 0 0 rgba(29,78,216,0.35)}70%{box-shadow:0 0 0 10px rgba(29,78,216,0)}100%{box-shadow:0 0 0 0 rgba(29,78,216,0)}}
+@keyframes roShimmerSlide{0%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(220%) skewX(-20deg)}}
+@keyframes roTruckDrive{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@keyframes roCopyBounce{0%{transform:scale(1)}40%{transform:scale(0.94)}75%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes roRainbowShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes roSavePop{0%{transform:scale(1)}35%{transform:scale(1.06) translateY(-2px)}70%{transform:scale(0.97)}100%{transform:scale(1)}}
+@keyframes roBadgeGlow{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,0.35)}50%{box-shadow:0 0 0 7px rgba(16,185,129,0)}}
+@keyframes roOrderPulseBorder{0%,100%{border-color:#3b82f6;box-shadow:0 4px 14px rgba(37,99,235,0.14)}50%{border-color:#06b6d4;box-shadow:0 6px 20px rgba(6,182,212,0.28)}}
+@keyframes roFieldFillFlash{0%{background-color:#dbeafe;transform:scale(1.02)}100%{background-color:#f0fdf4;transform:scale(1)}}
+
+#page-recordorder{
+  --ro-navy:#0f172a;
+  --ro-royal:#1d4ed8;
+  --ro-royal-light:#3b82f6;
+  --ro-cyan:#0284c7;
+  --ro-teal:#0d9488;
+  --ro-amber-bg:#fffbeb;
+  --ro-amber-ink:#78350f;
+  --ro-col-a-w:125px;
+  --ro-col-b-w:280px;
 }
-.rordo-edit-banner{
+#page-recordorder .ro-sheet-wrapper{
+  background:linear-gradient(135deg,rgba(224,242,254,0.72) 0%,rgba(241,245,249,0.82) 45%,rgba(219,234,254,0.72) 100%);
+  border-radius:22px;
+  padding:14px;
+  margin-bottom:18px;
+  border:1px solid rgba(255,255,255,0.92);
+  box-shadow:0 14px 36px rgba(15,23,42,0.08);
+  animation:pgIn .35s cubic-bezier(.16,1,.3,1);
+}
+#page-recordorder .ro-sheet-container{
+  width:100%;
+  background:rgba(255,255,255,0.94);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-radius:18px;
+  box-shadow:0 16px 42px rgba(15,23,42,0.10),inset 0 1px 0 rgba(255,255,255,0.95);
+  border:1px solid rgba(255,255,255,0.95);
+  overflow:hidden;
+}
+#page-recordorder .ro-top-hero-section{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:20px;
+  align-items:start;
+  padding:16px 20px 14px 20px;
+  background:#ffffff;
+  border-bottom:2px solid #cbd5e1;
+}
+#page-recordorder .ro-left-header-panel{display:flex;flex-direction:column;min-width:0}
+#page-recordorder .ro-top-logo-row{display:flex;align-items:center;justify-content:flex-start;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+#page-recordorder .ro-logo-wrapper{
+  display:inline-flex;align-items:center;padding:5px 10px;border-radius:14px;background:#ffffff;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease;
+}
+#page-recordorder .ro-logo-wrapper:hover{transform:scale(1.04) translateY(-2px);box-shadow:0 10px 24px rgba(29,78,216,0.14)}
+#page-recordorder .ro-logo-wrapper img{height:84px;width:auto;max-width:225px;object-fit:contain;display:block;transition:filter .3s ease}
+#page-recordorder .ro-logo-wrapper:hover img{filter:drop-shadow(0 4px 8px rgba(29,78,216,0.18))}
+#page-recordorder .ro-change-logo-btn{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#475569;
+  background:#f8fafc;border:1px dashed #94a3b8;padding:6px 11px;border-radius:8px;cursor:pointer;transition:all .2s ease;
+}
+#page-recordorder .ro-change-logo-btn:hover{color:var(--ro-royal);border-color:var(--ro-royal);background:#eff6ff;transform:translateY(-1px)}
+#page-recordorder .ro-parties-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:start}
+#page-recordorder .ro-party-col{display:flex;flex-direction:column;gap:2px}
+#page-recordorder .ro-info-row{display:flex;align-items:center;gap:4px;font-size:14.5px;font-weight:800;color:#0f172a;min-height:27px}
+#page-recordorder .ro-info-row span.lbl{color:#0f172a;white-space:nowrap}
+#page-recordorder .ro-info-row input{
+  flex:1;min-width:0;border:1px dashed transparent;background:transparent;font-family:inherit;
+  font-size:14.5px;font-weight:800;color:#0f172a;padding:2px 6px;border-radius:6px;transition:all .2s ease;
+}
+#page-recordorder .ro-info-row input:hover,
+#page-recordorder .ro-info-row input:focus{border-color:var(--ro-royal);background:#f0f9ff;outline:none}
+#page-recordorder .ro-info-row input.client-synced{animation:roFieldFillFlash .65s ease forwards;border-bottom:2px solid #10b981;color:#065f46}
+
+/* Right-Side 2-Column Stacked Controls & Buttons */
+#page-recordorder .ro-right-control-grid{display:grid;grid-template-columns:repeat(2,256px);gap:10px;align-items:stretch}
+#page-recordorder .ro-order-lookup-bar{
+  grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:center;height:52px;width:100%;
+  background:linear-gradient(135deg,#eff6ff 0%,#f0f9ff 50%,#ecfeff 100%);
+  padding:0 11px;border-radius:12px;border:1.5px solid #60a5fa;
+  animation:roOrderPulseBorder 3.4s ease-in-out infinite;transition:transform .2s ease;
+}
+#page-recordorder .ro-order-lookup-bar:hover{transform:translateY(-2px)}
+#page-recordorder .ro-order-badge-box{
+  display:flex;align-items:center;justify-content:center;gap:6px;height:36px;width:100%;
+  background:linear-gradient(135deg,#1d4ed8 0%,#0284c7 100%);color:#ffffff;border-radius:9px;
+  font-size:13px;font-weight:900;letter-spacing:.5px;box-shadow:0 4px 10px rgba(29,78,216,0.22);user-select:none;
+}
+#page-recordorder .ro-order-badge-box i{font-size:17px;animation:roFloatSlow 2.6s ease-in-out infinite}
+#page-recordorder .ro-order-input-wrap{position:relative;display:flex;align-items:center;height:36px;width:100%}
+#page-recordorder .ro-order-input-wrap input{
+  width:100%;height:36px;text-align:center;font-size:15px;font-weight:900;background:var(--ro-amber-bg);
+  color:var(--ro-amber-ink);border:2px solid #f59e0b;border-radius:9px;padding:0 30px 0 8px;transition:all .22s ease;
+}
+#page-recordorder .ro-order-input-wrap input::placeholder{font-size:11px;font-weight:700;color:#b45309}
+#page-recordorder .ro-order-input-wrap input:focus{outline:none;border-color:var(--ro-royal);background:#ffffff;transform:scale(1.02);animation:roPulseRing 1.2s ease}
+#page-recordorder .ro-order-match-indicator{
+  position:absolute;right:7px;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:900;background:#e2e8f0;color:#64748b;transition:all .25s ease;
+}
+#page-recordorder .ro-order-match-indicator.matched{background:#10b981;color:#ffffff;box-shadow:0 0 8px rgba(16,185,129,0.6);transform:scale(1.12)}
+#page-recordorder .ro-order-match-indicator.unmatched{background:#f59e0b;color:#ffffff}
+
+#page-recordorder .ro-control-box{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;height:50px;width:100%;
+  background:#ffffff;padding:0 12px;border-radius:12px;border:1px solid #cbd5e1;
+  box-shadow:0 2px 8px rgba(15,23,42,0.05);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+#page-recordorder .ro-control-box:hover{transform:translateY(-2px);border-color:var(--ro-royal-light);box-shadow:0 6px 14px rgba(29,78,216,0.10)}
+#page-recordorder .ro-control-box label{font-size:13px;font-weight:800;color:var(--ro-navy);display:flex;align-items:center;gap:5px;white-space:nowrap}
+#page-recordorder .ro-control-box label i{font-size:17px;color:var(--ro-royal)}
+#page-recordorder .ro-control-box input{
+  width:68px;height:34px;text-align:center;font-size:17px;font-weight:900;background:var(--ro-amber-bg);
+  color:var(--ro-amber-ink);border:2px solid #f59e0b;border-radius:8px;transition:all .2s ease;
+}
+#page-recordorder .ro-control-box input:focus{outline:none;border-color:var(--ro-royal);transform:scale(1.04);animation:roPulseRing 1.2s ease}
+
+#page-recordorder .ro-btn{
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:7px;
+  height:50px;width:100%;border:none;border-radius:12px;padding:0 11px;font-size:13px;font-weight:800;color:#fff;
+  cursor:pointer;box-shadow:0 6px 16px rgba(15,23,42,0.15);
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,background .3s ease;
+  text-align:center;line-height:1.2;font-family:inherit;
+}
+#page-recordorder .ro-btn::after{
+  content:'';position:absolute;top:0;left:0;width:45%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent);transform:translateX(-120%) skewX(-20deg);
+}
+#page-recordorder .ro-btn:hover{transform:translateY(-2px) scale(1.015);box-shadow:0 10px 22px rgba(29,78,216,0.24)}
+#page-recordorder .ro-btn:hover::after{animation:roShimmerSlide .85s ease forwards}
+#page-recordorder .ro-btn:active,#page-recordorder .ro-btn.pressed{animation:roCopyBounce .35s ease}
+#page-recordorder .ro-btn i{font-size:18px;flex-shrink:0;transition:transform .25s ease}
+#page-recordorder .ro-btn:hover i{transform:scale(1.16) rotate(-6deg)}
+#page-recordorder .ro-btn-copy{background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 100%)}
+#page-recordorder .ro-btn-print{background:linear-gradient(135deg,#0d9488 0%,#0891b2 100%)}
+#page-recordorder .ro-btn-save-rainbow{
+  background:linear-gradient(270deg,#10b981,#06b6d4,#6366f1,#ec4899,#f59e0b,#10b981);
+  background-size:400% 400%;animation:roRainbowShift 7s ease infinite;box-shadow:0 8px 20px rgba(99,102,241,0.28);
+}
+#page-recordorder .ro-btn-save-rainbow.saved-flash{animation:roSavePop .55s cubic-bezier(.34,1.56,.64,1),roRainbowShift 7s ease infinite;filter:brightness(1.08)}
+#page-recordorder .ro-btn:disabled{opacity:.65;cursor:wait}
+
+#page-recordorder .ro-save-status-pill{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;height:50px;width:100%;
+  padding:0 11px;border-radius:12px;background:linear-gradient(135deg,#ecfdf5 0%,#f0f9ff 100%);
+  border:1.5px solid #a7f3d0;transition:all .3s ease;
+}
+#page-recordorder .ro-save-status-pill.is-saving{background:linear-gradient(135deg,#fef3c7 0%,#fce7f3 100%);border-color:#f59e0b;animation:roBadgeGlow 1s ease infinite}
+#page-recordorder .ro-save-status-pill.is-saved{background:linear-gradient(135deg,#dcfce7 0%,#e0f2fe 100%);border-color:#22c55e}
+#page-recordorder .ro-status-dot{width:10px;height:10px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;flex-shrink:0}
+#page-recordorder .ro-save-status-pill.is-saving .ro-status-dot{background:#f59e0b;box-shadow:0 0 10px #f59e0b}
+#page-recordorder .ro-status-texts{display:flex;flex-direction:column;min-width:0;flex:1}
+#page-recordorder .ro-status-main{font-size:12px;font-weight:800;color:#065f46;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-recordorder .ro-save-status-pill.is-saving .ro-status-main{color:#92400e}
+#page-recordorder .ro-status-sub{font-size:10.5px;font-weight:700;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-recordorder .ro-btn-clear-mini{
+  border:none;background:rgba(239,68,68,0.12);color:#dc2626;font-size:11px;font-weight:800;
+  padding:5px 8px;border-radius:8px;cursor:pointer;transition:all .2s ease;white-space:nowrap;
+}
+#page-recordorder .ro-btn-clear-mini:hover{background:#ef4444;color:#ffffff;transform:scale(1.05)}
+
+#page-recordorder .ro-animated-logistics-badge{
+  grid-column:span 2;display:flex;align-items:center;justify-content:space-between;gap:10px;height:48px;
+  padding:0 13px;border-radius:12px;background:linear-gradient(135deg,#eff6ff 0%,#e0f2fe 100%);
+  border:1px solid #bae6fd;box-shadow:inset 0 1px 0 #ffffff,0 4px 12px rgba(2,132,199,0.08);
+  transition:transform .25s ease,box-shadow .25s ease;cursor:default;
+}
+#page-recordorder .ro-animated-logistics-badge:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(2,132,199,0.16)}
+#page-recordorder .ro-badge-left{display:flex;align-items:center;gap:9px}
+#page-recordorder .ro-anim-svg-box{
+  width:32px;height:32px;border-radius:9px;background:#ffffff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(15,23,42,0.08);animation:roFloatSlow 3.2s ease-in-out infinite;
+}
+#page-recordorder .ro-anim-svg-box svg{width:20px;height:20px;animation:roTruckDrive 2.2s ease-in-out infinite}
+#page-recordorder .ro-badge-text strong{font-size:12.5px;font-weight:800;color:#0369a1}
+#page-recordorder .ro-badge-text span{font-size:11.5px;font-weight:700;color:#334155;background:rgba(255,255,255,0.85);padding:4px 9px;border-radius:8px}
+
+/* Compact Cloud RORDO Sync Strip */
+#page-recordorder .rordo-cloud-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:9px 18px;background:linear-gradient(90deg,#f0f9ff,#ecfdf5,#eff6ff);
+  border-bottom:1px solid #cbd5e1;font-size:12px;
+}
+#page-recordorder .ro-rordo-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:9px;
+  background:#ecfdf5;border:1.5px solid #34d399;color:#065f46;font-weight:900;font-size:12.5px;
+}
+#page-recordorder .ro-edit-banner{
   display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  background:linear-gradient(135deg,#fef3c7,#fffbeb);border:1px solid #fcd34d;color:#92400e;
-  padding:9px 13px;border-radius:12px;font-size:12px;font-weight:700;margin-bottom:14px;
+  background:linear-gradient(135deg,#fef3c7,#fffbeb);border-bottom:1.5px solid #fcd34d;color:#92400e;
+  padding:8px 18px;font-size:12px;font-weight:800;
 }
-.rordo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:11px;margin-bottom:14px}
-.rordo-field{display:flex;flex-direction:column;gap:4px}
-.rordo-field label{font-size:11px;font-weight:800;color:var(--ink-3);text-transform:uppercase;letter-spacing:.03em}
-.rordo-field .fi{padding-left:11px;height:37px}
-.rordo-items-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px;background:#fff}
-.rordo-items-head{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;
-  background:linear-gradient(90deg,rgba(204,251,241,0.55),rgba(239,246,255,0.7));border-bottom:1px solid var(--line);
+
+/* Frozen Excel Grid */
+#page-recordorder .ro-table-viewport{width:100%;max-height:62vh;overflow:auto;position:relative;background:#fff}
+#page-recordorder table.ro-excel-grid{width:100%;min-width:920px;border-collapse:separate;border-spacing:0;table-layout:fixed}
+#page-recordorder col.ro-col-a{width:var(--ro-col-a-w)}
+#page-recordorder col.ro-col-b{width:var(--ro-col-b-w)}
+#page-recordorder col.ro-col-c{width:220px}
+#page-recordorder col.ro-col-d{width:140px}
+#page-recordorder col.ro-col-e{width:155px}
+#page-recordorder col.ro-col-f{width:165px}
+
+#page-recordorder table.ro-excel-grid thead th{
+  position:sticky;background:linear-gradient(180deg,#f0f9ff 0%,#e0f2fe 100%);
+  color:#0f172a;font-size:14.5px;font-weight:900;text-align:center;vertical-align:middle;
+  border-right:1px solid #94a3b8;border-bottom:1px solid #94a3b8;padding:7px 6px;z-index:20;
 }
-.rordo-items-tbl{width:100%;border-collapse:collapse;font-size:12px}
-.rordo-items-tbl th{background:#f8fafc;color:var(--ink-2);font-size:10.5px;font-weight:800;padding:8px;text-align:left;border-bottom:1px solid var(--line);text-transform:uppercase}
-.rordo-items-tbl td{padding:6px 8px;border-bottom:1px solid #f1f5f9}
-.rordo-items-tbl input{width:100%;height:32px;border:1px solid #e2e8f0;border-radius:8px;padding:0 8px;font-size:12px;font-weight:600;background:#fff}
-.rordo-items-tbl input:focus{outline:none;border-color:#059669;box-shadow:0 0 0 3px rgba(5,150,105,0.14)}
+#page-recordorder table.ro-excel-grid thead tr.ro-head-r1 th{top:0;height:42px}
+#page-recordorder table.ro-excel-grid thead tr.ro-head-r2 th{
+  top:42px;height:36px;background:linear-gradient(180deg,#f8fafc 0%,#e2e8f0 100%);
+  font-size:13px;font-weight:800;color:#1e293b;border-bottom:2px solid #64748b;
+}
+#page-recordorder .ro-freeze-col-a{position:sticky;left:0;z-index:15;background:#ffffff}
+#page-recordorder .ro-freeze-col-b{position:sticky;left:var(--ro-col-a-w);z-index:15;background:#ffffff;box-shadow:3px 0 8px -2px rgba(15,23,42,0.12)}
+#page-recordorder table.ro-excel-grid thead th.ro-freeze-col-a,
+#page-recordorder table.ro-excel-grid thead th.ro-freeze-col-b{z-index:35 !important;background:linear-gradient(180deg,#f0f9ff 0%,#e0f2fe 100%);color:#0f172a}
+#page-recordorder table.ro-excel-grid thead tr.ro-head-r2 th.ro-freeze-col-a,
+#page-recordorder table.ro-excel-grid thead tr.ro-head-r2 th.ro-freeze-col-b{background:linear-gradient(180deg,#f8fafc 0%,#e2e8f0 100%);color:#1e293b}
+
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row td{
+  height:44px;border-right:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;
+  text-align:center;vertical-align:middle;font-size:18px;font-weight:800;padding:0;
+  transition:background-color .25s ease,box-shadow .25s ease;
+}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row:hover td{background-color:#f8fafc}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row.has-data td{background-color:#f0fdf4}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row.has-data td.ro-pkg-num-cell{background-color:#dcfce7 !important;color:#065f46}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row.active-pkg td{background-color:#eff6ff}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row.active-pkg td.ro-pkg-num-cell{background-color:#dbeafe !important;color:#1d4ed8}
+
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row td input{
+  width:100%;height:100%;border:none;background:transparent;text-align:center;font-family:inherit;
+  font-size:17.5px;font-weight:800;color:#0f172a;padding:4px 6px;transition:background-color .2s ease,color .2s ease;
+}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row td input.filled-cell{color:#0f172a;background:rgba(16,185,129,0.08)}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row td input:focus{outline:2px solid var(--ro-royal);background:#ffffff}
+#page-recordorder .ro-pkg-num-cell{background:#f8fafc !important;color:#0f172a;font-size:20px !important}
+
+#page-recordorder table.ro-excel-grid tbody tr.ro-made-row td.ro-made-banner{
+  height:50px;text-align:center;vertical-align:middle;font-size:30px;font-weight:900;letter-spacing:6px;
+  color:#0f172a;background:#f8fafc;border-bottom:2px solid #94a3b8;border-right:1px solid #cbd5e1;
+  user-select:none;transition:background-color .25s ease,color .25s ease;
+}
+#page-recordorder table.ro-excel-grid tbody tr.ro-made-row.has-data td.ro-made-banner{
+  background:linear-gradient(90deg,#ecfdf5 0%,#f0f9ff 50%,#ecfdf5 100%);color:#0f172a;
+}
+
+@media (max-width:1280px){
+  #page-recordorder .ro-top-hero-section{grid-template-columns:1fr}
+  #page-recordorder .ro-right-control-grid{grid-template-columns:repeat(2,minmax(210px,1fr));width:100%}
+}
+@media (max-width:680px){
+  #page-recordorder .ro-parties-grid{grid-template-columns:1fr}
+  #page-recordorder .ro-right-control-grid{grid-template-columns:1fr}
+  #page-recordorder .ro-order-lookup-bar,#page-recordorder .ro-animated-logistics-badge{grid-column:span 1;height:auto;padding:10px 12px}
+  #page-recordorder .ro-order-lookup-bar{grid-template-columns:1fr}
+}
+
 .cw-msg-time{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--ink-4);font-weight:600;margin-top:3px}
 .cw-welcome-dt{display:inline-flex;align-items:center;gap:5px;margin-top:5px;padding:2px 8px;border-radius:8px;background:rgba(29,78,216,0.08);color:var(--royal);font-size:10px;font-weight:700}
 </style>
@@ -5574,250 +5878,224 @@ tbody tr{transition:background-color .15s ease}
         </div>
       </div>
 
-      <!-- ── PAGE: RECORD ORDER ONLINE ── -->
+      <!-- ── PAGE: RECORD ORDER ONLINE (Packing Sheet + Google Sheets & Drive Sync) ── -->
       <div class="page" id="page-recordorder">
-        <div class="page-header">
-          <div>
-            <div class="page-title"><span class="pt-ico" style="background:linear-gradient(135deg,#059669,#0891b2)"><i class="ti ti-clipboard-plus"></i></span><span>Record Order Online</span></div>
-            <div class="page-sub">Auto-numbered online order registry (RORDO-Year-001) saved automatically in Google Sheets &amp; Google Drive (/Record Order Online/Year/RORDO-...) with live overwrite on edit.</div>
-          </div>
-          <div class="header-btn-group">
-            <button class="btn-outline" type="button" onclick="resetRecordOrderForm()"><i class="ti ti-plus"></i>New Order</button>
-          </div>
-        </div>
+        <div class="ro-sheet-wrapper">
+          <div class="ro-sheet-container">
+            <!-- Top Combined Section: Left (Logo + Exporter/Importer) | Right (2-Column Stacked Controls & Buttons) -->
+            <div class="ro-top-hero-section">
+              <!-- Left Column: Logo + Exporter & Customer Data -->
+              <div class="ro-left-header-panel">
+                <div class="ro-top-logo-row">
+                  <div class="ro-logo-wrapper">
+                    <img id="roCompanyLogo" src="data:image/jpeg;base64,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" alt="Foam Industries Co. Logo" onerror="this.style.display='none'; document.getElementById('roLogoFallback').style.display='inline-block';">
+                    <span id="roLogoFallback" style="display:none;font-weight:900;color:#1d4ed8;font-size:20px;">FOAM INDUSTRIES CO.</span>
+                  </div>
+                  <label class="ro-change-logo-btn">
+                    <i class="ti ti-photo-edit"></i> Change Logo
+                    <input type="file" accept="image/*" onchange="loadRoCustomLogo(event)" style="display:none;">
+                  </label>
+                </div>
 
-        <div class="kpi-row">
-          <div class="kpi">
-            <div class="kpi-top"><span class="kpi-label">Total Recorded Online</span><div class="kpi-ico emerald"><i class="ti ti-clipboard-plus"></i></div></div>
-            <div class="kpi-val emerald" id="rordoTotalKpi">0</div>
-            <div class="kpi-unit">synced in Sheets &amp; Drive</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-top"><span class="kpi-label">Current Year Orders</span><div class="kpi-ico blue"><i class="ti ti-calendar-event"></i></div></div>
-            <div class="kpi-val blue" id="rordoYearKpi">0</div>
-            <div class="kpi-unit" id="rordoYearSub">year folder</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-top"><span class="kpi-label">Total Recorded Weight</span><div class="kpi-ico cyan"><i class="ti ti-scale"></i></div></div>
-            <div class="kpi-val" id="rordoKgKpi">0 KG</div>
-            <div class="kpi-unit">gross weight recorded</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-top"><span class="kpi-label">Next / Latest Code</span><div class="kpi-ico violet"><i class="ti ti-hash"></i></div></div>
-            <div class="kpi-val violet" id="rordoNextKpi" style="font-size:15px">RORDO-2026-001</div>
-            <div class="kpi-unit" id="rordoLastSub">resets to 001 every new year</div>
-          </div>
-        </div>
+                <div class="ro-parties-grid">
+                  <!-- Exporter (Left) -->
+                  <div class="ro-party-col" id="roExporterFields">
+                    <div class="ro-info-row"><input type="text" data-rohdr="exp_company" value="Foam Industries Co." style="font-size:17px;font-weight:900;"></div>
+                    <div class="ro-info-row"><input type="text" data-rohdr="exp_addr1" value="11829 Badr City"></div>
+                    <div class="ro-info-row"><input type="text" data-rohdr="exp_addr2" value="Industrial Zone,250 Feddan-144w"></div>
+                    <div class="ro-info-row"><input type="text" data-rohdr="exp_addr3" value="East Roubeky."></div>
+                    <div class="ro-info-row"><input type="text" data-rohdr="exp_addr4" value="Cairo, Egypt."></div>
+                    <div class="ro-info-row"><span class="lbl">MOBILE :</span><input type="text" data-rohdr="exp_mobile" value="002011133337111"></div>
+                    <div class="ro-info-row"><span class="lbl">Web Site :</span><input type="text" data-rohdr="exp_web" value="www.foamindustries-eg.com"></div>
+                    <div class="ro-info-row"><span class="lbl">Email :</span><input type="text" data-rohdr="exp_email" value="info@foamindustries-eg.com"></div>
+                  </div>
 
-        <div class="rordo-form-card">
-          <div class="rordo-edit-banner" id="rordoEditBanner">
-            <span><i class="ti ti-pencil"></i> Editing Order <strong id="rordoEditCodeLbl"></strong> — saving will replace old Drive files with the exact same name and record the latest update timestamp.</span>
-            <button type="button" class="btn-outline" style="height:28px;padding:0 10px;font-size:11px" onclick="resetRecordOrderForm()"><i class="ti ti-x"></i> Cancel Edit</button>
-          </div>
+                  <!-- Customer / Importer (Right of Left Panel) -->
+                  <div class="ro-party-col" id="roImporterFields">
+                    <div class="ro-info-row"><span class="lbl">Date :</span><input type="text" data-rohdr="imp_date" id="roDocDate"></div>
+                    <div class="ro-info-row"><span class="lbl">Customer Name :</span><input type="text" data-rohdr="imp_name" id="roImpName" value="3-FFF SHPK"></div>
+                    <div class="ro-info-row"><span class="lbl">Address :</span><input type="text" data-rohdr="imp_addr" value='Lagje "Partizani",Rruga "Hysen Lacej"Godine 2-Katesh,'></div>
+                    <div class="ro-info-row"><span class="lbl">VAT No :</span><input type="text" data-rohdr="imp_vat" value="L16511001K"></div>
+                    <div class="ro-info-row"><span class="lbl">MOBILE :</span><input type="text" data-rohdr="imp_mobile" value="00355 672003480"></div>
+                    <div class="ro-info-row"><span class="lbl">Email :</span><input type="text" data-rohdr="imp_email" value="Florian.3fff@gmail.com"></div>
+                    <div class="ro-info-row"><span class="lbl">Contact Person :</span><input type="text" data-rohdr="imp_contact" value="Fatoz KRUJA"></div>
+                    <div class="ro-info-row"><span class="lbl">Order No :</span><input type="text" data-rohdr="imp_order" id="roHdrOrderNo" value="12356"></div>
+                  </div>
+                </div>
+              </div>
 
-          <div class="rordo-grid">
-            <div class="rordo-field">
-              <label for="roNo">Order No. (Auto · RORDO)</label>
-              <input class="fi" id="roNo" type="text" readonly style="font-weight:800;color:#059669;background:#f0fdf4">
-            </div>
-            <div class="rordo-field">
-              <label for="roYear">Year Folder (Drive)</label>
-              <input class="fi" id="roYear" type="number" min="2024" max="2099" value="2026" onchange="onRordoYearOrDateChange()">
-            </div>
-            <div class="rordo-field">
-              <label for="roOrderDate">Order Date</label>
-              <input class="fi" id="roOrderDate" type="date" onchange="onRordoYearOrDateChange()">
-            </div>
-            <div class="rordo-field">
-              <label for="roCategory">Category</label>
-              <select class="fi" id="roCategory">
-                <option value="Foam">Foam</option>
-                <option value="Mattress">Mattress</option>
-                <option value="Foam &amp; Mattress">Foam &amp; Mattress</option>
-              </select>
-            </div>
-            <div class="rordo-field">
-              <label for="roClient">Client / Company *</label>
-              <input class="fi" id="roClient" type="text" list="rordoClientDatalist" placeholder="Client or company name" oninput="onRordoClientSelect(this.value)">
-              <datalist id="rordoClientDatalist"></datalist>
-            </div>
-            <div class="rordo-field">
-              <label for="roContact">Contact Person</label>
-              <input class="fi" id="roContact" type="text" placeholder="Contact person">
-            </div>
-            <div class="rordo-field">
-              <label for="roMobile">Mobile / WhatsApp</label>
-              <input class="fi" id="roMobile" type="text" placeholder="+00 000 000 000">
-            </div>
-            <div class="rordo-field">
-              <label for="roEmail">Email</label>
-              <input class="fi" id="roEmail" type="email" placeholder="client@company.com">
-            </div>
-            <div class="rordo-field">
-              <label for="roCountry">Country</label>
-              <input class="fi" id="roCountry" type="text" placeholder="e.g. Germany, UAE, KSA">
-            </div>
-            <div class="rordo-field">
-              <label for="roDest">Destination Port / City</label>
-              <input class="fi" id="roDest" type="text" placeholder="e.g. Hamburg / Jeddah">
-            </div>
-            <div class="rordo-field">
-              <label for="roDeliveryDate">Target Delivery Date</label>
-              <input class="fi" id="roDeliveryDate" type="date">
-            </div>
-            <div class="rordo-field">
-              <label for="roStatus">Order Status</label>
-              <select class="fi" id="roStatus">
-                <option value="Recorded">Recorded</option>
-                <option value="Confirmed">Confirmed</option>
-                <option value="In Review">In Review</option>
-                <option value="In Production">In Production</option>
-                <option value="Ready for Shipment">Ready for Shipment</option>
-                <option value="Delivered">Delivered</option>
-              </select>
-            </div>
-            <div class="rordo-field">
-              <label for="roProductSpec">Product Specifications</label>
-              <input class="fi" id="roProductSpec" type="text" placeholder="Foam density, grade, color, hardness">
-            </div>
-            <div class="rordo-field">
-              <label for="roSize">Dimensions / Size</label>
-              <input class="fi" id="roSize" type="text" placeholder="e.g. 200x100x10 cm">
-            </div>
-            <div class="rordo-field">
-              <label for="roCurrency">Currency</label>
-              <select class="fi" id="roCurrency">
-                <option value="USD">USD ($)</option>
-                <option value="EUR">EUR (€)</option>
-                <option value="EGP">EGP</option>
-                <option value="SAR">SAR</option>
-                <option value="AED">AED</option>
-              </select>
-            </div>
-            <div class="rordo-field">
-              <label for="roPlasticKg">Plastic Weight (KG)</label>
-              <input class="fi" id="roPlasticKg" type="number" min="0" step="0.01" value="0" oninput="recalcRordoTotals()">
-            </div>
-          </div>
+              <!-- Right Column: 2 items per row stacked vertically -->
+              <div class="ro-right-control-grid">
+                <!-- Top Row: Dynamic ORDER NO : Badge + Order Input -->
+                <div class="ro-order-lookup-bar" id="roOrderLookupBar">
+                  <div class="ro-order-badge-box">
+                    <i class="ti ti-barcode"></i>
+                    <span>ORDER NO :</span>
+                  </div>
+                  <div class="ro-order-input-wrap">
+                    <input type="text" id="roTopOrderInput" list="roClientOrdersList" placeholder="Enter Order No..." oninput="onRoTopOrderInput(this.value)" onchange="onRoTopOrderInput(this.value)">
+                    <span class="ro-order-match-indicator" id="roOrderMatchBadge" title="Client Data Sync Status">•</span>
+                    <datalist id="roClientOrdersList"></datalist>
+                  </div>
+                </div>
 
-          <div class="rordo-items-wrap">
-            <div class="rordo-items-head">
-              <span style="font-size:12px;font-weight:800;color:var(--ink)"><i class="ti ti-list-details"></i> Order Items &amp; Specifications</span>
-              <button type="button" class="btn-outline" style="height:30px;padding:0 11px;font-size:11.5px" onclick="addRordoItemRow()"><i class="ti ti-plus"></i> Add Item Row</button>
+                <!-- Row 1: Package No. & Print package no. -->
+                <div class="ro-control-box">
+                  <label for="roPkgNoInput"><i class="ti ti-package"></i> Package No.:</label>
+                  <input type="number" id="roPkgNoInput" min="1" value="1">
+                </div>
+
+                <div class="ro-control-box">
+                  <label for="roPrintPkgInput"><i class="ti ti-printer"></i> Print package no.:</label>
+                  <input type="number" id="roPrintPkgInput" min="1" value="1">
+                </div>
+
+                <!-- Row 2: Copy + Print Preview -->
+                <button type="button" class="ro-btn ro-btn-copy" id="roBtnCopyNext" onclick="copyRoToNextPackageAndPrint(this)">
+                  <i class="ti ti-copy-plus"></i>
+                  <span>Copy To Next Package + Print Preview</span>
+                </button>
+
+                <button type="button" class="ro-btn ro-btn-print" id="roBtnPrintPkg" onclick="printRoSelectedPackage(this)">
+                  <i class="ti ti-printer"></i>
+                  <span>Print Preview</span>
+                </button>
+
+                <!-- Row 3: Animated Rainbow Save Button (Sheets + Drive + Local) + Interactive Auto-Save Status -->
+                <button type="button" class="ro-btn ro-btn-save-rainbow" id="roBtnSaveData" onclick="saveRoAllData(this, true)">
+                  <i class="ti ti-device-floppy" id="roSaveIcon"></i>
+                  <span id="roSaveBtnLabel">Save Data (Auto)</span>
+                </button>
+
+                <div class="ro-save-status-pill is-saved" id="roSaveStatusPill">
+                  <span class="ro-status-dot"></span>
+                  <div class="ro-status-texts">
+                    <span class="ro-status-main" id="roSaveStatusText">Auto-Save Ready</span>
+                    <span class="ro-status-sub" id="roSaveTimeText">Sheets &amp; Drive Sync</span>
+                  </div>
+                  <button type="button" class="ro-btn-clear-mini" title="Start new order / reset sheet" onclick="clearRoSavedData()">Reset</button>
+                </div>
+
+                <!-- Row 4: Animated Live Stats Bar -->
+                <div class="ro-animated-logistics-badge" title="Active Packages Counter & Live Totals">
+                  <div class="ro-badge-left">
+                    <div class="ro-anim-svg-box">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l8 4.5v9l-8 4.5l-8 -4.5v-9l8 -4.5" />
+                        <path d="M12 12l8 -4.5" />
+                        <path d="M12 12v9" />
+                        <path d="M12 12l-8 -4.5" />
+                      </svg>
+                    </div>
+                    <div class="ro-badge-text">
+                      <strong id="roLiveStatsTitle">Active: 0 / 30 Pkgs</strong>
+                    </div>
+                  </div>
+                  <div class="ro-badge-text">
+                    <span id="roLiveStatsSub">Sheets: 0 | Net: 0.00 KG</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="tbl-scroll">
-              <table class="rordo-items-tbl">
+
+            <!-- Edit Mode Banner (when editing an existing RORDO order) -->
+            <div class="rordo-edit-banner ro-edit-banner" id="rordoEditBanner">
+              <span><i class="ti ti-pencil"></i> Editing Order <strong id="rordoEditCodeLbl"></strong> — saving will remove the old Drive files and recreate them with the exact same name &amp; latest timestamp.</span>
+              <button type="button" class="btn-outline" style="height:28px;padding:0 10px;font-size:11px" onclick="resetRecordOrderForm()"><i class="ti ti-x"></i> Cancel Edit</button>
+            </div>
+
+            <!-- Compact Google Sheets / Drive Auto-Numbering Strip -->
+            <div class="rordo-cloud-bar">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="ro-rordo-chip"><i class="ti ti-hash"></i> <span id="roCurrentRordoChip">RORDO-2026-001</span></span>
+                <label style="font-size:11px;font-weight:800;color:#475569;display:inline-flex;align-items:center;gap:5px">
+                  Year:
+                  <input id="roYear" type="number" min="2024" max="2099" value="2026" onchange="onRordoYearOrDateChange()" style="width:74px;height:28px;border:1px solid #cbd5e1;border-radius:8px;text-align:center;font-weight:800;background:#fff">
+                </label>
+                <span style="font-size:11px;color:#059669;font-weight:700;display:inline-flex;align-items:center;gap:4px"><i class="ti ti-brand-google-drive"></i> /Record Order Online/<span id="roYearFolderLbl">2026</span>/</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+                <input type="file" id="roFileInput" hidden onchange="onRordoFilePicked(this)">
+                <button type="button" class="btn-outline" style="height:30px;padding:0 10px;font-size:11.5px" onclick="document.getElementById('roFileInput').click()"><i class="ti ti-paperclip"></i> <span id="roFileLabel">Attach File</span></button>
+                <button type="button" id="roClearFileBtn" class="btn-outline" style="display:none;height:30px;padding:0 8px;font-size:11px;color:#dc2626" onclick="clearRordoPendingFile()">×</button>
+                <button type="button" class="btn-outline" style="height:30px;padding:0 10px;font-size:11.5px" onclick="addRoMorePackages(10)"><i class="ti ti-row-insert-bottom"></i> +10 Pkgs</button>
+                <button type="button" class="btn-outline btn-pdf-anim" id="roSavePdfBtn" style="height:30px;padding:0 10px;font-size:11.5px" onclick="saveRoAllData(this, true, true)"><i class="ti ti-file-type-pdf"></i> Save &amp; PDF</button>
+              </div>
+            </div>
+
+            <!-- Table Viewport with Light Frozen Header Rows & Frozen Columns A, B -->
+            <div class="ro-table-viewport" id="roTableViewport">
+              <table class="ro-excel-grid" id="roExcelGrid">
+                <colgroup>
+                  <col class="ro-col-a">
+                  <col class="ro-col-b">
+                  <col class="ro-col-c">
+                  <col class="ro-col-d">
+                  <col class="ro-col-e">
+                  <col class="ro-col-f">
+                </colgroup>
                 <thead>
-                  <tr>
-                    <th style="width:36px">#</th>
-                    <th>Description / Density</th>
-                    <th>Dimensions</th>
-                    <th style="width:82px">Sheets</th>
-                    <th style="width:82px">Rolls</th>
-                    <th style="width:95px">Weight KG</th>
-                    <th style="width:95px">Unit Price</th>
-                    <th style="width:105px">Line Total</th>
-                    <th style="width:42px"></th>
+                  <tr class="ro-head-r1">
+                    <th rowspan="2" class="ro-freeze-col-a">Package No.</th>
+                    <th rowspan="2" class="ro-freeze-col-b">Item</th>
+                    <th>Dimension</th>
+                    <th rowspan="2">No of Sheets</th>
+                    <th>Net Weight</th>
+                    <th>Gross Weight</th>
+                  </tr>
+                  <tr class="ro-head-r2">
+                    <th>W(CM)*L(CM)*TH(MM)</th>
+                    <th>KG</th>
+                    <th>KG</th>
                   </tr>
                 </thead>
-                <tbody id="rordoItemsBody"></tbody>
+                <tbody id="roGridBody"></tbody>
               </table>
             </div>
           </div>
-
-          <div class="rordo-grid" style="margin-bottom:14px">
-            <div class="rordo-field">
-              <label for="roSheets">Total Sheets</label>
-              <input class="fi" id="roSheets" type="number" min="0" value="0">
-            </div>
-            <div class="rordo-field">
-              <label for="roRolls">Total Rolls</label>
-              <input class="fi" id="roRolls" type="number" min="0" value="0">
-            </div>
-            <div class="rordo-field">
-              <label for="roFoamKg">Foam Net KG</label>
-              <input class="fi" id="roFoamKg" type="number" min="0" step="0.01" value="0" oninput="syncRordoGrossManual()">
-            </div>
-            <div class="rordo-field">
-              <label for="roMattressKg">Mattress Net KG</label>
-              <input class="fi" id="roMattressKg" type="number" min="0" step="0.01" value="0" oninput="syncRordoGrossManual()">
-            </div>
-            <div class="rordo-field">
-              <label for="roGrossKg">Total Gross KG</label>
-              <input class="fi" id="roGrossKg" type="number" min="0" step="0.01" value="0" style="font-weight:800">
-            </div>
-            <div class="rordo-field">
-              <label for="roTotalAmount">Total Order Value</label>
-              <input class="fi" id="roTotalAmount" type="number" min="0" step="0.01" value="0" style="font-weight:800;color:#059669">
-            </div>
-            <div class="rordo-field" style="grid-column:1 / -1">
-              <label for="roNotes">Order Notes &amp; Remarks</label>
-              <input class="fi" id="roNotes" type="text" placeholder="Special packing, loading instructions, or inspection notes…">
-            </div>
-            <div class="rordo-field" style="grid-column:1 / -1">
-              <label>Optional Attachment (PDF / Excel / Photo — stored inside /Record Order Online/&lt;Year&gt;/&lt;RORDO&gt;/)</label>
-              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-                <input type="file" id="roFileInput" hidden onchange="onRordoFilePicked(this)">
-                <button type="button" class="btn-outline" onclick="document.getElementById('roFileInput').click()"><i class="ti ti-paperclip"></i> Attach File</button>
-                <span id="roFileLabel" style="font-size:12px;color:var(--ink-3);font-weight:600">No file selected</span>
-                <button type="button" id="roClearFileBtn" class="btn-outline" style="display:none;height:28px;padding:0 9px;color:#dc2626" onclick="clearRordoPendingFile()">Remove</button>
-              </div>
-            </div>
-          </div>
-
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <button type="button" class="btn-blue" id="roSaveBtn" style="background:linear-gradient(135deg,#059669,#0891b2)" onclick="saveRecordOrderOnlineEntry(false)">
-              <i class="ti ti-cloud-upload"></i><span id="roSaveBtnTxt">Save to Google Sheets &amp; Drive</span>
-            </button>
-            <button type="button" class="btn-outline btn-pdf-anim" id="roSavePdfBtn" onclick="saveRecordOrderOnlineEntry(true)">
-              <i class="ti ti-file-type-pdf"></i><span>Save &amp; Download PDF</span>
-            </button>
-            <button type="button" class="btn-outline" style="margin-left:auto" onclick="resetRecordOrderForm()">
-              <i class="ti ti-refresh"></i><span>Reset Form</span>
-            </button>
-          </div>
         </div>
 
-        <div class="sf-row">
-          <div class="search-box">
-            <i class="ti ti-search"></i>
-            <input type="text" id="rordoSearchInput" oninput="renderRecordOrdersOnlineTable()" placeholder="Search RORDO No., client, contact, country, or specs…">
+        <!-- Recorded Orders Registry (Google Sheets & Drive Archive with View / Edit / Overwrite / Delete) -->
+        <div class="rordo-registry-wrap">
+          <div class="sf-row">
+            <div class="search-box">
+              <i class="ti ti-search"></i>
+              <input type="text" id="rordoSearchInput" oninput="renderRecordOrdersOnlineTable()" placeholder="Search RORDO No., Order No., Customer, or specs…">
+            </div>
+            <div class="sel-wrap">
+              <i class="ti ti-calendar"></i>
+              <select id="rordoYearFilter" onchange="renderRecordOrdersOnlineTable()">
+                <option value="ALL">All years</option>
+              </select>
+            </div>
           </div>
-          <div class="sel-wrap">
-            <i class="ti ti-calendar"></i>
-            <select id="rordoYearFilter" onchange="renderRecordOrdersOnlineTable()">
-              <option value="ALL">All years</option>
-            </select>
-          </div>
-        </div>
 
-        <div class="tbl-wrap">
-          <div class="tbl-head">
-            <span class="tbl-head-title" id="rordoTableCountTitle">Recorded Online Orders — 0</span>
-            <span style="font-size:11px;font-weight:700;color:#059669;display:inline-flex;align-items:center;gap:5px"><i class="ti ti-brand-google-drive"></i>/FOAM_INDUSTRIES/Record Order Online/&lt;Year&gt;/&lt;RORDO&gt;/</span>
-          </div>
-          <div class="tbl-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Order No. (RORDO)</th>
-                  <th>Year</th>
-                  <th>Date</th>
-                  <th>Client &amp; Contact</th>
-                  <th>Category</th>
-                  <th>Sheets / Rolls</th>
-                  <th>Gross KG</th>
-                  <th>Total</th>
-                  <th>Status</th>
-                  <th>Last Updated</th>
-                  <th>Drive Folder &amp; Files</th>
-                  <th>Actions (View / Edit / Del)</th>
-                </tr>
-              </thead>
-              <tbody id="rordoTableBody">
-                <tr><td colspan="12">No online orders recorded yet.</td></tr>
-              </tbody>
-            </table>
+          <div class="tbl-wrap">
+            <div class="tbl-head">
+              <span class="tbl-head-title" id="rordoTableCountTitle">Recorded Online Orders — 0</span>
+              <span style="font-size:11px;font-weight:700;color:#059669;display:inline-flex;align-items:center;gap:5px"><i class="ti ti-brand-google-drive"></i>/FOAM_INDUSTRIES/Record Order Online/&lt;Year&gt;/&lt;RORDO&gt;/</span>
+            </div>
+            <div class="tbl-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>RORDO Code</th>
+                    <th>Year</th>
+                    <th>Date</th>
+                    <th>Customer &amp; Order No.</th>
+                    <th>Active Pkgs</th>
+                    <th>Total Sheets</th>
+                    <th>Net / Gross KG</th>
+                    <th>Last Modified</th>
+                    <th>Drive Folder &amp; Files</th>
+                    <th>Actions (View / Edit / Del)</th>
+                  </tr>
+                </thead>
+                <tbody id="rordoTableBody">
+                  <tr><td colspan="10">No online orders recorded yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -12197,7 +12475,51 @@ window.renderCompleteShipmentsTable = renderCompleteShipmentsTable;
 renderCompleteShipmentsTable();
 
 // ==================== RECORD ORDER ONLINE (RORDO-YYYY-001) ====================
+/* ═══════ RECORD ORDER ONLINE (Uploaded Packing Sheet + Auto-Save + Sheets/Drive Cloud Sync) ═══════ */
+const RO_STORAGE_KEY = 'foam_industries_packing_sheet_v7_data';
+const RO_CLIENT_DATA_KEY = 'foam_industries_clients_data_registry';
+const RO_DEFAULT_CLIENT_ORDERS = {
+  "12356": {
+    imp_name: "3-FFF SHPK",
+    imp_addr: 'Lagje "Partizani",Rruga "Hysen Lacej"Godine 2-Katesh,',
+    imp_vat: "L16511001K",
+    imp_mobile: "00355 672003480",
+    imp_email: "Florian.3fff@gmail.com",
+    imp_contact: "Fatoz KRUJA",
+    imp_order: "12356"
+  },
+  "12357": {
+    imp_name: "Al-Noor Foam & Bedding Co.",
+    imp_addr: "King Fahd Industrial Rd, Block 14, Riyadh, KSA",
+    imp_vat: "310482910400003",
+    imp_mobile: "00966 504819203",
+    imp_email: "imports@alnoorfoam-sa.com",
+    imp_contact: "Eng. Tariq Al-Harbi",
+    imp_order: "12357"
+  },
+  "12358": {
+    imp_name: "Mediterranean Mattress Group",
+    imp_addr: "Via Roma 88, Zona Industriale, Bari, Italy",
+    imp_vat: "IT08492010729",
+    imp_mobile: "0039 0805519402",
+    imp_email: "procurement@medmattress.it",
+    imp_contact: "Marco Conti",
+    imp_order: "12358"
+  },
+  "12359": {
+    imp_name: "Atlas Comfort Industries",
+    imp_addr: "Zone Industrielle Sidi Bernoussi, Casablanca, Morocco",
+    imp_vat: "MA49281745",
+    imp_mobile: "00212 661904821",
+    imp_email: "orders@atlascomfort.ma",
+    imp_contact: "Youssef Benali",
+    imp_order: "12359"
+  }
+};
+
 let pendingRordoFile = null;
+let roTotalPackages = 0;
+let roAutoSaveTimer = null;
 
 function escRo(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -12223,137 +12545,318 @@ function nextRecordOrderOnlineCode(year) {
   return 'RORDO-' + yr + '-' + String(maxN + 1).padStart(width, '0');
 }
 
-function fillRordoClientDatalist() {
-  const dl = document.getElementById('rordoClientDatalist');
-  if (!dl) return;
-  const names = [...new Set((clientsList || []).map(c => String(c.name || '').trim()).filter(Boolean))].sort();
-  dl.innerHTML = names.map(n => `<option value="${escRo(n)}"></option>`).join('');
+function getRoClientOrdersMap() {
+  const map = Object.assign({}, RO_DEFAULT_CLIENT_ORDERS);
+  // 1) Portal Clients & Orders
+  (clientsList || []).forEach(c => {
+    const cname = String(c.name || '').trim();
+    if (cname) {
+      map[cname] = {
+        imp_name: cname,
+        imp_addr: [c.region, c.country].filter(Boolean).join(', '),
+        imp_vat: c.vat || '',
+        imp_mobile: c.mobile || '',
+        imp_email: c.email || '',
+        imp_contact: c.contact || '',
+        imp_order: cname
+      };
+    }
+  });
+  (ordersList || []).forEach(o => {
+    const ono = String(o.ordNo || '').trim();
+    if (!ono) return;
+    const cl = (clientsList || []).find(c => String(c.name || '').toLowerCase() === String(o.client || '').toLowerCase());
+    map[ono] = {
+      imp_name: o.client || (cl && cl.name) || '',
+      imp_addr: [o.dest, o.country || (cl && cl.country)].filter(Boolean).join(', '),
+      imp_vat: (cl && cl.vat) || '',
+      imp_mobile: (cl && cl.mobile) || '',
+      imp_email: (cl && cl.email) || '',
+      imp_contact: (cl && cl.contact) || '',
+      imp_order: ono
+    };
+  });
+  // 2) Recorded Orders Online
+  (recordOrdersOnlineList || []).forEach(ro => {
+    const code = String(ro.rordoNo || '').trim();
+    if (code) {
+      map[code] = {
+        imp_name: ro.client || '',
+        imp_addr: [ro.dest, ro.country].filter(Boolean).join(', '),
+        imp_vat: '',
+        imp_mobile: ro.mobile || '',
+        imp_email: ro.email || '',
+        imp_contact: ro.contact || '',
+        imp_order: code
+      };
+    }
+  });
+  // 3) Custom LocalStorage Registry
+  try {
+    const external = JSON.parse(localStorage.getItem(RO_CLIENT_DATA_KEY) || '{}');
+    if (external && typeof external === 'object' && !Array.isArray(external)) {
+      Object.entries(external).forEach(([k, c]) => {
+        const ord = String((c && (c.orderNo || c.imp_order)) || k).trim();
+        if (ord && c && typeof c === 'object') {
+          map[ord] = {
+            imp_name: c.clientName || c.name || c.imp_name || '',
+            imp_addr: c.address || c.imp_addr || '',
+            imp_vat: c.vatNo || c.vat || c.imp_vat || '',
+            imp_mobile: c.mobile || c.phone || c.imp_mobile || '',
+            imp_email: c.email || c.imp_email || '',
+            imp_contact: c.contactPerson || c.contact || c.imp_contact || '',
+            imp_order: ord
+          };
+        }
+      });
+    }
+  } catch (_) {}
+  return map;
 }
 
-function onRordoClientSelect(val) {
-  const name = String(val || '').trim().toLowerCase();
-  const c = (clientsList || []).find(x => String(x.name || '').trim().toLowerCase() === name);
-  if (!c) return;
-  const setIf = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
-  setIf('roContact', c.contact);
-  setIf('roMobile', c.mobile);
-  setIf('roEmail', c.email);
-  setIf('roCountry', c.country);
-  setIf('roDest', c.region || c.country);
+function populateRoOrderDatalist() {
+  const dl = document.getElementById('roClientOrdersList');
+  if (!dl) return;
+  const map = getRoClientOrdersMap();
+  dl.innerHTML = Object.entries(map)
+    .map(([ord, info]) => `<option value="${escRo(ord)}">${escRo(info.imp_name || '')}</option>`)
+    .join('');
+}
+
+function createRoPackageRows(pkgNum) {
+  const gridBody = document.getElementById('roGridBody');
+  if (!gridBody) return;
+  const trData = document.createElement('tr');
+  trData.className = 'ro-pkg-row';
+  trData.dataset.pkg = String(pkgNum);
+  trData.innerHTML = `
+    <td class="ro-freeze-col-a ro-pkg-num-cell">${pkgNum}</td>
+    <td class="ro-freeze-col-b"><input type="text" data-field="item" oninput="onRoCellEdit(${pkgNum})"></td>
+    <td><input type="text" data-field="dim" oninput="onRoCellEdit(${pkgNum})"></td>
+    <td><input type="number" step="any" data-field="sheets" oninput="onRoCellEdit(${pkgNum})"></td>
+    <td><input type="number" step="any" data-field="net" oninput="onRoCellEdit(${pkgNum})"></td>
+    <td><input type="number" step="any" data-field="gross" oninput="onRoCellEdit(${pkgNum})"></td>
+  `;
+  const trMade = document.createElement('tr');
+  trMade.className = 'ro-made-row';
+  trMade.dataset.pkg = String(pkgNum);
+  trMade.innerHTML = `<td colspan="6" class="ro-made-banner">MADE IN EGYPT</td>`;
+  gridBody.appendChild(trData);
+  gridBody.appendChild(trMade);
+}
+
+function addRoMorePackages(count) {
+  for (let i = 0; i < (Number(count) || 10); i++) {
+    roTotalPackages++;
+    createRoPackageRows(roTotalPackages);
+  }
+  highlightRoSelectedPackage();
+  recalculateRoTotals();
+}
+
+function setRoSavingState(state, message) {
+  const pill = document.getElementById('roSaveStatusPill');
+  const txt = document.getElementById('roSaveStatusText');
+  const timeEl = document.getElementById('roSaveTimeText');
+  if (!pill || !txt || !timeEl) return;
+  pill.classList.remove('is-saving', 'is-saved');
+  if (state === 'saving') {
+    pill.classList.add('is-saving');
+    txt.textContent = message || 'Saving changes...';
+  } else {
+    pill.classList.add('is-saved');
+    txt.textContent = message || 'Saved & Synced';
+    timeEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+}
+
+function scheduleRoAutoSave() {
+  setRoSavingState('saving', 'Auto-saving...');
+  clearTimeout(roAutoSaveTimer);
+  roAutoSaveTimer = setTimeout(() => {
+    saveRoLocalDraft();
+  }, 420);
+}
+
+function updateRoOrderBadgeIndicator(status, labelText) {
+  const badge = document.getElementById('roOrderMatchBadge');
+  if (!badge) return;
+  badge.classList.remove('matched', 'unmatched');
+  if (status === 'matched') {
+    badge.classList.add('matched');
+    badge.textContent = '✓';
+    badge.title = labelText || 'Client data synced from Order No.';
+  } else if (status === 'unmatched') {
+    badge.classList.add('unmatched');
+    badge.textContent = '!';
+    badge.title = labelText || 'Order No. updated';
+  } else {
+    badge.textContent = '•';
+    badge.title = 'Enter Order No. to sync Client Data';
+  }
+}
+
+function applyRoClientDataForOrder(rawOrderNo) {
+  const cleanOrder = String(rawOrderNo || '').trim();
+  const orderField = document.getElementById('roHdrOrderNo');
+  if (orderField) orderField.value = cleanOrder;
+
+  if (!cleanOrder) {
+    updateRoOrderBadgeIndicator('idle');
+    return;
+  }
+
+  const ordersMap = getRoClientOrdersMap();
+  const matchedClient = ordersMap[cleanOrder] || Object.entries(ordersMap).find(([k]) => k.toLowerCase() === cleanOrder.toLowerCase())?.[1];
+  if (matchedClient) {
+    ['imp_name', 'imp_addr', 'imp_vat', 'imp_mobile', 'imp_email', 'imp_contact', 'imp_order'].forEach(key => {
+      const inp = document.querySelector(`#page-recordorder input[data-rohdr="${key}"]`);
+      if (inp && matchedClient[key] !== undefined) {
+        inp.value = matchedClient[key];
+        inp.classList.remove('client-synced');
+        void inp.offsetWidth;
+        inp.classList.add('client-synced');
+        setTimeout(() => inp.classList.remove('client-synced'), 800);
+      }
+    });
+    updateRoOrderBadgeIndicator('matched', `Synced: ${matchedClient.imp_name || cleanOrder}`);
+    setRoSavingState('saved', `Client Synced (#${cleanOrder})`);
+  } else {
+    updateRoOrderBadgeIndicator('unmatched', `Order #${cleanOrder} set`);
+  }
+}
+
+function onRoTopOrderInput(val) {
+  applyRoClientDataForOrder(val);
+  scheduleRoAutoSave();
+}
+
+function onRoCellEdit(pkgNum) {
+  const nEl = document.getElementById('roPkgNoInput');
+  const pEl = document.getElementById('roPrintPkgInput');
+  if (nEl) nEl.value = String(pkgNum);
+  if (pEl) pEl.value = String(pkgNum);
+  highlightRoSelectedPackage();
+  recalculateRoTotals();
+  scheduleRoAutoSave();
+}
+
+function highlightRoSelectedPackage() {
+  const selected = parseInt(document.getElementById('roPkgNoInput')?.value, 10) || 1;
+  document.querySelectorAll('#page-recordorder tr.ro-pkg-row').forEach(tr => {
+    tr.classList.toggle('active-pkg', parseInt(tr.dataset.pkg, 10) === selected);
+  });
+}
+
+function recalculateRoTotals() {
+  let filledPkgs = 0, totalSheets = 0, totalNet = 0, totalGross = 0;
+  document.querySelectorAll('#page-recordorder tr.ro-pkg-row').forEach(tr => {
+    const pkgNum = tr.dataset.pkg;
+    const madeRow = document.querySelector(`#page-recordorder tr.ro-made-row[data-pkg="${pkgNum}"]`);
+    let rowHasAnyValue = false;
+    tr.querySelectorAll('input').forEach(inp => {
+      const hasVal = inp.value.trim() !== '';
+      inp.classList.toggle('filled-cell', hasVal);
+      if (hasVal) rowHasAnyValue = true;
+    });
+    tr.classList.toggle('has-data', rowHasAnyValue);
+    if (madeRow) madeRow.classList.toggle('has-data', rowHasAnyValue);
+    const sheets = parseFloat(tr.querySelector('[data-field="sheets"]')?.value) || 0;
+    const net = parseFloat(tr.querySelector('[data-field="net"]')?.value) || 0;
+    const gross = parseFloat(tr.querySelector('[data-field="gross"]')?.value) || 0;
+    if (rowHasAnyValue) {
+      filledPkgs++;
+      totalSheets += sheets;
+      totalNet += net;
+      totalGross += gross;
+    }
+  });
+  const tEl = document.getElementById('roLiveStatsTitle');
+  const sEl = document.getElementById('roLiveStatsSub');
+  if (tEl) tEl.textContent = `Active: ${filledPkgs} / ${roTotalPackages} Pkgs`;
+  if (sEl) sEl.textContent = `Sheets: ${totalSheets} | Net: ${totalNet.toFixed(2)} KG`;
+  return { filledPkgs, totalSheets, totalNet, totalGross };
+}
+
+function triggerRoButtonAnimation(btn) {
+  if (!btn) return;
+  btn.classList.remove('pressed', 'saved-flash');
+  void btn.offsetWidth;
+  btn.classList.add('pressed', 'saved-flash');
+}
+
+function collectRoHeadersAndPackages() {
+  const headers = {};
+  document.querySelectorAll('#page-recordorder input[data-rohdr]').forEach(inp => {
+    headers[inp.dataset.rohdr] = inp.value;
+  });
+  const topOrderVal = (document.getElementById('roTopOrderInput')?.value || '').trim() || headers.imp_order || '';
+  const packages = [];
+  let maxFilledPkg = 1;
+  document.querySelectorAll('#page-recordorder tr.ro-pkg-row').forEach(tr => {
+    const pkgNum = parseInt(tr.dataset.pkg, 10);
+    const item = tr.querySelector('[data-field="item"]')?.value || '';
+    const dim = tr.querySelector('[data-field="dim"]')?.value || '';
+    const sheets = tr.querySelector('[data-field="sheets"]')?.value || '';
+    const net = tr.querySelector('[data-field="net"]')?.value || '';
+    const gross = tr.querySelector('[data-field="gross"]')?.value || '';
+    if (item.trim() || dim.trim() || sheets.trim() || net.trim() || gross.trim()) {
+      maxFilledPkg = Math.max(maxFilledPkg, pkgNum);
+    }
+    packages.push({ pkg: pkgNum, item, dim, sheets, net, gross });
+  });
+  return { headers, topOrderVal, packages, maxFilledPkg };
+}
+
+function saveRoLocalDraft() {
+  const { headers, topOrderVal, packages, maxFilledPkg } = collectRoHeadersAndPackages();
+  if (topOrderVal) {
+    try {
+      const customRegistry = JSON.parse(localStorage.getItem(RO_CLIENT_DATA_KEY) || '{}');
+      if (!Array.isArray(customRegistry)) {
+        customRegistry[topOrderVal] = {
+          imp_name: headers.imp_name || '',
+          imp_addr: headers.imp_addr || '',
+          imp_vat: headers.imp_vat || '',
+          imp_mobile: headers.imp_mobile || '',
+          imp_email: headers.imp_email || '',
+          imp_contact: headers.imp_contact || '',
+          imp_order: topOrderVal
+        };
+        localStorage.setItem(RO_CLIENT_DATA_KEY, JSON.stringify(customRegistry));
+        populateRoOrderDatalist();
+      }
+    } catch (_) {}
+  }
+  const payload = {
+    rordoEditing: window.rordoEditing || null,
+    year: document.getElementById('roYear')?.value || String(new Date().getFullYear()),
+    headers,
+    orderNo: topOrderVal,
+    pkgNo: parseInt(document.getElementById('roPkgNoInput')?.value, 10) || 1,
+    printPkgNo: parseInt(document.getElementById('roPrintPkgInput')?.value, 10) || 1,
+    totalPackages: roTotalPackages,
+    maxFilledPkg,
+    packages,
+    updatedAt: new Date().toISOString()
+  };
+  try {
+    localStorage.setItem(RO_STORAGE_KEY, JSON.stringify(payload));
+    setRoSavingState('saved', 'Auto-Saved Locally');
+  } catch (e) {}
+  return payload;
 }
 
 function onRordoYearOrDateChange() {
   const yrEl = document.getElementById('roYear');
-  const dtEl = document.getElementById('roOrderDate');
-  const noEl = document.getElementById('roNo');
+  const lblEl = document.getElementById('roYearFolderLbl');
+  const chipEl = document.getElementById('roCurrentRordoChip');
   if (!yrEl) return;
-  if (dtEl && dtEl.value && /^(\d{4})-/.test(dtEl.value) && !window.rordoEditing) {
-    yrEl.value = dtEl.value.slice(0, 4);
-  }
   const yr = String(yrEl.value || new Date().getFullYear());
-  if (!window.rordoEditing && noEl) {
-    noEl.value = nextRecordOrderOnlineCode(yr);
+  if (lblEl) lblEl.textContent = yr;
+  if (!window.rordoEditing && chipEl) {
+    chipEl.textContent = nextRecordOrderOnlineCode(yr);
   }
-}
-
-function addRordoItemRow(item) {
-  const tb = document.getElementById('rordoItemsBody');
-  if (!tb) return;
-  const it = item || {};
-  const tr = document.createElement('tr');
-  tr.innerHTML = `
-    <td class="ro-idx" style="font-weight:800;color:var(--ink-3);text-align:center">1</td>
-    <td><input type="text" class="ro-i-desc" placeholder="e.g. D28 Polyurethane Foam" value="${escRo(it.desc || '')}" oninput="recalcRordoTotals()"></td>
-    <td><input type="text" class="ro-i-size" placeholder="200x100x10 cm" value="${escRo(it.size || '')}"></td>
-    <td><input type="number" class="ro-i-sheets" min="0" value="${Number(it.sheets) || 0}" oninput="recalcRordoTotals()"></td>
-    <td><input type="number" class="ro-i-rolls" min="0" value="${Number(it.rolls) || 0}" oninput="recalcRordoTotals()"></td>
-    <td><input type="number" class="ro-i-kg" min="0" step="0.01" value="${Number(it.kg) || 0}" oninput="recalcRordoTotals()"></td>
-    <td><input type="number" class="ro-i-price" min="0" step="0.01" value="${Number(it.unitPrice) || 0}" oninput="recalcRordoTotals()"></td>
-    <td><input type="number" class="ro-i-total" min="0" step="0.01" value="${Number(it.lineTotal) || 0}" readonly style="background:#f8fafc;font-weight:800"></td>
-    <td style="text-align:center"><button type="button" class="icon-btn del" title="Remove row" onclick="removeRordoItemRow(this)"><i class="ti ti-trash"></i></button></td>
-  `;
-  tb.appendChild(tr);
-  recalcRordoTotals();
-}
-
-function removeRordoItemRow(btn) {
-  const tb = document.getElementById('rordoItemsBody');
-  if (!tb) return;
-  const rows = tb.querySelectorAll('tr');
-  if (rows.length <= 1) {
-    rows[0].querySelectorAll('input').forEach(i => { i.value = i.type === 'number' ? '0' : ''; });
-  } else {
-    btn.closest('tr')?.remove();
-  }
-  recalcRordoTotals();
-}
-
-function collectRordoItems() {
-  const tb = document.getElementById('rordoItemsBody');
-  if (!tb) return [];
-  return [...tb.querySelectorAll('tr')].map(tr => {
-    const desc = tr.querySelector('.ro-i-desc')?.value.trim() || '';
-    const size = tr.querySelector('.ro-i-size')?.value.trim() || '';
-    const sheets = Number(tr.querySelector('.ro-i-sheets')?.value) || 0;
-    const rolls = Number(tr.querySelector('.ro-i-rolls')?.value) || 0;
-    const kg = Number(tr.querySelector('.ro-i-kg')?.value) || 0;
-    const unitPrice = Number(tr.querySelector('.ro-i-price')?.value) || 0;
-    const lineTotal = Number((kg * unitPrice || (sheets + rolls) * unitPrice).toFixed(2));
-    return { desc, size, sheets, rolls, kg, unitPrice, lineTotal };
-  }).filter(it => it.desc || it.size || it.sheets || it.rolls || it.kg || it.unitPrice);
-}
-
-function recalcRordoTotals() {
-  const tb = document.getElementById('rordoItemsBody');
-  if (!tb) return;
-  let sumSheets = 0, sumRolls = 0, sumKg = 0, sumAmt = 0;
-  [...tb.querySelectorAll('tr')].forEach((tr, idx) => {
-    const idxEl = tr.querySelector('.ro-idx');
-    if (idxEl) idxEl.textContent = String(idx + 1);
-    const sh = Number(tr.querySelector('.ro-i-sheets')?.value) || 0;
-    const rl = Number(tr.querySelector('.ro-i-rolls')?.value) || 0;
-    const kg = Number(tr.querySelector('.ro-i-kg')?.value) || 0;
-    const pr = Number(tr.querySelector('.ro-i-price')?.value) || 0;
-    const lt = Number(((kg > 0 ? kg : (sh + rl)) * pr).toFixed(2));
-    const totEl = tr.querySelector('.ro-i-total');
-    if (totEl) totEl.value = String(lt);
-    sumSheets += sh;
-    sumRolls += rl;
-    sumKg += kg;
-    sumAmt += lt;
-  });
-  const shEl = document.getElementById('roSheets');
-  const rlEl = document.getElementById('roRolls');
-  const fkEl = document.getElementById('roFoamKg');
-  const mkEl = document.getElementById('roMattressKg');
-  const pkEl = document.getElementById('roPlasticKg');
-  const gkEl = document.getElementById('roGrossKg');
-  const amtEl = document.getElementById('roTotalAmount');
-  const cat = document.getElementById('roCategory')?.value || 'Foam';
-  if (shEl && tb.querySelectorAll('tr').length) shEl.value = String(sumSheets);
-  if (rlEl && tb.querySelectorAll('tr').length) rlEl.value = String(sumRolls);
-  if (sumKg > 0) {
-    if (cat === 'Mattress') {
-      if (mkEl) mkEl.value = String(Number(sumKg.toFixed(2)));
-      if (fkEl) fkEl.value = '0';
-    } else {
-      if (fkEl) fkEl.value = String(Number(sumKg.toFixed(2)));
-      if (mkEl) mkEl.value = '0';
-    }
-  }
-  const fKg = Number(fkEl?.value) || 0;
-  const mKg = Number(mkEl?.value) || 0;
-  const pKg = Number(pkEl?.value) || 0;
-  if (gkEl) gkEl.value = String(Number((fKg + mKg + pKg).toFixed(2)));
-  if (amtEl && sumAmt > 0) amtEl.value = String(Number(sumAmt.toFixed(2)));
-}
-
-function syncRordoGrossManual() {
-  const fKg = Number(document.getElementById('roFoamKg')?.value) || 0;
-  const mKg = Number(document.getElementById('roMattressKg')?.value) || 0;
-  const pKg = Number(document.getElementById('roPlasticKg')?.value) || 0;
-  const gkEl = document.getElementById('roGrossKg');
-  if (gkEl) gkEl.value = String(Number((fKg + mKg + pKg).toFixed(2)));
 }
 
 function onRordoFilePicked(input) {
@@ -12367,7 +12870,7 @@ function onRordoFilePicked(input) {
   pendingRordoFile = f;
   const lbl = document.getElementById('roFileLabel');
   const clr = document.getElementById('roClearFileBtn');
-  if (lbl) lbl.textContent = '📎 ' + f.name;
+  if (lbl) lbl.textContent = f.name;
   if (clr) clr.style.display = 'inline-flex';
 }
 
@@ -12375,138 +12878,113 @@ function clearRordoPendingFile() {
   pendingRordoFile = null;
   const lbl = document.getElementById('roFileLabel');
   const clr = document.getElementById('roClearFileBtn');
-  if (lbl) lbl.textContent = 'No file selected';
+  if (lbl) lbl.textContent = 'Attach File';
   if (clr) clr.style.display = 'none';
 }
 
-function resetRecordOrderForm() {
-  window.rordoEditing = null;
-  const curYr = String(new Date().getFullYear());
-  const todayIso = new Date().toISOString().slice(0, 10);
-  const banner = document.getElementById('rordoEditBanner');
-  if (banner) banner.style.display = 'none';
-  const saveTxt = document.getElementById('roSaveBtnTxt');
-  if (saveTxt) saveTxt.textContent = 'Save to Google Sheets & Drive';
-
-  const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-  setV('roYear', curYr);
-  setV('roOrderDate', todayIso);
-  setV('roNo', nextRecordOrderOnlineCode(curYr));
-  setV('roCategory', 'Foam');
-  setV('roStatus', 'Recorded');
-  setV('roCurrency', 'USD');
-  setV('roDeliveryDate', '');
-  setV('roProductSpec', '');
-  setV('roSize', '');
-  setV('roSheets', '0');
-  setV('roRolls', '0');
-  setV('roFoamKg', '0');
-  setV('roMattressKg', '0');
-  setV('roPlasticKg', '0');
-  setV('roGrossKg', '0');
-  setV('roTotalAmount', '0');
-  setV('roNotes', '');
-
-  fillRordoClientDatalist();
-  const clEl = document.getElementById('roClient');
-  if (isClientSelfAccount) {
-    const myName = clientSelfName || currentLoggedUser || '';
-    if (clEl) { clEl.value = myName; clEl.readOnly = true; }
-    onRordoClientSelect(myName);
-  } else {
-    if (clEl) { clEl.value = ''; clEl.readOnly = false; }
-    setV('roContact', '');
-    setV('roMobile', '');
-    setV('roEmail', '');
-    setV('roCountry', '');
-    setV('roDest', '');
-  }
-  clearRordoPendingFile();
-
-  const tb = document.getElementById('rordoItemsBody');
-  if (tb) {
-    tb.innerHTML = '';
-    addRordoItemRow({});
-  }
-}
-
-function initRecordOrderFormIfEmpty() {
-  const noEl = document.getElementById('roNo');
-  const tb = document.getElementById('rordoItemsBody');
-  if (noEl && !noEl.value && !window.rordoEditing) {
-    resetRecordOrderForm();
-  } else if (tb && !tb.children.length) {
-    addRordoItemRow({});
-  }
-  fillRordoClientDatalist();
-}
-
-function buildRordoPrintHtml(rec) {
-  const items = Array.isArray(rec.items) ? rec.items : (() => { try { return JSON.parse(rec.itemsJson || '[]'); } catch (e) { return []; } })();
-  const rowsHtml = items.length
-    ? items.map((it, i) => `<tr><td>${i + 1}</td><td>${escRo(it.desc || '-')}</td><td>${escRo(it.size || '-')}</td><td>${it.sheets || 0}</td><td>${it.rolls || 0}</td><td>${it.kg || 0}</td><td>${it.unitPrice || 0}</td><td>${it.lineTotal || 0}</td></tr>`).join('')
-    : `<tr><td colspan="8" style="text-align:center;color:#64748b">${escRo(rec.productSpec || 'Standard Export Specifications')}</td></tr>`;
+function buildRordoPrintHtml(rec, headers, filledPackages) {
+  const h = headers || {};
+  const pkgs = Array.isArray(filledPackages) ? filledPackages : [];
+  const logoSrc = document.getElementById('roCompanyLogo')?.src || '';
+  const rowsHtml = pkgs.length
+    ? pkgs.map(p => `
+        <tr>
+          <td style="text-align:center;font-weight:800">${escRo(p.pkg)}</td>
+          <td>${escRo(p.item || '-')}</td>
+          <td style="text-align:center">${escRo(p.dim || '-')}</td>
+          <td style="text-align:center">${escRo(p.sheets || 0)}</td>
+          <td style="text-align:center">${escRo(p.net || 0)}</td>
+          <td style="text-align:center">${escRo(p.gross || 0)}</td>
+        </tr>
+        <tr><td colspan="6" style="text-align:center;font-weight:900;letter-spacing:5px;background:#f8fafc">MADE IN EGYPT</td></tr>
+      `).join('')
+    : '<tr><td colspan="6" style="text-align:center;color:#64748b">No packages entered.</td></tr>';
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Record Order Online ${escRo(rec.rordoNo)}</title>
-  <style>body{font-family:Arial,sans-serif;padding:24px;color:#0f172a;font-size:12px}.hdr{display:flex;justify-content:space-between;border-bottom:3px solid #059669;padding-bottom:10px;margin-bottom:14px}h1{margin:0;color:#0A2240;font-size:20px}.code{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;padding:8px 14px;border-radius:8px;font-weight:800;font-size:14px}table{width:100%;border-collapse:collapse;margin-bottom:14px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#f1f5f9;color:#0A2240;font-weight:700}.tot{background:#ecfdf5;font-weight:800}</style></head>
-  <body><div class="hdr"><div><h1>Record Order Online</h1><div style="color:#475569;font-size:11px;margin-top:3px">Foam Industries Co. · Badr City Industrial Zone, Cairo, Egypt</div></div><div class="code">${escRo(rec.rordoNo)}</div></div>
-  <table>
-    <tr><th style="width:20%">Order No.</th><td>${escRo(rec.rordoNo)}</td><th style="width:20%">Year / Date</th><td>${escRo(rec.year + ' · ' + (rec.orderDate || '-'))}</td></tr>
-    <tr><th>Client</th><td>${escRo(rec.client)}</td><th>Contact</th><td>${escRo(rec.contact || '-')}</td></tr>
-    <tr><th>Mobile</th><td>${escRo(rec.mobile || '-')}</td><th>Email</th><td>${escRo(rec.email || '-')}</td></tr>
-    <tr><th>Country</th><td>${escRo(rec.country || '-')}</td><th>Destination</th><td>${escRo(rec.dest || '-')}</td></tr>
-    <tr><th>Category</th><td>${escRo(rec.category || 'Foam')}</td><th>Status</th><td>${escRo(rec.status || 'Recorded')}</td></tr>
-    <tr><th>Delivery Target</th><td>${escRo(rec.deliveryDate || '-')}</td><th>Currency</th><td>${escRo(rec.currency || 'USD')}</td></tr>
-    <tr><th>Product Spec</th><td colspan="3">${escRo(rec.productSpec || '-')}${rec.size ? ' · ' + escRo(rec.size) : ''}</td></tr>
-    <tr><th>Notes</th><td colspan="3">${escRo(rec.notes || '-')}</td></tr>
-  </table>
-  <table><thead><tr><th>#</th><th>Description</th><th>Size</th><th>Sheets</th><th>Rolls</th><th>Weight KG</th><th>Unit Price</th><th>Total</th></tr></thead>
-  <tbody>${rowsHtml}</tbody>
-  <tfoot><tr class="tot"><td colspan="3">Totals</td><td>${rec.sheets || 0}</td><td>${rec.rolls || 0}</td><td>Foam: ${rec.foamKg || 0} / Mat: ${rec.mattressKg || 0} / Gross: ${rec.grossKg || 0}</td><td>${escRo(rec.currency || 'USD')}</td><td>${rec.totalAmount || 0}</td></tr></tfoot></table>
-  <div style="font-size:10.5px;color:#475569">Last Saved/Updated: ${escRo(rec.updatedAt || new Date().toLocaleString())}</div>
+  <style>body{font-family:Arial,sans-serif;padding:20px;color:#0f172a;font-size:12px}.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2.5px solid #1d4ed8;padding-bottom:10px;margin-bottom:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px}.code{background:#eff6ff;border:1.5px solid #3b82f6;color:#1d4ed8;padding:7px 12px;border-radius:8px;font-weight:800;font-size:14px}table{width:100%;border-collapse:collapse;margin-bottom:10px}th,td{border:1px solid #cbd5e1;padding:6px 8px}th{background:#e0f2fe;font-weight:800}.tot{background:#dcfce7;font-weight:800}</style></head>
+  <body>
+    <div class="top">
+      <div>${logoSrc ? `<img src="${logoSrc}" style="height:64px;object-fit:contain;margin-bottom:6px;display:block">` : ''}<strong>${escRo(h.exp_company || 'Foam Industries Co.')}</strong> · ${escRo(h.exp_addr1 || '')} ${escRo(h.exp_addr4 || '')}</div>
+      <div class="code">${escRo(rec.rordoNo)}${h.imp_order ? `<div style="font-size:11px;color:#0f172a;margin-top:3px">Order #${escRo(h.imp_order)}</div>` : ''}</div>
+    </div>
+    <div class="grid">
+      <div>
+        <div><b>Exporter:</b> ${escRo(h.exp_company || 'Foam Industries Co.')}</div>
+        <div>${escRo([h.exp_addr1, h.exp_addr2, h.exp_addr3, h.exp_addr4].filter(Boolean).join(', '))}</div>
+        <div><b>Mobile:</b> ${escRo(h.exp_mobile || '-')} · <b>Email:</b> ${escRo(h.exp_email || '-')}</div>
+      </div>
+      <div>
+        <div><b>Date:</b> ${escRo(h.imp_date || rec.orderDate || '-')} · <b>Customer:</b> ${escRo(h.imp_name || rec.client)}</div>
+        <div><b>Address:</b> ${escRo(h.imp_addr || '-')} · <b>VAT:</b> ${escRo(h.imp_vat || '-')}</div>
+        <div><b>Contact:</b> ${escRo(h.imp_contact || '-')} · <b>Mobile:</b> ${escRo(h.imp_mobile || '-')} · <b>Email:</b> ${escRo(h.imp_email || '-')}</div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Package No.</th><th>Item</th><th>Dimension W(CM)*L(CM)*TH(MM)</th><th>No of Sheets</th><th>Net Weight KG</th><th>Gross Weight KG</th></tr></thead>
+      <tbody>${rowsHtml}</tbody>
+      <tfoot><tr class="tot"><td colspan="3">Totals (${pkgs.length} Active Packages)</td><td style="text-align:center">${rec.sheets || 0}</td><td style="text-align:center">${rec.foamKg || 0} KG</td><td style="text-align:center">${rec.grossKg || 0} KG</td></tr></tfoot>
+    </table>
+    <div style="font-size:10.5px;color:#475569">Last Saved/Modified: ${escRo(rec.updatedAt || new Date().toLocaleString())}</div>
   </body></html>`;
 }
 
-async function saveRecordOrderOnlineEntry(downloadPdf) {
-  if (!sessionToken) { showToast('Please log in first.', 'error'); return; }
-  const clientVal = (document.getElementById('roClient')?.value || '').trim();
-  if (!clientVal) { showToast('Please enter Client / Company name.', 'error'); return; }
+async function saveRoAllData(btn, showFeedback, downloadPdf) {
+  if (btn) triggerRoButtonAnimation(btn);
+  saveRoLocalDraft();
+
+  if (!sessionToken) {
+    setRoSavingState('saved', 'Saved Locally (Log in for Cloud Sync)');
+    return;
+  }
+
+  const { headers, topOrderVal, packages } = collectRoHeadersAndPackages();
+  const filledPkgs = packages.filter(p => p.item.trim() || p.dim.trim() || p.sheets.trim() || p.net.trim() || p.gross.trim());
+  const stats = recalculateRoTotals();
   const yearVal = String(document.getElementById('roYear')?.value || new Date().getFullYear());
-  const rordoNo = String(window.rordoEditing || document.getElementById('roNo')?.value || nextRecordOrderOnlineCode(yearVal)).trim().toUpperCase();
-  const items = collectRordoItems();
+  const rordoNo = String(window.rordoEditing || nextRecordOrderOnlineCode(yearVal)).trim().toUpperCase();
+  const clientVal = String(headers.imp_name || (isClientSelfAccount ? (clientSelfName || currentLoggedUser) : '') || 'Customer').trim();
+  const orderDateVal = new Date().toISOString().slice(0, 10);
+
   const payload = {
     rordoNo: rordoNo,
     year: yearVal,
-    orderDate: document.getElementById('roOrderDate')?.value || new Date().toISOString().slice(0, 10),
+    orderDate: orderDateVal,
     client: clientVal,
-    contact: document.getElementById('roContact')?.value.trim() || '',
-    mobile: document.getElementById('roMobile')?.value.trim() || '',
-    email: document.getElementById('roEmail')?.value.trim() || '',
-    country: document.getElementById('roCountry')?.value.trim() || '',
-    dest: document.getElementById('roDest')?.value.trim() || '',
-    category: document.getElementById('roCategory')?.value || 'Foam',
-    productSpec: document.getElementById('roProductSpec')?.value.trim() || '',
-    size: document.getElementById('roSize')?.value.trim() || '',
-    sheets: Number(document.getElementById('roSheets')?.value) || 0,
-    rolls: Number(document.getElementById('roRolls')?.value) || 0,
-    foamKg: Number(document.getElementById('roFoamKg')?.value) || 0,
-    mattressKg: Number(document.getElementById('roMattressKg')?.value) || 0,
-    plasticKg: Number(document.getElementById('roPlasticKg')?.value) || 0,
-    grossKg: Number(document.getElementById('roGrossKg')?.value) || 0,
-    currency: document.getElementById('roCurrency')?.value || 'USD',
-    unitPrice: items[0] ? items[0].unitPrice : 0,
-    totalAmount: Number(document.getElementById('roTotalAmount')?.value) || 0,
-    deliveryDate: document.getElementById('roDeliveryDate')?.value || '',
-    status: document.getElementById('roStatus')?.value || 'Recorded',
-    notes: document.getElementById('roNotes')?.value.trim() || '',
-    itemsJson: JSON.stringify(items),
+    contact: String(headers.imp_contact || '').trim(),
+    mobile: String(headers.imp_mobile || '').trim(),
+    email: String(headers.imp_email || '').trim(),
+    country: '',
+    dest: String(headers.imp_addr || '').trim(),
+    category: 'Foam',
+    productSpec: filledPkgs.map(p => p.item).filter(Boolean).slice(0, 3).join(', '),
+    size: filledPkgs[0] ? filledPkgs[0].dim : '',
+    sheets: stats.totalSheets,
+    rolls: filledPkgs.length,
+    foamKg: Number(stats.totalNet.toFixed(2)),
+    mattressKg: 0,
+    plasticKg: 0,
+    grossKg: Number((stats.totalGross || stats.totalNet).toFixed(2)),
+    currency: 'USD',
+    unitPrice: 0,
+    totalAmount: 0,
+    deliveryDate: '',
+    status: 'Recorded',
+    notes: topOrderVal ? ('Order No: ' + topOrderVal + (headers.imp_vat ? (' | VAT: ' + headers.imp_vat) : '')) : '',
+    itemsJson: JSON.stringify({
+      headers: headers,
+      orderNo: topOrderVal,
+      pkgNo: parseInt(document.getElementById('roPkgNoInput')?.value, 10) || 1,
+      printPkgNo: parseInt(document.getElementById('roPrintPkgInput')?.value, 10) || 1,
+      packages: filledPkgs
+    }),
     withPdf: Boolean(downloadPdf)
   };
-  payload.html = buildRordoPrintHtml(Object.assign({}, payload, { items }));
+  payload.html = buildRordoPrintHtml(Object.assign({}, payload), headers, filledPkgs);
 
-  const saveBtn = document.getElementById('roSaveBtn');
+  const saveBtn = document.getElementById('roBtnSaveData');
   const pdfBtn = document.getElementById('roSavePdfBtn');
   if (saveBtn) saveBtn.disabled = true;
   if (pdfBtn) pdfBtn.disabled = true;
+  setRoSavingState('saving', 'Syncing Sheets & Drive...');
 
   try {
     if (pendingRordoFile) {
@@ -12518,27 +12996,251 @@ async function saveRecordOrderOnlineEntry(downloadPdf) {
       const idx = recordOrdersOnlineList.findIndex(x => String(x.rordoNo || '').toUpperCase() === String(res.rordoNo).toUpperCase());
       if (idx >= 0) recordOrdersOnlineList[idx] = res.record;
       else recordOrdersOnlineList.unshift(res.record);
+      window.rordoEditing = res.record.rordoNo;
+      const chipEl = document.getElementById('roCurrentRordoChip');
+      if (chipEl) chipEl.textContent = res.record.rordoNo;
+      const banner = document.getElementById('rordoEditBanner');
+      const codeLbl = document.getElementById('rordoEditCodeLbl');
+      if (banner) banner.style.display = 'flex';
+      if (codeLbl) codeLbl.textContent = `${res.record.rordoNo} (Last saved: ${res.record.updatedAt || res.record.createdAt || new Date().toLocaleString()})`;
     }
     if (res && res.nextRecordOrderNo) window.serverNextRecordOrderNo = res.nextRecordOrderNo;
     if (res && res.lastRecordOrderNo !== undefined) window.serverLastRecordOrderNo = res.lastRecordOrderNo;
     savePortalCache(currentLoggedUser);
+    saveRoLocalDraft();
     renderRecordOrdersOnlineTable();
+
     if (downloadPdf && res && res.pdfBase64) {
       downloadPdfBase64(res.rordoNo + '.pdf', res.pdfBase64, 'application/pdf');
     }
-    showToast(
-      res && res.updated
-        ? `${res.rordoNo} updated & replaced in Sheets & Drive (${res.record.updatedAt || 'saved'})`
-        : `${res.rordoNo} recorded in Sheets & Drive (/Record Order Online/${yearVal}/${res.rordoNo})`,
-      'success'
-    );
-    resetRecordOrderForm();
+    setRoSavingState('saved', res && res.updated ? `${res.rordoNo} Updated & Overwritten` : `${res.rordoNo} Saved in Drive & Sheets`);
+    if (showFeedback) {
+      const lbl = document.getElementById('roSaveBtnLabel');
+      if (lbl) {
+        const oldText = lbl.textContent;
+        lbl.textContent = 'Saved!';
+        setTimeout(() => { lbl.textContent = oldText; }, 1400);
+      }
+      showToast(
+        res && res.updated
+          ? `${res.rordoNo} updated & replaced in Sheets & Drive (${res.record.updatedAt || 'saved'})`
+          : `${res.rordoNo} recorded in Sheets & Drive (/Record Order Online/${yearVal}/${res.rordoNo})`,
+        'success'
+      );
+    }
+    clearRordoPendingFile();
   } catch (e) {
-    showToast('Save failed: ' + (e && e.message ? e.message : e), 'error');
+    setRoSavingState('saved', 'Saved Locally (Cloud Error)');
+    if (showFeedback) showToast('Save failed: ' + (e && e.message ? e.message : e), 'error');
   } finally {
     if (saveBtn) saveBtn.disabled = false;
     if (pdfBtn) pdfBtn.disabled = false;
   }
+}
+
+function resetRecordOrderForm() {
+  window.rordoEditing = null;
+  const curYr = String(new Date().getFullYear());
+  const now = new Date();
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const yrEl = document.getElementById('roYear');
+  const yrLbl = document.getElementById('roYearFolderLbl');
+  const chipEl = document.getElementById('roCurrentRordoChip');
+  const banner = document.getElementById('rordoEditBanner');
+  if (yrEl) yrEl.value = curYr;
+  if (yrLbl) yrLbl.textContent = curYr;
+  if (chipEl) chipEl.textContent = nextRecordOrderOnlineCode(curYr);
+  if (banner) banner.style.display = 'none';
+
+  const dateEl = document.getElementById('roDocDate');
+  if (dateEl) dateEl.value = `${mm}/${now.getFullYear()}`;
+  const setHdr = (k, v) => {
+    const el = document.querySelector(`#page-recordorder input[data-rohdr="${k}"]`);
+    if (el) el.value = v;
+  };
+  setHdr('exp_company', 'Foam Industries Co.');
+  setHdr('exp_addr1', '11829 Badr City');
+  setHdr('exp_addr2', 'Industrial Zone,250 Feddan-144w');
+  setHdr('exp_addr3', 'East Roubeky.');
+  setHdr('exp_addr4', 'Cairo, Egypt.');
+  setHdr('exp_mobile', '002011133337111');
+  setHdr('exp_web', 'www.foamindustries-eg.com');
+  setHdr('exp_email', 'info@foamindustries-eg.com');
+
+  if (isClientSelfAccount) {
+    const myName = clientSelfName || currentLoggedUser || '';
+    const cl = (clientsList || []).find(c => String(c.name || '').toLowerCase() === myName.toLowerCase());
+    setHdr('imp_name', myName);
+    setHdr('imp_addr', cl ? [cl.region, cl.country].filter(Boolean).join(', ') : '');
+    setHdr('imp_vat', (cl && cl.vat) || '');
+    setHdr('imp_mobile', (cl && cl.mobile) || '');
+    setHdr('imp_email', (cl && cl.email) || '');
+    setHdr('imp_contact', (cl && cl.contact) || '');
+  }
+
+  const gridBody = document.getElementById('roGridBody');
+  if (gridBody) {
+    gridBody.innerHTML = '';
+    roTotalPackages = 0;
+    addRoMorePackages(30);
+  }
+  const nEl = document.getElementById('roPkgNoInput');
+  const pEl = document.getElementById('roPrintPkgInput');
+  if (nEl) nEl.value = '1';
+  if (pEl) pEl.value = '1';
+  clearRordoPendingFile();
+  localStorage.removeItem(RO_STORAGE_KEY);
+  highlightRoSelectedPackage();
+  recalculateRoTotals();
+  setRoSavingState('saved', 'Ready for New Order');
+}
+
+function clearRoSavedData() {
+  if (!confirm('Clear current packing sheet and start a fresh order?')) return;
+  resetRecordOrderForm();
+}
+
+function loadRoSavedData() {
+  populateRoOrderDatalist();
+  const dateEl = document.getElementById('roDocDate');
+  if (dateEl && !dateEl.value) {
+    const now = new Date();
+    dateEl.value = `${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+  }
+  const curYr = String(new Date().getFullYear());
+  const raw = localStorage.getItem(RO_STORAGE_KEY);
+  if (!raw) {
+    if (roTotalPackages === 0) addRoMorePackages(30);
+    const initialOrder = document.getElementById('roHdrOrderNo')?.value.trim() || '';
+    const topEl = document.getElementById('roTopOrderInput');
+    if (topEl) topEl.value = initialOrder;
+    if (initialOrder && getRoClientOrdersMap()[initialOrder]) {
+      updateRoOrderBadgeIndicator('matched', `Synced: ${initialOrder}`);
+    }
+    const chipEl = document.getElementById('roCurrentRordoChip');
+    if (chipEl) chipEl.textContent = nextRecordOrderOnlineCode(curYr);
+    return;
+  }
+  try {
+    const data = JSON.parse(raw);
+    const gridBody = document.getElementById('roGridBody');
+    if (gridBody) gridBody.innerHTML = '';
+    roTotalPackages = 0;
+    const neededPkgs = Math.max(30, data.totalPackages || 30, (data.packages || []).length);
+    addRoMorePackages(neededPkgs);
+
+    if (data.headers) {
+      Object.entries(data.headers).forEach(([k, val]) => {
+        const inp = document.querySelector(`#page-recordorder input[data-rohdr="${k}"]`);
+        if (inp && typeof val === 'string') inp.value = val;
+      });
+    }
+    const savedOrder = data.orderNo || (data.headers && data.headers.imp_order) || '';
+    const topEl = document.getElementById('roTopOrderInput');
+    if (topEl) topEl.value = savedOrder;
+    if (savedOrder) {
+      updateRoOrderBadgeIndicator(getRoClientOrdersMap()[savedOrder] ? 'matched' : 'unmatched', `Order #${savedOrder}`);
+    }
+    if (Array.isArray(data.packages)) {
+      data.packages.forEach(p => {
+        const row = document.querySelector(`#page-recordorder tr.ro-pkg-row[data-pkg="${p.pkg}"]`);
+        if (row) {
+          row.querySelector('[data-field="item"]').value = p.item || '';
+          row.querySelector('[data-field="dim"]').value = p.dim || '';
+          row.querySelector('[data-field="sheets"]').value = p.sheets || '';
+          row.querySelector('[data-field="net"]').value = p.net || '';
+          row.querySelector('[data-field="gross"]').value = p.gross || '';
+        }
+      });
+    }
+    const nextPkgToWorkOn = data.pkgNo || data.maxFilledPkg || 1;
+    const nEl = document.getElementById('roPkgNoInput');
+    const pEl = document.getElementById('roPrintPkgInput');
+    if (nEl) nEl.value = String(nextPkgToWorkOn);
+    if (pEl) pEl.value = String(data.printPkgNo || nextPkgToWorkOn);
+    const yrEl = document.getElementById('roYear');
+    const yrLbl = document.getElementById('roYearFolderLbl');
+    const activeYr = String(data.year || curYr);
+    if (yrEl) yrEl.value = activeYr;
+    if (yrLbl) yrLbl.textContent = activeYr;
+    if (data.rordoEditing) {
+      window.rordoEditing = data.rordoEditing;
+      const chipEl = document.getElementById('roCurrentRordoChip');
+      const banner = document.getElementById('rordoEditBanner');
+      const codeLbl = document.getElementById('rordoEditCodeLbl');
+      if (chipEl) chipEl.textContent = data.rordoEditing;
+      if (banner) banner.style.display = 'flex';
+      if (codeLbl) codeLbl.textContent = data.rordoEditing;
+    } else {
+      const chipEl = document.getElementById('roCurrentRordoChip');
+      if (chipEl) chipEl.textContent = nextRecordOrderOnlineCode(activeYr);
+    }
+    highlightRoSelectedPackage();
+    recalculateRoTotals();
+    setRoSavingState('saved', 'Continued Previous Session');
+  } catch (e) {
+    if (roTotalPackages === 0) addRoMorePackages(30);
+  }
+}
+
+function initRecordOrderFormIfEmpty() {
+  populateRoOrderDatalist();
+  if (roTotalPackages === 0) {
+    loadRoSavedData();
+  } else {
+    onRordoYearOrDateChange();
+  }
+}
+
+function copyRoToNextPackageAndPrint(btn) {
+  triggerRoButtonAnimation(btn);
+  const nInput = document.getElementById('roPkgNoInput');
+  const pInput = document.getElementById('roPrintPkgInput');
+  const curr = parseInt(nInput?.value, 10) || 1;
+  const next = curr + 1;
+  if (next > roTotalPackages) addRoMorePackages(10);
+
+  const currRow = document.querySelector(`#page-recordorder tr.ro-pkg-row[data-pkg="${curr}"]`);
+  const nextRow = document.querySelector(`#page-recordorder tr.ro-pkg-row[data-pkg="${next}"]`);
+  if (currRow && nextRow) {
+    ['item', 'dim', 'sheets', 'net', 'gross'].forEach(field => {
+      nextRow.querySelector(`[data-field="${field}"]`).value = currRow.querySelector(`[data-field="${field}"]`).value;
+    });
+  }
+  if (nInput) nInput.value = String(next);
+  if (pInput) pInput.value = String(next);
+  highlightRoSelectedPackage();
+  recalculateRoTotals();
+  saveRoLocalDraft();
+  setTimeout(() => printRoSelectedPackage(), 180);
+}
+
+function printRoSelectedPackage(btn) {
+  triggerRoButtonAnimation(btn);
+  const targetPkg = parseInt(document.getElementById('roPrintPkgInput')?.value, 10) || 1;
+  document.querySelectorAll('#page-recordorder tr.ro-pkg-row, #page-recordorder tr.ro-made-row').forEach(tr => {
+    tr.classList.toggle('print-target', parseInt(tr.dataset.pkg, 10) === targetPkg);
+  });
+  document.body.classList.add('printing-rordo-sheet');
+  window.print();
+  setTimeout(() => document.body.classList.remove('printing-rordo-sheet'), 350);
+}
+
+function loadRoCustomLogo(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = document.getElementById('roCompanyLogo');
+    const fb = document.getElementById('roLogoFallback');
+    if (img) {
+      img.src = ev.target.result;
+      img.style.display = 'block';
+    }
+    if (fb) fb.style.display = 'none';
+    scheduleRoAutoSave();
+  };
+  reader.readAsDataURL(file);
 }
 
 function viewRecordOrderOnline(rordoNo) {
@@ -12550,34 +13252,37 @@ function viewRecordOrderOnline(rordoNo) {
   const pdfBtn = document.getElementById('rordoViewPdfBtn');
   const txtBtn = document.getElementById('rordoViewTxtBtn');
   if (noEl) noEl.textContent = rec.rordoNo;
-  const items = (() => { try { return JSON.parse(rec.itemsJson || '[]'); } catch (e) { return []; } })();
+
+  const parsed = (() => {
+    try {
+      const p = JSON.parse(rec.itemsJson || '[]');
+      return Array.isArray(p) ? { headers: {}, packages: p } : (p || { headers: {}, packages: [] });
+    } catch (e) { return { headers: {}, packages: [] }; }
+  })();
+  const h = parsed.headers || {};
+  const pkgs = parsed.packages || [];
+
   if (bodyEl) {
     bodyEl.innerHTML = `
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:12px;font-size:12px">
-        <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px"><strong>Client:</strong><br>${escRo(rec.client)}</div>
-        <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px"><strong>Contact / Mobile:</strong><br>${escRo(rec.contact || '-')} · ${escRo(rec.mobile || '-')}</div>
-        <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px"><strong>Country / Dest:</strong><br>${escRo(rec.country || '-')} / ${escRo(rec.dest || '-')}</div>
-        <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px"><strong>Category / Status:</strong><br>${escRo(rec.category || 'Foam')} · ${escRo(rec.status || 'Recorded')}</div>
-        <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px"><strong>Order Date / Delivery:</strong><br>${escRo(rec.orderDate || '-')} / ${escRo(rec.deliveryDate || '-')}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-bottom:12px;font-size:12px">
+        <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px"><strong>Customer:</strong><br>${escRo(h.imp_name || rec.client)}</div>
+        <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px"><strong>Contact / Mobile:</strong><br>${escRo(h.imp_contact || rec.contact || '-')} · ${escRo(h.imp_mobile || rec.mobile || '-')}</div>
+        <div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px"><strong>Address / Order #:</strong><br>${escRo(h.imp_addr || rec.dest || '-')} · ${escRo(h.imp_order || '-')}</div>
         <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:8px 10px;color:#065f46"><strong>Last Modified:</strong><br>${escRo(rec.updatedAt || rec.createdAt || '-')}</div>
       </div>
-      <div style="margin-bottom:10px;font-size:12px"><strong>Product Spec:</strong> ${escRo(rec.productSpec || '-')} ${rec.size ? ('(' + escRo(rec.size) + ')') : ''}</div>
-      <div style="margin-bottom:12px;font-size:12px"><strong>Notes:</strong> ${escRo(rec.notes || '-')}</div>
       <div class="tbl-scroll" style="border:1px solid var(--line);border-radius:10px">
         <table>
-          <thead><tr><th>#</th><th>Description</th><th>Size</th><th>Sheets</th><th>Rolls</th><th>KG</th><th>Unit Price</th><th>Total</th></tr></thead>
+          <thead><tr><th>Pkg #</th><th>Item</th><th>Dimension</th><th>Sheets</th><th>Net KG</th><th>Gross KG</th></tr></thead>
           <tbody>
-            ${items.length ? items.map((it, i) => `<tr><td>${i + 1}</td><td>${escRo(it.desc || '-')}</td><td>${escRo(it.size || '-')}</td><td>${it.sheets || 0}</td><td>${it.rolls || 0}</td><td>${it.kg || 0}</td><td>${it.unitPrice || 0}</td><td><b>${it.lineTotal || 0}</b></td></tr>`).join('') : '<tr><td colspan="8">No detailed line items.</td></tr>'}
+            ${pkgs.length ? pkgs.map((p, i) => `<tr><td><b>${escRo(p.pkg || (i + 1))}</b></td><td>${escRo(p.item || p.desc || '-')}</td><td>${escRo(p.dim || p.size || '-')}</td><td>${p.sheets || 0}</td><td>${p.net || p.kg || 0}</td><td>${p.gross || p.kg || 0}</td></tr>`).join('') : '<tr><td colspan="6">No package rows saved.</td></tr>'}
           </tbody>
         </table>
       </div>
       <div style="margin-top:10px;font-size:12px;display:flex;gap:14px;flex-wrap:wrap">
-        <span><b>Sheets:</b> ${rec.sheets || 0}</span>
-        <span><b>Rolls:</b> ${rec.rolls || 0}</span>
-        <span><b>Foam KG:</b> ${rec.foamKg || 0}</span>
-        <span><b>Mattress KG:</b> ${rec.mattressKg || 0}</span>
+        <span><b>Packages:</b> ${pkgs.length}</span>
+        <span><b>Total Sheets:</b> ${rec.sheets || 0}</span>
+        <span><b>Net KG:</b> ${rec.foamKg || 0}</span>
         <span><b>Gross KG:</b> ${rec.grossKg || 0}</span>
-        <span><b>Total:</b> ${escRo(rec.currency || 'USD')} ${rec.totalAmount || 0}</span>
       </div>`;
   }
   if (editBtn) editBtn.onclick = () => { closeRordoViewModal(); editRecordOrderOnline(rec.rordoNo); };
@@ -12595,51 +13300,57 @@ function editRecordOrderOnline(rordoNo) {
   if (!rec) return;
   goPage('recordorder');
   window.rordoEditing = rec.rordoNo;
+
+  const chipEl = document.getElementById('roCurrentRordoChip');
+  const yrEl = document.getElementById('roYear');
+  const yrLbl = document.getElementById('roYearFolderLbl');
   const banner = document.getElementById('rordoEditBanner');
   const codeLbl = document.getElementById('rordoEditCodeLbl');
-  const saveTxt = document.getElementById('roSaveBtnTxt');
+  if (chipEl) chipEl.textContent = rec.rordoNo;
+  if (yrEl) yrEl.value = rec.year || '2026';
+  if (yrLbl) yrLbl.textContent = rec.year || '2026';
   if (banner) banner.style.display = 'flex';
-  if (codeLbl) codeLbl.textContent = `${rec.rordoNo} (Last updated: ${rec.updatedAt || rec.createdAt || '-'})`;
-  if (saveTxt) saveTxt.textContent = `Save Changes & Overwrite ${rec.rordoNo}`;
+  if (codeLbl) codeLbl.textContent = `${rec.rordoNo} (Last modified: ${rec.updatedAt || rec.createdAt || '-'})`;
 
-  const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? '' : v; };
-  setV('roNo', rec.rordoNo);
-  setV('roYear', rec.year || '2026');
-  setV('roOrderDate', rec.orderDate || '');
-  setV('roClient', rec.client || '');
-  setV('roContact', rec.contact || '');
-  setV('roMobile', rec.mobile || '');
-  setV('roEmail', rec.email || '');
-  setV('roCountry', rec.country || '');
-  setV('roDest', rec.dest || '');
-  setV('roCategory', rec.category || 'Foam');
-  setV('roProductSpec', rec.productSpec || '');
-  setV('roSize', rec.size || '');
-  setV('roSheets', rec.sheets || 0);
-  setV('roRolls', rec.rolls || 0);
-  setV('roFoamKg', rec.foamKg || 0);
-  setV('roMattressKg', rec.mattressKg || 0);
-  setV('roPlasticKg', rec.plasticKg || 0);
-  setV('roGrossKg', rec.grossKg || 0);
-  setV('roCurrency', rec.currency || 'USD');
-  setV('roTotalAmount', rec.totalAmount || 0);
-  setV('roDeliveryDate', rec.deliveryDate || '');
-  setV('roStatus', rec.status || 'Recorded');
-  setV('roNotes', rec.notes || '');
+  const parsed = (() => {
+    try {
+      const p = JSON.parse(rec.itemsJson || '[]');
+      return Array.isArray(p) ? { headers: {}, packages: p } : (p || { headers: {}, packages: [] });
+    } catch (e) { return { headers: {}, packages: [] }; }
+  })();
+  const h = parsed.headers || {};
+  const setHdr = (k, v) => {
+    const el = document.querySelector(`#page-recordorder input[data-rohdr="${k}"]`);
+    if (el && v !== undefined) el.value = v;
+  };
+  Object.entries(h).forEach(([k, v]) => setHdr(k, v));
+  if (!h.imp_name && rec.client) setHdr('imp_name', rec.client);
+  if (!h.imp_contact && rec.contact) setHdr('imp_contact', rec.contact);
+  if (!h.imp_mobile && rec.mobile) setHdr('imp_mobile', rec.mobile);
+  if (!h.imp_email && rec.email) setHdr('imp_email', rec.email);
+  if (!h.imp_addr && rec.dest) setHdr('imp_addr', rec.dest);
+  const topEl = document.getElementById('roTopOrderInput');
+  if (topEl) topEl.value = h.imp_order || parsed.orderNo || '';
 
-  clearRordoPendingFile();
-  if (rec.fileName) {
-    const lbl = document.getElementById('roFileLabel');
-    if (lbl) lbl.textContent = 'Current attachment: ' + rec.fileName + ' (pick a new file to replace)';
-  }
-
-  const tb = document.getElementById('rordoItemsBody');
-  if (tb) {
-    tb.innerHTML = '';
-    const items = (() => { try { return JSON.parse(rec.itemsJson || '[]'); } catch (e) { return []; } })();
-    if (items.length) items.forEach(it => addRordoItemRow(it));
-    else addRordoItemRow({});
-  }
+  const pkgs = parsed.packages || [];
+  const gridBody = document.getElementById('roGridBody');
+  if (gridBody) gridBody.innerHTML = '';
+  roTotalPackages = 0;
+  addRoMorePackages(Math.max(30, pkgs.length + 5));
+  pkgs.forEach((p, idx) => {
+    const pkgNum = Number(p.pkg) || (idx + 1);
+    const row = document.querySelector(`#page-recordorder tr.ro-pkg-row[data-pkg="${pkgNum}"]`);
+    if (row) {
+      row.querySelector('[data-field="item"]').value = p.item || p.desc || '';
+      row.querySelector('[data-field="dim"]').value = p.dim || p.size || '';
+      row.querySelector('[data-field="sheets"]').value = p.sheets || '';
+      row.querySelector('[data-field="net"]').value = p.net || p.kg || '';
+      row.querySelector('[data-field="gross"]').value = p.gross || p.kg || '';
+    }
+  });
+  highlightRoSelectedPackage();
+  recalculateRoTotals();
+  setRoSavingState('saved', `Loaded ${rec.rordoNo} for Edit`);
   document.getElementById('page-recordorder')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -12670,6 +13381,7 @@ async function deleteRecordOrderOnlineEntry(rordoNo) {
 }
 
 function renderRecordOrdersOnlineTable() {
+  populateRoOrderDatalist();
   const list = (Array.isArray(recordOrdersOnlineList) ? recordOrdersOnlineList : []).slice();
   const curYr = String(new Date().getFullYear());
   const yrSel = document.getElementById('rordoYearFilter');
@@ -12680,22 +13392,15 @@ function renderRecordOrdersOnlineTable() {
     if ([...yrSel.options].some(o => o.value === curVal)) yrSel.value = curVal;
   }
 
-  const totKpi = document.getElementById('rordoTotalKpi');
-  const yrKpi = document.getElementById('rordoYearKpi');
-  const yrSub = document.getElementById('rordoYearSub');
-  const kgKpi = document.getElementById('rordoKgKpi');
-  const nextKpi = document.getElementById('rordoNextKpi');
   const navBadge = document.getElementById('rordoNavBadge');
-  const yrItems = list.filter(x => String(x.year || '') === curYr);
-  const sumKg = list.reduce((s, x) => s + (Number(x.grossKg) || 0), 0);
-  if (totKpi) totKpi.textContent = String(list.length);
-  if (yrKpi) yrKpi.textContent = String(yrItems.length);
-  if (yrSub) yrSub.textContent = `inside ${curYr} folder`;
-  if (kgKpi) kgKpi.textContent = `${Number(sumKg.toFixed(1)).toLocaleString()} KG`;
-  if (nextKpi) nextKpi.textContent = nextRecordOrderOnlineCode(curYr);
   if (navBadge) {
     navBadge.textContent = String(list.length);
     navBadge.style.display = list.length ? 'inline-block' : 'none';
+  }
+  const chipEl = document.getElementById('roCurrentRordoChip');
+  if (chipEl && !window.rordoEditing) {
+    const yr = document.getElementById('roYear')?.value || curYr;
+    chipEl.textContent = nextRecordOrderOnlineCode(yr);
   }
 
   const q = (document.getElementById('rordoSearchInput')?.value || '').trim().toLowerCase();
@@ -12703,7 +13408,7 @@ function renderRecordOrdersOnlineTable() {
   const filtered = list.filter(x => {
     if (yFilter !== 'ALL' && String(x.year || '') !== yFilter) return false;
     if (!q) return true;
-    return [x.rordoNo, x.client, x.contact, x.country, x.dest, x.category, x.productSpec, x.status].join(' ').toLowerCase().includes(q);
+    return [x.rordoNo, x.client, x.contact, x.productSpec, x.notes, x.status].join(' ').toLowerCase().includes(q);
   });
 
   const titleEl = document.getElementById('rordoTableCountTitle');
@@ -12712,7 +13417,7 @@ function renderRecordOrdersOnlineTable() {
   const tb = document.getElementById('rordoTableBody');
   if (!tb) return;
   if (!filtered.length) {
-    tb.innerHTML = '<tr><td colspan="12">No online orders recorded yet.</td></tr>';
+    tb.innerHTML = '<tr><td colspan="10">No online orders recorded yet.</td></tr>';
     return;
   }
   const canEdit = isClientSelfAccount || sessionIsAdmin || hasPageWrite('orders') || hasPageWrite('packing');
@@ -12733,18 +13438,16 @@ function renderRecordOrdersOnlineTable() {
       <td><strong style="color:#059669">${escRo(ro.rordoNo)}</strong></td>
       <td>${escRo(ro.year)}</td>
       <td>${escRo(ro.orderDate || '-')}</td>
-      <td><strong>${escRo(ro.client)}</strong>${ro.contact ? `<br><span style="font-size:10.5px;color:var(--ink-3)">${escRo(ro.contact)}</span>` : ''}</td>
-      <td><span class="badge bi">${escRo(ro.category || 'Foam')}</span></td>
-      <td>${ro.sheets || 0} / ${ro.rolls || 0}</td>
-      <td><b>${ro.grossKg || 0} KG</b></td>
-      <td>${escRo(ro.currency || 'USD')} ${Number(ro.totalAmount || 0).toLocaleString()}</td>
-      <td><span class="st-chip" style="--c:#065f46;--bg:#d1fae5"><span class="st-dot"></span>${escRo(ro.status || 'Recorded')}</span></td>
+      <td><strong>${escRo(ro.client)}</strong>${ro.notes ? `<br><span style="font-size:10.5px;color:var(--ink-3)">${escRo(ro.notes)}</span>` : ''}</td>
+      <td>${ro.rolls || 0} Pkgs</td>
+      <td>${ro.sheets || 0}</td>
+      <td><b>${ro.foamKg || 0}</b> / ${ro.grossKg || 0} KG</td>
       <td style="font-size:10.5px;color:var(--ink-3)">${escRo(ro.updatedAt || ro.createdAt || '-')}</td>
       <td><div style="display:flex;gap:4px;flex-wrap:wrap">${folderLinkHtml}${pdfBtnHtml}${txtBtnHtml}${attBtnHtml}</div></td>
       <td>
         <div style="display:flex;gap:5px;align-items:center">
           <button type="button" class="icon-btn" title="View Order" onclick="viewRecordOrderOnline('${escRo(ro.rordoNo)}')"><i class="ti ti-eye"></i></button>
-          ${canEdit ? `<button type="button" class="icon-btn" title="Edit & Update Order" onclick="editRecordOrderOnline('${escRo(ro.rordoNo)}')"><i class="ti ti-edit"></i></button>` : ''}
+          ${canEdit ? `<button type="button" class="icon-btn" title="Edit & Update in Packing Sheet" onclick="editRecordOrderOnline('${escRo(ro.rordoNo)}')"><i class="ti ti-edit"></i></button>` : ''}
           ${canEdit ? `<button type="button" class="icon-btn del" title="Delete Order" onclick="deleteRecordOrderOnlineEntry('${escRo(ro.rordoNo)}')"><i class="ti ti-trash"></i></button>` : ''}
         </div>
       </td>
@@ -12752,23 +13455,40 @@ function renderRecordOrdersOnlineTable() {
   }).join('');
 }
 
+document.querySelectorAll('#page-recordorder input[data-rohdr]').forEach(inp => {
+  inp.addEventListener('input', () => {
+    if (inp.dataset.rohdr === 'imp_order') {
+      const topEl = document.getElementById('roTopOrderInput');
+      if (topEl) topEl.value = inp.value;
+    }
+    scheduleRoAutoSave();
+  });
+});
+document.getElementById('roPkgNoInput')?.addEventListener('change', () => {
+  highlightRoSelectedPackage();
+  scheduleRoAutoSave();
+});
+
 window.nextRecordOrderOnlineCode = nextRecordOrderOnlineCode;
 window.onRordoYearOrDateChange = onRordoYearOrDateChange;
-window.onRordoClientSelect = onRordoClientSelect;
-window.addRordoItemRow = addRordoItemRow;
-window.removeRordoItemRow = removeRordoItemRow;
-window.recalcRordoTotals = recalcRordoTotals;
-window.syncRordoGrossManual = syncRordoGrossManual;
+window.onRoTopOrderInput = onRoTopOrderInput;
+window.onRoCellEdit = onRoCellEdit;
+window.addRoMorePackages = addRoMorePackages;
+window.saveRoAllData = saveRoAllData;
+window.clearRoSavedData = clearRoSavedData;
+window.copyRoToNextPackageAndPrint = copyRoToNextPackageAndPrint;
+window.printRoSelectedPackage = printRoSelectedPackage;
+window.loadRoCustomLogo = loadRoCustomLogo;
 window.onRordoFilePicked = onRordoFilePicked;
 window.clearRordoPendingFile = clearRordoPendingFile;
 window.resetRecordOrderForm = resetRecordOrderForm;
-window.saveRecordOrderOnlineEntry = saveRecordOrderOnlineEntry;
 window.viewRecordOrderOnline = viewRecordOrderOnline;
 window.closeRordoViewModal = closeRordoViewModal;
 window.editRecordOrderOnline = editRecordOrderOnline;
 window.downloadRecordOrderItem = downloadRecordOrderItem;
 window.deleteRecordOrderOnlineEntry = deleteRecordOrderOnlineEntry;
 window.renderRecordOrdersOnlineTable = renderRecordOrdersOnlineTable;
+loadRoSavedData();
 renderRecordOrdersOnlineTable();
 
 (function () {
