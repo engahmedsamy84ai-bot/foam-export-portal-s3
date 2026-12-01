@@ -186,12 +186,8 @@ html,body{
 @media (prefers-reduced-motion:reduce){#page-orderrequest .foam-stream,#page-orderrequest .foam-photo-frame img{animation:none}}
 
 /* ── Online light: glows when the server answers, blinks on / off ── */
-#appNetPill.online{animation:netPillGlow 2s ease-in-out infinite}
 #appNetPill.online .net-led{background:#22c55e;animation:netLedBlink 1.4s ease-in-out infinite}
 #appNetPill.offline .net-led{animation:netLedBlinkRed 1s steps(2,jump-none) infinite}
-@keyframes netLedBlink{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(34,197,94,.30),0 0 16px 4px #22c55e;transform:scale(1.1)}50%{opacity:.18;box-shadow:0 0 0 0 rgba(34,197,94,0),0 0 0 0 transparent;transform:scale(.85)}}
-@keyframes netLedBlinkRed{0%{opacity:1}100%{opacity:.2}}
-@keyframes netPillGlow{0%,100%{box-shadow:0 8px 22px rgba(15,23,42,.10),0 0 0 0 rgba(34,197,94,.0)}50%{box-shadow:0 8px 22px rgba(15,23,42,.10),0 0 14px 2px rgba(34,197,94,.45)}}
 @media (prefers-reduced-motion:reduce){#appNetPill.online,#appNetPill.online .net-led,#appNetPill.offline .net-led{animation:none}}
 
 .login-center-wrap{
@@ -694,6 +690,10 @@ html,body{
   text-overflow:ellipsis;
 }
 
+@keyframes netLedBlink{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(34,197,94,.30),0 0 12px 2px #22c55e;transform:scale(1.1)}50%{opacity:.25;box-shadow:0 0 0 0 rgba(34,197,94,0),0 0 0 0 transparent;transform:scale(.85)}}
+@keyframes netLedBlinkRed{0%{opacity:1}100%{opacity:.25}}
+@keyframes tbGlowFloat{0%,100%{box-shadow:0 6px 16px rgba(15,23,42,0.08),inset 0 1px 0 rgba(255,255,255,0.9)}50%{box-shadow:0 9px 20px rgba(29,78,216,0.16),inset 0 1px 0 rgba(255,255,255,0.95)}}
+
 .topbar-actions{
   display:flex;
   align-items:center;
@@ -701,49 +701,148 @@ html,body{
   flex-shrink:0;
 }
 
-.topbar-user{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  font-size:12px;
-  font-weight:700;
-  color:var(--ink);
-}
-.topbar-avatar{
-  width:32px;
-  height:32px;
-  border-radius:50%;
-  background:linear-gradient(135deg, var(--royal), var(--cyan));
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:12.5px;
-  font-weight:800;
-  color:#fff;
-  box-shadow:0 4px 10px rgba(29,78,216,0.25);
-  flex-shrink:0;
-}
-.btn-logout{
-  background:rgba(255,255,255,0.95);
-  border:1px solid rgba(15,23,42,0.12);
-  border-radius:9px;
-  padding:7px 11px;
-  font-size:11.5px;
-  font-weight:700;
-  color:var(--ink-2);
-  cursor:pointer;
-  font-family:'Plus Jakarta Sans','Inter',sans-serif;
+/* UNIFIED 4 TOP-RIGHT HEADER BUTTONS (Client Chat, Online, User, Logout) */
+.topbar-actions .tb-chip,
+.topbar-actions #appNetPill,
+.topbar-actions .btn-logout{
+  position:relative;
+  overflow:visible;
+  height:36px;
+  min-height:36px;
+  padding:4px 12px 4px 5px;
+  border-radius:999px;
   display:inline-flex;
   align-items:center;
-  gap:5px;
-  transition:all .15s;
+  gap:7px;
+  flex-shrink:0;
+  font-family:'Outfit','Plus Jakarta Sans',sans-serif;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:0.01em;
+  line-height:1;
+  white-space:nowrap;
+  cursor:pointer;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 6px 16px rgba(15,23,42,0.08), inset 0 1px 0 rgba(255,255,255,0.92);
+  transition:transform .22s cubic-bezier(0.16,1,0.3,1), box-shadow .22s ease, border-color .22s ease, background .22s ease;
+  animation:tbGlowFloat 4.8s ease-in-out infinite;
 }
-.btn-logout:hover{
-  color:var(--coral);
-  border-color:#fecdd3;
-  background:#fff1f2;
+.topbar-actions .tb-chip:hover,
+.topbar-actions #appNetPill:hover,
+.topbar-actions .btn-logout:hover{
+  transform:translateY(-2px) scale(1.03);
 }
-.btn-logout i{font-size:15px}
+.topbar-actions .tb-chip:active,
+.topbar-actions #appNetPill:active,
+.topbar-actions .btn-logout:active{
+  transform:scale(0.96);
+}
+.tb-chip-ico{
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+  font-weight:800;
+  color:#fff;
+  flex-shrink:0;
+  transition:transform .24s cubic-bezier(0.16,1,0.3,1), box-shadow .24s ease;
+}
+.topbar-actions .tb-chip:hover .tb-chip-ico,
+.topbar-actions #appNetPill:hover .tb-chip-ico,
+.topbar-actions .btn-logout:hover .tb-chip-ico{
+  transform:rotate(-8deg) scale(1.1);
+}
+.tb-chip-lbl{
+  display:inline-block;
+  white-space:nowrap;
+}
+
+/* 1. Client Chat / Live Chat */
+.topbar-actions #chatFab{
+  background:linear-gradient(135deg, rgba(239,246,255,0.96), rgba(224,242,254,0.92));
+  border:1px solid rgba(29,78,216,0.24);
+  color:#0f296b;
+}
+.topbar-actions #chatFab:hover{
+  border-color:rgba(29,78,216,0.45);
+  box-shadow:0 10px 22px rgba(29,78,216,0.22), inset 0 1px 0 rgba(255,255,255,0.95);
+}
+.topbar-actions #chatFab.is-open{
+  background:linear-gradient(135deg, #1d4ed8, #0284c7);
+  border-color:#0284c7;
+  color:#fff;
+  box-shadow:0 0 0 3px rgba(2,132,199,0.24), 0 10px 22px rgba(29,78,216,0.28);
+}
+.topbar-actions #chatFab .tb-chip-ico{
+  background:linear-gradient(135deg, #1d4ed8, #06b6d4);
+  box-shadow:0 3px 9px rgba(2,132,199,0.32);
+}
+.topbar-actions #chatFab .tb-chip-ico i{animation:navIcoRock 3s ease-in-out infinite}
+
+/* 2. Online / Server Pill */
+.topbar-actions #appNetPill{
+  background:linear-gradient(135deg, rgba(236,253,245,0.96), rgba(209,250,229,0.90));
+  border:1px solid rgba(16,185,129,0.28);
+  color:#065f46;
+}
+.topbar-actions #appNetPill:hover{
+  border-color:rgba(5,150,105,0.48);
+  box-shadow:0 10px 22px rgba(16,185,129,0.22), inset 0 1px 0 rgba(255,255,255,0.95);
+}
+.topbar-actions #appNetPill .tb-chip-ico{
+  background:linear-gradient(135deg, #059669, #10b981);
+  box-shadow:0 3px 9px rgba(16,185,129,0.34);
+}
+.topbar-actions #appNetPill.online .tb-chip-ico i{animation:navIcoPulse 2.4s ease-in-out infinite}
+.topbar-actions #appNetPill .net-led{width:7.5px;height:7.5px}
+.topbar-actions #appNetPill.offline{
+  background:linear-gradient(135deg, rgba(255,241,242,0.96), rgba(254,226,226,0.92));
+  border-color:rgba(225,29,72,0.30);
+  color:#9f1239;
+}
+.topbar-actions #appNetPill.offline .tb-chip-ico{
+  background:linear-gradient(135deg, #e11d48, #f97316);
+  box-shadow:0 3px 9px rgba(225,29,72,0.34);
+}
+
+/* 3. User Pill */
+.topbar-actions #topbarUserChip{
+  background:linear-gradient(135deg, rgba(245,243,255,0.96), rgba(238,242,255,0.92));
+  border:1px solid rgba(99,102,241,0.24);
+  color:#1e1b4b;
+}
+.topbar-actions #topbarUserChip:hover{
+  border-color:rgba(99,102,241,0.46);
+  box-shadow:0 10px 22px rgba(99,102,241,0.20), inset 0 1px 0 rgba(255,255,255,0.95);
+}
+.topbar-actions #topbarUserChip .tb-avatar{
+  background:linear-gradient(135deg, #2563eb, #7c3aed);
+  box-shadow:0 3px 9px rgba(99,102,241,0.32);
+  font-size:11.5px;
+  animation:navIcoFloat 3.4s ease-in-out infinite;
+}
+
+/* 4. Logout Pill */
+.topbar-actions .btn-logout{
+  background:linear-gradient(135deg, rgba(255,241,242,0.96), rgba(255,247,237,0.92));
+  border:1px solid rgba(225,29,72,0.24);
+  color:#9f1239;
+}
+.topbar-actions .btn-logout:hover{
+  background:linear-gradient(135deg, rgba(254,226,226,0.98), rgba(255,237,213,0.95));
+  border-color:rgba(225,29,72,0.46);
+  color:#be123c;
+  box-shadow:0 10px 22px rgba(225,29,72,0.22), inset 0 1px 0 rgba(255,255,255,0.95);
+}
+.topbar-actions .btn-logout .tb-chip-ico{
+  background:linear-gradient(135deg, #e11d48, #f97316);
+  box-shadow:0 3px 9px rgba(225,29,72,0.30);
+}
+.topbar-actions .btn-logout:hover .tb-chip-ico i{animation:loginBtnIcoNudge .5s ease}
 
 .body-row{
   display:flex;
@@ -2293,14 +2392,21 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   .topbar-logo{width:36px;height:34px}
   .topbar-title{font-size:13px}
   .topbar-title span.sub-portal{font-size:10px}
-  .net-pill .net-text-detail{display:none}
-  .net-pill{padding:5px 8px;font-size:10.5px;gap:5px}
-  #chatFab{height:31px;padding:3px 8px 3px 4px;gap:5px;border-radius:10px}
-  #chatFab .chat-fab-ico{width:22px;height:22px;font-size:13px}
-  #chatFab .chat-fab-title{font-size:10.5px}
-  .topbar-user .user-name-txt{display:none}
-  .btn-logout .logout-txt{display:none}
-  .btn-logout{padding:7px 9px}
+  .topbar-actions{gap:5px}
+  .topbar-actions .tb-chip,
+  .topbar-actions #appNetPill,
+  .topbar-actions .btn-logout{
+    height:32px;
+    min-height:32px;
+    padding:3px 9px 3px 4px;
+    gap:5px;
+    font-size:10.5px;
+  }
+  .tb-chip-ico{width:24px;height:24px;font-size:13px}
+  .topbar-actions #topbarUserChip .user-name-txt{display:none}
+  .topbar-actions .btn-logout .logout-txt{display:none}
+  .topbar-actions #topbarUserChip,
+  .topbar-actions .btn-logout{padding:3px 4px;gap:0}
 
   .page{padding:14px 12px 24px}
   .page-header{flex-direction:column;align-items:stretch;gap:10px}
@@ -2331,8 +2437,15 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   .dt-item{text-align:left}
 }
 @media(max-width:480px){
-  #chatFab{padding:3px 7px 3px 4px;gap:4px}
-  #chatFab .chat-fab-title{display:none}
+  .topbar-actions{gap:4px}
+  .topbar-actions .tb-chip,
+  .topbar-actions #appNetPill,
+  .topbar-actions .btn-logout{height:30px;min-height:30px;padding:3px;gap:4px}
+  .tb-chip-ico{width:22px;height:22px;font-size:12px}
+  .topbar-actions #chatFab .tb-chip-lbl,
+  .topbar-actions #appNetPill .tb-chip-lbl{display:none}
+  .topbar-actions #chatFab,
+  .topbar-actions #appNetPill{padding:3px 6px 3px 3px}
 }
 
 @media(min-width:901px){.menu-btn{display:none!important}}
@@ -3724,17 +3837,13 @@ tbody tr{transition:background-color .15s ease}
 #addUserModal .perm-table td{padding:6.5px 8px;font-size:11.5px}
 
 @media (prefers-reduced-motion:reduce){
-  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.btn-primary,.btn-whatsapp,.qt-glass-btn,.icon-btn,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i,.as-ico,.as-ico i,.pt-ico,.pt-ico i,.kpi .kpi-ico,.kpi .kpi-ico i,.search-box i,.sel-wrap i,.drive-box::before,.drive-box::after,.drive-box-head i,.sync-status::before,.drive-activity-line::after,.nav-footer::before,.nav-footer::after,.nf-ico,.nf-name,.nf-dot,.dev-signature i,.dev-signature strong,.ico-anim-pdf,.ico-anim-xlsx,.ico-anim-cloud,#page-tracking .trk-label-ico,.btn-sync-now i,.login-box,.login-accent-bar,.lb-logo,.lb-sub .dot,.lb-sub .sub-globe,.iw .ico,#bioLoginBtn i,.drive-pill i,.auth-tab.active i,.auth-pane-anim,#page-dashboard .kpi .kpi-ico i,.bar,.chart-auto-pill i,#page-orderrequest .or-up-ico,#page-orderrequest .or-hdr-ico,#page-messages .msg-ico i,#page-users .perm-legend .pl-icon i,#page-users .admin-settings-head .sec-title i,#page-packing .tbl-head .ti-bell,#chatFab,.chat-led.online,.chat-fab-ico i,.chat-bot-avatar i,#chatWidget,.cw-msg,.cw-head::after{animation:none !important;transition:none !important}
+  .page.active,.admin-setting-card,.setting-save-btn,.btn-blue,.btn-outline,.btn-primary,.btn-whatsapp,.qt-glass-btn,.icon-btn,.nav-ico,.nav-ico i,.mb-ico,.mb-ico i,.as-ico,.as-ico i,.pt-ico,.pt-ico i,.kpi .kpi-ico,.kpi .kpi-ico i,.search-box i,.sel-wrap i,.drive-box::before,.drive-box::after,.drive-box-head i,.sync-status::before,.drive-activity-line::after,.nav-footer::before,.nav-footer::after,.nf-ico,.nf-name,.nf-dot,.dev-signature i,.dev-signature strong,.ico-anim-pdf,.ico-anim-xlsx,.ico-anim-cloud,#page-tracking .trk-label-ico,.btn-sync-now i,.login-box,.login-accent-bar,.lb-logo,.lb-sub .dot,.lb-sub .sub-globe,.iw .ico,#bioLoginBtn i,.drive-pill i,.auth-tab.active i,.auth-pane-anim,#page-dashboard .kpi .kpi-ico i,.bar,.chart-auto-pill i,#page-orderrequest .or-up-ico,#page-orderrequest .or-hdr-ico,#page-messages .msg-ico i,#page-users .perm-legend .pl-icon i,#page-users .admin-settings-head .sec-title i,#page-packing .tbl-head .ti-bell,#chatFab,.topbar-actions .tb-chip,.topbar-actions #appNetPill,.topbar-actions .btn-logout,.tb-chip-ico,.tb-chip-ico i,.chat-led.online,.chat-bot-avatar i,#chatWidget,.cw-msg,.cw-head::after{animation:none !important;transition:none !important}
 }
 
 /* ═══ LIVE CLIENT CHAT BOT & STAFF CHAT CONSOLE ═══ */
 @keyframes chatLedPulse{
   0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(34,197,94,0.75)}
   50%{transform:scale(1.26);box-shadow:0 0 0 5px rgba(34,197,94,0)}
-}
-@keyframes chatBtnFlow{
-  0%,100%{background-position:0% 50%}
-  50%{background-position:100% 50%}
 }
 @keyframes chatBadgePop{
   0%,100%{transform:scale(1)}
@@ -3770,62 +3879,10 @@ tbody tr{transition:background-color .15s ease}
   background:#f59e0b;
   box-shadow:0 0 6px rgba(245,158,11,0.55);
 }
-
-/* Compact, non-overlapping animated launcher inside .topbar-actions */
-#chatFab{
-  position:relative;
-  height:34px;
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:4px 11px 4px 5px;
-  border-radius:11px;
-  border:1px solid rgba(255,255,255,0.45);
-  background:linear-gradient(125deg, #0A2240 0%, #1d4ed8 45%, #0284c7 80%, #1d4ed8 100%);
-  background-size:220% 220%;
-  color:#fff;
-  cursor:pointer;
-  flex-shrink:0;
-  font-family:'Outfit','Plus Jakarta Sans',sans-serif;
-  box-shadow:0 6px 16px rgba(29,78,216,0.24), inset 0 1px 0 rgba(255,255,255,0.24);
-  transition:transform .2s cubic-bezier(0.16,1,0.3,1), box-shadow .2s ease, filter .2s ease;
-  animation:chatBtnFlow 6s ease infinite;
-}
-#chatFab:hover{
-  transform:translateY(-1.5px) scale(1.03);
-  box-shadow:0 10px 22px rgba(29,78,216,0.34), inset 0 1px 0 rgba(255,255,255,0.35);
-}
-#chatFab:active{transform:scale(0.97)}
-#chatFab.is-open{
-  box-shadow:0 0 0 3px rgba(2,132,199,0.28), 0 8px 20px rgba(29,78,216,0.32);
-  filter:brightness(1.05);
-}
-.chat-fab-ico{
-  width:24px;
-  height:24px;
-  border-radius:8px;
-  background:linear-gradient(135deg, #38bdf8, #10b981);
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  font-size:14px;
-  color:#fff;
-  flex-shrink:0;
-  box-shadow:0 2px 8px rgba(16,185,129,0.35);
-  transition:transform .2s cubic-bezier(0.16,1,0.3,1);
-}
-#chatFab:hover .chat-fab-ico{transform:rotate(-8deg) scale(1.08)}
-.chat-fab-ico i{animation:navIcoRock 3s ease-in-out infinite}
-.chat-fab-title{
-  font-size:11.5px;
-  font-weight:800;
-  letter-spacing:0.01em;
-  white-space:nowrap;
-}
 .chat-fab-badge{
   position:absolute;
   top:-6px;
-  right:-5px;
+  right:-4px;
   min-width:17px;
   height:17px;
   padding:0 5px;
@@ -3841,6 +3898,22 @@ tbody tr{transition:background-color .15s ease}
   box-shadow:0 3px 8px rgba(225,29,72,0.45);
   animation:chatBadgePop 1.8s ease-in-out infinite;
 }
+.cw-unread-alert{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:7px 10px;
+  border-radius:10px;
+  background:linear-gradient(135deg, rgba(244,63,94,0.10), rgba(29,78,216,0.10));
+  border:1px solid rgba(244,63,94,0.28);
+  color:#9f1239;
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .15s, background .15s;
+}
+.cw-unread-alert:hover{transform:translateY(-1px);background:linear-gradient(135deg, rgba(244,63,94,0.16), rgba(29,78,216,0.16))}
 
 /* Compact, crisp top-right dropdown chat window (never covers bottom page buttons) */
 #chatWidget{
@@ -4411,26 +4484,28 @@ tbody tr{transition:background-color .15s ease}
       <span class="sub-portal">Global Export Portal</span>
     </div>
     <div class="topbar-actions">
-      <button type="button" id="chatFab" onclick="toggleChatWidget()" aria-label="Open Live Support Chat" aria-expanded="false" style="display:none" title="Live Support Chat">
-        <span class="chat-fab-ico"><i class="ti ti-message-chatbot"></i></span>
-        <span class="chat-fab-title" id="chatFabTitle">Live Chat</span>
+      <button type="button" class="tb-chip tb-chat" id="chatFab" onclick="toggleChatWidget()" aria-label="Open Live Support Chat" aria-expanded="false" style="display:none" title="Live Support Chat">
+        <span class="tb-chip-ico"><i class="ti ti-message-chatbot"></i></span>
+        <span class="tb-chip-lbl" id="chatFabTitle">Client Chat</span>
         <span class="chat-led online" id="chatFabLed"></span>
         <span class="chat-fab-badge" id="chatFabBadge">0</span>
       </button>
 
-      <div class="net-pill online" id="appNetPill" style="padding:5px 12px;font-size:11px" title="Connected to the server">
-        <span class="net-led" style="width:10px;height:10px"></span>
-        <span id="appNetLabel">Online</span>
+      <div class="net-pill online" id="appNetPill" role="button" tabindex="0" onclick="onTopbarNetClick()" onkeydown="if(event.key==='Enter'||event.key===' ')onTopbarNetClick()" title="Connected to the server (click to sync)">
+        <span class="tb-chip-ico"><i class="ti ti-wifi"></i></span>
+        <span class="tb-chip-lbl" id="appNetLabel">Online</span>
+        <span class="net-led"></span>
       </div>
 
-      <div class="topbar-user">
-        <div class="topbar-avatar" id="avatarInitial">A</div>
-        <span class="user-name-txt" id="topbarUser">admin</span>
-        <button class="btn-logout" onclick="doLogout()" title="Logout">
-          <i class="ti ti-logout"></i>
-          <span class="logout-txt">Logout</span>
-        </button>
-      </div>
+      <button type="button" class="tb-chip tb-user" id="topbarUserChip" onclick="onTopbarUserClick()" title="Active user profile">
+        <span class="tb-chip-ico tb-avatar" id="avatarInitial">A</span>
+        <span class="tb-chip-lbl user-name-txt" id="topbarUser">admin</span>
+      </button>
+
+      <button type="button" class="tb-chip tb-logout btn-logout" id="logoutBtn" onclick="doLogout()" title="Logout">
+        <span class="tb-chip-ico"><i class="ti ti-logout"></i></span>
+        <span class="tb-chip-lbl logout-txt">Logout</span>
+      </button>
     </div>
   </div>
 
@@ -5716,7 +5791,7 @@ tbody tr{transition:background-color .15s ease}
         <div class="page-header">
           <div>
             <div class="page-title"><span class="pt-ico msg"><i class="ti ti-mail-bolt"></i></span><span>Messages, Live Client Chat &amp; Alerts</span></div>
-            <div class="page-sub">Chat live with clients (saved in Google Sheets &amp; Drive <strong>/Client Chat/Year/Date/</strong> .txt transcripts) and monitor email alerts.</div>
+            <div class="page-sub">Chat live with clients in real time and monitor email alerts.</div>
           </div>
           <div class="header-btn-group" data-write="messages">
             <button class="btn-outline" onclick="sendSummaryEmailNow()"><i class="ti ti-mail-forward"></i>Send Full Log via Email</button>
@@ -5752,7 +5827,7 @@ tbody tr{transition:background-color .15s ease}
                     <span id="msgChatOnlineStatus">Online</span>
                   </span>
                 </div>
-                <div style="font-size:11px;color:var(--ink-3);font-weight:500">Every message &amp; file is automatically archived in <strong>ChatMessages</strong> Sheet + Drive <strong>/Client Chat/Year/Date/</strong> (.txt + attachments).</div>
+                <div style="font-size:11px;color:var(--ink-3);font-weight:500">Direct real-time client messaging &amp; file sharing.</div>
               </div>
             </div>
             <button type="button" class="btn-outline" onclick="refreshChatData(true)"><i class="ti ti-refresh"></i>Refresh Chat</button>
@@ -5781,8 +5856,6 @@ tbody tr{transition:background-color .15s ease}
                   <div style="font-size:11px;color:var(--ink-3)" id="scActiveClientSub">Pick a client on the left or start a new chat</div>
                 </div>
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                  <a class="cw-mini-btn" id="scOpenDriveFolder" href="#" target="_blank" rel="noopener" style="display:none"><i class="ti ti-folder-open"></i>Date Folder</a>
-                  <button type="button" class="cw-mini-btn" id="scDownloadTxtBtn" onclick="downloadActiveChatTxt()" style="display:none"><i class="ti ti-file-text"></i>Download .txt</button>
                   <button type="button" class="cw-mini-btn" id="scDeleteThreadBtn" onclick="deleteActiveStaffThread()" style="display:none;color:#e11d48;border-color:#fecdd3"><i class="ti ti-trash"></i>Delete</button>
                 </div>
               </div>
@@ -6355,14 +6428,6 @@ tbody tr{transition:background-color .15s ease}
 
   <div class="cw-msgs" id="chatWidgetMessages"></div>
 
-  <div class="cw-archive-bar">
-    <span><i class="ti ti-brand-google-drive" style="color:#0284c7"></i> Auto-saved: Sheets &amp; Drive (.txt)</span>
-    <span class="cw-archive-links">
-      <a class="cw-mini-btn" id="cwFolderLink" href="#" target="_blank" rel="noopener" style="display:none"><i class="ti ti-folder"></i>Folder</a>
-      <button type="button" class="cw-mini-btn" id="cwTxtBtn" onclick="downloadActiveChatTxt()" style="display:none"><i class="ti ti-file-text"></i>.txt</button>
-    </span>
-  </div>
-
   <div class="cw-file-preview" id="chatWidgetFilePreview">
     <span id="chatWidgetFileName"></span>
     <button type="button" onclick="clearChatPendingFile('widget')" style="border:none;background:none;color:#e11d48;cursor:pointer;font-weight:800">×</button>
@@ -6574,7 +6639,12 @@ var chatState = {
   activeMsgTab: 'chat',
   heartbeatTimer: null,
   activePollTimer: null,
-  busyFetch: false
+  busyFetch: false,
+  queuedRefresh: false,
+  queuedMarkRead: false,
+  queuedAutoSelect: false,
+  latestMsgId: '',
+  totalMessages: 0
 };
 window.chatState = chatState;
 
@@ -12537,6 +12607,22 @@ function populateStaffChatClientDropdown() {
     names.map(n => `<option value="${escapeChatHtml(n)}">${escapeChatHtml(n)}</option>`).join('');
 }
 
+function onTopbarNetClick() {
+  if (!navigator.onLine) {
+    showToast('Offline — waiting for internet connection.', 'error');
+    return;
+  }
+  showToast('Connected · syncing latest updates…', 'info');
+  if (typeof loadFromServer === 'function') loadFromServer(true);
+  pollChatHeartbeat();
+}
+
+function onTopbarUserClick() {
+  const roleLbl = sessionIsAdmin ? 'Administrator' : (isClientSelfAccount ? 'Client Portal' : 'Company Staff');
+  const who = currentLoggedUser || 'admin';
+  showToast(`Signed in as ${who} (${roleLbl})`, 'info');
+}
+
 function renderChatMessagesInto(containerId) {
   const box = document.getElementById(containerId);
   if (!box) return;
@@ -12548,12 +12634,21 @@ function renderChatMessagesInto(containerId) {
 
   let html = `<div class="cw-welcome">
     <strong>Welcome to Foam Industries Live Support!</strong><br>
-    ${statusLine}<br>
-    <span style="color:var(--ink-3);font-size:10.5px">All messages &amp; attached files are archived automatically in Google Sheets &amp; Google Drive (<strong>/Client Chat/Year/Date/</strong> + <strong>.txt</strong>).</span>
+    ${statusLine}
   </div>`;
 
+  if (!isClientSelfAccount && containerId === 'chatWidgetMessages') {
+    const unreadOthers = (chatState.threads || []).filter(t => t.unread > 0 && t.convId !== chatState.convId);
+    unreadOthers.forEach(t => {
+      html += `<div class="cw-unread-alert" onclick="selectWidgetThread('${escapeChatHtml(t.convId)}')">
+        <span><i class="ti ti-bell-ringing"></i> New message from ${escapeChatHtml(t.clientName)} (${t.unread})</span>
+        <span style="text-decoration:underline">Open</span>
+      </div>`;
+    });
+  }
+
   if (!msgs.length) {
-    html += `<div style="text-align:center;padding:24px 10px;color:var(--ink-4);font-size:11.5px;font-weight:600">No messages yet. Say hello or attach a file below!</div>`;
+    html += `<div style="text-align:center;padding:22px 10px;color:var(--ink-4);font-size:11.5px;font-weight:600">No messages yet. Say hello or attach a file below!</div>`;
   } else {
     html += msgs.map(m => {
       const isMine = isClientSelfAccount ? (m.senderRole === 'client') : (m.senderRole !== 'client');
@@ -12625,20 +12720,6 @@ function renderStaffThreadsUI() {
   if (activeTitle) activeTitle.textContent = chatState.clientName || 'Select a conversation';
   if (activeSub) activeSub.textContent = chatState.convId ? `Conversation ID: ${chatState.convId}` : 'Pick a client on the left or start a new chat';
 
-  const hasLinks = !!(chatState.folderLink || chatState.transcriptLink);
-  const fBtn = document.getElementById('scOpenDriveFolder');
-  const wfBtn = document.getElementById('cwFolderLink');
-  [fBtn, wfBtn].forEach(el => {
-    if (!el) return;
-    if (chatState.folderLink) { el.href = chatState.folderLink; el.style.display = 'inline-flex'; }
-    else el.style.display = 'none';
-  });
-  const tBtn = document.getElementById('scDownloadTxtBtn');
-  const wtBtn = document.getElementById('cwTxtBtn');
-  [tBtn, wtBtn].forEach(el => {
-    if (!el) return;
-    el.style.display = (hasLinks && chatState.messages.length) ? 'inline-flex' : 'none';
-  });
   const dBtn = document.getElementById('scDeleteThreadBtn');
   if (dBtn) {
     const canDel = !isClientSelfAccount && (sessionIsAdmin || hasPageWrite('messages'));
@@ -12654,35 +12735,79 @@ function renderAllChatViews() {
   renderChatMessagesInto('scConvMessages');
 }
 
-async function refreshChatData(markRead = false) {
-  if (!sessionToken || chatState.busyFetch) return;
+async function refreshChatData(markRead = false, opts = {}) {
+  if (!sessionToken) return;
+  if (chatState.busyFetch) {
+    chatState.queuedRefresh = true;
+    if (markRead) chatState.queuedMarkRead = true;
+    if (opts && opts.autoSelectUnread) chatState.queuedAutoSelect = true;
+    return;
+  }
   const widgetOpen = chatState.open;
   const msgPageOpen = document.getElementById('page-messages')?.classList.contains('active') && chatState.activeMsgTab === 'chat';
   const shouldMark = markRead || widgetOpen || msgPageOpen;
   chatState.busyFetch = true;
   try {
-    const r = await api('listChatMessages', { convId: chatState.convId || '', markRead: shouldMark }, true);
+    let r = await api('listChatMessages', { convId: chatState.convId || '', markRead: shouldMark }, true);
     if (r) {
+      // Auto-focus the unread client conversation if staff currently has no messages or an unread thread arrived
+      if (!isClientSelfAccount && Array.isArray(r.threads) && r.threads.length) {
+        const unreadThread = r.threads.find(t => Number(t.unread) > 0);
+        const curEmpty = !Array.isArray(r.messages) || r.messages.length === 0;
+        if (unreadThread && unreadThread.convId !== r.convId && (curEmpty || (opts && opts.autoSelectUnread))) {
+          const r2 = await api('listChatMessages', { convId: unreadThread.convId, markRead: shouldMark }, true);
+          if (r2) r = r2;
+        }
+      }
       chatState.convId = r.convId || chatState.convId;
       chatState.clientName = r.clientName || chatState.clientName;
       chatState.messages = Array.isArray(r.messages) ? r.messages : [];
       chatState.threads = Array.isArray(r.threads) ? r.threads : [];
       chatState.folderLink = r.folderLink || '';
       chatState.transcriptLink = r.transcriptLink || '';
+      if (r.latestMsgId) chatState.latestMsgId = r.latestMsgId;
+      if (r.totalMessages !== undefined) chatState.totalMessages = Number(r.totalMessages) || 0;
       if (r.presence) chatState.presence = r.presence;
       if (r.unreadCount !== undefined) chatState.unreadCount = r.unreadCount;
       renderAllChatViews();
     }
   } catch (e) { /* keep current chat view if offline */ }
-  finally { chatState.busyFetch = false; }
+  finally {
+    chatState.busyFetch = false;
+    if (chatState.queuedRefresh) {
+      const qMark = chatState.queuedMarkRead;
+      const qAuto = chatState.queuedAutoSelect;
+      chatState.queuedRefresh = false;
+      chatState.queuedMarkRead = false;
+      chatState.queuedAutoSelect = false;
+      refreshChatData(qMark, { autoSelectUnread: qAuto });
+    }
+  }
 }
 
 async function pollChatHeartbeat() {
   if (!sessionToken || document.hidden || !navigator.onLine) return;
   try {
+    const prevUnread = Number(chatState.unreadCount) || 0;
+    const prevLatest = String(chatState.latestMsgId || '');
+    const prevTotal = Number(chatState.totalMessages) || 0;
     const r = await api('chatHeartbeat', {}, true);
-    if (r && r.presence) updateChatPresenceUI(r.presence);
-    if (r && r.unreadCount !== undefined) updateChatBadgesUI(r.unreadCount);
+    if (!r) return;
+    if (r.presence) updateChatPresenceUI(r.presence);
+    const nextUnread = r.unreadCount !== undefined ? Number(r.unreadCount) : prevUnread;
+    const nextLatest = r.latestMsgId ? String(r.latestMsgId) : prevLatest;
+    const nextTotal = r.totalMessages !== undefined ? Number(r.totalMessages) : prevTotal;
+    if (r.unreadCount !== undefined) updateChatBadgesUI(nextUnread);
+    const hasNewActivity = (nextUnread !== prevUnread) || (nextLatest && nextLatest !== prevLatest) || (nextTotal !== prevTotal);
+    if (hasNewActivity) {
+      chatState.latestMsgId = nextLatest;
+      chatState.totalMessages = nextTotal;
+      await refreshChatData(false, { autoSelectUnread: !isClientSelfAccount && !chatState.open });
+      if (!isClientSelfAccount && nextUnread > prevUnread && !chatState.open) {
+        const who = (chatState.threads || []).find(t => t.unread > 0)?.clientName || 'a client';
+        showToast(`New live chat message from ${who}!`, 'info');
+      }
+    }
   } catch (e) {}
 }
 
@@ -12700,11 +12825,13 @@ function toggleChatWidget(force) {
   }
   if (next) {
     try { renderAllChatViews(); } catch (e) {}
-    refreshChatData(true);
+    refreshChatData(true, { autoSelectUnread: !isClientSelfAccount });
     setTimeout(() => document.getElementById('chatWidgetInput')?.focus(), 90);
   }
 }
 window.toggleChatWidget = toggleChatWidget;
+window.onTopbarNetClick = onTopbarNetClick;
+window.onTopbarUserClick = onTopbarUserClick;
 
 function switchMessagesTab(tab) {
   chatState.activeMsgTab = tab === 'audit' ? 'audit' : 'chat';
@@ -12892,15 +13019,15 @@ async function deleteActiveStaffThread() {
 function initPortalChat() {
   updateChatVisibilityForRole();
   renderAllChatViews();
-  refreshChatData(false);
+  refreshChatData(false, { autoSelectUnread: !isClientSelfAccount });
   if (chatState.heartbeatTimer) clearInterval(chatState.heartbeatTimer);
   if (chatState.activePollTimer) clearInterval(chatState.activePollTimer);
-  chatState.heartbeatTimer = setInterval(pollChatHeartbeat, 25000);
+  chatState.heartbeatTimer = setInterval(pollChatHeartbeat, 8000);
   chatState.activePollTimer = setInterval(() => {
     if (!sessionToken || document.hidden || !navigator.onLine) return;
     const msgPageOpen = document.getElementById('page-messages')?.classList.contains('active') && chatState.activeMsgTab === 'chat';
     if (chatState.open || msgPageOpen) refreshChatData(true);
-  }, 7000);
+  }, 5000);
 }
 
 function stopPortalChat() {
@@ -12912,6 +13039,9 @@ function stopPortalChat() {
   chatState.messages = [];
   chatState.threads = [];
   chatState.unreadCount = 0;
+  chatState.latestMsgId = '';
+  chatState.totalMessages = 0;
+  chatState.queuedRefresh = false;
   const w = document.getElementById('chatWidget');
   const fab = document.getElementById('chatFab');
   if (w) { w.classList.remove('open'); w.style.display = 'none'; }
