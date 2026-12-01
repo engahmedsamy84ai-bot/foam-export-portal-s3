@@ -5977,7 +5977,7 @@ tbody tr{transition:background-color .15s ease}
                     <div class="ro-info-row" data-imp-field="imp_mobile"><span class="lbl">MOBILE :</span><input type="text" data-rohdr="imp_mobile" value="00355 672003480"></div>
                     <div class="ro-info-row" data-imp-field="imp_email"><span class="lbl">Email :</span><input type="text" data-rohdr="imp_email" value="Florian.3fff@gmail.com"></div>
                     <div class="ro-info-row" data-imp-field="imp_contact"><span class="lbl">Contact Person :</span><input type="text" data-rohdr="imp_contact" value="Fatoz KRUJA"></div>
-                    <div class="ro-info-row" data-imp-field="imp_order"><span class="lbl">Order No :</span><input type="text" data-rohdr="imp_order" id="roHdrOrderNo" value="12356"></div>
+                    <div class="ro-info-row" data-imp-field="imp_order"><span class="lbl">Order No :</span><input type="text" data-rohdr="imp_order" id="roHdrOrderNo" list="roClientOrdersList" value="12356"></div>
                   </div>
                 </div>
               </div>
@@ -7465,6 +7465,9 @@ let pendingRordoFile = null;
 let roTotalPackages = 0;
 let roAutoSaveTimer = null;
 let _roWasMatchedOrder = false;
+let _roAutoLoadedKey = null;
+let _roAutoPrefilledPackages = false;
+let _roServerLookupTimer = null;
 
 // ═══ LIVE INTERNET CONNECTIVITY LED MONITOR & 10s AUTO-SYNC ═══
 function updateInternetStatusLED() {
@@ -8126,7 +8129,7 @@ async function enterPortal(loginRes) {
   sessionIsAdmin = loginRes.me.admin;
 
   const matchedUser = systemUsers.find(x => String(x.username || '').toLowerCase() === String(u || '').toLowerCase());
-  const selfFlag = Boolean(loginRes.me.clientSelfOnly || matchedUser?.clientSelfOnly || loginRes.me.title === 'Self-Registered Client' || matchedUser?.title === 'Self-Registered Client');
+  const selfFlag = Boolean(loginRes.me.clientSelf || loginRes.me.clientSelfOnly || matchedUser?.clientSelf || matchedUser?.clientSelfOnly || loginRes.me.title === 'Self-Registered Client' || matchedUser?.title === 'Self-Registered Client');
   isClientSelfAccount = selfFlag && !loginRes.me.admin;
   clientSelfName = loginRes.me.clientScope || matchedUser?.clientScope || matchedUser?.clientName || u;
 
@@ -9705,7 +9708,7 @@ function applyPermissions(me) {
     production: hasPageRead('production') || hasPageRead('orders') || hasPageRead('packing'),
     packing: hasPageRead('packing'),
     completeshipment: !isClientSelfAccount && (hasPageRead('packing') || hasPageRead('orders')),
-    recordorder: isClientSelfAccount || hasPageRead('orders') || hasPageRead('packing') || !!(myPerms && myPerms.admin),
+    recordorder: !isClientSelfAccount && (hasPageRead('orders') || hasPageRead('packing') || !!(myPerms && myPerms.admin)),
     messages: hasPageRead('messages'),
     users: hasPageRead('users'),
     neworder: isClientSelfAccount && !(myPerms && myPerms.admin),
@@ -9720,17 +9723,16 @@ function applyPermissions(me) {
     pageVisible.production = false;
   }
   if (isClientSelfAccount && !(myPerms && myPerms.admin)) {
-    ['dashboard', 'clients', 'orders', 'clientrequests', 'production', 'packing', 'completeshipment', 'messages', 'users', 'neworder'].forEach(k => { pageVisible[k] = false; });
+    ['dashboard', 'clients', 'orders', 'clientrequests', 'production', 'packing', 'completeshipment', 'recordorder', 'messages', 'users', 'neworder'].forEach(k => { pageVisible[k] = false; });
     pageVisible.quotation = false;
     pageVisible.orderrequest = true;
-    pageVisible.recordorder = true;
     pageVisible.myorder = true;
     pageVisible.tracking = true;
   }
-  // Keep "Record Order Online" directly under the visible "Order Request" button for both Client & Admin/Staff
+  // Keep "Record Order Online" under Client Order Requests for Admin/Staff (hidden for Clients)
   const roNav = document.getElementById('navRecordOrderItem');
-  const anchorNav = document.querySelector(`.nav-item[data-page="${isClientSelfAccount ? 'orderrequest' : 'clientrequests'}"]`);
-  if (roNav && anchorNav && anchorNav.parentNode) {
+  const anchorNav = document.querySelector('.nav-item[data-page="clientrequests"]');
+  if (!isClientSelfAccount && roNav && anchorNav && anchorNav.parentNode) {
     anchorNav.after(roNav);
   }
   Object.entries(pageVisible).forEach(([page, show]) => {
@@ -10017,6 +10019,9 @@ document.addEventListener('click', (e) => {
 
 function goPage(id) {
   if (id === 'orders') id = 'orders-foam';
+  if (id === 'recordorder' && typeof isClientSelfAccount !== 'undefined' && isClientSelfAccount && !(typeof myPerms !== 'undefined' && myPerms && myPerms.admin)) {
+    id = 'orderrequest';
+  }
   const targetPage = document.getElementById('page-' + id);
   if (!targetPage) return;
 
@@ -12694,11 +12699,20 @@ function getRoClientOrdersMap() {
   const safeRequests = typeof orderRequestsList !== 'undefined' && Array.isArray(orderRequestsList) ? orderRequestsList : [];
   const safeComplete = typeof completeShipmentsList !== 'undefined' && Array.isArray(completeShipmentsList) ? completeShipmentsList : [];
   const safeRecorded = typeof recordOrdersOnlineList !== 'undefined' && Array.isArray(recordOrdersOnlineList) ? recordOrdersOnlineList : [];
+  const safeQuos = typeof window !== 'undefined' && Array.isArray(window.quoListCache) ? window.quoListCache : [];
 
+  const normName = s => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
   const findClient = name => {
-    const target = String(name || '').trim().toLowerCase();
+    const target = normName(name);
     if (!target) return null;
-    return safeClients.find(c => String(c.name || '').trim().toLowerCase() === target) || null;
+    return (
+      safeClients.find(c => normName(c.name) === target) ||
+      safeClients.find(c => {
+        const cn = normName(c.name);
+        return cn && (cn.includes(target) || target.includes(cn));
+      }) ||
+      null
+    );
   };
   const clientAddress = (cl, fallbackDest, fallbackCountry) => {
     if (cl && String(cl.address || '').trim()) return String(cl.address).trim();
@@ -12706,6 +12720,18 @@ function getRoClientOrdersMap() {
       .map(v => String(v || '').trim())
       .filter(Boolean)
       .join(', ');
+  };
+  const buildOrderPackages = (o) => {
+    if (!o) return [];
+    const itemLabel = String(o.cargoDesc || o.productSpec || o.category || o.notes || '').trim();
+    const dimLabel = String(o.size || '').trim();
+    const sheetsVal = o.sheets ? String(o.sheets) : '';
+    const netVal = (o.mattressKg || o.foamKg) ? String(o.mattressKg || o.foamKg) : '';
+    const grossVal = o.grossKg ? String(o.grossKg) : '';
+    if (itemLabel || dimLabel || sheetsVal || netVal || grossVal) {
+      return [{ pkg: 1, item: itemLabel, dim: dimLabel, sheets: sheetsVal, net: netVal, gross: grossVal }];
+    }
+    return [];
   };
 
   Object.entries(RO_DEFAULT_CLIENT_ORDERS).forEach(([k, v]) => {
@@ -12741,7 +12767,8 @@ function getRoClientOrdersMap() {
       imp_email: String((cl && cl.email) || o.email || '').trim(),
       imp_contact: String((cl && cl.contact) || o.contact || '').trim(),
       imp_order: ono,
-      imp_date: formatRoMonthYear(o.reqDate || o.orderDate || o.createdAt || '')
+      imp_date: formatRoMonthYear(o.reqDate || o.orderDate || o.createdAt || ''),
+      prefillPackages: buildOrderPackages(o)
     };
   });
 
@@ -12756,7 +12783,8 @@ function getRoClientOrdersMap() {
       imp_email: String(rq.email || (cl && cl.email) || '').trim(),
       imp_contact: String(rq.contact || (cl && cl.contact) || '').trim(),
       imp_order: String(rq.ordNo || rq.reqNo || '').trim(),
-      imp_date: formatRoMonthYear(rq.createdAt || '')
+      imp_date: formatRoMonthYear(rq.createdAt || ''),
+      prefillPackages: buildOrderPackages(rq)
     };
     if (rq.reqNo) map[String(rq.reqNo).trim()] = Object.assign({}, entry, { imp_order: String(rq.ordNo || rq.reqNo).trim() });
     if (rq.ordNo && !map[String(rq.ordNo).trim()]) map[String(rq.ordNo).trim()] = entry;
@@ -12775,21 +12803,61 @@ function getRoClientOrdersMap() {
       imp_email: String((cl && cl.email) || '').trim(),
       imp_contact: String((cl && cl.contact) || '').trim(),
       imp_order: ono,
-      imp_date: formatRoMonthYear(cs.reqDate || cs.createdAt || '')
+      imp_date: formatRoMonthYear(cs.reqDate || cs.createdAt || ''),
+      prefillPackages: buildOrderPackages(cs)
     };
     if (cs.cordNo) map[String(cs.cordNo).trim()] = entry;
     if (cs.ordNo && !map[String(cs.ordNo).trim()]) map[String(cs.ordNo).trim()] = entry;
   });
 
-  // 5) Recorded Orders Online (RORDO & stored headers.imp_order)
+  // 5) Quotations (quoNo / ordNo)
+  safeQuos.forEach(q => {
+    const qno = String(q.quoNo || q.ordNo || '').trim();
+    if (!qno || map[qno]) return;
+    const cl = findClient(q.client);
+    let qPkgs = [];
+    try {
+      const items = typeof q.itemsJson === 'string' ? JSON.parse(q.itemsJson) : (Array.isArray(q.items) ? q.items : []);
+      if (Array.isArray(items)) {
+        qPkgs = items.map((it, idx) => ({
+          pkg: idx + 1,
+          item: String(it.desc || it.item || it.product || '').trim(),
+          dim: String(it.size || it.dim || '').trim(),
+          sheets: String(it.qty || it.sheets || '').trim(),
+          net: String(it.net || it.kg || '').trim(),
+          gross: String(it.gross || it.kg || '').trim()
+        })).filter(x => x.item || x.dim || x.sheets || x.net);
+      }
+    } catch (_) {}
+    map[qno] = {
+      imp_name: String(q.client || (cl && cl.name) || '').trim(),
+      imp_addr: clientAddress(cl, q.dest, q.country),
+      imp_vat: String((cl && cl.vat) || q.vat || '').trim(),
+      imp_mobile: String((cl && cl.mobile) || q.mobile || '').trim(),
+      imp_email: String((cl && cl.email) || q.email || '').trim(),
+      imp_contact: String((cl && cl.contact) || q.contact || '').trim(),
+      imp_order: qno,
+      imp_date: formatRoMonthYear(q.date || q.createdAt || ''),
+      prefillPackages: qPkgs
+    };
+  });
+
+  // 6) Recorded Orders Online (RORDO & stored headers.imp_order / notes)
   safeRecorded.forEach(ro => {
     const code = String(ro.rordoNo || '').trim();
     const cl = findClient(ro.client);
     let parsedHdr = {};
+    let parsedOrderNo = '';
     try {
       const p = JSON.parse(ro.itemsJson || '{}');
       if (p && p.headers) parsedHdr = p.headers;
+      if (p && p.orderNo) parsedOrderNo = String(p.orderNo).trim();
     } catch (_) {}
+    if (!parsedOrderNo && ro.notes) {
+      const nm = /Order\s*No\s*:\s*([^|\n]+)/i.exec(String(ro.notes));
+      if (nm) parsedOrderNo = nm[1].trim();
+    }
+    const linkedOrd = String(parsedHdr.imp_order || parsedOrderNo || code).trim();
     const entry = {
       imp_name: String(parsedHdr.imp_name || ro.client || (cl && cl.name) || '').trim(),
       imp_addr: String(parsedHdr.imp_addr || clientAddress(cl, ro.dest, ro.country)).trim(),
@@ -12797,24 +12865,26 @@ function getRoClientOrdersMap() {
       imp_mobile: String(parsedHdr.imp_mobile || ro.mobile || (cl && cl.mobile) || '').trim(),
       imp_email: String(parsedHdr.imp_email || ro.email || (cl && cl.email) || '').trim(),
       imp_contact: String(parsedHdr.imp_contact || ro.contact || (cl && cl.contact) || '').trim(),
-      imp_order: String(parsedHdr.imp_order || code).trim(),
-      imp_date: formatRoMonthYear(parsedHdr.imp_date || ro.orderDate || ro.createdAt || '')
+      imp_order: linkedOrd,
+      imp_date: formatRoMonthYear(parsedHdr.imp_date || ro.orderDate || ro.createdAt || ''),
+      rordoRecord: ro
     };
     if (code) map[code] = entry;
-    if (parsedHdr.imp_order && !map[String(parsedHdr.imp_order).trim()]) {
-      map[String(parsedHdr.imp_order).trim()] = entry;
+    if (linkedOrd && (!map[linkedOrd] || !map[linkedOrd].rordoRecord)) {
+      map[linkedOrd] = Object.assign({}, map[linkedOrd] || {}, entry);
     }
   });
 
-  // 6) Custom LocalStorage Registry (only fill missing orders, never overwrite portal client records with blanks)
+  // 7) Custom LocalStorage Registry (only fill non-empty missing orders, never overwrite portal client records)
   try {
     const external = JSON.parse(localStorage.getItem(RO_CLIENT_DATA_KEY) || '{}');
     if (external && typeof external === 'object' && !Array.isArray(external)) {
       Object.entries(external).forEach(([k, c]) => {
         const ord = String((c && (c.orderNo || c.imp_order)) || k).trim();
-        if (ord && c && typeof c === 'object' && !map[ord]) {
+        const nameVal = String((c && (c.clientName || c.name || c.imp_name)) || '').trim();
+        if (ord && c && typeof c === 'object' && !map[ord] && nameVal) {
           map[ord] = {
-            imp_name: String(c.clientName || c.name || c.imp_name || '').trim(),
+            imp_name: nameVal,
             imp_addr: String(c.address || c.imp_addr || '').trim(),
             imp_vat: String(c.vatNo || c.vat || c.imp_vat || '').trim(),
             imp_mobile: String(c.mobile || c.phone || c.imp_mobile || '').trim(),
@@ -12933,14 +13003,192 @@ function updateRoOrderBadgeIndicator(status, labelText) {
 
 // _roWasMatchedOrder initialized above before initial render
 
+function findRoOrderInMap(cleanOrder, ordersMap) {
+  if (!cleanOrder || !ordersMap) return null;
+  if (ordersMap[cleanOrder]) return ordersMap[cleanOrder];
+  const lower = cleanOrder.toLowerCase();
+  const ciHit = Object.entries(ordersMap).find(([k]) => String(k).trim().toLowerCase() === lower);
+  if (ciHit) return ciHit[1];
+  const normCode = s => String(s || '').trim().toUpperCase().replace(/\s+/g, '').replace(/-0+(\d+)$/, '-$1');
+  const targetNorm = normCode(cleanOrder);
+  const normHit = Object.entries(ordersMap).find(([k]) => normCode(k) === targetNorm);
+  return normHit ? normHit[1] : null;
+}
+
+function findSavedRecordOrderByCode(cleanOrder) {
+  const q = String(cleanOrder || '').trim().toUpperCase();
+  if (!q || typeof recordOrdersOnlineList === 'undefined' || !Array.isArray(recordOrdersOnlineList)) return null;
+  return recordOrdersOnlineList.find(ro => {
+    if (!ro) return false;
+    if (String(ro.rordoNo || '').trim().toUpperCase() === q) return true;
+    try {
+      const p = JSON.parse(ro.itemsJson || '{}');
+      const ord = String((p && ((p.headers && p.headers.imp_order) || p.orderNo)) || '').trim().toUpperCase();
+      if (ord && ord === q) return true;
+    } catch (_) {}
+    if (ro.notes) {
+      const nm = /Order\s*No\s*:\s*([^|\n]+)/i.exec(String(ro.notes));
+      if (nm && nm[1].trim().toUpperCase() === q) return true;
+    }
+    return false;
+  }) || null;
+}
+
+function roGridHasUserEdits() {
+  let hasData = false;
+  document.querySelectorAll('#page-recordorder tr.ro-pkg-row input').forEach(inp => {
+    if (inp.value.trim() !== '') hasData = true;
+  });
+  return hasData;
+}
+
+function resetRoPackagesGridOnly() {
+  const gridBody = document.getElementById('roGridBody');
+  if (gridBody) {
+    gridBody.innerHTML = '';
+    roTotalPackages = 0;
+    addRoMorePackages(30);
+  }
+  const nEl = document.getElementById('roPkgNoInput');
+  const pEl = document.getElementById('roPrintPkgInput');
+  if (nEl) nEl.value = '1';
+  if (pEl) pEl.value = '1';
+  highlightRoSelectedPackage();
+  recalculateRoTotals();
+}
+
+function populateRoPackagesFromArray(pkgs, pkgNoVal, printPkgNoVal) {
+  const list = Array.isArray(pkgs) ? pkgs : [];
+  const gridBody = document.getElementById('roGridBody');
+  if (gridBody) {
+    gridBody.innerHTML = '';
+    roTotalPackages = 0;
+    addRoMorePackages(Math.max(30, list.length + 5));
+  }
+  list.forEach((p, idx) => {
+    const pkgNum = Number(p.pkg) || (idx + 1);
+    const row = document.querySelector(`#page-recordorder tr.ro-pkg-row[data-pkg="${pkgNum}"]`);
+    if (row) {
+      const setF = (f, v) => {
+        const el = row.querySelector(`[data-field="${f}"]`);
+        if (el) el.value = v == null ? '' : String(v);
+      };
+      setF('item', p.item || p.desc || '');
+      setF('dim', p.dim || p.size || '');
+      setF('sheets', p.sheets || '');
+      setF('net', p.net || p.kg || '');
+      setF('gross', p.gross || p.kg || '');
+    }
+  });
+  const targetPkg = Math.max(1, Number(pkgNoVal) || 1);
+  const targetPrintPkg = Math.max(1, Number(printPkgNoVal) || targetPkg);
+  const nEl = document.getElementById('roPkgNoInput');
+  const pEl = document.getElementById('roPrintPkgInput');
+  if (nEl) nEl.value = String(targetPkg);
+  if (pEl) pEl.value = String(targetPrintPkg);
+  highlightRoSelectedPackage();
+  recalculateRoTotals();
+}
+
+function loadRecordOrderRecordIntoSheet(rec, opts = {}) {
+  if (!rec) return;
+  const keepFocus = Boolean(opts.keepFocus);
+  window.rordoEditing = rec.rordoNo;
+  _roAutoLoadedKey = rec.rordoNo;
+  _roAutoPrefilledPackages = true;
+  _roWasMatchedOrder = true;
+
+  const chipEl = document.getElementById('roCurrentRordoChip');
+  const yrEl = document.getElementById('roYear');
+  const yrLbl = document.getElementById('roYearFolderLbl');
+  const banner = document.getElementById('rordoEditBanner');
+  const codeLbl = document.getElementById('rordoEditCodeLbl');
+  if (chipEl) chipEl.textContent = rec.rordoNo;
+  if (yrEl) yrEl.value = rec.year || String(new Date().getFullYear());
+  if (yrLbl) yrLbl.textContent = rec.year || String(new Date().getFullYear());
+  if (banner) banner.style.display = 'flex';
+  if (codeLbl) codeLbl.textContent = `${rec.rordoNo} (Last modified: ${rec.updatedAt || rec.createdAt || '-'})`;
+
+  const parsed = (() => {
+    try {
+      const p = JSON.parse(rec.itemsJson || '[]');
+      return Array.isArray(p) ? { headers: {}, packages: p } : (p || { headers: {}, packages: [] });
+    } catch (e) { return { headers: {}, packages: [] }; }
+  })();
+  const h = parsed.headers || {};
+  const setHdr = (k, v) => {
+    const el = document.querySelector(`#page-recordorder input[data-rohdr="${k}"]`);
+    if (el && v !== undefined && document.activeElement !== el) el.value = String(v);
+  };
+  Object.entries(h).forEach(([k, v]) => setHdr(k, v));
+  if (!h.imp_name && rec.client) setHdr('imp_name', rec.client);
+  if (!h.imp_contact && rec.contact) setHdr('imp_contact', rec.contact);
+  if (!h.imp_mobile && rec.mobile) setHdr('imp_mobile', rec.mobile);
+  if (!h.imp_email && rec.email) setHdr('imp_email', rec.email);
+  if (!h.imp_addr && rec.dest) setHdr('imp_addr', rec.dest);
+  setHdr('imp_date', formatRoMonthYear(h.imp_date || rec.orderDate || rec.createdAt || ''));
+
+  const resolvedOrder = opts.orderInputVal || h.imp_order || parsed.orderNo || rec.rordoNo;
+  setHdr('imp_order', resolvedOrder);
+  const topEl = document.getElementById('roTopOrderInput');
+  if (topEl && document.activeElement !== topEl) topEl.value = resolvedOrder;
+
+  const pkgs = Array.isArray(parsed.packages) ? parsed.packages : [];
+  populateRoPackagesFromArray(pkgs, parsed.pkgNo || pkgs.length || 1, parsed.printPkgNo || parsed.pkgNo || pkgs.length || 1);
+  syncRoImporterRowVisibility(Boolean((h.imp_name || rec.client || '').trim()));
+  updateRoOrderBadgeIndicator('matched', `Editing ${rec.rordoNo}`);
+  setRoSavingState('saved', `Loaded ${rec.rordoNo} — Continue Editing`);
+  if (!keepFocus) {
+    document.getElementById('page-recordorder')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function scheduleRoServerOrderLookup(cleanOrder) {
+  clearTimeout(_roServerLookupTimer);
+  if (!sessionToken || !cleanOrder || cleanOrder.length < 2) return;
+  _roServerLookupTimer = setTimeout(async () => {
+    try {
+      const res = await api('getShipment', { ordNo: cleanOrder }, true);
+      if (res && res.order && res.order.ordNo) {
+        const hitOrd = String(res.order.ordNo).trim();
+        if (typeof upsertOrderLocally === 'function') {
+          const tblList = isMattressOrder(res.order) ? mattressOrdersList : foamOrdersList;
+          upsertOrderLocally(tblList, res.order);
+        }
+        populateRoOrderDatalist();
+        const currentTyped = (document.getElementById('roTopOrderInput')?.value || document.getElementById('roHdrOrderNo')?.value || '').trim();
+        if (currentTyped.toLowerCase() === cleanOrder.toLowerCase() || currentTyped.toLowerCase() === hitOrd.toLowerCase()) {
+          applyRoClientDataForOrder(currentTyped);
+        }
+      }
+    } catch (_) {}
+  }, 350);
+}
+
 function applyRoClientDataForOrder(rawOrderNo) {
   const cleanOrder = String(rawOrderNo || '').trim();
   const orderField = document.getElementById('roHdrOrderNo');
-  if (orderField) orderField.value = cleanOrder;
+  if (orderField && document.activeElement !== orderField && orderField.value.trim() !== cleanOrder) {
+    orderField.value = cleanOrder;
+  }
   const topField = document.getElementById('roTopOrderInput');
-  if (topField && topField.value.trim() !== cleanOrder) topField.value = cleanOrder;
+  if (topField && document.activeElement !== topField && topField.value.trim() !== cleanOrder) {
+    topField.value = cleanOrder;
+  }
 
   if (!cleanOrder) {
+    if (_roAutoLoadedKey) {
+      window.rordoEditing = null;
+      _roAutoLoadedKey = null;
+      const banner = document.getElementById('rordoEditBanner');
+      if (banner) banner.style.display = 'none';
+      const chipEl = document.getElementById('roCurrentRordoChip');
+      if (chipEl) chipEl.textContent = nextRecordOrderOnlineCode(document.getElementById('roYear')?.value);
+      resetRoPackagesGridOnly();
+    } else if (_roAutoPrefilledPackages) {
+      resetRoPackagesGridOnly();
+    }
+    _roAutoPrefilledPackages = false;
     if (_roWasMatchedOrder) {
       ['imp_name', 'imp_addr', 'imp_vat', 'imp_mobile', 'imp_email', 'imp_contact'].forEach(key => {
         const inp = document.querySelector(`#page-recordorder input[data-rohdr="${key}"]`);
@@ -12955,14 +13203,36 @@ function applyRoClientDataForOrder(rawOrderNo) {
     return;
   }
 
+  // 1) Check if this Order No. / RORDO code already has a recorded RecordOrdersOnline sheet -> load full order & packages to continue editing!
+  const savedRo = findSavedRecordOrderByCode(cleanOrder);
+  if (savedRo) {
+    if (_roAutoLoadedKey !== savedRo.rordoNo) {
+      loadRecordOrderRecordIntoSheet(savedRo, { keepFocus: true, orderInputVal: cleanOrder });
+    }
+    return;
+  }
+
+  // If switching away from an auto-loaded recorded order, clear edit mode and its packages cleanly
+  if (_roAutoLoadedKey) {
+    window.rordoEditing = null;
+    _roAutoLoadedKey = null;
+    const banner = document.getElementById('rordoEditBanner');
+    if (banner) banner.style.display = 'none';
+    const chipEl = document.getElementById('roCurrentRordoChip');
+    if (chipEl) chipEl.textContent = nextRecordOrderOnlineCode(document.getElementById('roYear')?.value);
+    resetRoPackagesGridOnly();
+    _roAutoPrefilledPackages = false;
+  }
+
+  // 2) Match against Orders / CompleteShipments / OrderRequests / Quotations / Clients / Defaults
   const ordersMap = getRoClientOrdersMap();
-  const matchedClient = ordersMap[cleanOrder] || Object.entries(ordersMap).find(([k]) => k.toLowerCase() === cleanOrder.toLowerCase())?.[1];
+  const matchedClient = findRoOrderInMap(cleanOrder, ordersMap);
   if (matchedClient) {
     _roWasMatchedOrder = true;
     ['imp_name', 'imp_addr', 'imp_vat', 'imp_mobile', 'imp_email', 'imp_contact', 'imp_order'].forEach(key => {
       const inp = document.querySelector(`#page-recordorder input[data-rohdr="${key}"]`);
-      if (inp) {
-        const nextVal = key === 'imp_order' ? cleanOrder : String(matchedClient[key] || '').trim();
+      if (inp && document.activeElement !== inp) {
+        const nextVal = key === 'imp_order' ? (matchedClient.imp_order || cleanOrder) : String(matchedClient[key] || '').trim();
         inp.value = nextVal;
         if (nextVal) {
           inp.classList.remove('client-synced');
@@ -12976,10 +13246,23 @@ function applyRoClientDataForOrder(rawOrderNo) {
     if (dateEl) {
       dateEl.value = formatRoMonthYear(matchedClient.imp_date || matchedClient.orderDate || matchedClient.reqDate || matchedClient.createdAt || '');
     }
+    if (Array.isArray(matchedClient.prefillPackages) && matchedClient.prefillPackages.length) {
+      if (!roGridHasUserEdits() || _roAutoPrefilledPackages) {
+        populateRoPackagesFromArray(matchedClient.prefillPackages, 1, 1);
+        _roAutoPrefilledPackages = true;
+      }
+    } else if (_roAutoPrefilledPackages) {
+      resetRoPackagesGridOnly();
+      _roAutoPrefilledPackages = false;
+    }
     syncRoImporterRowVisibility(true);
     updateRoOrderBadgeIndicator('matched', `Synced: ${matchedClient.imp_name || cleanOrder}`);
     setRoSavingState('saved', `Client Synced (#${cleanOrder})`);
   } else {
+    if (_roAutoPrefilledPackages) {
+      resetRoPackagesGridOnly();
+      _roAutoPrefilledPackages = false;
+    }
     if (_roWasMatchedOrder) {
       ['imp_name', 'imp_addr', 'imp_vat', 'imp_mobile', 'imp_email', 'imp_contact'].forEach(key => {
         const inp = document.querySelector(`#page-recordorder input[data-rohdr="${key}"]`);
@@ -12991,6 +13274,7 @@ function applyRoClientDataForOrder(rawOrderNo) {
     if (dateEl && !dateEl.value.trim()) dateEl.value = formatRoMonthYear('');
     syncRoImporterRowVisibility(false);
     updateRoOrderBadgeIndicator('unmatched', `Order #${cleanOrder} set`);
+    scheduleRoServerOrderLookup(cleanOrder);
   }
 }
 
@@ -13093,7 +13377,7 @@ function collectRoHeadersAndPackages() {
 
 function saveRoLocalDraft() {
   const { headers, topOrderVal, packages, maxFilledPkg } = collectRoHeadersAndPackages();
-  if (topOrderVal) {
+  if (topOrderVal && (headers.imp_name || '').trim()) {
     try {
       const customRegistry = JSON.parse(localStorage.getItem(RO_CLIENT_DATA_KEY) || '{}');
       if (!Array.isArray(customRegistry)) {
@@ -13349,6 +13633,8 @@ async function saveRoAllData(btn, showFeedback, downloadPdf) {
 function resetRecordOrderForm() {
   window.rordoEditing = null;
   _roWasMatchedOrder = false;
+  _roAutoLoadedKey = null;
+  _roAutoPrefilledPackages = false;
   const curYr = String(new Date().getFullYear());
   const yrEl = document.getElementById('roYear');
   const yrLbl = document.getElementById('roYearFolderLbl');
@@ -13461,10 +13747,13 @@ function loadRoSavedData() {
     const topEl = document.getElementById('roTopOrderInput');
     if (topEl) topEl.value = savedOrder;
     if (savedOrder) {
-      const matched = getRoClientOrdersMap()[savedOrder];
+      const ordersMap = getRoClientOrdersMap();
+      const matched = findRoOrderInMap(savedOrder, ordersMap);
+      _roWasMatchedOrder = Boolean(matched);
       updateRoOrderBadgeIndicator(matched ? 'matched' : 'unmatched', `Order #${savedOrder}`);
       syncRoImporterRowVisibility(Boolean(matched));
     } else {
+      _roWasMatchedOrder = false;
       syncRoImporterRowVisibility(false);
     }
     if (Array.isArray(data.packages)) {
@@ -13529,7 +13818,8 @@ function initRecordOrderFormIfEmpty() {
   } else {
     onRordoYearOrDateChange();
     const topOrderVal = document.getElementById('roTopOrderInput')?.value.trim() || '';
-    if (topOrderVal && getRoClientOrdersMap()[topOrderVal]) {
+    const ordersMap = getRoClientOrdersMap();
+    if (topOrderVal && (findSavedRecordOrderByCode(topOrderVal) || findRoOrderInMap(topOrderVal, ordersMap))) {
       applyRoClientDataForOrder(topOrderVal);
     }
   }
@@ -13667,60 +13957,7 @@ function editRecordOrderOnline(rordoNo) {
   const rec = (recordOrdersOnlineList || []).find(x => String(x.rordoNo || '').toUpperCase() === String(rordoNo || '').toUpperCase());
   if (!rec) return;
   goPage('recordorder');
-  window.rordoEditing = rec.rordoNo;
-
-  const chipEl = document.getElementById('roCurrentRordoChip');
-  const yrEl = document.getElementById('roYear');
-  const yrLbl = document.getElementById('roYearFolderLbl');
-  const banner = document.getElementById('rordoEditBanner');
-  const codeLbl = document.getElementById('rordoEditCodeLbl');
-  if (chipEl) chipEl.textContent = rec.rordoNo;
-  if (yrEl) yrEl.value = rec.year || '2026';
-  if (yrLbl) yrLbl.textContent = rec.year || '2026';
-  if (banner) banner.style.display = 'flex';
-  if (codeLbl) codeLbl.textContent = `${rec.rordoNo} (Last modified: ${rec.updatedAt || rec.createdAt || '-'})`;
-
-  const parsed = (() => {
-    try {
-      const p = JSON.parse(rec.itemsJson || '[]');
-      return Array.isArray(p) ? { headers: {}, packages: p } : (p || { headers: {}, packages: [] });
-    } catch (e) { return { headers: {}, packages: [] }; }
-  })();
-  const h = parsed.headers || {};
-  const setHdr = (k, v) => {
-    const el = document.querySelector(`#page-recordorder input[data-rohdr="${k}"]`);
-    if (el && v !== undefined) el.value = v;
-  };
-  Object.entries(h).forEach(([k, v]) => setHdr(k, v));
-  if (!h.imp_name && rec.client) setHdr('imp_name', rec.client);
-  if (!h.imp_contact && rec.contact) setHdr('imp_contact', rec.contact);
-  if (!h.imp_mobile && rec.mobile) setHdr('imp_mobile', rec.mobile);
-  if (!h.imp_email && rec.email) setHdr('imp_email', rec.email);
-  if (!h.imp_addr && rec.dest) setHdr('imp_addr', rec.dest);
-  const topEl = document.getElementById('roTopOrderInput');
-  if (topEl) topEl.value = h.imp_order || parsed.orderNo || '';
-
-  const pkgs = parsed.packages || [];
-  const gridBody = document.getElementById('roGridBody');
-  if (gridBody) gridBody.innerHTML = '';
-  roTotalPackages = 0;
-  addRoMorePackages(Math.max(30, pkgs.length + 5));
-  pkgs.forEach((p, idx) => {
-    const pkgNum = Number(p.pkg) || (idx + 1);
-    const row = document.querySelector(`#page-recordorder tr.ro-pkg-row[data-pkg="${pkgNum}"]`);
-    if (row) {
-      row.querySelector('[data-field="item"]').value = p.item || p.desc || '';
-      row.querySelector('[data-field="dim"]').value = p.dim || p.size || '';
-      row.querySelector('[data-field="sheets"]').value = p.sheets || '';
-      row.querySelector('[data-field="net"]').value = p.net || p.kg || '';
-      row.querySelector('[data-field="gross"]').value = p.gross || p.kg || '';
-    }
-  });
-  highlightRoSelectedPackage();
-  recalculateRoTotals();
-  syncRoImporterRowVisibility(Boolean((h.imp_name || rec.client || '').trim()));
-  setRoSavingState('saved', `Loaded ${rec.rordoNo} for Edit`);
-  document.getElementById('page-recordorder')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  loadRecordOrderRecordIntoSheet(rec, { keepFocus: false });
 }
 
 async function downloadRecordOrderItem(rordoNo, kind) {
@@ -13789,7 +14026,7 @@ function renderRecordOrdersOnlineTable() {
     tb.innerHTML = '<tr><td colspan="10">No online orders recorded yet.</td></tr>';
     return;
   }
-  const canEdit = isClientSelfAccount || sessionIsAdmin || hasPageWrite('orders') || hasPageWrite('packing');
+  const canEdit = !isClientSelfAccount && (sessionIsAdmin || hasPageWrite('orders') || hasPageWrite('packing'));
   tb.innerHTML = filtered.map(ro => {
     const folderLinkHtml = ro.folderLink
       ? `<a href="${escRo(ro.folderLink)}" target="_blank" rel="noopener" class="badge bi" style="text-decoration:none" title="Open Drive Folder"><i class="ti ti-folder"></i> Folder</a>`
@@ -13825,14 +14062,16 @@ function renderRecordOrdersOnlineTable() {
 }
 
 document.querySelectorAll('#page-recordorder input[data-rohdr]').forEach(inp => {
-  inp.addEventListener('input', () => {
+  const handleRoHdrEdit = () => {
     if (inp.dataset.rohdr === 'imp_order') {
       const topEl = document.getElementById('roTopOrderInput');
-      if (topEl) topEl.value = inp.value;
+      if (topEl && document.activeElement !== topEl) topEl.value = inp.value;
       applyRoClientDataForOrder(inp.value);
     }
     scheduleRoAutoSave();
-  });
+  };
+  inp.addEventListener('input', handleRoHdrEdit);
+  inp.addEventListener('change', handleRoHdrEdit);
 });
 document.getElementById('roPkgNoInput')?.addEventListener('change', () => {
   highlightRoSelectedPackage();
@@ -13842,6 +14081,7 @@ document.getElementById('roPkgNoInput')?.addEventListener('change', () => {
 window.nextRecordOrderOnlineCode = nextRecordOrderOnlineCode;
 window.onRordoYearOrDateChange = onRordoYearOrDateChange;
 window.onRoTopOrderInput = onRoTopOrderInput;
+window.applyRoClientDataForOrder = applyRoClientDataForOrder;
 window.onRoRowFocus = onRoRowFocus;
 window.onRoPkgNoInputChange = onRoPkgNoInputChange;
 window.onRoCellEdit = onRoCellEdit;
@@ -13876,8 +14116,46 @@ try {
       ];
       foamOrdersList = [
         { ordNo: '12356', client: '3-FFF SHPK', dest: 'Durres, Albania', reqDate: new Date().toISOString().slice(0, 10) },
-        { ordNo: '12360', client: 'Delta Sleep Egypt', dest: '10th of Ramadan', reqDate: new Date().toISOString().slice(0, 10) },
-        { ordNo: 'FORD-2026-001', client: 'EuroFoam Distribution', dest: '', reqDate: new Date().toISOString().slice(0, 10) }
+        { ordNo: '12360', client: 'Delta Sleep Egypt', dest: '10th of Ramadan', reqDate: new Date().toISOString().slice(0, 10), size: '120*200*50', sheets: 25, foamKg: 420, grossKg: 435 },
+        { ordNo: 'FORD-2026-001', client: 'EuroFoam Distribution', dest: '', reqDate: new Date().toISOString().slice(0, 10), size: '100*200*30', sheets: 40, foamKg: 510, grossKg: 525 }
+      ];
+    }
+    if (!recordOrdersOnlineList.length) {
+      recordOrdersOnlineList = [
+        {
+          rordoNo: 'RORDO-2026-001',
+          year: '2026',
+          orderDate: formatRoMonthYear(''),
+          client: '3-FFF SHPK',
+          contact: 'Fatoz KRUJA',
+          mobile: '00355 672003480',
+          email: 'Florian.3fff@gmail.com',
+          dest: 'Lagje "Partizani",Rruga "Hysen Lacej"Godine 2-Katesh,',
+          sheets: 18,
+          rolls: 2,
+          foamKg: 310,
+          grossKg: 320,
+          notes: 'Order No: 12356',
+          itemsJson: JSON.stringify({
+            headers: {
+              imp_date: formatRoMonthYear(''),
+              imp_name: '3-FFF SHPK',
+              imp_addr: 'Lagje "Partizani",Rruga "Hysen Lacej"Godine 2-Katesh,',
+              imp_vat: 'L16511001K',
+              imp_mobile: '00355 672003480',
+              imp_email: 'Florian.3fff@gmail.com',
+              imp_contact: 'Fatoz KRUJA',
+              imp_order: '12356'
+            },
+            orderNo: '12356',
+            pkgNo: 2,
+            printPkgNo: 2,
+            packages: [
+              { pkg: 1, item: 'Foam D28 Sheet', dim: '120*200*40', sheets: '10', net: '160', gross: '165' },
+              { pkg: 2, item: 'Foam D30 Sheet', dim: '100*200*50', sheets: '8', net: '150', gross: '155' }
+            ]
+          })
+        }
       ];
     }
     const loginEl = document.getElementById('loginPage');
