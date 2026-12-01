@@ -7774,8 +7774,8 @@ function getVisibleOrders(category) {
     base = getCombinedOrders();
   }
   if (!isClientSelfAccount) return base;
-  const target = (clientSelfName || currentLoggedUser || '').trim().toLowerCase();
-  return base.filter(o => String(o.client || '').trim().toLowerCase() === target);
+  const targets = [clientSelfName, currentLoggedUser].map(x => String(x || '').trim().toLowerCase()).filter(Boolean);
+  return base.filter(o => targets.includes(String(o.client || '').trim().toLowerCase()));
 }
 
 function ensureClientSelfRecord(username, email = '', mobile = '') {
@@ -8106,14 +8106,19 @@ function hydratePortalCache(u) {
 }
 
 function syncOrderRequestsIntoOrderLists() {
-  if (!Array.isArray(orderRequestsList) || !orderRequestsList.length) return;
+  if (!Array.isArray(orderRequestsList) || !orderRequestsList.length) return 0;
   const reqMap = window.myReqMap || {};
+  const canPersist = !isClientSelfAccount && (hasPageWrite('orders') || hasPageWrite('packing'));
+  let added = 0;
   orderRequestsList.forEach(rq => {
     if (!rq) return;
-    const ordNo = String(rq.ordNo || '').trim();
+    const rawOrd = String(rq.ordNo || '').trim();
+    const ordNo = rawOrd || String(rq.reqNo || '').trim();
     if (!ordNo) return;
     reqMap[ordNo] = rq;
+    reqMap[ordNo.toUpperCase()] = rq;
     const isMat = /^mattress$/i.test(String(rq.category || '').trim()) || /^MORD-/i.test(ordNo);
+    const targetTable = isMat ? 'Mattress' : 'Foam';
     const targetList = isMat ? mattressOrdersList : foamOrdersList;
     const key = ordNo.toUpperCase();
     const specText = String(rq.notes || '').trim() || `${isMat ? 'Mattress' : 'Foam'} Order Request (${rq.reqNo || ordNo})${rq.fileName ? ' · ' + rq.fileName : ''}`;
@@ -8125,6 +8130,7 @@ function syncOrderRequestsIntoOrderLists() {
       if (fromOther) {
         existing = fromOther;
         targetList.unshift(existing);
+        added++;
       }
     }
     if (existing) {
@@ -8133,6 +8139,9 @@ function syncOrderRequestsIntoOrderLists() {
       if (!existing.dest && destText) existing.dest = destText;
       if (!existing.orderFile && rq.fileName) existing.orderFile = rq.fileName;
       if (!existing.driveLink && rq.fileLink) existing.driveLink = rq.fileLink;
+      if (!canPersist && serverBaseline[targetTable]) {
+        serverBaseline[targetTable].set(String(existing.ordNo), JSON.stringify(existing));
+      }
       return;
     }
     const synthesized = {
@@ -8154,8 +8163,13 @@ function syncOrderRequestsIntoOrderLists() {
     };
     syncOrderAutoStatus(synthesized);
     targetList.unshift(synthesized);
+    added++;
+    if (!canPersist && serverBaseline[targetTable]) {
+      serverBaseline[targetTable].set(String(synthesized.ordNo), JSON.stringify(synthesized));
+    }
   });
   window.myReqMap = reqMap;
+  return added;
 }
 
 function upsertOrderLocally(list, orderObj) {
@@ -10110,6 +10124,13 @@ function goPage(id) {
     document.getElementById('sidebar').classList.remove('open');
     document.getElementById('sidebarOverlay').classList.remove('open');
   }
+  if (isOrdPage) {
+    syncOrderRequestsIntoOrderLists();
+    renderOrdersTable();
+    if (sessionToken && typeof loadOrderRequests === 'function' && (Date.now() - (_lastOrderReqFetchTs || 0)) > 12000) {
+      loadOrderRequests(false);
+    }
+  }
   if (id === 'recordorder') {
     if (typeof initRecordOrderFormIfEmpty === 'function') initRecordOrderFormIfEmpty();
     const gb = document.getElementById('roGridBody');
@@ -10392,16 +10413,29 @@ function fillClientSelects() {
   fill('noClient', false);
 }
 
+function allKnownOrdersForNumbering() {
+  return [
+    ...(Array.isArray(foamOrdersList) ? foamOrdersList : []),
+    ...(Array.isArray(mattressOrdersList) ? mattressOrdersList : []),
+    ...(Array.isArray(packingOrders) ? packingOrders : []),
+    ...(Array.isArray(orderRequestsList) ? orderRequestsList : []),
+    ...(Array.isArray(completeShipmentsList) ? completeShipmentsList : [])
+  ];
+}
+
 function nextPrefixedOrderNumber(prefix, list, serverHint, yearOverride) {
   const year = String(yearOverride || new Date().getFullYear());
   const rx = new RegExp('^' + prefix + '-(\\d{4})-(\\d+)$', 'i');
   let max = 0, width = 3;
   (Array.isArray(list) ? list : []).forEach(o => {
-    const m = rx.exec(String(o.ordNo || '').trim());
-    if (m && m[1] === year && +m[2] > max) {
-      max = +m[2];
-      width = Math.max(width, m[2].length);
-    }
+    if (!o) return;
+    [o.ordNo, o.reqNo].forEach(rawVal => {
+      const m = rx.exec(String(rawVal || '').trim());
+      if (m && m[1] === year && +m[2] > max) {
+        max = +m[2];
+        width = Math.max(width, m[2].length);
+      }
+    });
   });
   const srv = String(serverHint || '').trim();
   const sm = rx.exec(srv);
@@ -10413,15 +10447,15 @@ function nextPrefixedOrderNumber(prefix, list, serverHint, yearOverride) {
 }
 
 function nextOrderNumber() {
-  return nextPrefixedOrderNumber('ORD', packingOrders, window.serverNextOrderNo);
+  return nextPrefixedOrderNumber('ORD', allKnownOrdersForNumbering(), window.serverNextOrderNo);
 }
 
 function nextFoamOrderNumber(yearOverride) {
-  return nextPrefixedOrderNumber('FORD', foamOrdersList, window.serverNextFoamOrderNo, yearOverride);
+  return nextPrefixedOrderNumber('FORD', allKnownOrdersForNumbering(), window.serverNextFoamOrderNo, yearOverride);
 }
 
 function nextMattressOrderNumber(yearOverride) {
-  return nextPrefixedOrderNumber('MORD', mattressOrdersList, window.serverNextMattressOrderNo, yearOverride);
+  return nextPrefixedOrderNumber('MORD', allKnownOrdersForNumbering(), window.serverNextMattressOrderNo, yearOverride);
 }
 
 function updatePackingTotals() {
@@ -10534,7 +10568,12 @@ function updateOrderSpec(ordNo, newSpec) {
   const hit = findOrderRecord(ordNo);
   const order = hit ? hit.order : null;
   if (!order) return;
-  order.orderSpec = String(newSpec || '').trim();
+  const clean = String(newSpec || '').trim();
+  order.orderSpec = clean;
+  const norm = String(ordNo || '').trim().toUpperCase();
+  (orderRequestsList || []).forEach(rq => {
+    if (rq && String(rq.ordNo || '').trim().toUpperCase() === norm) rq.notes = clean;
+  });
   persistData();
   showToast(`Order ${ordNo} statement updated.`);
 }
@@ -10726,6 +10765,7 @@ window.myReqMap = {};
 
 async function loadMyReqMap(force = false) {
   if (!force && (Date.now() - _lastOrderReqFetchTs) < 25000 && Object.keys(window.myReqMap || {}).length > 0) {
+    syncOrderRequestsIntoOrderLists();
     return;
   }
   try {
@@ -10733,9 +10773,17 @@ async function loadMyReqMap(force = false) {
     const list = Array.isArray(r.list) ? r.list : [];
     orderRequestsList = list;
     const m = {};
-    list.forEach(q => { if (q && q.ordNo) m[String(q.ordNo)] = q; });
+    list.forEach(q => {
+      if (q && q.ordNo) {
+        m[String(q.ordNo)] = q;
+        m[String(q.ordNo).trim().toUpperCase()] = q;
+      }
+    });
     window.myReqMap = m;
     _lastOrderReqFetchTs = Date.now();
+    syncOrderRequestsIntoOrderLists();
+    renderOrdersTable();
+    if (typeof refreshLastOrderHints === 'function') refreshLastOrderHints();
   } catch (e) { /* the page still works without the request numbers */ }
 }
 
@@ -11192,10 +11240,21 @@ function snapshot(list, key) {
 async function flushChanges() {
   const ops = [];
   const nexts = {};
+  const canWriteTable = (tbl) => {
+    if (isClientSelfAccount && !(myPerms && myPerms.admin)) return false;
+    if (tbl === 'Clients') return hasPageWrite('clients');
+    if (tbl === 'Orders' || tbl === 'Foam' || tbl === 'Mattress') return hasPageWrite('orders') || hasPageWrite('packing');
+    if (tbl === 'Audit') return !isClientSelfAccount;
+    return false;
+  };
   for (const [table, cfg] of Object.entries(DIFF_TABLES)) {
     const list = cfg.get();
-    const base = serverBaseline[table];
+    const base = serverBaseline[table] || new Map();
     const now = snapshot(list, cfg.key);
+    if (!canWriteTable(table)) {
+      nexts[table] = now;
+      continue;
+    }
     for (const o of list) {
       const k = String(o[cfg.key]);
       if (base.get(k) !== now.get(k)) ops.push({ op: 'upsert', table: table, record: o });
@@ -11364,26 +11423,29 @@ function computeLastCodeFromList(list, field, rx) {
   return bestCur || bestAny || '';
 }
 
+function pickHigherCode(a, b) {
+  const parse = (s) => {
+    const m = /^([A-Z]+)-(\d{4})-(\d+)$/i.exec(String(s || '').trim());
+    return m ? { raw: String(s).trim(), score: (parseInt(m[2], 10) || 0) * 1000000 + (parseInt(m[3], 10) || 0) } : null;
+  };
+  const pa = parse(a), pb = parse(b);
+  if (pa && pb) return pb.score > pa.score ? pb.raw : pa.raw;
+  return (pb && pb.raw) || (pa && pa.raw) || String(a || b || '').trim();
+}
+
 function refreshLastOrderHints() {
   if (!sessionIsAdmin) return;
-  const fLast = window.serverLastFoamOrderNo !== undefined
-    ? (window.serverLastFoamOrderNo || computeLastCodeFromList(foamOrdersList, 'ordNo', /^FORD-(\d{4})-(\d+)$/i))
-    : computeLastCodeFromList(foamOrdersList, 'ordNo', /^FORD-(\d{4})-(\d+)$/i);
-  const mLast = window.serverLastMattressOrderNo !== undefined
-    ? (window.serverLastMattressOrderNo || computeLastCodeFromList(mattressOrdersList, 'ordNo', /^MORD-(\d{4})-(\d+)$/i))
-    : computeLastCodeFromList(mattressOrdersList, 'ordNo', /^MORD-(\d{4})-(\d+)$/i);
+  const allKnow = allKnownOrdersForNumbering();
+  const fLast = pickHigherCode(window.serverLastFoamOrderNo || '', computeLastCodeFromList(allKnow, 'ordNo', /^FORD-(\d{4})-(\d+)$/i));
+  const mLast = pickHigherCode(window.serverLastMattressOrderNo || '', computeLastCodeFromList(allKnow, 'ordNo', /^MORD-(\d{4})-(\d+)$/i));
   const fqLast = window.serverLastFoamQuotationNo !== undefined
     ? (window.serverLastFoamQuotationNo || computeLastCodeFromList(window.quoListCache || [], 'quoNo', /^(?:FQORD|FORD)-(\d{4})-(\d+)$/i))
     : computeLastCodeFromList(window.quoListCache || [], 'quoNo', /^(?:FQORD|FORD)-(\d{4})-(\d+)$/i);
   const mqLast = window.serverLastMattressQuotationNo !== undefined
     ? (window.serverLastMattressQuotationNo || computeLastCodeFromList(window.quoListCache || [], 'quoNo', /^(?:MQORD|MORD)-(\d{4})-(\d+)$/i))
     : computeLastCodeFromList(window.quoListCache || [], 'quoNo', /^(?:MQORD|MORD)-(\d{4})-(\d+)$/i);
-  const rLast = window.serverLastRorderNo !== undefined
-    ? (window.serverLastRorderNo || computeLastCodeFromList(orderRequestsList, 'reqNo', /^RORD-(\d{4})-(\d+)$/i))
-    : computeLastCodeFromList(orderRequestsList, 'reqNo', /^RORD-(\d{4})-(\d+)$/i);
-  const cLast = window.serverLastCompleteOrderNo !== undefined
-    ? (window.serverLastCompleteOrderNo || computeLastCodeFromList(completeShipmentsList, 'cordNo', /^CORD-(\d{4})-(\d+)$/i))
-    : computeLastCodeFromList(completeShipmentsList, 'cordNo', /^CORD-(\d{4})-(\d+)$/i);
+  const rLast = pickHigherCode(window.serverLastRorderNo || '', computeLastCodeFromList(orderRequestsList, 'reqNo', /^RORD-(\d{4})-(\d+)$/i));
+  const cLast = pickHigherCode(window.serverLastCompleteOrderNo || '', computeLastCodeFromList(completeShipmentsList, 'cordNo', /^CORD-(\d{4})-(\d+)$/i));
 
   const hints = [
     ['lastFoamOrdHint', fLast],
@@ -11412,19 +11474,9 @@ function applyAdminSettingsToUI(settings) {
       }
     }
   }
-  if (s.nextOrderNo) {
-    window.serverNextOrderNo = String(s.nextOrderNo);
-  }
-  if (s.nextFoamOrderNo) {
-    window.serverNextFoamOrderNo = String(s.nextFoamOrderNo);
-    const noInput = document.getElementById('noNumber');
-    if (noInput && window.activeOrderCategory === 'Foam') noInput.value = s.nextFoamOrderNo;
-  }
-  if (s.nextMattressOrderNo) {
-    window.serverNextMattressOrderNo = String(s.nextMattressOrderNo);
-    const noInput = document.getElementById('noNumber');
-    if (noInput && window.activeOrderCategory === 'Mattress') noInput.value = s.nextMattressOrderNo;
-  }
+  if (s.nextOrderNo) window.serverNextOrderNo = String(s.nextOrderNo);
+  if (s.nextFoamOrderNo) window.serverNextFoamOrderNo = String(s.nextFoamOrderNo);
+  if (s.nextMattressOrderNo) window.serverNextMattressOrderNo = String(s.nextMattressOrderNo);
   if (s.nextRorderNo) window.serverNextRorderNo = String(s.nextRorderNo);
   if (s.nextQuotationNo) window.serverNextQuotationNo = String(s.nextQuotationNo);
   if (s.nextFoamQuotationNo) window.serverNextFoamQuotationNo = String(s.nextFoamQuotationNo);
@@ -11437,6 +11489,18 @@ function applyAdminSettingsToUI(settings) {
   if (s.lastRorderNo !== undefined) window.serverLastRorderNo = String(s.lastRorderNo || '');
   if (s.lastRecordOrderNo !== undefined) window.serverLastRecordOrderNo = String(s.lastRecordOrderNo || '');
   if (s.lastCompleteOrderNo !== undefined) window.serverLastCompleteOrderNo = String(s.lastCompleteOrderNo || '');
+
+  const yrNow = String(new Date().getFullYear());
+  const effFoamNext = nextFoamOrderNumber(yrNow);
+  const effMattressNext = nextMattressOrderNumber(yrNow);
+  const noInput = document.getElementById('noNumber');
+  if (noInput && document.activeElement !== noInput) {
+    const modalYr = (typeof getModalOrderTargetYear === 'function') ? getModalOrderTargetYear() : yrNow;
+    noInput.value = window.activeOrderCategory === 'Mattress'
+      ? nextMattressOrderNumber(modalYr)
+      : nextFoamOrderNumber(modalYr);
+  }
+  if (typeof onClientOrCategoryChange === 'function') onClientOrCategoryChange();
   if (typeof updateQuoRouteChip === 'function') updateQuoRouteChip();
   if (s.nextCompleteOrderNo) {
     window.serverNextCompleteOrderNo = String(s.nextCompleteOrderNo);
@@ -11457,10 +11521,9 @@ function applyAdminSettingsToUI(settings) {
   const shc = document.getElementById('adminShowcaseCard');
   if (shc) shc.style.display = sessionIsAdmin ? '' : 'none';
   if (sessionIsAdmin) {
-    const yrNow = String(new Date().getFullYear());
     const map = {
-      setNextFoamOrder: s.nextFoamOrderNo || window.serverNextFoamOrderNo || nextFoamOrderNumber(),
-      setNextMattressOrder: s.nextMattressOrderNo || window.serverNextMattressOrderNo || nextMattressOrderNumber(),
+      setNextFoamOrder: effFoamNext,
+      setNextMattressOrder: effMattressNext,
       setNextFoamQuotation: s.nextFoamQuotationNo || window.serverNextFoamQuotationNo || ('FQORD-' + yrNow + '-001'),
       setNextMattressQuotation: s.nextMattressQuotationNo || window.serverNextMattressQuotationNo || ('MQORD-' + yrNow + '-001'),
       setNextRorder: s.nextRorderNo || window.serverNextRorderNo || '',
@@ -11551,17 +11614,38 @@ async function pullFromServer() {
   if (Array.isArray(r.data.OrderRequests)) {
     orderRequestsList = r.data.OrderRequests;
     const reqMap = {};
-    r.data.OrderRequests.forEach(q => { if (q && q.ordNo) reqMap[String(q.ordNo)] = q; });
+    r.data.OrderRequests.forEach(q => {
+      if (q && q.ordNo) {
+        reqMap[String(q.ordNo)] = q;
+        reqMap[String(q.ordNo).trim().toUpperCase()] = q;
+      }
+    });
     window.myReqMap = reqMap;
     _lastOrderReqFetchTs = Date.now();
+  } else if (isClientSelfAccount || hasPageRead('orders') || hasPageRead('packing') || sessionIsAdmin) {
+    try {
+      const reqRes = await api('listOrderRequests', {});
+      if (Array.isArray(reqRes && reqRes.list)) {
+        orderRequestsList = reqRes.list;
+        const reqMap = {};
+        reqRes.list.forEach(q => {
+          if (q && q.ordNo) {
+            reqMap[String(q.ordNo)] = q;
+            reqMap[String(q.ordNo).trim().toUpperCase()] = q;
+          }
+        });
+        window.myReqMap = reqMap;
+        _lastOrderReqFetchTs = Date.now();
+      }
+    } catch (err) { /* ignore if listOrderRequests unavailable for role */ }
   }
-  syncOrderRequestsIntoOrderLists();
   if (Array.isArray(r.data.CompleteShipments)) {
     completeShipmentsList = r.data.CompleteShipments;
   }
   if (Array.isArray(r.data.RecordOrdersOnline)) {
     recordOrdersOnlineList = r.data.RecordOrdersOnline;
   }
+  syncOrderRequestsIntoOrderLists();
   if (Array.isArray(r.data.Users) && r.data.Users.length) {
     systemUsers = r.data.Users;
   }
@@ -11649,7 +11733,15 @@ function queueSync(skipPull = false, forcePull = false, quietPoll = false) {
     try {
       while (hasPendingSync) {
         hasPendingSync = false;
-        pushedCount += await flushChanges();
+        try {
+          pushedCount += await flushChanges();
+        } catch (pushErr) {
+          if (!skipPull || forcePull) {
+            console.warn('Background push skipped before pull:', pushErr);
+          } else {
+            throw pushErr;
+          }
+        }
         if (!skipPull || forcePull) {
           await pullFromServer();
         }
@@ -11889,7 +11981,15 @@ async function saveNewOrder() {
   const yr = getModalOrderTargetYear();
   const rawOrdNo = document.getElementById('noNumber').value.trim();
   const isMat = window.activeOrderCategory === 'Mattress' || /^MORD-/i.test(rawOrdNo);
-  const ordNo = rawOrdNo || (isMat ? nextMattressOrderNumber(yr) : nextFoamOrderNumber(yr));
+  let ordNo = rawOrdNo || (isMat ? nextMattressOrderNumber(yr) : nextFoamOrderNumber(yr));
+  const usedKeys = new Set(allKnownOrdersForNumbering().map(x => String(x && x.ordNo || '').trim().toUpperCase()).filter(Boolean));
+  if (usedKeys.has(ordNo.toUpperCase())) {
+    const nextFree = isMat ? nextMattressOrderNumber(yr) : nextFoamOrderNumber(yr);
+    showToast(`Order number ${ordNo} already exists — assigned next available ${nextFree}.`, 'info');
+    ordNo = nextFree;
+    const noInp = document.getElementById('noNumber');
+    if (noInp) noInp.value = ordNo;
+  }
   const targetTable = isMat ? 'Mattress' : 'Foam';
   const targetList = isMat ? mattressOrdersList : foamOrdersList;
 
@@ -14659,8 +14759,8 @@ try {
       const isMat = catEl && catEl.value === 'Mattress';
       const yr = String(new Date().getFullYear());
       const nextPreview = isMat
-        ? (window.serverNextMattressOrderNo || (typeof nextMattressOrderNumber === 'function' ? nextMattressOrderNumber(yr) : `MORD-${yr}-001`))
-        : (window.serverNextFoamOrderNo || (typeof nextFoamOrderNumber === 'function' ? nextFoamOrderNumber(yr) : `FORD-${yr}-001`));
+        ? (typeof nextMattressOrderNumber === 'function' ? nextMattressOrderNumber(yr) : (window.serverNextMattressOrderNo || `MORD-${yr}-001`))
+        : (typeof nextFoamOrderNumber === 'function' ? nextFoamOrderNumber(yr) : (window.serverNextFoamOrderNo || `FORD-${yr}-001`));
       if (tag) {
         tag.innerHTML = isMat
           ? `<span style="color:#6d28d9"><i class="ti ti-bed"></i> ${nextPreview} → Auto to Mattress Orders</span>`
@@ -14729,6 +14829,7 @@ try {
       const combinedNotes = specLine && rawNotes && specLine !== rawNotes
         ? `${specLine} — ${rawNotes}`
         : (specLine || rawNotes);
+      const pickedFileName = window.orPendingFile.name;
       msg.textContent = 'Sending your ' + category + ' order request…';
       setSyncStatus('saving', 'Saving order request…');
       try {
@@ -14743,14 +14844,17 @@ try {
         };
         const base64 = await blobToBase64(window.orPendingFile);
         const res = await api('createClientOrder', {
-          name: window.orPendingFile.name,
+          name: pickedFileName,
           base64: base64,
           category: category,
           notes: combinedNotes,
           orderSpec: combinedNotes,
           clientRecord: clientRecord
         });
-        msg.textContent = '✅ Request No: ' + res.reqNo + '  ·  Order No: ' + res.ordNo + ' (' + (res.category || category) + ')';
+        const effCategory = res.category || (/^MORD-/i.test(String(res.ordNo || '')) ? 'Mattress' : category);
+        const effTbl = res.targetTable || (effCategory === 'Mattress' ? 'Mattress' : 'Foam');
+        const effOrdNo = String(res.ordNo || res.reqNo || '').trim();
+        msg.textContent = '✅ Request No: ' + res.reqNo + '  ·  Order No: ' + effOrdNo + ' (' + effCategory + ')';
         window.orPendingFile = null;
         clearUploadedFile();
         if (document.getElementById('orOrderSpec')) document.getElementById('orOrderSpec').value = '';
@@ -14762,44 +14866,78 @@ try {
           if (serverBaseline.Clients) serverBaseline.Clients.set(String(res.client.name), JSON.stringify(res.client));
           if (isClientSelfAccount && !clientSelfName) clientSelfName = res.client.name;
         }
-        if (res.order) {
-          if (!res.order.reqNo && res.reqNo) res.order.reqNo = res.reqNo;
-          if (!res.order.orderSpec && combinedNotes) res.order.orderSpec = combinedNotes;
-          syncOrderAutoStatus(res.order);
-          const tbl = res.targetTable || (/^MORD-/i.test(res.ordNo) ? 'Mattress' : (/^FORD-/i.test(res.ordNo) ? 'Foam' : 'Orders'));
-          const arr = tbl === 'Mattress' ? mattressOrdersList : (tbl === 'Foam' ? foamOrdersList : packingOrders);
-          upsertOrderLocally(arr, res.order);
-          const sInp = document.getElementById(tbl === 'Mattress' ? 'mattressOrdersSearchInput' : 'foamOrdersSearchInput');
-          const fSel = document.getElementById(tbl === 'Mattress' ? 'mattressOrdersStatusFilter' : 'foamOrdersStatusFilter');
-          if (sInp && sInp.value) sInp.value = '';
-          if (fSel && fSel.value !== 'ALL') fSel.value = 'ALL';
-          if (serverBaseline[tbl]) serverBaseline[tbl].set(String(res.order.ordNo), JSON.stringify(res.order));
+        const effectiveClient = (res.client && res.client.name) || clientRecord.company || clientSelfName || currentLoggedUser || clientRecord.contact || '';
+        const destStr = [clientRecord.country, clientRecord.region].filter(Boolean).join(' / ');
+        const reqObj = res.request || {
+          reqNo: res.reqNo,
+          year: String(new Date().getFullYear()),
+          client: effectiveClient,
+          ordNo: effOrdNo,
+          fileName: res.fileName || pickedFileName,
+          fileLink: res.url || '',
+          createdAt: res.createdAt || new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+          createdBy: currentLoggedUser || '',
+          category: effCategory,
+          contact: clientRecord.contact || '',
+          mobile: clientRecord.mobile || '',
+          email: clientRecord.email || '',
+          country: clientRecord.country || '',
+          region: clientRecord.region || '',
+          notes: combinedNotes
+        };
+        orderRequestsList = [reqObj].concat((orderRequestsList || []).filter(x => String(x.reqNo) !== String(reqObj.reqNo)));
+        if (effOrdNo) {
+          window.myReqMap[effOrdNo] = reqObj;
+          window.myReqMap[effOrdNo.toUpperCase()] = reqObj;
         }
-        if (res.request) {
-          orderRequestsList = [res.request].concat((orderRequestsList || []).filter(x => String(x.reqNo) !== String(res.request.reqNo)));
-          if (res.ordNo) window.myReqMap[String(res.ordNo)] = res.request;
-          _lastOrderReqFetchTs = Date.now();
-          renderSingleOrReqRow(res.request);
-        }
+        _lastOrderReqFetchTs = Date.now();
+        renderSingleOrReqRow(reqObj);
+
+        const ordObj = res.order || {
+          ordNo: effOrdNo,
+          reqNo: res.reqNo || '',
+          client: effectiveClient,
+          dest: destStr,
+          reqDate: String(reqObj.createdAt || '').split(',')[0].trim(),
+          expDate: '',
+          foamKg: 0,
+          mattressKg: 0,
+          plasticKg: 0,
+          size: '',
+          progress: 15,
+          status: 'Order Confirmed',
+          orderFile: res.fileName || pickedFileName,
+          driveLink: res.orderDriveLink || res.url || '',
+          orderSpec: combinedNotes
+        };
+        if (!ordObj.reqNo && res.reqNo) ordObj.reqNo = res.reqNo;
+        if (!ordObj.orderSpec && combinedNotes) ordObj.orderSpec = combinedNotes;
+        syncOrderAutoStatus(ordObj);
+        const arr = effTbl === 'Mattress' ? mattressOrdersList : foamOrdersList;
+        upsertOrderLocally(arr, ordObj);
+        const sInp = document.getElementById(effTbl === 'Mattress' ? 'mattressOrdersSearchInput' : 'foamOrdersSearchInput');
+        const fSel = document.getElementById(effTbl === 'Mattress' ? 'mattressOrdersStatusFilter' : 'foamOrdersStatusFilter');
+        if (sInp && sInp.value) sInp.value = '';
+        if (fSel && fSel.value !== 'ALL') fSel.value = 'ALL';
+        if (serverBaseline[effTbl]) serverBaseline[effTbl].set(String(ordObj.ordNo), JSON.stringify(ordObj));
+
         syncOrderRequestsIntoOrderLists();
-        if (res.nextOrderNo || res.nextFoamOrderNo || res.nextMattressOrderNo || res.nextRorderNo || res.lastFoamOrderNo !== undefined || res.lastMattressOrderNo !== undefined || res.lastRorderNo !== undefined) {
-          applyAdminSettingsToUI({
-            nextOrderNo: res.nextOrderNo,
-            nextFoamOrderNo: res.nextFoamOrderNo,
-            nextMattressOrderNo: res.nextMattressOrderNo,
-            nextRorderNo: res.nextRorderNo,
-            lastFoamOrderNo: res.lastFoamOrderNo,
-            lastMattressOrderNo: res.lastMattressOrderNo,
-            lastRorderNo: res.lastRorderNo
-          });
-        }
+        applyAdminSettingsToUI({
+          nextOrderNo: res.nextOrderNo || '',
+          nextFoamOrderNo: res.nextFoamOrderNo || '',
+          nextMattressOrderNo: res.nextMattressOrderNo || '',
+          nextRorderNo: res.nextRorderNo || '',
+          lastFoamOrderNo: res.lastFoamOrderNo,
+          lastMattressOrderNo: res.lastMattressOrderNo,
+          lastRorderNo: res.lastRorderNo
+        });
         onClientOrCategoryChange();
         refreshUI();
         renderMyOrder();
         if (typeof window.renderAdminOrderRequests === 'function') window.renderAdminOrderRequests();
         savePortalCache(currentLoggedUser);
         setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
-        showToast(`${res.category || category} order ${res.ordNo} (${res.reqNo}) saved to Sheets, Drive & ${res.category === 'Mattress' ? 'Mattress Orders' : 'Foam Orders'}.`, 'success');
+        showToast(`${effCategory} order ${effOrdNo} (${res.reqNo}) saved to Sheets, Drive & ${effTbl === 'Mattress' ? 'Mattress Orders' : 'Foam Orders'}.`, 'success');
       } catch (err) {
         setSyncStatus('error', 'Save failed: ' + err.message);
         msg.textContent = 'Could not send the request: ' + err.message;
@@ -14821,8 +14959,10 @@ try {
       const tb = document.getElementById('orReqRows');
       if (!force && (Date.now() - _lastOrderReqFetchTs) < 25000 && Array.isArray(orderRequestsList)) {
         const sorted = orderRequestsList.slice().sort((a, b) => reqSeq(b) - reqSeq(a));
+        syncOrderRequestsIntoOrderLists();
         if (tb) renderSingleOrReqRow(sorted[0] || null);
         renderAdminOrderRequests();
+        renderOrdersTable();
         return;
       }
       try {
@@ -14830,11 +14970,20 @@ try {
         const list = (r.list || []).slice().sort((a, b) => reqSeq(b) - reqSeq(a));
         orderRequestsList = list;
         const m = {};
-        list.forEach(q => { if (q && q.ordNo) m[String(q.ordNo)] = q; });
+        list.forEach(q => {
+          if (q && q.ordNo) {
+            m[String(q.ordNo)] = q;
+            m[String(q.ordNo).trim().toUpperCase()] = q;
+          }
+        });
         window.myReqMap = m;
         _lastOrderReqFetchTs = Date.now();
+        syncOrderRequestsIntoOrderLists();
         if (tb) renderSingleOrReqRow(list[0] || null);
         renderAdminOrderRequests();
+        renderOrdersTable();
+        updateDashboard();
+        applyAdminSettingsToUI({});
         savePortalCache(currentLoggedUser);
       } catch (e) {
         if (tb) tb.innerHTML = '<tr><td colspan="5">' + e.message + '</td></tr>';
