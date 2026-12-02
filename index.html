@@ -5236,10 +5236,6 @@ tbody tr{transition:background-color .15s ease}
         <div class="nav-item" data-page="tracking" onclick="goPage('tracking')" style="display:none">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-truck"></i></span><span>Shipment Tracking</span></div>
         </div>
-        <div class="nav-item" data-page="blocks" onclick="goPage('blocks')" style="display:none">
-          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-box"></i></span><span>مخزن البلوكات</span></div>
-          <span class="nav-badge" id="blkNavBadge" style="display:none">0</span>
-        </div>
         <div class="nav-item" data-page="neworder" onclick="goPage('neworder')" style="display:none">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-file-plus"></i></span><span>New Order</span></div>
         </div>
@@ -5251,6 +5247,10 @@ tbody tr{transition:background-color .15s ease}
         </div>
         <div class="nav-item" data-page="completeshipment" onclick="goPage('completeshipment')">
           <div class="nav-item-left"><span class="nav-ico"><span style="font-size:14px;line-height:1">📦</span></span><span>Complete Shipment Details</span></div>
+        </div>
+        <div class="nav-item" data-page="blocks" onclick="goPage('blocks')" style="display:none">
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-box"></i></span><span>مخزن البلوكات</span></div>
+          <span class="nav-badge" id="blkNavBadge" style="display:none">0</span>
         </div>
         <div class="nav-item" data-page="messages" onclick="goPage('messages')">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-mail-bolt"></i></span><span>Messages</span></div>
@@ -6996,12 +6996,13 @@ tbody tr{transition:background-color .15s ease}
                 <span>مخزن البلوكات — Sponge Blocks Warehouse</span>
                 <span class="blk-hero-badge" id="blkSyncBadge">Auto-Save: Google Sheets &amp; Drive</span>
               </div>
-              <div class="blk-hero-sub">إدارة تفاعلية لأصناف ومقاسات وعدد بلوكات الإسفنج · فلترة باليوم والشهر والسنة · تقارير فورية وأرشفة تلقائية في Google Drive و Google Sheets</div>
+              <div class="blk-hero-sub">حفظ تلقائي لـ جرد اليوم في Google Sheets و Google Drive (/FOAM_INDUSTRIES/Blocks_Warehouse/Year/Month/YYYY-MM-DD/)</div>
             </div>
           </div>
           <div class="blk-hero-actions">
             <button class="blk-btn-primary" type="button" data-write="blocks" onclick="toggleBlkFormCard(true)"><i class="ti ti-plus"></i><span>إضافة بلوك جديد</span></button>
             <button class="blk-btn-glass" type="button" onclick="generateBlocksReport(true)"><i class="ti ti-file-analytics"></i><span>عمل تقرير &amp; Drive</span></button>
+            <a class="blk-btn-glass" id="blkTodayDriveBtn" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none"><i class="ti ti-brand-google-drive"></i><span>مجلد جرد اليوم</span></a>
             <button class="blk-btn-glass" type="button" onclick="blkForceRefresh()"><i class="ti ti-refresh"></i><span>تحديث فورى</span></button>
           </div>
         </div>
@@ -7482,10 +7483,6 @@ tbody tr{transition:background-color .15s ease}
       <span class="mb-ico"><i class="ti ti-truck"></i></span>
       <span>Shipment Tracking</span>
     </div>
-    <div class="mb-item" data-page="blocks" onclick="goPage('blocks')" style="display:none">
-      <span class="mb-ico"><i class="ti ti-box"></i></span>
-      <span>البلوكات</span>
-    </div>
     <div class="mb-item" data-page="neworder" onclick="goPage('neworder')" style="display:none">
       <span class="mb-ico"><i class="ti ti-file-plus"></i></span>
       <span>New Order</span>
@@ -7501,6 +7498,10 @@ tbody tr{transition:background-color .15s ease}
     <div class="mb-item" data-page="completeshipment" onclick="goPage('completeshipment')">
       <span class="mb-ico"><i class="ti ti-package-export"></i></span>
       <span>Complete</span>
+    </div>
+    <div class="mb-item" data-page="blocks" onclick="goPage('blocks')" style="display:none">
+      <span class="mb-ico"><i class="ti ti-box"></i></span>
+      <span>البلوكات</span>
     </div>
     <div class="mb-item" data-page="messages" onclick="goPage('messages')">
       <span class="mb-ico"><i class="ti ti-mail-bolt"></i></span>
@@ -8064,6 +8065,25 @@ let orderRequestsList = [];
 let completeShipmentsList = [];
 let recordOrdersOnlineList = [];
 let blocksWarehouseList = [];
+const BLK_COLORS = [
+  { hex: '#f59e0b', hex2: '#fbbf24', name: 'ذهبي (Amber)' },
+  { hex: '#0ea5e9', hex2: '#38bdf8', name: 'سماوي (Sky)' },
+  { hex: '#10b981', hex2: '#34d399', name: 'زمردي (Emerald)' },
+  { hex: '#ec4899', hex2: '#f472b6', name: 'وردي (Pink)' },
+  { hex: '#8b5cf6', hex2: '#a78bfa', name: 'بنفسجي (Violet)' },
+  { hex: '#ef4444', hex2: '#fb7185', name: 'مرجاني (Coral)' },
+  { hex: '#0f766e', hex2: '#2dd4bf', name: 'تيل (Teal)' },
+  { hex: '#475569', hex2: '#94a3b8', name: 'رمادي فحمي (Slate)' }
+];
+const BLK_MONTHS_AR = [
+  '01 - يناير (Jan)', '02 - فبراير (Feb)', '03 - مارس (Mar)', '04 - أبريل (Apr)',
+  '05 - مايو (May)', '06 - يونيو (Jun)', '07 - يوليو (Jul)', '08 - أغسطس (Aug)',
+  '09 - سبتمبر (Sep)', '10 - أكتوبر (Oct)', '11 - نوفمبر (Nov)', '12 - ديسمبر (Dec)'
+];
+let blkSelectedColor = BLK_COLORS[0];
+let blkEditingId = null;
+let blkViewMode = 'cards';
+let _blkInited = false;
 window.rordoEditing = null;
 window.activeOrderCategory = 'Foam';
 window.chartSeriesVisible = { foam: true, mattress: true, plas: true };
@@ -11123,7 +11143,9 @@ function renderAllTables() {
   if (typeof renderCompleteShipmentsTable === 'function') renderCompleteShipmentsTable();
   if (typeof renderRecordOrdersOnlineTable === 'function') renderRecordOrdersOnlineTable();
   if (typeof initRecordOrderFormIfEmpty === 'function') initRecordOrderFormIfEmpty();
-  if (typeof renderBlocksWarehouse === 'function') renderBlocksWarehouse();
+  if (typeof renderBlocksWarehouse === 'function') {
+    try { renderBlocksWarehouse(); } catch (e) { console.error('renderBlocksWarehouse:', e); }
+  }
   renderMessagesFeed();
 
   const usersBody = document.getElementById('usersTableBody');
@@ -12955,8 +12977,8 @@ generateClientReport(false);
   document.querySelectorAll('[data-page="completeshipment"]').forEach(c => {
     document.querySelectorAll('[data-page="tracking"]').forEach(t => { if (c.parentNode === t.parentNode) c.after(t); });
   });
-  document.querySelectorAll('[data-page="tracking"]').forEach(t => {
-    document.querySelectorAll('[data-page="blocks"]').forEach(b => { if (t.parentNode === b.parentNode) t.after(b); });
+  document.querySelectorAll('[data-page="messages"]').forEach(m => {
+    document.querySelectorAll('[data-page="blocks"]').forEach(b => { if (m.parentNode === b.parentNode) m.before(b); });
   });
   document.querySelectorAll('[data-page="orders"]').forEach(o => {
     document.querySelectorAll('[data-page="quotation"],[data-page="orderrequest"]').forEach(q => { if (o.parentNode === q.parentNode) o.before(q); });
@@ -18072,25 +18094,8 @@ window.downloadActiveChatTxt = downloadActiveChatTxt;
 window.deleteActiveStaffThread = deleteActiveStaffThread;
 
 // ═══ SPONGE BLOCKS WAREHOUSE MODULE (مخزن البلوكات) ═══
-const BLK_COLORS = [
-  { hex: '#f59e0b', hex2: '#fbbf24', name: 'ذهبي (Amber)' },
-  { hex: '#0ea5e9', hex2: '#38bdf8', name: 'سماوي (Sky)' },
-  { hex: '#10b981', hex2: '#34d399', name: 'زمردي (Emerald)' },
-  { hex: '#ec4899', hex2: '#f472b6', name: 'وردي (Pink)' },
-  { hex: '#8b5cf6', hex2: '#a78bfa', name: 'بنفسجي (Violet)' },
-  { hex: '#ef4444', hex2: '#fb7185', name: 'مرجاني (Coral)' },
-  { hex: '#0f766e', hex2: '#2dd4bf', name: 'تيل (Teal)' },
-  { hex: '#475569', hex2: '#94a3b8', name: 'رمادي فحمي (Slate)' }
-];
-const BLK_MONTHS_AR = [
-  '01 - يناير (Jan)', '02 - فبراير (Feb)', '03 - مارس (Mar)', '04 - أبريل (Apr)',
-  '05 - مايو (May)', '06 - يونيو (Jun)', '07 - يوليو (Jul)', '08 - أغسطس (Aug)',
-  '09 - سبتمبر (Sep)', '10 - أكتوبر (Oct)', '11 - نوفمبر (Nov)', '12 - ديسمبر (Dec)'
-];
-let blkSelectedColor = BLK_COLORS[0];
-let blkEditingId = null;
-let blkViewMode = 'cards';
-let _blkInited = false;
+// Constants BLK_COLORS, BLK_MONTHS_AR, blkSelectedColor, blkEditingId, blkViewMode, _blkInited
+// are declared near blocksWarehouseList at top-level so startup renderAllTables() never hits a TDZ error.
 
 function buildBlk3DCubeSvg(hex, size = 76) {
   const c = String(hex || '#f59e0b');
@@ -18447,19 +18452,25 @@ async function saveBlockWarehouseEntry() {
         day: mDate ? mDate[3] : String(new Date().getDate()).padStart(2, '0')
       }
     };
-    const r = await api('saveBlock', payload);
+    const r = await api('saveBlockItem', payload);
     if (r && r.rev) serverDataRev = String(r.rev);
     if (r && r.record) {
       const idx = blocksWarehouseList.findIndex(x => String(x.blockId) === String(r.record.blockId));
       if (idx >= 0) blocksWarehouseList[idx] = r.record;
       else blocksWarehouseList.unshift(r.record);
     }
+    const driveBtn = document.getElementById('blkTodayDriveBtn');
+    const drvUrl = (r && (r.saveDateFolderUrl || r.folderUrl)) || '';
+    if (driveBtn && drvUrl) {
+      driveBtn.href = drvUrl;
+      driveBtn.style.display = 'inline-flex';
+    }
     resetBlkForm();
     toggleBlkFormCard(false);
     renderBlocksWarehouse();
     savePortalCache(currentLoggedUser);
-    setSyncStatus('ok', 'Online · Saved Blocks to Drive & Sheets');
-    showToast('تم حفظ البلوك ومزامنته في Google Sheets و Google Drive بنجاح.', 'success');
+    setSyncStatus('ok', 'Online · Saved Blocks & Daily Inventory to Drive & Sheets');
+    showToast(`تم حفظ البلوك وتسجيل جرد اليوم تلقائياً في Google Sheets و Drive (Blocks_Warehouse/${r.saveDate || ''}).`, 'success');
   } catch (e) {
     setSyncStatus('error', 'Save failed: ' + e.message);
     showToast('خطأ في حفظ البلوك: ' + e.message, 'error');
@@ -18482,13 +18493,19 @@ async function adjustBlkQty(blockId, delta) {
   const numEl = document.getElementById('blkQtyNum_' + blockId);
   if (numEl) numEl.classList.add('bumped');
   try {
-    setSyncStatus('saving', 'Auto-syncing block count…');
-    const r = await api('saveBlock', { record: b });
+    setSyncStatus('saving', 'Auto-syncing block count & daily inventory…');
+    const r = await api('saveBlockItem', { record: b });
     if (r && r.rev) serverDataRev = String(r.rev);
     if (r && r.record) {
       const idx = blocksWarehouseList.findIndex(x => String(x.blockId) === String(blockId));
       if (idx >= 0) blocksWarehouseList[idx] = r.record;
       renderBlocksWarehouse();
+    }
+    const driveBtn = document.getElementById('blkTodayDriveBtn');
+    const drvUrl = (r && (r.saveDateFolderUrl || r.folderUrl)) || '';
+    if (driveBtn && drvUrl) {
+      driveBtn.href = drvUrl;
+      driveBtn.style.display = 'inline-flex';
     }
     savePortalCache(currentLoggedUser);
     setSyncStatus('ok', 'Online · Saved Block #' + (b.blockCode || ''));
@@ -18529,7 +18546,7 @@ async function deleteBlockEntry(blockId) {
   renderBlocksWarehouse();
   try {
     setSyncStatus('saving', 'Deleting block…');
-    const r = await api('deleteBlock', { blockId });
+    const r = await api('deleteBlockItem', { blockId });
     if (r && r.rev) serverDataRev = String(r.rev);
     savePortalCache(currentLoggedUser);
     setSyncStatus('ok', 'Online · Block deleted');
