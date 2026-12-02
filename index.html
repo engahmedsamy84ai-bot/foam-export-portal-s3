@@ -4796,6 +4796,199 @@ tbody tr{transition:background-color .15s ease}
 
 .cw-msg-time{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--ink-4);font-weight:600;margin-top:3px}
 .cw-welcome-dt{display:inline-flex;align-items:center;gap:5px;margin-top:5px;padding:2px 8px;border-radius:8px;background:rgba(29,78,216,0.08);color:var(--royal);font-size:10px;font-weight:700}
+
+/* ═══ SPONGE BLOCKS WAREHOUSE (مخزن البلوكات) ═══ */
+.nav-item[data-page="blocks"] .nav-ico,.mb-item[data-page="blocks"] .mb-ico{
+  background:linear-gradient(135deg,#fde047 0%,#f59e0b 52%,#ec4899 100%);
+  color:#fff;box-shadow:0 4px 12px rgba(245,158,11,.28);
+}
+.nav-item[data-page="blocks"] .nav-ico i,.mb-item[data-page="blocks"] .mb-ico i{
+  animation:blkCubeFloat 2.8s ease-in-out infinite;
+}
+.nav-item[data-page="blocks"]:hover,.nav-item.active[data-page="blocks"]{
+  background:linear-gradient(90deg,rgba(245,158,11,.12),rgba(236,72,153,.09));
+}
+@keyframes blkCubeFloat{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-2px) rotate(-6deg)}
+}
+@keyframes blkHeroShift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+@keyframes blkCardPop{
+  0%{opacity:0;transform:translateY(14px) scale(.97)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes blkPulseBump{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.18)}
+  100%{transform:scale(1)}
+}
+@keyframes blkFloat3D{
+  0%,100%{transform:translateY(0px) rotateX(0deg)}
+  50%{transform:translateY(-5px) rotateX(4deg)}
+}
+#page-blocks{
+  --blk-accent:#f59e0b;
+  --blk-pink:#ec4899;
+  --blk-sky:#0ea5e9;
+  --blk-emerald:#10b981;
+  --blk-violet:#8b5cf6;
+  font-variant-numeric:tabular-nums;
+}
+#page-blocks .blk-hero{
+  position:relative;overflow:hidden;border-radius:18px;padding:20px 24px;margin-bottom:16px;
+  color:#fff;
+  background:linear-gradient(125deg,#0f172a 0%,#1e3a8a 28%,#7c3aed 58%,#db2777 82%,#f59e0b 100%);
+  background-size:240% 240%;animation:blkHeroShift 14s ease infinite;
+  box-shadow:0 14px 34px rgba(30,58,138,.24);
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+}
+#page-blocks .blk-hero::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.22),transparent 42%),
+             radial-gradient(circle at 12% 85%,rgba(56,189,248,.18),transparent 45%);
+}
+#page-blocks .blk-hero-left{position:relative;z-index:2;display:flex;align-items:center;gap:16px;min-width:260px;flex:1}
+#page-blocks .blk-hero-cube{
+  width:62px;height:62px;border-radius:16px;flex-shrink:0;
+  background:rgba(255,255,255,.15);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.28);
+  display:flex;align-items:center;justify-content:center;
+  animation:blkFloat3D 3.4s ease-in-out infinite;
+  box-shadow:0 10px 24px rgba(15,23,42,.26);
+}
+#page-blocks .blk-hero-title{font-family:'Cairo','Inter',sans-serif;font-size:22px;font-weight:900;line-height:1.25;letter-spacing:-.2px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#page-blocks .blk-hero-badge{
+  font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.32);letter-spacing:.3px;
+}
+#page-blocks .blk-hero-sub{font-family:'Cairo','Inter',sans-serif;font-size:12.5px;color:rgba(255,255,255,.88);margin-top:4px;font-weight:600}
+#page-blocks .blk-hero-actions{position:relative;z-index:2;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#page-blocks .blk-btn-glass{
+  border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.16);backdrop-filter:blur(8px);
+  color:#fff;padding:9px 15px;border-radius:11px;font-size:12.5px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;transition:transform .16s ease,background .16s ease;
+}
+#page-blocks .blk-btn-glass:hover{background:rgba(255,255,255,.26);transform:translateY(-1px)}
+#page-blocks .blk-btn-primary{
+  border:0;background:linear-gradient(135deg,#fde047,#f59e0b);color:#1e293b;
+  padding:9px 16px;border-radius:11px;font-size:12.5px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;box-shadow:0 8px 20px rgba(245,158,11,.36);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+#page-blocks .blk-btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(245,158,11,.46)}
+
+#page-blocks .blk-kpis{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px;
+}
+#page-blocks .blk-kpi{
+  position:relative;overflow:hidden;background:#fff;border:1px solid #e2e8f0;border-radius:14px;
+  padding:13px 15px;box-shadow:0 6px 18px rgba(15,23,42,.04);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+#page-blocks .blk-kpi:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,23,42,.09)}
+#page-blocks .blk-kpi::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--k-grad,linear-gradient(90deg,#f59e0b,#ec4899));
+}
+#page-blocks .blk-kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+#page-blocks .blk-kpi-lbl{font-family:'Cairo','Inter',sans-serif;font-size:11.5px;font-weight:800;color:#475569}
+#page-blocks .blk-kpi-ico{
+  width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  color:#fff;background:var(--k-grad);font-size:15px;box-shadow:0 4px 10px rgba(15,23,42,.12);
+}
+#page-blocks .blk-kpi-val{font-size:22px;font-weight:900;color:#0f172a;letter-spacing:-.5px;line-height:1.15}
+#page-blocks .blk-kpi-sub{font-size:10.5px;color:#64748b;font-weight:600;margin-top:3px}
+
+#page-blocks .blk-date-bar{
+  background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);
+  border:1px solid #dbeafe;border-radius:15px;padding:13px 15px;margin-bottom:14px;
+  box-shadow:0 6px 20px rgba(37,99,235,.06);
+  display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;
+}
+#page-blocks .blk-fld{display:flex;flex-direction:column;gap:4px;min-width:110px}
+#page-blocks .blk-fld label{font-family:'Cairo','Inter',sans-serif;font-size:11px;font-weight:800;color:#334155}
+#page-blocks .blk-fld .fi{height:37px;border-radius:9px;font-size:12.5px;font-weight:700}
+
+#page-blocks .blk-form-card{
+  background:linear-gradient(135deg,#fffbeb 0%,#ffffff 38%,#fdf2f8 100%);
+  border:1.5px solid #fde68a;border-radius:16px;padding:16px 18px;margin-bottom:16px;
+  box-shadow:0 12px 28px rgba(245,158,11,.1);animation:blkCardPop .28s ease;
+}
+#page-blocks .blk-form-grid{
+  display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:start;
+}
+#page-blocks .blk-preview-box{
+  background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+#page-blocks .blk-3d-stage{
+  width:112px;height:102px;display:flex;align-items:center;justify-content:center;
+  animation:blkFloat3D 3s ease-in-out infinite;
+}
+#page-blocks .blk-swatches{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#page-blocks .blk-swatch{
+  width:22px;height:22px;border-radius:7px;border:2px solid #fff;cursor:pointer;
+  box-shadow:0 2px 6px rgba(15,23,42,.22);transition:transform .14s ease,outline .14s ease;
+}
+#page-blocks .blk-swatch.active{transform:scale(1.18);outline:2.5px solid #0f172a}
+
+#page-blocks .blk-cards-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;
+}
+#page-blocks .blk-card{
+  position:relative;overflow:hidden;background:#fff;border-radius:16px;border:1px solid #e2e8f0;
+  padding:15px 16px;box-shadow:0 8px 22px rgba(15,23,42,.05);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  animation:blkCardPop .32s cubic-bezier(.2,.9,.3,1) both;
+}
+#page-blocks .blk-card:hover{
+  transform:translateY(-4px);box-shadow:0 16px 34px rgba(15,23,42,.11);border-color:var(--blk-c,#f59e0b);
+}
+#page-blocks .blk-card-stripe{
+  position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--blk-c,#f59e0b),var(--blk-c2,#ec4899));
+}
+#page-blocks .blk-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:4px}
+#page-blocks .blk-card-title{font-family:'Cairo','Inter',sans-serif;font-size:15px;font-weight:900;color:#0f172a;line-height:1.3}
+#page-blocks .blk-card-code{font-size:11px;font-weight:800;color:#64748b;font-family:monospace}
+#page-blocks .blk-grade-pill{
+  padding:4px 10px;border-radius:8px;font-size:11.5px;font-weight:900;color:#fff;
+  background:var(--blk-c,#f59e0b);box-shadow:0 4px 10px rgba(15,23,42,.14);white-space:nowrap;
+}
+#page-blocks .blk-card-mid{
+  display:flex;align-items:center;gap:12px;margin:12px 0;padding:10px;border-radius:12px;
+  background:linear-gradient(135deg,#f8fafc,#f1f5f9);border:1px solid #e2e8f0;
+}
+#page-blocks .blk-card-metrics{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:11.5px}
+#page-blocks .blk-m-lbl{color:#64748b;font-weight:700;font-size:10px}
+#page-blocks .blk-m-val{color:#0f172a;font-weight:900;font-size:12.5px}
+#page-blocks .blk-qty-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;
+  padding-top:10px;border-top:1px dashed #e2e8f0;
+}
+#page-blocks .blk-stepper{display:inline-flex;align-items:center;gap:6px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:3px 6px}
+#page-blocks .blk-step-btn{
+  width:26px;height:26px;border-radius:7px;border:0;font-weight:900;font-size:14px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;transition:transform .12s ease,background .12s ease;
+}
+#page-blocks .blk-step-btn.minus{background:#fee2e2;color:#b91c1c}
+#page-blocks .blk-step-btn.plus{background:#dcfce7;color:#15803d}
+#page-blocks .blk-step-btn:hover{transform:scale(1.08)}
+#page-blocks .blk-qty-num{min-width:34px;text-align:center;font-weight:900;font-size:15px;color:#0f172a}
+#page-blocks .blk-qty-num.bumped{animation:blkPulseBump .35s ease}
+#page-blocks .blk-color-dot{width:12px;height:12px;border-radius:4px;display:inline-block;vertical-align:middle;margin-inline-end:6px;border:1px solid rgba(15,23,42,.2)}
+#page-blocks .blk-perm-chip{display:inline-block;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:800;margin:1px;border:1px solid rgba(15,23,42,.08)}
+
+@media (max-width:1100px){
+  #page-blocks .blk-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #page-blocks .blk-form-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  #page-blocks .blk-hero,#page-blocks .blk-hero-cube,#page-blocks .blk-3d-stage,#page-blocks .blk-card,.nav-item[data-page="blocks"] .nav-ico i{animation:none !important;transition:none !important}
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -5042,6 +5235,10 @@ tbody tr{transition:background-color .15s ease}
         </div>
         <div class="nav-item" data-page="tracking" onclick="goPage('tracking')" style="display:none">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-truck"></i></span><span>Shipment Tracking</span></div>
+        </div>
+        <div class="nav-item" data-page="blocks" onclick="goPage('blocks')" style="display:none">
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-box"></i></span><span>مخزن البلوكات</span></div>
+          <span class="nav-badge" id="blkNavBadge" style="display:none">0</span>
         </div>
         <div class="nav-item" data-page="neworder" onclick="goPage('neworder')" style="display:none">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-file-plus"></i></span><span>New Order</span></div>
@@ -6783,6 +6980,221 @@ tbody tr{transition:background-color .15s ease}
     </div>
       </div>
 
+      <!-- ── PAGE: SPONGE BLOCKS WAREHOUSE (مخزن البلوكات) ── -->
+      <div class="page" id="page-blocks">
+        <div class="blk-hero">
+          <div class="blk-hero-left">
+            <div class="blk-hero-cube" aria-hidden="true">
+              <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+                <polygon points="32,6 56,19 32,32 8,19" fill="#fde047" stroke="#ffffff" stroke-width="2"/>
+                <polygon points="8,19 32,32 32,57 8,44" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+                <polygon points="56,19 32,32 32,57 56,44" fill="#db2777" stroke="#ffffff" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="blk-hero-title">
+                <span>مخزن البلوكات — Sponge Blocks Warehouse</span>
+                <span class="blk-hero-badge" id="blkSyncBadge">Auto-Save: Google Sheets &amp; Drive</span>
+              </div>
+              <div class="blk-hero-sub">إدارة تفاعلية لأصناف ومقاسات وعدد بلوكات الإسفنج · فلترة باليوم والشهر والسنة · تقارير فورية وأرشفة تلقائية في Google Drive و Google Sheets</div>
+            </div>
+          </div>
+          <div class="blk-hero-actions">
+            <button class="blk-btn-primary" type="button" data-write="blocks" onclick="toggleBlkFormCard(true)"><i class="ti ti-plus"></i><span>إضافة بلوك جديد</span></button>
+            <button class="blk-btn-glass" type="button" onclick="generateBlocksReport(true)"><i class="ti ti-file-analytics"></i><span>عمل تقرير &amp; Drive</span></button>
+            <button class="blk-btn-glass" type="button" onclick="blkForceRefresh()"><i class="ti ti-refresh"></i><span>تحديث فورى</span></button>
+          </div>
+        </div>
+
+        <!-- Animated KPIs -->
+        <div class="blk-kpis">
+          <div class="blk-kpi" style="--k-grad:linear-gradient(90deg,#f59e0b,#f97316)">
+            <div class="blk-kpi-top"><span class="blk-kpi-lbl">إجمالي عدد البلوكات</span><span class="blk-kpi-ico"><i class="ti ti-box"></i></span></div>
+            <div class="blk-kpi-val" id="blkKpiQty">0</div>
+            <div class="blk-kpi-sub" id="blkKpiRowsSub">0 صنف مسجل</div>
+          </div>
+          <div class="blk-kpi" style="--k-grad:linear-gradient(90deg,#0ea5e9,#2563eb)">
+            <div class="blk-kpi-top"><span class="blk-kpi-lbl">إجمالي الحجم (m³)</span><span class="blk-kpi-ico"><i class="ti ti-cube"></i></span></div>
+            <div class="blk-kpi-val" id="blkKpiVol">0.000</div>
+            <div class="blk-kpi-sub">متر مكعب صافي</div>
+          </div>
+          <div class="blk-kpi" style="--k-grad:linear-gradient(90deg,#10b981,#059669)">
+            <div class="blk-kpi-top"><span class="blk-kpi-lbl">إجمالي الوزن (KG)</span><span class="blk-kpi-ico"><i class="ti ti-scale"></i></span></div>
+            <div class="blk-kpi-val" id="blkKpiKg">0.0</div>
+            <div class="blk-kpi-sub">محسوب تلقائياً بالكثافة</div>
+          </div>
+          <div class="blk-kpi" style="--k-grad:linear-gradient(90deg,#8b5cf6,#ec4899)">
+            <div class="blk-kpi-top"><span class="blk-kpi-lbl">الأصناف النشطة</span><span class="blk-kpi-ico"><i class="ti ti-palette"></i></span></div>
+            <div class="blk-kpi-val" id="blkKpiGrades">0</div>
+            <div class="blk-kpi-sub">أنواع وكثافات مختلفة</div>
+          </div>
+          <div class="blk-kpi" style="--k-grad:linear-gradient(90deg,#ef4444,#f43f5e)">
+            <div class="blk-kpi-top"><span class="blk-kpi-lbl">رصيد منخفض (&le; 5)</span><span class="blk-kpi-ico"><i class="ti ti-alert-triangle"></i></span></div>
+            <div class="blk-kpi-val" id="blkKpiLow">0</div>
+            <div class="blk-kpi-sub">يحتاج إعادة إنتاج</div>
+          </div>
+        </div>
+
+        <!-- Day / Month / Year Selection & Filter Bar -->
+        <div class="blk-date-bar">
+          <div class="blk-fld">
+            <label for="blkFilterYear">السنة (Year)</label>
+            <select class="fi" id="blkFilterYear" onchange="renderBlocksWarehouse()"></select>
+          </div>
+          <div class="blk-fld" style="min-width:140px">
+            <label for="blkFilterMonth">الشهر (Month)</label>
+            <select class="fi" id="blkFilterMonth" onchange="renderBlocksWarehouse()"></select>
+          </div>
+          <div class="blk-fld">
+            <label for="blkFilterDay">اليوم (Day)</label>
+            <select class="fi" id="blkFilterDay" onchange="renderBlocksWarehouse()"></select>
+          </div>
+          <div class="blk-fld">
+            <label for="blkQuickDate">تاريخ محدد سريع</label>
+            <input class="fi" id="blkQuickDate" type="date" onchange="applyBlkQuickDate(this.value)">
+          </div>
+          <div class="blk-fld" style="min-width:130px">
+            <label for="blkFilterGrade">الصنف / الكثافة</label>
+            <select class="fi" id="blkFilterGrade" onchange="renderBlocksWarehouse()"></select>
+          </div>
+          <div class="blk-fld" style="flex:1;min-width:180px">
+            <label for="blkSearchInp">بحث سريع</label>
+            <input class="fi" id="blkSearchInp" type="text" placeholder="ابحث بالصنف أو المقاس أو الكود أو الرف..." oninput="renderBlocksWarehouse()">
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <button class="btn-outline" type="button" onclick="setBlkFilterToday()" title="عرض رصيد اليوم"><i class="ti ti-calendar-event"></i> اليوم</button>
+            <button class="btn-outline" type="button" onclick="setBlkFilterAllDates()" title="عرض كل الأيام والشهور"><i class="ti ti-calendar-stats"></i> الكل</button>
+            <button class="btn-outline" type="button" id="blkViewToggleBtn" onclick="toggleBlkViewMode()"><i class="ti ti-table"></i> <span>جدول / بطاقات</span></button>
+          </div>
+        </div>
+
+        <!-- Quick Add / Edit Sponge Block Drawer -->
+        <div class="blk-form-card" id="blkFormCard" style="display:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+            <div style="font-family:'Cairo','Inter',sans-serif;font-size:15.5px;font-weight:900;color:#0f172a;display:flex;align-items:center;gap:8px">
+              <i class="ti ti-box" style="color:#f59e0b"></i>
+              <span id="blkFormHeading">إضافة بلوك إسفنج جديد إلى المخزن</span>
+            </div>
+            <button class="btn-outline" type="button" onclick="toggleBlkFormCard(false)">إغلاق</button>
+          </div>
+          <div class="blk-form-grid">
+            <div class="blk-preview-box">
+              <div class="blk-3d-stage" id="blk3dPreview"></div>
+              <div style="font-size:11.5px;font-weight:800;color:#0f172a" id="blkPreviewCalc">0.000 m³ / بلوك · 0.00 كجم إجمالي</div>
+              <div style="font-size:10.5px;color:#64748b;font-weight:700">اختر لون تمييز البلوك:</div>
+              <div class="blk-swatches" id="blkColorSwatches"></div>
+            </div>
+            <div class="form-grid" style="margin-bottom:0">
+              <div>
+                <label>الصنف / النوع *</label>
+                <input class="fi" id="blkItemName" list="blkItemPresets" placeholder="مثال: سفنج سوبر سوفت" oninput="updateBlkLivePreview()">
+                <datalist id="blkItemPresets">
+                  <option value="سفنج سوبر سوفت (Super Soft)">
+                  <option value="سفنج متوسط الكثافة (Medium Foam)">
+                  <option value="سفنج مضغوط عالي التحمل (High Density)">
+                  <option value="سفنج ميموري فوم (Memory Foam)">
+                  <option value="سفنج ريبوند (Rebond Foam)">
+                  <option value="سفنج مرن HR (High Resilience)">
+                </datalist>
+              </div>
+              <div>
+                <label>الدرجة / الكثافة (Grade)</label>
+                <input class="fi" id="blkGrade" list="blkGradePresets" placeholder="D28 / D30 / HR35" value="D30" oninput="autoFillBlkDensity();updateBlkLivePreview()">
+                <datalist id="blkGradePresets">
+                  <option value="D18"><option value="D20"><option value="D24"><option value="D26"><option value="D28"><option value="D30"><option value="D33"><option value="D36"><option value="D40"><option value="HR35"><option value="Visco50">
+                </datalist>
+              </div>
+              <div>
+                <label>الكود (تلقائي إذا ترك فارغاً)</label>
+                <input class="fi" id="blkCode" placeholder="BLK-2026-001">
+              </div>
+              <div>
+                <label>التاريخ (يوم / شهر / سنة) *</label>
+                <input class="fi" id="blkEntryDate" type="date" onchange="updateBlkLivePreview()">
+              </div>
+              <div>
+                <label>الطول (سم · L)</label>
+                <input class="fi" id="blkLen" type="number" min="1" step="1" value="200" oninput="updateBlkLivePreview()">
+              </div>
+              <div>
+                <label>العرض (سم · W)</label>
+                <input class="fi" id="blkWid" type="number" min="1" step="1" value="160" oninput="updateBlkLivePreview()">
+              </div>
+              <div>
+                <label>الارتفاع (سم · H)</label>
+                <input class="fi" id="blkHei" type="number" min="1" step="1" value="105" oninput="updateBlkLivePreview()">
+              </div>
+              <div>
+                <label>عدد البلوكات (الكمية) *</label>
+                <input class="fi" id="blkQty" type="number" min="0" step="1" value="10" oninput="updateBlkLivePreview()">
+              </div>
+              <div>
+                <label>الكثافة الفعلية (كجم / م³)</label>
+                <input class="fi" id="blkDensity" type="number" min="0" step="0.5" value="30" oninput="updateBlkLivePreview()">
+              </div>
+              <div>
+                <label>حالة الحركة</label>
+                <select class="fi" id="blkMovementType">
+                  <option value="In Stock">رصيد بالمخزن (In Stock)</option>
+                  <option value="Added">وارد إنتاج جديد (Added)</option>
+                  <option value="Withdrawn">منصرف للتشغيل (Withdrawn)</option>
+                  <option value="Returned">مرتجع للمخزن (Returned)</option>
+                </select>
+              </div>
+              <div>
+                <label>مكان التخزين / الرف (Rack)</label>
+                <input class="fi" id="blkRack" placeholder="مثال: Zone A - Rack 03">
+              </div>
+              <div>
+                <label>ملاحظات</label>
+                <input class="fi" id="blkNotes" placeholder="تفاصيل الجودة أو الماكينة...">
+              </div>
+              <div style="grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px;margin-top:4px;flex-wrap:wrap">
+                <button class="btn-outline" type="button" onclick="resetBlkForm()">مسح الحقول</button>
+                <button class="btn-blue" type="button" id="blkSaveBtn" onclick="saveBlockWarehouseEntry()"><i class="ti ti-device-floppy"></i><span>حفظ ومزامنة في Google Sheets و Drive</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Animated Cards View -->
+        <div id="blkCardsSection">
+          <div class="blk-cards-grid" id="blkCardsGrid"></div>
+        </div>
+
+        <!-- Detailed Ledger Table View -->
+        <div class="tbl-wrap" id="blkTableSection" style="display:none;margin-top:14px">
+          <div class="tbl-head">
+            <span class="tbl-head-title" id="blkTableTitle">سجل بلوكات الإسفنج التفصيلي</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn-outline" type="button" onclick="exportBlocksExcel()"><i class="ti ti-file-spreadsheet"></i> تصدير Excel</button>
+              <button class="btn-outline" type="button" onclick="generateBlocksReport(true)"><i class="ti ti-printer"></i> تقرير &amp; Drive</button>
+            </div>
+          </div>
+          <div class="tbl-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>الكود</th>
+                  <th>الصنف واللون</th>
+                  <th>الدرجة</th>
+                  <th>المقاس (سم)</th>
+                  <th>العدد</th>
+                  <th>الحجم (m³)</th>
+                  <th>الوزن (KG)</th>
+                  <th>الحركة</th>
+                  <th>الرف</th>
+                  <th>التاريخ</th>
+                  <th>Drive</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="blkTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
       <!-- ── PAGE: NEW ORDER (client accounts) ── -->
       <div class="page" id="page-neworder">
         <div class="page-header">
@@ -7017,7 +7429,9 @@ tbody tr{transition:background-color .15s ease}
                   <th>Orders</th>
                   <th>Production</th>
                   <th>Packing list</th>
+                  <th>Blocks</th>
                   <th>Messages</th>
+                  <th>Other Pages</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -7067,6 +7481,10 @@ tbody tr{transition:background-color .15s ease}
     <div class="mb-item" data-page="tracking" onclick="goPage('tracking')" style="display:none">
       <span class="mb-ico"><i class="ti ti-truck"></i></span>
       <span>Shipment Tracking</span>
+    </div>
+    <div class="mb-item" data-page="blocks" onclick="goPage('blocks')" style="display:none">
+      <span class="mb-ico"><i class="ti ti-box"></i></span>
+      <span>البلوكات</span>
     </div>
     <div class="mb-item" data-page="neworder" onclick="goPage('neworder')" style="display:none">
       <span class="mb-ico"><i class="ti ti-file-plus"></i></span>
@@ -7574,15 +7992,35 @@ function updateInternetStatusLED() {
   }
 }
 
+let serverDataRev = '';
+let syncCheckInFlight = false;
+
+function hasLocalDiffChanges() {
+  for (const [table, cfg] of Object.entries(DIFF_TABLES)) {
+    const list = cfg.get();
+    const base = serverBaseline[table] || new Map();
+    if (list.length !== base.size) return true;
+    for (const o of list) {
+      if (base.get(String(o[cfg.key])) !== JSON.stringify(o)) return true;
+    }
+  }
+  return false;
+}
+
 function startAutoSyncPolling() {
   if (pollHandle) clearInterval(pollHandle);
   pollHandle = setInterval(() => {
     updateInternetStatusLED();
     const isOnline = typeof navigator !== 'undefined' ? navigator.onLine !== false : true;
     if (!isOnline || document.hidden) return;
-    if (sessionToken && !isSyncRunning) {
-      queueSync(false, true, true);
-    } else if (!sessionToken) {
+    if (sessionToken) {
+      if (isSyncRunning || syncCheckInFlight) return;
+      if (hasLocalDiffChanges()) {
+        queueSync(true, false, true);
+      } else {
+        checkServerRevisionAndSync(false);
+      }
+    } else {
       const syncEl = document.getElementById('syncStatus');
       if (syncEl && syncEl.dataset.state !== 'saving') {
         syncEl.dataset.state = 'ok';
@@ -7593,13 +8031,21 @@ function startAutoSyncPolling() {
       if (typeof populateRoOrderDatalist === 'function') populateRoOrderDatalist();
       if (typeof renderRecordOrdersOnlineTable === 'function') renderRecordOrdersOnlineTable();
     }
-  }, 10000);
+  }, 3500);
+  if (!window._revVisBound) {
+    window._revVisBound = true;
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && sessionToken && !isSyncRunning && !syncCheckInFlight) {
+        checkServerRevisionAndSync(false);
+      }
+    });
+  }
 }
 
 window.addEventListener('online', () => {
   updateInternetStatusLED();
   showToast('Internet connection restored (Online).', 'success');
-  if (sessionToken) queueSync(true, true, true);
+  if (sessionToken) checkServerRevisionAndSync(true);
 });
 window.addEventListener('offline', () => {
   updateInternetStatusLED();
@@ -7617,6 +8063,7 @@ let mattressOrdersList = [];
 let orderRequestsList = [];
 let completeShipmentsList = [];
 let recordOrdersOnlineList = [];
+let blocksWarehouseList = [];
 window.rordoEditing = null;
 window.activeOrderCategory = 'Foam';
 window.chartSeriesVisible = { foam: true, mattress: true, plas: true };
@@ -8110,6 +8557,8 @@ function savePortalCache(u) {
       orderRequestsList,
       completeShipmentsList,
       recordOrdersOnlineList,
+      blocksWarehouseList,
+      serverDataRev,
       systemUsers: (Array.isArray(systemUsers) ? systemUsers : []).slice(0, 60),
       settings: {
         whatsapp: companyWhatsAppNumber || '',
@@ -8149,6 +8598,7 @@ function hydratePortalCache(u) {
         syncOrderAutoStatus(c);
         return c;
       });
+    if (snap.serverDataRev) serverDataRev = String(snap.serverDataRev);
     if (Array.isArray(snap.clientsList)) clientsList = snap.clientsList;
     if (Array.isArray(snap.packingOrders)) packingOrders = norm(snap.packingOrders);
     if (Array.isArray(snap.foamOrdersList)) foamOrdersList = norm(snap.foamOrdersList);
@@ -8164,6 +8614,7 @@ function hydratePortalCache(u) {
       completeShipmentsList = snap.completeShipmentsList.filter(cs => cs && !isOrderRecentlyDeleted(cs.reqNo, cs.ordNo));
     }
     if (Array.isArray(snap.recordOrdersOnlineList)) recordOrdersOnlineList = snap.recordOrdersOnlineList;
+    if (Array.isArray(snap.blocksWarehouseList)) blocksWarehouseList = snap.blocksWarehouseList;
     if (Array.isArray(snap.systemUsers) && snap.systemUsers.length) systemUsers = snap.systemUsers;
     if (snap.settings) applyAdminSettingsToUI(snap.settings);
     for (const [table, cfg] of Object.entries(DIFF_TABLES)) {
@@ -9766,22 +10217,54 @@ async function saveEditClient() {
 
 // ═══ PERMISSIONS ═══
 const PERM_ROWS = [
-  { key: 'clients', label: 'Clients data', icon: 'ti-users', letter: 'c' },
-  { key: 'orders', label: 'Orders', icon: 'ti-file-invoice', letter: 'o' },
-  { key: 'production', label: 'Production', icon: 'ti-settings-automation', letter: 'r' },
-  { key: 'packing', label: 'Packing list', icon: 'ti-clipboard-list', letter: 'p' },
-  { key: 'messages', label: 'Messages', icon: 'ti-mail-bolt', letter: 'm' },
-  { key: 'users', label: 'User management', icon: 'ti-shield-lock', letter: 'u' }
+  { key: 'dashboard',        label: 'Dashboard',                 icon: 'ti-layout-dashboard',    letter: 'd' },
+  { key: 'clients',          label: 'Clients data',              icon: 'ti-users',               letter: 'c' },
+  { key: 'quotation',        label: 'Quotation',                 icon: 'ti-file-invoice',        letter: 'q' },
+  { key: 'orders',           label: 'Orders (Foam & Mattress)',  icon: 'ti-truck-delivery',      letter: 'o' },
+  { key: 'clientrequests',   label: 'Order Request (Staff)',     icon: 'ti-clipboard-check',     letter: 'k' },
+  { key: 'recordorder',      label: 'Record Order Online',       icon: 'ti-clipboard-plus',      letter: 'e' },
+  { key: 'production',       label: 'Production',                icon: 'ti-settings-automation', letter: 'r' },
+  { key: 'packing',          label: 'Packing list',              icon: 'ti-clipboard-list',      letter: 'p' },
+  { key: 'completeshipment', label: 'Complete Shipment Details', icon: 'ti-package-export',      letter: 's' },
+  { key: 'tracking',         label: 'Shipment Tracking',         icon: 'ti-truck',               letter: 't' },
+  { key: 'blocks',           label: 'مخزن البلوكات (Blocks)',     icon: 'ti-box',                 letter: 'b' },
+  { key: 'messages',         label: 'Messages',                  icon: 'ti-mail-bolt',           letter: 'm' },
+  { key: 'users',            label: 'User management',           icon: 'ti-shield-lock',         letter: 'u' }
 ];
 const PERM_LEVELS = [['None', 'No access'], ['Read', 'Read only'], ['Write', 'Read + write'], ['Full edit', 'Full control']];
 let permTarget = null;
 let myPerms = null;
 
+function effectivePerm(userObj, key) {
+  if (!userObj) return 'None';
+  if (userObj.admin || userObj.dash === 'Admin' || String(userObj.username || '').toLowerCase() === 'admin') return 'Full edit';
+  const valid = ['None', 'Read', 'Write', 'Full edit', 'Admin'];
+  const raw = String(userObj[key] || '').trim();
+  if (valid.includes(raw)) return raw;
+  const selfClient = Boolean(userObj.clientSelf || userObj.clientSelfOnly || userObj.title === 'Self-Registered Client');
+  if (key === 'dashboard') return selfClient ? 'None' : 'Read';
+  if (key === 'quotation') return selfClient ? 'None' : (valid.includes(userObj.orders) ? userObj.orders : 'None');
+  if (key === 'clientrequests') return selfClient ? 'None' : (valid.includes(userObj.orders) ? userObj.orders : 'None');
+  if (key === 'recordorder') {
+    if (selfClient) return 'None';
+    if (['Write','Full edit','Admin'].includes(userObj.orders) || ['Write','Full edit','Admin'].includes(userObj.packing)) return 'Write';
+    return valid.includes(userObj.orders) ? userObj.orders : (valid.includes(userObj.packing) ? userObj.packing : 'None');
+  }
+  if (key === 'completeshipment') {
+    if (selfClient) return 'None';
+    if (['Write','Full edit','Admin'].includes(userObj.packing) || ['Write','Full edit','Admin'].includes(userObj.orders)) return 'Write';
+    return valid.includes(userObj.packing) ? userObj.packing : (valid.includes(userObj.orders) ? userObj.orders : 'None');
+  }
+  if (key === 'tracking') return 'Read';
+  if (key === 'blocks') return 'None';
+  return 'None';
+}
+
 function hasPageRead(key) {
   if (!myPerms) return true;
   if (myPerms.admin) return true;
-  if (isClientSelfAccount && key !== 'clients' && key !== 'orders') return false;
-  const v = myPerms[key];
+  if (isClientSelfAccount && !['clients', 'orders', 'tracking'].includes(key)) return false;
+  const v = effectivePerm(myPerms, key);
   return v === 'Read' || v === 'Write' || v === 'Full edit' || v === 'Admin';
 }
 
@@ -9789,7 +10272,7 @@ function hasPageWrite(key) {
   if (!myPerms) return true;
   if (myPerms.admin) return true;
   if (isClientSelfAccount && key !== 'clients' && key !== 'orders') return false;
-  const v = myPerms[key];
+  const v = effectivePerm(myPerms, key);
   return v === 'Write' || v === 'Full edit' || v === 'Admin';
 }
 
@@ -9797,7 +10280,7 @@ function hasPageFull(key) {
   if (!myPerms) return true;
   if (myPerms.admin) return true;
   if (isClientSelfAccount && key !== 'clients' && key !== 'orders') return false;
-  const v = myPerms[key];
+  const v = effectivePerm(myPerms, key);
   return v === 'Full edit' || v === 'Admin';
 }
 
@@ -9822,7 +10305,8 @@ function readPerms(prefix) {
 }
 
 function resetNewUserPerms() {
-  document.getElementById('nuPermBox').innerHTML = permTableHTML({}, 'n');
+  const defaults = { dashboard: 'Read', tracking: 'Read' };
+  document.getElementById('nuPermBox').innerHTML = permTableHTML(defaults, 'n');
 }
 
 function openPermModal(idx) {
@@ -9830,7 +10314,9 @@ function openPermModal(idx) {
   if (!u) return;
   permTarget = u.username;
   document.getElementById('pmUserName').textContent = u.username;
-  document.getElementById('pmPermBox').innerHTML = permTableHTML(u, 'm');
+  const resolved = {};
+  PERM_ROWS.forEach(r => { resolved[r.key] = effectivePerm(u, r.key); });
+  document.getElementById('pmPermBox').innerHTML = permTableHTML(resolved, 'm');
   document.getElementById('permModal').classList.add('open');
 }
 
@@ -9840,49 +10326,48 @@ async function savePermissions() {
   const perms = readPerms('m');
   if (u.title === 'Pending approval') u.title = 'Staff';
   try {
-    await api('saveUser', { record: Object.assign({}, u, perms) });
+    const r = await api('saveUser', { record: Object.assign({}, u, perms) });
+    if (r && r.rev) serverDataRev = String(r.rev);
   } catch (e) {
     showToast('Could not save: ' + e.message, 'error');
     return;
   }
   Object.assign(u, perms);
+  if (myPerms && myPerms.username === u.username) {
+    Object.assign(myPerms, perms);
+    applyPermissionsUIOnly(myPerms);
+  }
   document.getElementById('permModal').classList.remove('open');
   renderAllTables();
   showToast('Permissions saved.', 'success');
 }
 
-function applyPermissions(me) {
+function computePageVisibility(me) {
   myPerms = me;
   const pageVisible = {
-    dashboard: !isClientSelfAccount,
+    dashboard: !isClientSelfAccount && hasPageRead('dashboard'),
     clients: hasPageRead('clients'),
     orders: hasPageRead('orders'),
-    clientrequests: !isClientSelfAccount && (hasPageRead('orders') || !!(myPerms && myPerms.admin)),
-    production: hasPageRead('production') || hasPageRead('orders') || hasPageRead('packing'),
+    clientrequests: !isClientSelfAccount && hasPageRead('clientrequests'),
+    production: hasPageRead('production'),
     packing: hasPageRead('packing'),
-    completeshipment: !isClientSelfAccount && (hasPageRead('packing') || hasPageRead('orders')),
-    recordorder: !isClientSelfAccount && (hasPageRead('orders') || hasPageRead('packing') || !!(myPerms && myPerms.admin)),
+    completeshipment: !isClientSelfAccount && hasPageRead('completeshipment'),
+    recordorder: !isClientSelfAccount && hasPageRead('recordorder'),
+    blocks: !isClientSelfAccount && hasPageRead('blocks'),
     messages: hasPageRead('messages'),
     users: hasPageRead('users'),
     neworder: isClientSelfAccount && !(myPerms && myPerms.admin),
-    quotation: !isClientSelfAccount || !!(myPerms && myPerms.admin),
+    quotation: !isClientSelfAccount && hasPageRead('quotation'),
     orderrequest: isClientSelfAccount && !(myPerms && myPerms.admin),
     myorder: isClientSelfAccount && !(myPerms && myPerms.admin),
-    tracking: true
+    tracking: isClientSelfAccount ? true : hasPageRead('tracking')
   };
   if (isClientSelfAccount && !(myPerms && myPerms.admin)) {
-    pageVisible.clients = false;
-    pageVisible.orders = false;
-    pageVisible.production = false;
-  }
-  if (isClientSelfAccount && !(myPerms && myPerms.admin)) {
-    ['dashboard', 'clients', 'orders', 'clientrequests', 'production', 'packing', 'completeshipment', 'recordorder', 'messages', 'users', 'neworder'].forEach(k => { pageVisible[k] = false; });
-    pageVisible.quotation = false;
+    ['dashboard', 'clients', 'orders', 'clientrequests', 'production', 'packing', 'completeshipment', 'recordorder', 'blocks', 'messages', 'users', 'neworder', 'quotation'].forEach(k => { pageVisible[k] = false; });
     pageVisible.orderrequest = true;
     pageVisible.myorder = true;
     pageVisible.tracking = true;
   }
-  // Keep "Record Order Online" under Client Order Requests for Admin/Staff (hidden for Clients)
   const roNav = document.getElementById('navRecordOrderItem');
   const anchorNav = document.querySelector('.nav-item[data-page="clientrequests"]');
   if (!isClientSelfAccount && roNav && anchorNav && anchorNav.parentNode) {
@@ -9901,6 +10386,10 @@ function applyPermissions(me) {
     clients: hasPageWrite('clients'),
     orders: hasPageWrite('orders') || hasPageWrite('packing'),
     production: hasPageWrite('production'),
+    blocks: hasPageWrite('blocks'),
+    quotation: hasPageWrite('quotation'),
+    recordorder: hasPageWrite('recordorder'),
+    completeshipment: hasPageWrite('completeshipment'),
     messages: hasPageWrite('messages'),
     users: hasPageWrite('users')
   };
@@ -9921,8 +10410,33 @@ function applyPermissions(me) {
       ? `Viewing your client profile (${clientSelfName || currentLoggedUser}) and requesting export orders.`
       : 'Manage international client accounts, first registration dates, order statements, and Excel/PDF exports.';
   }
+  return pageVisible;
+}
 
-  goPage(isClientSelfAccount ? 'orderrequest' : 'dashboard');
+function firstVisibleLandingPage(pageVisible) {
+  if (isClientSelfAccount && !(myPerms && myPerms.admin)) return 'orderrequest';
+  const order = ['dashboard', 'blocks', 'clients', 'orders', 'clientrequests', 'recordorder', 'quotation', 'production', 'packing', 'completeshipment', 'tracking', 'messages', 'users'];
+  for (const k of order) {
+    if (pageVisible[k]) return k === 'orders' ? 'orders-foam' : k;
+  }
+  return 'tracking';
+}
+
+function applyPermissionsUIOnly(me) {
+  const pv = computePageVisibility(me);
+  const active = document.querySelector('.page.active');
+  if (active && active.id) {
+    const cur = active.id.replace(/^page-/, '');
+    const permCheckKey = (cur === 'orders-foam' || cur === 'orders-mattress') ? 'orders' : cur;
+    if (pv[permCheckKey] === false) {
+      goPage(firstVisibleLandingPage(pv));
+    }
+  }
+}
+
+function applyPermissions(me) {
+  const pv = computePageVisibility(me);
+  goPage(firstVisibleLandingPage(pv));
 }
 
 function getModalOrderTargetYear() {
@@ -10609,6 +11123,7 @@ function renderAllTables() {
   if (typeof renderCompleteShipmentsTable === 'function') renderCompleteShipmentsTable();
   if (typeof renderRecordOrdersOnlineTable === 'function') renderRecordOrdersOnlineTable();
   if (typeof initRecordOrderFormIfEmpty === 'function') initRecordOrderFormIfEmpty();
+  if (typeof renderBlocksWarehouse === 'function') renderBlocksWarehouse();
   renderMessagesFeed();
 
   const usersBody = document.getElementById('usersTableBody');
@@ -10616,9 +11131,25 @@ function renderAllTables() {
   if (usersTitle) usersTitle.textContent = `Current users — ${systemUsers.length}`;
   if (usersBody) {
     const canEditUsers = hasPageFull('users');
+    const shortLabels = [
+      ['dashboard', 'Dash'],
+      ['quotation', 'Quot'],
+      ['clientrequests', 'Req'],
+      ['recordorder', 'RecOrd'],
+      ['completeshipment', 'Ship'],
+      ['tracking', 'Track'],
+      ['users', 'Users']
+    ];
     usersBody.innerHTML = systemUsers.map((u, idx) => {
       const badgeCls = (role) => role === 'Admin' ? 'b-admin' : (role === 'Full edit' ? 'b-edit' : (role === 'Write' ? 'b-write' : (role === 'Read' ? 'b-read' : 'b-none')));
       const roleLabel = (role) => role || 'None';
+      const blkRole = effectivePerm(u, 'blocks');
+      const otherHtml = shortLabels.map(([k, lbl]) => {
+        const val = effectivePerm(u, k);
+        if (val === 'None') return '';
+        const bg = val === 'Full edit' || val === 'Admin' ? '#dbeafe;color:#1e40af' : (val === 'Write' ? '#dcfce7;color:#166534' : '#f1f5f9;color:#475569');
+        return `<span class="blk-perm-chip" style="background:${bg}" title="${lbl}: ${val}">${lbl}:${val === 'Full edit' ? 'Full' : val}</span>`;
+      }).filter(Boolean).join('') || '<span style="font-size:10px;color:#94a3b8">None</span>';
       return `
         <tr>
           <td>${u.username}</td>
@@ -10628,7 +11159,9 @@ function renderAllTables() {
           <td><span class="badge ${badgeCls(u.orders)}">${roleLabel(u.orders)}</span></td>
           <td><span class="badge ${badgeCls(u.production)}">${roleLabel(u.production)}</span></td>
           <td><span class="badge ${badgeCls(u.packing)}">${roleLabel(u.packing)}</span></td>
+          <td><span class="badge ${badgeCls(blkRole)}">${roleLabel(blkRole)}</span></td>
           <td><span class="badge ${badgeCls(u.messages)}">${roleLabel(u.messages)}</span></td>
+          <td style="max-width:190px;white-space:normal;line-height:1.4">${otherHtml}</td>
           <td>
             ${canEditUsers ? `<button class="icon-btn" type="button" onclick="openPermModal(${idx})" title="Permissions"><i class="ti ti-key"></i></button>` : ''}
             ${u.isDefault ? '<span style="font-size:11px;color:var(--ink-4);font-weight:700">System</span>' : (canEditUsers ? `
@@ -11685,8 +12218,14 @@ async function saveSingleAdminSetting(settingKey, btnEl) {
   }
 }
 
-async function pullFromServer() {
-  const r = await api('getAll');
+function applyServerSyncData(r) {
+  if (!r || !r.data) return;
+  if (r.rev) serverDataRev = String(r.rev);
+  if (r.me) {
+    myPerms = r.me;
+    sessionIsAdmin = !!r.me.admin;
+    if (typeof applyPermissionsUIOnly === 'function') applyPermissionsUIOnly(r.me);
+  }
   clientsList = Array.isArray(r.data.Clients) ? r.data.Clients : [];
   const normalizeRows = arr => (Array.isArray(arr) ? arr : [])
     .filter(o => o && !isOrderRecentlyDeleted(o.reqNo, o.ordNo))
@@ -11709,28 +12248,15 @@ async function pullFromServer() {
     });
     window.myReqMap = reqMap;
     _lastOrderReqFetchTs = Date.now();
-  } else if (isClientSelfAccount || hasPageRead('orders') || hasPageRead('packing') || sessionIsAdmin) {
-    try {
-      const reqRes = await api('listOrderRequests', {});
-      if (Array.isArray(reqRes && reqRes.list)) {
-        orderRequestsList = reqRes.list.filter(q => q && !isOrderRecentlyDeleted(q.reqNo, q.ordNo));
-        const reqMap = {};
-        orderRequestsList.forEach(q => {
-          if (q && q.ordNo) {
-            reqMap[String(q.ordNo)] = q;
-            reqMap[String(q.ordNo).trim().toUpperCase()] = q;
-          }
-        });
-        window.myReqMap = reqMap;
-        _lastOrderReqFetchTs = Date.now();
-      }
-    } catch (err) { /* ignore if listOrderRequests unavailable for role */ }
   }
   if (Array.isArray(r.data.CompleteShipments)) {
     completeShipmentsList = r.data.CompleteShipments.filter(cs => cs && !isOrderRecentlyDeleted(cs.reqNo, cs.ordNo));
   }
   if (Array.isArray(r.data.RecordOrdersOnline)) {
     recordOrdersOnlineList = r.data.RecordOrdersOnline;
+  }
+  if (Array.isArray(r.data.BlocksWarehouse)) {
+    blocksWarehouseList = r.data.BlocksWarehouse;
   }
   syncOrderRequestsIntoOrderLists();
   if (Array.isArray(r.data.Users) && r.data.Users.length) {
@@ -11779,6 +12305,62 @@ async function pullFromServer() {
   }
   savePortalCache(currentLoggedUser);
 }
+
+async function pullFromServer(quietBg = false) {
+  const r = await api('getAll', {
+    includeShowcase: !quietBg,
+    includeShowcasePhotos: false,
+    includeChat: false
+  });
+  applyServerSyncData(r);
+  if (!Array.isArray(r.data.OrderRequests) && (isClientSelfAccount || hasPageRead('orders') || hasPageRead('clientrequests') || hasPageRead('packing') || sessionIsAdmin)) {
+    try {
+      const reqRes = await api('listOrderRequests', {});
+      if (Array.isArray(reqRes && reqRes.list)) {
+        orderRequestsList = reqRes.list.filter(q => q && !isOrderRecentlyDeleted(q.reqNo, q.ordNo));
+        const reqMap = {};
+        orderRequestsList.forEach(q => {
+          if (q && q.ordNo) {
+            reqMap[String(q.ordNo)] = q;
+            reqMap[String(q.ordNo).trim().toUpperCase()] = q;
+          }
+        });
+        window.myReqMap = reqMap;
+        _lastOrderReqFetchTs = Date.now();
+        syncOrderRequestsIntoOrderLists();
+        savePortalCache(currentLoggedUser);
+      }
+    } catch (err) { /* ignore if listOrderRequests unavailable for role */ }
+  }
+}
+
+async function checkServerRevisionAndSync(forceFull = false) {
+  if (!sessionToken || syncCheckInFlight || isSyncRunning) return;
+  if (typeof navigator !== 'undefined' && !navigator.onLine) return;
+  syncCheckInFlight = true;
+  try {
+    const r = await api('syncCheck', {
+      rev: serverDataRev || '',
+      force: !!forceFull
+    });
+    if (r && r.rev) serverDataRev = String(r.rev);
+    if (r && r.changed && r.data) {
+      applyServerSyncData(r);
+      refreshUI();
+      setSyncStatus('ok', 'Online · Live synced ' + new Date().toLocaleTimeString('en-GB'));
+    } else if (r && r.ok) {
+      const el = document.getElementById('syncStatus');
+      if (el && el.dataset.state !== 'saving') {
+        setSyncStatus('ok', 'Online · Fast Live (' + new Date().toLocaleTimeString('en-GB') + ')');
+      }
+    }
+  } catch (e) {
+    // Keep current UI intact on transient poll timeout
+  } finally {
+    syncCheckInFlight = false;
+  }
+}
+window.checkServerRevisionAndSync = checkServerRevisionAndSync;
 
 async function saveAdminSettings() {
   const payload = {
@@ -11855,13 +12437,13 @@ function queueSync(skipPull = false, forcePull = false, quietPoll = false) {
 }
 
 async function loadFromServer(quietMode = false) {
-  setSyncStatus(quietMode ? 'ok' : 'saving', quietMode ? 'Online · Syncing...' : 'Online · Loading...');
+  setSyncStatus(quietMode ? 'ok' : 'saving', quietMode ? 'Online · Fast Sync...' : 'Online · Loading...');
   try {
-    await pullFromServer();
+    await pullFromServer(quietMode);
     setSyncStatus('ok', 'Online · synced ' + new Date().toLocaleTimeString('en-GB'));
   } catch (e) {
     if (quietMode && navigator.onLine) {
-      setSyncStatus('ok', 'Online · Auto-Sync (10s)');
+      setSyncStatus('ok', 'Online · Fast Live (3.5s)');
     } else {
       setSyncStatus('error', 'Load failed: ' + e.message);
       if (!quietMode) showToast('Could not load data: ' + e.message, 'error');
@@ -12195,21 +12777,16 @@ async function saveNewUser() {
     return;
   }
   const perms = readPerms('n');
-  const rec = {
+  const rec = Object.assign({
     username,
     mobile: document.getElementById('nuMobile').value.trim() || '+20 10 0000 0000',
     title: document.getElementById('nuTitle').value.trim() || 'Export Coordinator',
     email: document.getElementById('nuEmail').value.trim() || '',
-    clients: perms.clients,
-    orders: perms.orders,
-    production: perms.production,
-    packing: perms.packing,
-    messages: perms.messages,
-    users: perms.users,
     isDefault: false
-  };
+  }, perms);
   try {
-    await api('saveUser', { record: rec, password: pw });
+    const r = await api('saveUser', { record: rec, password: pw });
+    if (r && r.rev) serverDataRev = String(r.rev);
   } catch (e) {
     showToast('Could not save user: ' + e.message, 'error');
     return;
@@ -12377,6 +12954,9 @@ generateClientReport(false);
   });
   document.querySelectorAll('[data-page="completeshipment"]').forEach(c => {
     document.querySelectorAll('[data-page="tracking"]').forEach(t => { if (c.parentNode === t.parentNode) c.after(t); });
+  });
+  document.querySelectorAll('[data-page="tracking"]').forEach(t => {
+    document.querySelectorAll('[data-page="blocks"]').forEach(b => { if (t.parentNode === b.parentNode) t.after(b); });
   });
   document.querySelectorAll('[data-page="orders"]').forEach(o => {
     document.querySelectorAll('[data-page="quotation"],[data-page="orderrequest"]').forEach(q => { if (o.parentNode === q.parentNode) o.before(q); });
@@ -16138,6 +16718,7 @@ try {
             lastCompleteOrderNo: res.lastCompleteOrderNo
           });
         }
+        if (res && res.rev) serverDataRev = String(res.rev);
         refreshUI();
         renderOrdersTable();
         renderProductionTable();
@@ -16231,6 +16812,7 @@ try {
             lastCompleteOrderNo: res.lastCompleteOrderNo
           });
         }
+        if (res && res.rev) serverDataRev = String(res.rev);
         refreshUI();
         renderOrdersTable();
         renderProductionTable();
@@ -16253,9 +16835,21 @@ try {
     window.goPage = function (id) {
       __goPageOR(id);
       document.body.classList.toggle('on-orderrequest', id === 'orderrequest');
-      if (id === 'myorder') { renderMyOrder(); loadMyReqMap(false).then(renderMyOrder); }
-      if (id === 'orderrequest') { prefillOrderRequest(); loadOrderRequests(false); loadShowcasePhotosIfNeeded(); }
-      if (id === 'clientrequests') { renderAdminOrderRequests(); loadOrderRequests(false); }
+      if (id === 'myorder') {
+        renderMyOrder();
+        if (typeof checkServerRevisionAndSync === 'function') checkServerRevisionAndSync(false);
+        loadMyReqMap(true).then(renderMyOrder);
+      }
+      if (id === 'orderrequest') { prefillOrderRequest(); loadOrderRequests(true); loadShowcasePhotosIfNeeded(); }
+      if (id === 'clientrequests') {
+        renderAdminOrderRequests();
+        if (typeof checkServerRevisionAndSync === 'function') checkServerRevisionAndSync(false);
+        loadOrderRequests(true);
+      }
+      if (id === 'blocks') {
+        if (typeof initBlocksWarehouseUI === 'function') initBlocksWarehouseUI();
+        if (typeof checkServerRevisionAndSync === 'function') checkServerRevisionAndSync(false);
+      }
       if (id === 'users') { loadShowcasePhotosIfNeeded(); }
       if (id === 'messages') { if (typeof onOpenMessagesPage === 'function') onOpenMessagesPage(); }
     };
@@ -16856,7 +17450,7 @@ async function refreshChatData(markRead = false, opts = {}) {
 }
 
 async function pollChatHeartbeat() {
-  if (!sessionToken || document.hidden || !navigator.onLine || chatState.busyHeartbeat || chatState.busyFetch) return;
+  if (!sessionToken || document.hidden || !navigator.onLine || chatState.busyHeartbeat || chatState.busyFetch || isSyncRunning || syncCheckInFlight) return;
   chatState.busyHeartbeat = true;
   try {
     const prevUnread = Number(chatState.unreadCount) || 0;
@@ -17418,7 +18012,7 @@ function initPortalChat() {
   refreshChatData(false, { autoSelectUnread: !isClientSelfAccount });
   if (chatState.heartbeatTimer) clearInterval(chatState.heartbeatTimer);
   if (chatState.activePollTimer) { clearInterval(chatState.activePollTimer); chatState.activePollTimer = null; }
-  chatState.heartbeatTimer = setInterval(pollChatHeartbeat, 2200);
+  chatState.heartbeatTimer = setInterval(pollChatHeartbeat, 5000);
   if (!window._chatVisBound) {
     window._chatVisBound = true;
     document.addEventListener('visibilitychange', () => {
@@ -17476,6 +18070,581 @@ window.switchMessagesTab = switchMessagesTab;
 window.downloadChatItem = downloadChatItem;
 window.downloadActiveChatTxt = downloadActiveChatTxt;
 window.deleteActiveStaffThread = deleteActiveStaffThread;
+
+// ═══ SPONGE BLOCKS WAREHOUSE MODULE (مخزن البلوكات) ═══
+const BLK_COLORS = [
+  { hex: '#f59e0b', hex2: '#fbbf24', name: 'ذهبي (Amber)' },
+  { hex: '#0ea5e9', hex2: '#38bdf8', name: 'سماوي (Sky)' },
+  { hex: '#10b981', hex2: '#34d399', name: 'زمردي (Emerald)' },
+  { hex: '#ec4899', hex2: '#f472b6', name: 'وردي (Pink)' },
+  { hex: '#8b5cf6', hex2: '#a78bfa', name: 'بنفسجي (Violet)' },
+  { hex: '#ef4444', hex2: '#fb7185', name: 'مرجاني (Coral)' },
+  { hex: '#0f766e', hex2: '#2dd4bf', name: 'تيل (Teal)' },
+  { hex: '#475569', hex2: '#94a3b8', name: 'رمادي فحمي (Slate)' }
+];
+const BLK_MONTHS_AR = [
+  '01 - يناير (Jan)', '02 - فبراير (Feb)', '03 - مارس (Mar)', '04 - أبريل (Apr)',
+  '05 - مايو (May)', '06 - يونيو (Jun)', '07 - يوليو (Jul)', '08 - أغسطس (Aug)',
+  '09 - سبتمبر (Sep)', '10 - أكتوبر (Oct)', '11 - نوفمبر (Nov)', '12 - ديسمبر (Dec)'
+];
+let blkSelectedColor = BLK_COLORS[0];
+let blkEditingId = null;
+let blkViewMode = 'cards';
+let _blkInited = false;
+
+function buildBlk3DCubeSvg(hex, size = 76) {
+  const c = String(hex || '#f59e0b');
+  return `<svg width="${size}" height="${size}" viewBox="0 0 80 80" fill="none">
+    <polygon points="40,8 70,22 40,36 10,22" fill="${c}" fill-opacity="0.72" stroke="#0f172a" stroke-opacity="0.22" stroke-width="1.5"/>
+    <polygon points="10,22 40,36 40,70 10,56" fill="${c}" fill-opacity="0.92" stroke="#0f172a" stroke-opacity="0.22" stroke-width="1.5"/>
+    <polygon points="70,22 40,36 40,70 70,56" fill="${c}" fill-opacity="1" stroke="#0f172a" stroke-opacity="0.28" stroke-width="1.5"/>
+    <polygon points="40,8 70,22 40,36 10,22" fill="#ffffff" fill-opacity="0.24"/>
+  </svg>`;
+}
+
+function initBlocksDateSelects() {
+  const now = new Date();
+  const curY = String(now.getFullYear());
+  const yrSel = document.getElementById('blkFilterYear');
+  const moSel = document.getElementById('blkFilterMonth');
+  const dySel = document.getElementById('blkFilterDay');
+  if (!yrSel || !moSel || !dySel) return;
+
+  const yearsSet = new Set([curY, String(Number(curY) + 1), String(Number(curY) - 1), '2024', '2025', '2026']);
+  (blocksWarehouseList || []).forEach(b => { if (b && b.year) yearsSet.add(String(b.year)); });
+  const years = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a));
+  const prevY = yrSel.value || 'ALL';
+  yrSel.innerHTML = `<option value="ALL">كل السنوات</option>` + years.map(y => `<option value="${y}">${y}</option>`).join('');
+  yrSel.value = [...yrSel.options].some(o => o.value === prevY) ? prevY : 'ALL';
+
+  const prevM = moSel.value || 'ALL';
+  moSel.innerHTML = `<option value="ALL">كل الشهور</option>` +
+    BLK_MONTHS_AR.map((lbl, idx) => {
+      const m = String(idx + 1).padStart(2, '0');
+      return `<option value="${m}">${lbl}</option>`;
+    }).join('');
+  moSel.value = [...moSel.options].some(o => o.value === prevM) ? prevM : 'ALL';
+
+  const prevD = dySel.value || 'ALL';
+  let dHtml = `<option value="ALL">كل الأيام</option>`;
+  for (let d = 1; d <= 31; d++) {
+    const dv = String(d).padStart(2, '0');
+    dHtml += `<option value="${dv}">${dv}</option>`;
+  }
+  dySel.innerHTML = dHtml;
+  dySel.value = [...dySel.options].some(o => o.value === prevD) ? prevD : 'ALL';
+
+  const grSel = document.getElementById('blkFilterGrade');
+  if (grSel) {
+    const prevG = grSel.value || 'ALL';
+    const grades = Array.from(new Set((blocksWarehouseList || []).map(b => String(b.grade || '').trim()).filter(Boolean))).sort();
+    grSel.innerHTML = `<option value="ALL">كل الأصناف / الكثافات</option>` + grades.map(g => `<option value="${escAttr(g)}">${escapeChatHtml(g)}</option>`).join('');
+    grSel.value = [...grSel.options].some(o => o.value === prevG) ? prevG : 'ALL';
+  }
+}
+
+function renderBlkColorSwatches() {
+  const box = document.getElementById('blkColorSwatches');
+  if (!box) return;
+  box.innerHTML = BLK_COLORS.map((c, idx) =>
+    `<button type="button" class="blk-swatch ${blkSelectedColor.hex === c.hex ? 'active' : ''}"
+      style="background:linear-gradient(135deg,${c.hex},${c.hex2})"
+      title="${escAttr(c.name)}" onclick="pickBlkColor(${idx})"></button>`
+  ).join('');
+}
+
+function pickBlkColor(idx) {
+  blkSelectedColor = BLK_COLORS[idx] || BLK_COLORS[0];
+  renderBlkColorSwatches();
+  updateBlkLivePreview();
+}
+
+function autoFillBlkDensity() {
+  const g = String(document.getElementById('blkGrade')?.value || '').toUpperCase();
+  const dInp = document.getElementById('blkDensity');
+  if (!dInp) return;
+  const m = /(\d{2,3})/.exec(g);
+  if (m) dInp.value = m[1];
+}
+
+function updateBlkLivePreview() {
+  const L = Number(document.getElementById('blkLen')?.value) || 0;
+  const W = Number(document.getElementById('blkWid')?.value) || 0;
+  const H = Number(document.getElementById('blkHei')?.value) || 0;
+  const qty = Number(document.getElementById('blkQty')?.value) || 0;
+  const dens = Number(document.getElementById('blkDensity')?.value) || 0;
+  const unitVol = (L * W * H) / 1000000;
+  const totVol = unitVol * qty;
+  const totKg = totVol * dens;
+  const stage = document.getElementById('blk3dPreview');
+  if (stage) stage.innerHTML = buildBlk3DCubeSvg(blkSelectedColor.hex, 86);
+  const calc = document.getElementById('blkPreviewCalc');
+  if (calc) calc.textContent = `${unitVol.toFixed(3)} m³ / بلوك · إجمالي ${totVol.toFixed(2)} m³ · ${totKg.toFixed(1)} كجم`;
+}
+
+function initBlocksWarehouseUI() {
+  initBlocksDateSelects();
+  renderBlkColorSwatches();
+  const dInp = document.getElementById('blkEntryDate');
+  if (dInp && !dInp.value) dInp.value = new Date().toISOString().slice(0, 10);
+  updateBlkLivePreview();
+  _blkInited = true;
+  renderBlocksWarehouse();
+}
+
+function setBlkFilterToday() {
+  const now = new Date();
+  const yr = document.getElementById('blkFilterYear');
+  const mo = document.getElementById('blkFilterMonth');
+  const dy = document.getElementById('blkFilterDay');
+  const qd = document.getElementById('blkQuickDate');
+  if (yr) yr.value = String(now.getFullYear());
+  if (mo) mo.value = String(now.getMonth() + 1).padStart(2, '0');
+  if (dy) dy.value = String(now.getDate()).padStart(2, '0');
+  if (qd) qd.value = now.toISOString().slice(0, 10);
+  renderBlocksWarehouse();
+}
+
+function setBlkFilterAllDates() {
+  const yr = document.getElementById('blkFilterYear');
+  const mo = document.getElementById('blkFilterMonth');
+  const dy = document.getElementById('blkFilterDay');
+  const qd = document.getElementById('blkQuickDate');
+  const gr = document.getElementById('blkFilterGrade');
+  const sr = document.getElementById('blkSearchInp');
+  if (yr) yr.value = 'ALL';
+  if (mo) mo.value = 'ALL';
+  if (dy) dy.value = 'ALL';
+  if (qd) qd.value = '';
+  if (gr) gr.value = 'ALL';
+  if (sr) sr.value = '';
+  renderBlocksWarehouse();
+}
+
+function applyBlkQuickDate(val) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(val || '').trim());
+  if (!m) { setBlkFilterAllDates(); return; }
+  const yr = document.getElementById('blkFilterYear');
+  const mo = document.getElementById('blkFilterMonth');
+  const dy = document.getElementById('blkFilterDay');
+  if (yr) yr.value = m[1];
+  if (mo) mo.value = m[2];
+  if (dy) dy.value = m[3];
+  renderBlocksWarehouse();
+}
+
+function toggleBlkViewMode() {
+  blkViewMode = blkViewMode === 'cards' ? 'table' : 'cards';
+  const cardsEl = document.getElementById('blkCardsSection');
+  const tblEl = document.getElementById('blkTableSection');
+  const btn = document.getElementById('blkViewToggleBtn');
+  if (cardsEl) cardsEl.style.display = blkViewMode === 'cards' ? '' : 'none';
+  if (tblEl) tblEl.style.display = blkViewMode === 'table' ? '' : 'none';
+  if (btn) btn.querySelector('span').textContent = blkViewMode === 'cards' ? 'عرض كجدول' : 'عرض كبطاقات 3D';
+}
+
+function toggleBlkFormCard(forceOpen) {
+  const card = document.getElementById('blkFormCard');
+  if (!card) return;
+  const open = typeof forceOpen === 'boolean' ? forceOpen : (card.style.display === 'none');
+  card.style.display = open ? '' : 'none';
+  if (open) {
+    renderBlkColorSwatches();
+    updateBlkLivePreview();
+    if (!blkEditingId) {
+      const dInp = document.getElementById('blkEntryDate');
+      const fy = document.getElementById('blkFilterYear')?.value;
+      const fm = document.getElementById('blkFilterMonth')?.value;
+      const fd = document.getElementById('blkFilterDay')?.value;
+      if (dInp && fy && fy !== 'ALL' && fm && fm !== 'ALL' && fd && fd !== 'ALL') {
+        dInp.value = `${fy}-${fm}-${fd}`;
+      } else if (dInp && !dInp.value) {
+        dInp.value = new Date().toISOString().slice(0, 10);
+      }
+    }
+  }
+}
+
+function resetBlkForm() {
+  blkEditingId = null;
+  const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  setV('blkItemName', '');
+  setV('blkGrade', 'D30');
+  setV('blkCode', '');
+  setV('blkLen', '200');
+  setV('blkWid', '160');
+  setV('blkHei', '105');
+  setV('blkQty', '10');
+  setV('blkDensity', '30');
+  setV('blkMovementType', 'In Stock');
+  setV('blkRack', '');
+  setV('blkNotes', '');
+  setV('blkEntryDate', new Date().toISOString().slice(0, 10));
+  const hd = document.getElementById('blkFormHeading');
+  if (hd) hd.textContent = 'إضافة بلوك إسفنج جديد إلى المخزن';
+  blkSelectedColor = BLK_COLORS[0];
+  renderBlkColorSwatches();
+  updateBlkLivePreview();
+}
+
+function getFilteredBlocks() {
+  const yr = document.getElementById('blkFilterYear')?.value || 'ALL';
+  const mo = document.getElementById('blkFilterMonth')?.value || 'ALL';
+  const dy = document.getElementById('blkFilterDay')?.value || 'ALL';
+  const gr = document.getElementById('blkFilterGrade')?.value || 'ALL';
+  const q = String(document.getElementById('blkSearchInp')?.value || '').trim().toLowerCase();
+
+  return (Array.isArray(blocksWarehouseList) ? blocksWarehouseList : []).filter(b => {
+    if (!b) return false;
+    if (yr !== 'ALL' && String(b.year || '') !== yr) return false;
+    if (mo !== 'ALL' && String(b.month || '').padStart(2, '0') !== mo) return false;
+    if (dy !== 'ALL' && String(b.day || '').padStart(2, '0') !== dy) return false;
+    if (gr !== 'ALL' && String(b.grade || '') !== gr) return false;
+    if (q) {
+      const hay = `${b.blockCode} ${b.itemName} ${b.grade} ${b.lengthCm}*${b.widthCm}*${b.heightCm} ${b.lengthCm}x${b.widthCm}x${b.heightCm} ${b.rackLocation} ${b.notes} ${b.entryDate}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderBlocksWarehouse() {
+  if (!_blkInited && document.getElementById('blkFilterYear')) {
+    initBlocksDateSelects();
+    _blkInited = true;
+  } else {
+    initBlocksDateSelects();
+  }
+  const rows = getFilteredBlocks();
+  const canW = hasPageWrite('blocks');
+
+  const navBadge = document.getElementById('blkNavBadge');
+  const totalAllQty = (blocksWarehouseList || []).reduce((s, r) => s + (Number(r.qty) || 0), 0);
+  if (navBadge) {
+    navBadge.textContent = String(totalAllQty);
+    navBadge.style.display = totalAllQty > 0 ? '' : 'none';
+  }
+
+  const totalQty = rows.reduce((s, r) => s + (Number(r.qty) || 0), 0);
+  const totalVol = rows.reduce((s, r) => s + (Number(r.totalVolumeM3) || 0), 0);
+  const totalKg = rows.reduce((s, r) => s + (Number(r.totalWeightKg) || 0), 0);
+  const activeGrades = new Set(rows.map(r => String(r.grade || '').trim()).filter(Boolean)).size;
+  const lowCount = rows.filter(r => (Number(r.qty) || 0) <= 5).length;
+
+  const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setT('blkKpiQty', totalQty.toLocaleString());
+  setT('blkKpiRowsSub', `${rows.length} سجل مطابق`);
+  setT('blkKpiVol', totalVol.toFixed(3));
+  setT('blkKpiKg', totalKg.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+  setT('blkKpiGrades', String(activeGrades));
+  setT('blkKpiLow', String(lowCount));
+
+  const grid = document.getElementById('blkCardsGrid');
+  if (grid) {
+    if (!rows.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;background:#fff;border:1.5px dashed #cbd5e1;border-radius:16px;padding:34px 20px;text-align:center">
+        <div style="font-size:34px;margin-bottom:8px">📦</div>
+        <div style="font-family:'Cairo','Inter',sans-serif;font-size:15px;font-weight:900;color:#0f172a">لا توجد بلوكات مطابقة للفترة أو الفلتر المحدد</div>
+        <div style="font-size:12px;color:#64748b;margin-top:4px">اضغط "إضافة بلوك جديد" لتسجيل رصيد مخزن البلوكات ومزامنته تلقائياً مع Google Sheets و Google Drive.</div>
+      </div>`;
+    } else {
+      grid.innerHTML = rows.map((b, i) => {
+        const c1 = b.colorHex || '#f59e0b';
+        const cObj = BLK_COLORS.find(x => x.hex.toLowerCase() === String(c1).toLowerCase()) || { hex2: '#ec4899' };
+        const dims = `${Number(b.lengthCm) || 0} × ${Number(b.widthCm) || 0} × ${Number(b.heightCm) || 0} سم`;
+        const isLow = (Number(b.qty) || 0) <= 5;
+        const mvLabel = b.movementType === 'Added' ? 'وارد جديد' : (b.movementType === 'Withdrawn' ? 'منصرف' : (b.movementType === 'Returned' ? 'مرتجع' : 'رصيد بالمخزن'));
+        return `<div class="blk-card" style="--blk-c:${escAttr(c1)};--blk-c2:${escAttr(cObj.hex2)};animation-delay:${Math.min(i * 35, 280)}ms">
+          <div class="blk-card-stripe"></div>
+          <div class="blk-card-head">
+            <div>
+              <div class="blk-card-title">${escapeChatHtml(b.itemName || 'بلوك إسفنج')}</div>
+              <div class="blk-card-code">${escapeChatHtml(b.blockCode || '')} · ${escapeChatHtml(b.entryDate || '')}</div>
+            </div>
+            <span class="blk-grade-pill" style="background:${escAttr(c1)}">${escapeChatHtml(b.grade || 'D30')}</span>
+          </div>
+          <div class="blk-card-mid">
+            <div style="flex-shrink:0">${buildBlk3DCubeSvg(c1, 56)}</div>
+            <div class="blk-card-metrics">
+              <div><div class="blk-m-lbl">المقاس</div><div class="blk-m-val">${dims}</div></div>
+              <div><div class="blk-m-lbl">الحجم الإجمالي</div><div class="blk-m-val">${(Number(b.totalVolumeM3) || 0).toFixed(2)} m³</div></div>
+              <div><div class="blk-m-lbl">الوزن</div><div class="blk-m-val">${(Number(b.totalWeightKg) || 0).toFixed(1)} KG</div></div>
+              <div><div class="blk-m-lbl">الرف / الحالة</div><div class="blk-m-val">${escapeChatHtml(b.rackLocation || mvLabel)}</div></div>
+            </div>
+          </div>
+          ${b.notes ? `<div style="font-size:11px;color:#475569;margin-bottom:6px;font-weight:600">📝 ${escapeChatHtml(b.notes)}</div>` : ''}
+          <div class="blk-qty-bar">
+            <div class="blk-stepper">
+              ${canW ? `<button class="blk-step-btn minus" type="button" onclick="adjustBlkQty('${escAttr(b.blockId)}', -1)" title="سحب 1 بلوك">-1</button>` : ''}
+              <span class="blk-qty-num" id="blkQtyNum_${escAttr(b.blockId)}">${Number(b.qty) || 0} ${isLow ? '⚠️' : ''}</span>
+              ${canW ? `<button class="blk-step-btn plus" type="button" onclick="adjustBlkQty('${escAttr(b.blockId)}', 1)" title="إضافة 1 بلوك">+1</button>` : ''}
+            </div>
+            <div style="display:flex;gap:5px;align-items:center">
+              ${b.driveFolderLink ? `<a class="icon-btn" href="${escAttr(b.driveFolderLink)}" target="_blank" rel="noopener" title="فتح مجلد Drive"><i class="ti ti-brand-google-drive"></i></a>` : ''}
+              ${canW ? `<button class="icon-btn" type="button" onclick="editBlockItem('${escAttr(b.blockId)}')" title="تعديل"><i class="ti ti-edit"></i></button>` : ''}
+              ${canW ? `<button class="icon-btn del" type="button" onclick="deleteBlockEntry('${escAttr(b.blockId)}')" title="حذف"><i class="ti ti-trash"></i></button>` : ''}
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+  }
+
+  const tbody = document.getElementById('blkTableBody');
+  const tTitle = document.getElementById('blkTableTitle');
+  if (tTitle) tTitle.textContent = `سجل بلوكات الإسفنج (${rows.length} سجل · ${totalQty.toLocaleString()} بلوك)`;
+  if (tbody) {
+    tbody.innerHTML = rows.length ? rows.map(b => `
+      <tr>
+        <td style="font-family:monospace;font-weight:800">${escapeChatHtml(b.blockCode)}</td>
+        <td><span class="blk-color-dot" style="background:${escAttr(b.colorHex || '#f59e0b')}"></span><strong>${escapeChatHtml(b.itemName)}</strong></td>
+        <td><span class="badge b-write">${escapeChatHtml(b.grade || '')}</span></td>
+        <td>${Number(b.lengthCm) || 0}×${Number(b.widthCm) || 0}×${Number(b.heightCm) || 0}</td>
+        <td><strong>${Number(b.qty) || 0}</strong></td>
+        <td>${(Number(b.totalVolumeM3) || 0).toFixed(3)}</td>
+        <td>${(Number(b.totalWeightKg) || 0).toFixed(1)}</td>
+        <td>${escapeChatHtml(b.movementType || 'In Stock')}</td>
+        <td>${escapeChatHtml(b.rackLocation || '—')}</td>
+        <td>${escapeChatHtml(b.entryDate || '')}</td>
+        <td>${b.driveFileLink ? `<a href="${escAttr(b.driveFileLink)}" target="_blank" rel="noopener" class="icon-btn" title="ملف Drive"><i class="ti ti-brand-google-drive"></i></a>` : '—'}</td>
+        <td>
+          ${canW ? `<button class="icon-btn" type="button" onclick="editBlockItem('${escAttr(b.blockId)}')" title="تعديل"><i class="ti ti-edit"></i></button>
+          <button class="icon-btn del" type="button" onclick="deleteBlockEntry('${escAttr(b.blockId)}')" title="حذف"><i class="ti ti-trash"></i></button>` : '—'}
+        </td>
+      </tr>
+    `).join('') : `<tr><td colspan="12" style="text-align:center;color:#64748b;padding:22px">لا توجد بيانات مطابقة</td></tr>`;
+  }
+}
+
+async function saveBlockWarehouseEntry() {
+  const itemName = String(document.getElementById('blkItemName')?.value || '').trim();
+  if (!itemName) { showToast('يرجى كتابة اسم الصنف أولاً.', 'error'); return; }
+  const btn = document.getElementById('blkSaveBtn');
+  if (btn) btn.disabled = true;
+  setSyncStatus('saving', 'Saving block to Sheets & Drive…');
+  try {
+    const entryDate = document.getElementById('blkEntryDate')?.value || new Date().toISOString().slice(0, 10);
+    const mDate = /^(\d{4})-(\d{2})-(\d{2})/.exec(entryDate);
+    const payload = {
+      record: {
+        blockId: blkEditingId || '',
+        blockCode: String(document.getElementById('blkCode')?.value || '').trim(),
+        itemName,
+        grade: String(document.getElementById('blkGrade')?.value || 'D30').trim(),
+        colorHex: blkSelectedColor.hex,
+        colorName: blkSelectedColor.name,
+        lengthCm: Number(document.getElementById('blkLen')?.value) || 0,
+        widthCm: Number(document.getElementById('blkWid')?.value) || 0,
+        heightCm: Number(document.getElementById('blkHei')?.value) || 0,
+        qty: Number(document.getElementById('blkQty')?.value) || 0,
+        density: Number(document.getElementById('blkDensity')?.value) || 0,
+        movementType: String(document.getElementById('blkMovementType')?.value || 'In Stock'),
+        rackLocation: String(document.getElementById('blkRack')?.value || '').trim(),
+        notes: String(document.getElementById('blkNotes')?.value || '').trim(),
+        entryDate,
+        year: mDate ? mDate[1] : String(new Date().getFullYear()),
+        month: mDate ? mDate[2] : String(new Date().getMonth() + 1).padStart(2, '0'),
+        day: mDate ? mDate[3] : String(new Date().getDate()).padStart(2, '0')
+      }
+    };
+    const r = await api('saveBlock', payload);
+    if (r && r.rev) serverDataRev = String(r.rev);
+    if (r && r.record) {
+      const idx = blocksWarehouseList.findIndex(x => String(x.blockId) === String(r.record.blockId));
+      if (idx >= 0) blocksWarehouseList[idx] = r.record;
+      else blocksWarehouseList.unshift(r.record);
+    }
+    resetBlkForm();
+    toggleBlkFormCard(false);
+    renderBlocksWarehouse();
+    savePortalCache(currentLoggedUser);
+    setSyncStatus('ok', 'Online · Saved Blocks to Drive & Sheets');
+    showToast('تم حفظ البلوك ومزامنته في Google Sheets و Google Drive بنجاح.', 'success');
+  } catch (e) {
+    setSyncStatus('error', 'Save failed: ' + e.message);
+    showToast('خطأ في حفظ البلوك: ' + e.message, 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function adjustBlkQty(blockId, delta) {
+  const b = blocksWarehouseList.find(x => String(x.blockId) === String(blockId));
+  if (!b) return;
+  const nextQty = Math.max(0, (Number(b.qty) || 0) + Number(delta));
+  if (nextQty === Number(b.qty)) return;
+  b.qty = nextQty;
+  const unitV = (Number(b.lengthCm) * Number(b.widthCm) * Number(b.heightCm)) / 1000000;
+  b.unitVolumeM3 = Number(unitV.toFixed(4));
+  b.totalVolumeM3 = Number((unitV * nextQty).toFixed(3));
+  b.totalWeightKg = (Number(b.density) || 0) > 0 ? Number((b.totalVolumeM3 * Number(b.density)).toFixed(2)) : (Number(b.totalWeightKg) || 0);
+  renderBlocksWarehouse();
+  const numEl = document.getElementById('blkQtyNum_' + blockId);
+  if (numEl) numEl.classList.add('bumped');
+  try {
+    setSyncStatus('saving', 'Auto-syncing block count…');
+    const r = await api('saveBlock', { record: b });
+    if (r && r.rev) serverDataRev = String(r.rev);
+    if (r && r.record) {
+      const idx = blocksWarehouseList.findIndex(x => String(x.blockId) === String(blockId));
+      if (idx >= 0) blocksWarehouseList[idx] = r.record;
+      renderBlocksWarehouse();
+    }
+    savePortalCache(currentLoggedUser);
+    setSyncStatus('ok', 'Online · Saved Block #' + (b.blockCode || ''));
+  } catch (e) {
+    showToast('فشل تحديث العدد: ' + e.message, 'error');
+  }
+}
+
+function editBlockItem(blockId) {
+  const b = blocksWarehouseList.find(x => String(x.blockId) === String(blockId));
+  if (!b) return;
+  blkEditingId = b.blockId;
+  const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  setV('blkItemName', b.itemName || '');
+  setV('blkGrade', b.grade || 'D30');
+  setV('blkCode', b.blockCode || '');
+  setV('blkLen', b.lengthCm || 200);
+  setV('blkWid', b.widthCm || 160);
+  setV('blkHei', b.heightCm || 105);
+  setV('blkQty', b.qty || 0);
+  setV('blkDensity', b.density || 30);
+  setV('blkMovementType', b.movementType || 'In Stock');
+  setV('blkRack', b.rackLocation || '');
+  setV('blkNotes', b.notes || '');
+  setV('blkEntryDate', b.entryDate || new Date().toISOString().slice(0, 10));
+  blkSelectedColor = BLK_COLORS.find(c => c.hex.toLowerCase() === String(b.colorHex || '').toLowerCase()) || BLK_COLORS[0];
+  const hd = document.getElementById('blkFormHeading');
+  if (hd) hd.textContent = 'تعديل بيانات البلوك: ' + (b.blockCode || b.itemName);
+  toggleBlkFormCard(true);
+  document.getElementById('blkFormCard')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+async function deleteBlockEntry(blockId) {
+  const b = blocksWarehouseList.find(x => String(x.blockId) === String(blockId));
+  if (!b) return;
+  if (!confirm(`حذف البلوك "${b.itemName}" (${b.blockCode}) من مخزن البلوكات و Google Sheets و Drive؟`)) return;
+  blocksWarehouseList = blocksWarehouseList.filter(x => String(x.blockId) !== String(blockId));
+  renderBlocksWarehouse();
+  try {
+    setSyncStatus('saving', 'Deleting block…');
+    const r = await api('deleteBlock', { blockId });
+    if (r && r.rev) serverDataRev = String(r.rev);
+    savePortalCache(currentLoggedUser);
+    setSyncStatus('ok', 'Online · Block deleted');
+    showToast('تم حذف البلوك وتحديث Google Sheets و Drive.', 'success');
+  } catch (e) {
+    showToast('خطأ أثناء الحذف: ' + e.message, 'error');
+  }
+}
+
+async function blkForceRefresh() {
+  if (typeof checkServerRevisionAndSync === 'function') await checkServerRevisionAndSync(true);
+  renderBlocksWarehouse();
+  showToast('تم تحديث رصيد مخزن البلوكات من السيرفر.', 'success');
+}
+
+function buildBlocksReportHtml() {
+  const rows = getFilteredBlocks();
+  const yr = document.getElementById('blkFilterYear')?.value || 'ALL';
+  const mo = document.getElementById('blkFilterMonth')?.value || 'ALL';
+  const dy = document.getElementById('blkFilterDay')?.value || 'ALL';
+  const totQty = rows.reduce((s, r) => s + (Number(r.qty) || 0), 0);
+  const totVol = rows.reduce((s, r) => s + (Number(r.totalVolumeM3) || 0), 0);
+  const totKg = rows.reduce((s, r) => s + (Number(r.totalWeightKg) || 0), 0);
+  const trs = rows.map((r, i) => `<tr>
+    <td>${i + 1}</td>
+    <td>${escapeChatHtml(r.blockCode)}</td>
+    <td>${escapeChatHtml(r.itemName)}</td>
+    <td>${escapeChatHtml(r.grade)}</td>
+    <td>${Number(r.lengthCm) || 0}×${Number(r.widthCm) || 0}×${Number(r.heightCm) || 0}</td>
+    <td>${Number(r.qty) || 0}</td>
+    <td>${(Number(r.totalVolumeM3) || 0).toFixed(3)}</td>
+    <td>${(Number(r.totalWeightKg) || 0).toFixed(2)}</td>
+    <td>${escapeChatHtml(r.movementType || 'In Stock')}</td>
+    <td>${escapeChatHtml(r.rackLocation || '-')}</td>
+    <td>${escapeChatHtml(r.entryDate || '')}</td>
+  </tr>`).join('');
+  return `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+    <title>تقرير مخزن البلوكات — ${yr}/${mo}/${dy}</title>
+    <style>body{font-family:Cairo,Arial,sans-serif;padding:24px;color:#0f172a;font-size:12px}
+    h1{color:#0A2240;margin:0 0 6px;font-size:20px}p{margin:0 0 14px;color:#475569}
+    table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #cbd5e1;padding:7px 9px;text-align:center}
+    th{background:#0A2240;color:#fff;font-weight:700}.tot td{background:#fef3c7;font-weight:900}</style></head>
+    <body>
+      <h1>تقرير مخزن البلوكات (Sponge Blocks Warehouse) — Foam Industries Co.</h1>
+      <p>الفترة المختارة: السنة ${yr} · الشهر ${mo} · اليوم ${dy} | تاريخ التقرير: ${new Date().toLocaleDateString('en-GB')}</p>
+      <table>
+        <thead><tr><th>#</th><th>الكود</th><th>الصنف</th><th>الدرجة</th><th>المقاس (سم)</th><th>العدد</th><th>الحجم m³</th><th>الوزن KG</th><th>الحركة</th><th>الرف</th><th>التاريخ</th></tr></thead>
+        <tbody>${trs}</tbody>
+        <tfoot><tr class="tot"><td colspan="5">الإجمالي</td><td>${totQty}</td><td>${totVol.toFixed(3)}</td><td>${totKg.toFixed(2)}</td><td colspan="3"></td></tr></tfoot>
+      </table>
+    </body></html>`;
+}
+
+function exportBlocksExcel() {
+  const html = buildBlocksReportHtml();
+  const yr = document.getElementById('blkFilterYear')?.value || 'ALL';
+  const mo = document.getElementById('blkFilterMonth')?.value || 'ALL';
+  const dy = document.getElementById('blkFilterDay')?.value || 'ALL';
+  const blob = new Blob([html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Foam_Blocks_Warehouse_${yr}_${mo}_${dy}.xls`;
+  a.click();
+  showToast('تم تحميل ملف Excel لتقرير مخزن البلوكات.', 'success');
+}
+
+async function generateBlocksReport(saveToCloud = true) {
+  const rows = getFilteredBlocks();
+  const yr = document.getElementById('blkFilterYear')?.value || 'ALL';
+  const mo = document.getElementById('blkFilterMonth')?.value || 'ALL';
+  const dy = document.getElementById('blkFilterDay')?.value || 'ALL';
+  const html = buildBlocksReportHtml();
+  exportBlocksExcel();
+  if (saveToCloud && sessionToken) {
+    try {
+      setSyncStatus('saving', 'Archiving report to Google Drive & Sheets…');
+      const totQty = rows.reduce((s, r) => s + (Number(r.qty) || 0), 0);
+      const totVol = Number(rows.reduce((s, r) => s + (Number(r.totalVolumeM3) || 0), 0).toFixed(3));
+      const totKg = Number(rows.reduce((s, r) => s + (Number(r.totalWeightKg) || 0), 0).toFixed(2));
+      const r = await api('saveBlocksReport', {
+        year: yr, month: mo, day: dy,
+        totalBlocks: totQty, totalVolumeM3: totVol, totalWeightKg: totKg,
+        reportHtml: html,
+        title: `Blocks_Report_${yr}_${mo}_${dy}`
+      });
+      setSyncStatus('ok', 'Online · Report saved to Drive & Sheets');
+      showToast('تم حفظ التقرير (Excel + PDF) تلقائياً في Google Drive و Google Sheets.', 'success');
+      if (r && r.folderUrl && confirm('تم حفظ التقرير في Google Drive & Google Sheets بنجاح.\nهل تريد فتح مجلد التقارير على Drive الآن؟')) {
+        window.open(r.folderUrl, '_blank', 'noopener');
+      }
+    } catch (e) {
+      setSyncStatus('error', 'Report archive error: ' + e.message);
+      showToast('تعذر أرشفة التقرير سحابياً: ' + e.message, 'error');
+    }
+  }
+}
+
+window.initBlocksWarehouseUI = initBlocksWarehouseUI;
+window.renderBlocksWarehouse = renderBlocksWarehouse;
+window.toggleBlkFormCard = toggleBlkFormCard;
+window.resetBlkForm = resetBlkForm;
+window.pickBlkColor = pickBlkColor;
+window.autoFillBlkDensity = autoFillBlkDensity;
+window.updateBlkLivePreview = updateBlkLivePreview;
+window.saveBlockWarehouseEntry = saveBlockWarehouseEntry;
+window.adjustBlkQty = adjustBlkQty;
+window.editBlockItem = editBlockItem;
+window.deleteBlockEntry = deleteBlockEntry;
+window.setBlkFilterToday = setBlkFilterToday;
+window.setBlkFilterAllDates = setBlkFilterAllDates;
+window.applyBlkQuickDate = applyBlkQuickDate;
+window.toggleBlkViewMode = toggleBlkViewMode;
+window.blkForceRefresh = blkForceRefresh;
+window.exportBlocksExcel = exportBlocksExcel;
+window.generateBlocksReport = generateBlocksReport;
 </script>
 </body>
 </html>
