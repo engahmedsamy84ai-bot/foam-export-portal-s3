@@ -7941,10 +7941,10 @@ let _roAutoPrefilledPackages = false;
 let _roServerLookupTimer = null;
 let _activeRoPackingState = null;
 
-// Guard against 10s background polling resurrecting orders that were just deleted
+// Guard against background polling resurrecting orders that were just deleted
 const _recentlyDeletedOrderKeys = new Map();
 function markOrderRecentlyDeleted(reqNo, ordNo) {
-  const exp = Date.now() + 60000;
+  const exp = Date.now() + 180000;
   [reqNo, ordNo].forEach(k => {
     const clean = String(k || '').replace(/^'+/, '').trim().toUpperCase();
     if (clean) _recentlyDeletedOrderKeys.set(clean, exp);
@@ -7962,7 +7962,7 @@ function isOrderRecentlyDeleted(reqNo, ordNo) {
 window.markOrderRecentlyDeleted = markOrderRecentlyDeleted;
 window.isOrderRecentlyDeleted = isOrderRecentlyDeleted;
 
-// ═══ LIVE INTERNET CONNECTIVITY LED MONITOR & 10s AUTO-SYNC ═══
+// ═══ LIVE INTERNET CONNECTIVITY LED MONITOR & <=2s AUTO-SYNC ═══
 function updateInternetStatusLED() {
   const isOnline = typeof navigator !== 'undefined' ? navigator.onLine !== false : true;
   const loginPill = document.getElementById('loginNetPill');
@@ -7976,12 +7976,12 @@ function updateInternetStatusLED() {
     if (loginLbl) loginLbl.textContent = 'Online — Connected';
     if (appPill) {
       appPill.className = 'net-pill online';
-      appPill.title = 'Online · Auto-Sync every 10s';
+      appPill.title = 'Online · Live Sync (2s)';
     }
     if (appLbl) appLbl.textContent = 'Online';
     if (syncEl && (syncEl.dataset.state === 'offline' || syncEl.textContent.trim() === 'Not connected')) {
       syncEl.dataset.state = 'ok';
-      syncEl.textContent = 'Online · Auto-Sync (10s)';
+      syncEl.textContent = 'Online · Live Sync (2s)';
       const box = syncEl.closest('.drive-box');
       if (box) box.dataset.state = 'ok';
     }
@@ -7997,6 +7997,9 @@ let serverDataRev = '';
 let syncCheckInFlight = false;
 
 function hasLocalDiffChanges() {
+  if (typeof isClientSelfAccount !== 'undefined' && isClientSelfAccount && !(myPerms && myPerms.admin)) {
+    return false;
+  }
   for (const [table, cfg] of Object.entries(DIFF_TABLES)) {
     const list = cfg.get();
     const base = serverBaseline[table] || new Map();
@@ -8017,7 +8020,9 @@ function startAutoSyncPolling() {
     if (sessionToken) {
       if (isSyncRunning || syncCheckInFlight) return;
       if (hasLocalDiffChanges()) {
-        queueSync(true, false, true);
+        queueSync(true, false, true).then(() => {
+          if (!syncCheckInFlight && !isSyncRunning) checkServerRevisionAndSync(false);
+        });
       } else {
         checkServerRevisionAndSync(false);
       }
@@ -8032,11 +8037,16 @@ function startAutoSyncPolling() {
       if (typeof populateRoOrderDatalist === 'function') populateRoOrderDatalist();
       if (typeof renderRecordOrdersOnlineTable === 'function') renderRecordOrdersOnlineTable();
     }
-  }, 3500);
+  }, 2000);
   if (!window._revVisBound) {
     window._revVisBound = true;
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && sessionToken && !isSyncRunning && !syncCheckInFlight) {
+        checkServerRevisionAndSync(false);
+      }
+    });
+    window.addEventListener('focus', () => {
+      if (sessionToken && !isSyncRunning && !syncCheckInFlight) {
         checkServerRevisionAndSync(false);
       }
     });
@@ -8102,7 +8112,7 @@ function getCombinedOrders() {
   const map = new Map();
   const add = (list) => {
     (Array.isArray(list) ? list : []).forEach(o => {
-      if (!o || !o.ordNo) return;
+      if (!o || !o.ordNo || isOrderRecentlyDeleted(o.reqNo, o.ordNo)) return;
       const k = String(o.ordNo).trim().toUpperCase();
       if (!map.has(k)) map.set(k, o);
     });
@@ -8285,9 +8295,9 @@ function getVisibleOrders(category) {
   let base;
   if (category === 'Foam') {
     const map = new Map();
-    foamOrdersList.forEach(o => { if (o && o.ordNo) map.set(String(o.ordNo).trim().toUpperCase(), o); });
+    foamOrdersList.forEach(o => { if (o && o.ordNo && !isOrderRecentlyDeleted(o.reqNo, o.ordNo)) map.set(String(o.ordNo).trim().toUpperCase(), o); });
     packingOrders.forEach(o => {
-      if (o && o.ordNo && !isMattressOrder(o)) {
+      if (o && o.ordNo && !isMattressOrder(o) && !isOrderRecentlyDeleted(o.reqNo, o.ordNo)) {
         const k = String(o.ordNo).trim().toUpperCase();
         if (!map.has(k)) map.set(k, o);
       }
@@ -8295,9 +8305,9 @@ function getVisibleOrders(category) {
     base = Array.from(map.values());
   } else if (category === 'Mattress') {
     const map = new Map();
-    mattressOrdersList.forEach(o => { if (o && o.ordNo) map.set(String(o.ordNo).trim().toUpperCase(), o); });
+    mattressOrdersList.forEach(o => { if (o && o.ordNo && !isOrderRecentlyDeleted(o.reqNo, o.ordNo)) map.set(String(o.ordNo).trim().toUpperCase(), o); });
     packingOrders.forEach(o => {
-      if (o && o.ordNo && isMattressOrder(o)) {
+      if (o && o.ordNo && isMattressOrder(o) && !isOrderRecentlyDeleted(o.reqNo, o.ordNo)) {
         const k = String(o.ordNo).trim().toUpperCase();
         if (!map.has(k)) map.set(k, o);
       }
@@ -8306,6 +8316,7 @@ function getVisibleOrders(category) {
   } else {
     base = getCombinedOrders();
   }
+  base = base.filter(o => o && !isOrderRecentlyDeleted(o.reqNo, o.ordNo));
   if (!isClientSelfAccount) return base;
   const targets = [clientSelfName, currentLoggedUser].map(x => String(x || '').trim().toLowerCase()).filter(Boolean);
   return base.filter(o => targets.includes(String(o.client || '').trim().toLowerCase()));
@@ -8682,7 +8693,7 @@ function syncOrderRequestsIntoOrderLists() {
       if (!existing.dest && destText) existing.dest = destText;
       if (!existing.orderFile && rq.fileName) existing.orderFile = rq.fileName;
       if (!existing.driveLink && rq.fileLink) existing.driveLink = rq.fileLink;
-      if (!canPersist && serverBaseline[targetTable]) {
+      if (serverBaseline[targetTable]) {
         serverBaseline[targetTable].set(String(existing.ordNo), JSON.stringify(existing));
       }
       return;
@@ -8707,7 +8718,7 @@ function syncOrderRequestsIntoOrderLists() {
     syncOrderAutoStatus(synthesized);
     targetList.unshift(synthesized);
     added++;
-    if (!canPersist && serverBaseline[targetTable]) {
+    if (serverBaseline[targetTable]) {
       serverBaseline[targetTable].set(String(synthesized.ordNo), JSON.stringify(synthesized));
     }
   });
@@ -10738,8 +10749,8 @@ function goPage(id) {
   if (isOrdPage) {
     syncOrderRequestsIntoOrderLists();
     renderOrdersTable();
-    if (sessionToken && typeof loadOrderRequests === 'function' && (Date.now() - (_lastOrderReqFetchTs || 0)) > 12000) {
-      loadOrderRequests(false);
+    if (sessionToken && typeof checkServerRevisionAndSync === 'function') {
+      checkServerRevisionAndSync(false);
     }
   }
   if (id === 'recordorder') {
@@ -12369,11 +12380,11 @@ async function checkServerRevisionAndSync(forceFull = false) {
     if (r && r.changed && r.data) {
       applyServerSyncData(r);
       refreshUI();
-      setSyncStatus('ok', 'Online · Live synced ' + new Date().toLocaleTimeString('en-GB'));
+      setSyncStatus('ok', 'Online · Live Sync ' + new Date().toLocaleTimeString('en-GB'));
     } else if (r && r.ok) {
       const el = document.getElementById('syncStatus');
       if (el && el.dataset.state !== 'saving') {
-        setSyncStatus('ok', 'Online · Fast Live (' + new Date().toLocaleTimeString('en-GB') + ')');
+        setSyncStatus('ok', 'Online · Live Sync (2s)');
       }
     }
   } catch (e) {
@@ -16713,6 +16724,11 @@ try {
       if (!confirm(`Delete Order Request ${reqNo}${ordNo ? ' & Order ' + ordNo : ''}?\n\nThis removes the request, the linked order from Orders & My Order, all Google Drive files/folders, and deletes its number everywhere (Google Sheets, Drive & Site).`)) return;
       const purgedOrds = purgeOrderLocallyEverywhere(reqNo, ordNo);
       const hintOrd = String(ordNo || purgedOrds[0] || '').trim();
+      refreshUI();
+      renderAdminOrderRequests();
+      renderOrdersTable();
+      renderMyOrder();
+      savePortalCache(currentLoggedUser);
       setSyncStatus('saving', 'Deleting order request & files…');
       try {
         const res = await api('deleteClientOrder', { reqNo: reqNo, ordNo: hintOrd });
@@ -16807,6 +16823,11 @@ try {
       if (!confirm('Delete request ' + reqNo + ' and order ' + ordNo + '?\n\nIt is removed from Request Order, Orders, My Order, Google Sheets and Google Drive.')) return;
       const purgedOrds = purgeOrderLocallyEverywhere(reqNo, ordNo);
       const hintOrd = String(ordNo || purgedOrds[0] || '').trim();
+      refreshUI();
+      renderAdminOrderRequests();
+      renderOrdersTable();
+      renderMyOrder();
+      savePortalCache(currentLoggedUser);
       setSyncStatus('saving', 'Deleting order…');
       try {
         const res = await api('deleteClientOrder', { reqNo: reqNo, ordNo: hintOrd });
