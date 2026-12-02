@@ -6031,8 +6031,8 @@ tbody tr{transition:background-color .15s ease}
                 <div class="ro-save-status-pill is-saved" id="roSaveStatusPill">
                   <span class="ro-status-dot"></span>
                   <div class="ro-status-texts">
-                    <span class="ro-status-main" id="roSaveStatusText">Auto-Save Ready</span>
-                    <span class="ro-status-sub" id="roSaveTimeText">Sheets &amp; Drive Sync</span>
+                    <span class="ro-status-main" id="roSaveStatusText">Auto-Save Ready (5s)</span>
+                    <span class="ro-status-sub" id="roSaveTimeText">Sheets &amp; Drive Sync (5s)</span>
                   </div>
                   <button type="button" class="ro-btn-clear-mini" title="Start new order / reset sheet" onclick="clearRoSavedData()">Reset</button>
                 </div>
@@ -6126,7 +6126,6 @@ tbody tr{transition:background-color .15s ease}
           <div class="tbl-wrap">
             <div class="tbl-head">
               <span class="tbl-head-title" id="rordoTableCountTitle">Recorded Online Orders — 0</span>
-              <span style="font-size:11px;font-weight:700;color:#059669;display:inline-flex;align-items:center;gap:5px"><i class="ti ti-brand-google-drive"></i>/FOAM_INDUSTRIES/Record Order Online/&lt;Year&gt;/&lt;RORDO&gt;/</span>
             </div>
             <div class="tbl-scroll">
               <table>
@@ -6141,7 +6140,7 @@ tbody tr{transition:background-color .15s ease}
                     <th>Net / Gross KG</th>
                     <th>Last Modified</th>
                     <th>Drive Folder &amp; Files</th>
-                    <th>Actions (View / Edit / Del)</th>
+                    <th>Actions (View / Edit / Del / Transfer)</th>
                   </tr>
                 </thead>
                 <tbody id="rordoTableBody">
@@ -7249,9 +7248,8 @@ tbody tr{transition:background-color .15s ease}
     <div id="rordoViewBody" style="max-height:66vh;overflow-y:auto;margin-bottom:14px"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="btn-blue" id="rordoViewEditBtn" style="background:linear-gradient(135deg,#059669,#0891b2)"><i class="ti ti-edit"></i> Edit &amp; Update Order</button>
         <button type="button" class="btn-outline" id="rordoViewPdfBtn"><i class="ti ti-file-type-pdf"></i> Download PDF</button>
-        <button type="button" class="btn-outline" id="rordoViewTxtBtn"><i class="ti ti-file-text"></i> Download TXT</button>
+        <button type="button" class="btn-outline" id="rordoViewXlsxBtn"><i class="ti ti-file-spreadsheet"></i> Download XLSX</button>
       </div>
       <button type="button" class="btn-outline" onclick="closeRordoViewModal()">Close</button>
     </div>
@@ -7459,6 +7457,10 @@ const RO_DEFAULT_CLIENT_ORDERS = {
 let pendingRordoFile = null;
 let roTotalPackages = 0;
 let roAutoSaveTimer = null;
+let roFiveSecInterval = null;
+let roDirtyForCloud = false;
+let roCloudAutoSaveInFlight = false;
+let roLastSavedFingerprint = '';
 let _roWasMatchedOrder = false;
 let _roAutoLoadedKey = null;
 let _roAutoPrefilledPackages = false;
@@ -9316,12 +9318,7 @@ async function deleteOrder(ordNo) {
     showToast('Delete failed: ' + e.message, 'error');
     return;
   }
-  const norm = String(ordNo).trim().toUpperCase();
-  packingOrders = packingOrders.filter(o => String(o.ordNo || '').trim().toUpperCase() !== norm);
-  foamOrdersList = foamOrdersList.filter(o => String(o.ordNo || '').trim().toUpperCase() !== norm);
-  mattressOrdersList = mattressOrdersList.filter(o => String(o.ordNo || '').trim().toUpperCase() !== norm);
-  orderRequestsList = (orderRequestsList || []).filter(rq => String(rq.ordNo || '').trim().toUpperCase() !== norm);
-  if (serverBaseline[hit.table]) serverBaseline[hit.table].delete(String(ordNo));
+  purgeOrderLocallyEverywhere('', ordNo);
   if (res) {
     applyAdminSettingsToUI({
       nextOrderNo: res.nextOrderNo,
@@ -9335,6 +9332,7 @@ async function deleteOrder(ordNo) {
     });
   }
   refreshUI();
+  savePortalCache(currentLoggedUser);
   scheduleDashboardAnalyticsSync();
   setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
   dispatchEmailNotification('action', currentLoggedUser, `Deleted Order: ${ordNo}`,
@@ -13168,12 +13166,49 @@ function setRoSavingState(state, message) {
   }
 }
 
+function getRoFormFingerprint() {
+  try {
+    const { headers, topOrderVal, packages } = collectRoHeadersAndPackages();
+    const filled = packages.filter(p => p.item.trim() || p.dim.trim() || p.sheets.trim() || p.net.trim() || p.gross.trim());
+    return JSON.stringify({ year: document.getElementById('roYear')?.value || '', orderNo: topOrderVal, headers, filled });
+  } catch (e) {
+    return '';
+  }
+}
+
 function scheduleRoAutoSave() {
-  setRoSavingState('saving', 'Auto-saving...');
+  roDirtyForCloud = true;
+  setRoSavingState('saving', 'Auto-saving (5s sync)...');
   clearTimeout(roAutoSaveTimer);
   roAutoSaveTimer = setTimeout(() => {
     saveRoLocalDraft();
   }, 420);
+}
+
+function startRoFiveSecondAutoSave() {
+  if (roFiveSecInterval) clearInterval(roFiveSecInterval);
+  roFiveSecInterval = setInterval(async () => {
+    const pageEl = document.getElementById('page-recordorder');
+    if (!pageEl || !pageEl.classList.contains('active')) return;
+    if (roDirtyForCloud) {
+      saveRoLocalDraft();
+    }
+    if (!roDirtyForCloud || roCloudAutoSaveInFlight) return;
+    if (!sessionToken || (typeof navigator !== 'undefined' && navigator.onLine === false)) return;
+    if (typeof isClientSelfAccount !== 'undefined' && isClientSelfAccount) return;
+
+    const { headers, topOrderVal, packages } = collectRoHeadersAndPackages();
+    const filledPkgs = packages.filter(p => p.item.trim() || p.dim.trim() || p.sheets.trim() || p.net.trim() || p.gross.trim());
+    const hasMeaningfulData = Boolean((headers.imp_name || '').trim() || topOrderVal || filledPkgs.length);
+    if (!hasMeaningfulData) return;
+
+    const fp = getRoFormFingerprint();
+    if (fp && fp === roLastSavedFingerprint) {
+      roDirtyForCloud = false;
+      return;
+    }
+    await saveRoAllData(null, false, false, true);
+  }, 5000);
 }
 
 function updateRoOrderBadgeIndicator(status, labelText) {
@@ -13331,6 +13366,8 @@ function loadRecordOrderRecordIntoSheet(rec, opts = {}) {
   syncRoImporterRowVisibility(Boolean((h.imp_name || rec.client || '').trim()));
   updateRoOrderBadgeIndicator('matched', `Editing ${rec.rordoNo}`);
   setRoSavingState('saved', `Loaded ${rec.rordoNo} — Continue Editing`);
+  roLastSavedFingerprint = getRoFormFingerprint();
+  roDirtyForCloud = false;
   if (!keepFocus) {
     document.getElementById('page-recordorder')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -13701,13 +13738,157 @@ function buildRordoPrintHtml(rec, headers, filledPackages) {
   </body></html>`;
 }
 
-async function saveRoAllData(btn, showFeedback, downloadPdf) {
-  if (btn) triggerRoButtonAnimation(btn);
+async function buildRecordOrderXlsxBase64(rec, headers, filledPackages) {
+  if (typeof JSZip === 'undefined') return '';
+  const h = headers || {};
+  const pkgs = Array.isArray(filledPackages) ? filledPackages : [];
+  const escXml = s => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  const colLetter = c => {
+    let s = '';
+    while (c > 0) { const m = (c - 1) % 26; s = String.fromCharCode(65 + m) + s; c = Math.floor((c - 1) / 26); }
+    return s;
+  };
+
+  const sheetRows = [];
+  const pushRow = (cells, ht = 20) => sheetRows.push({ cells, ht });
+
+  pushRow([
+    { v: 'FOAM INDUSTRIES CO. — RECORD ORDER ONLINE (PACKING SHEET)', s: 1 },
+    { v: '', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 },
+    { v: rec.rordoNo || '', s: 1 }
+  ], 26);
+  pushRow([{ v: 'Exporter', s: 2 }, { v: h.exp_company || 'Foam Industries Co.', s: 4 }, { v: 'Customer Name', s: 2 }, { v: h.imp_name || rec.client || '', s: 4 }, { v: 'Date', s: 2 }, { v: h.imp_date || rec.orderDate || '', s: 4 }]);
+  pushRow([{ v: 'Address', s: 2 }, { v: [h.exp_addr1, h.exp_addr2, h.exp_addr3, h.exp_addr4].filter(Boolean).join(', '), s: 4 }, { v: 'Customer Address', s: 2 }, { v: h.imp_addr || rec.dest || '', s: 4 }, { v: 'Ref Order No', s: 2 }, { v: h.imp_order || '', s: 4 }]);
+  pushRow([{ v: 'Mobile / Email', s: 2 }, { v: [h.exp_mobile, h.exp_email].filter(Boolean).join(' · '), s: 4 }, { v: 'Contact / Mobile', s: 2 }, { v: [h.imp_contact || rec.contact, h.imp_mobile || rec.mobile].filter(Boolean).join(' · '), s: 4 }, { v: 'VAT / Email', s: 2 }, { v: [h.imp_vat, h.imp_email || rec.email].filter(Boolean).join(' · '), s: 4 }]);
+  pushRow([{ v: '', s: 0 }, { v: '', s: 0 }, { v: '', s: 0 }, { v: '', s: 0 }, { v: '', s: 0 }, { v: '', s: 0 }], 10);
+  pushRow([
+    { v: 'Package No.', s: 2 },
+    { v: 'Item', s: 2 },
+    { v: 'Dimension W(CM)*L(CM)*TH(MM)', s: 2 },
+    { v: 'No of Sheets', s: 2 },
+    { v: 'Net Weight KG', s: 2 },
+    { v: 'Gross Weight KG', s: 2 }
+  ], 22);
+
+  pkgs.forEach((p, idx) => {
+    pushRow([
+      { v: Number(p.pkg) || (idx + 1), s: 5, num: true },
+      { v: p.item || '-', s: 4 },
+      { v: p.dim || '-', s: 4 },
+      { v: Number(p.sheets) || 0, s: 5, num: true },
+      { v: Number(p.net) || 0, s: 5, num: true },
+      { v: Number(p.gross) || 0, s: 5, num: true }
+    ]);
+    pushRow([
+      { v: 'MADE IN EGYPT', s: 3 },
+      { v: '', s: 3 }, { v: '', s: 3 }, { v: '', s: 3 }, { v: '', s: 3 }, { v: '', s: 3 }
+    ], 18);
+  });
+
+  pushRow([
+    { v: `Totals (${pkgs.length} Active Packages)`, s: 2 },
+    { v: '', s: 2 },
+    { v: '', s: 2 },
+    { v: Number(rec.sheets) || 0, s: 2, num: true },
+    { v: Number(rec.foamKg) || 0, s: 2, num: true },
+    { v: Number(rec.grossKg) || 0, s: 2, num: true }
+  ], 22);
+  pushRow([
+    { v: 'Last Modified', s: 3 },
+    { v: rec.updatedAt || new Date().toLocaleString(), s: 4 },
+    { v: 'Year', s: 3 },
+    { v: rec.year || '', s: 4 },
+    { v: 'Status', s: 3 },
+    { v: rec.status || 'Recorded', s: 4 }
+  ]);
+
+  const rowXml = sheetRows.map((rObj, rIdx) => {
+    const rn = rIdx + 1;
+    const cellsXml = rObj.cells.map((c, cIdx) => {
+      const ref = `${colLetter(cIdx + 1)}${rn}`;
+      if (c.num) {
+        return `<c r="${ref}" s="${c.s || 0}"><v>${Number(c.v) || 0}</v></c>`;
+      }
+      return `<c r="${ref}" t="inlineStr" s="${c.s || 0}"><is><t>${escXml(c.v)}</t></is></c>`;
+    }).join('');
+    return `<row r="${rn}" ht="${rObj.ht}" customHeight="1">${cellsXml}</row>`;
+  }).join('');
+
+  const zip = new JSZip();
+  zip.file('[Content_Types].xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+    '</Types>');
+  zip.file('_rels/.rels',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+    '</Relationships>');
+  zip.file('xl/workbook.xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<sheets><sheet name="Record Order Online" sheetId="1" r:id="rId1"/></sheets>' +
+    '</workbook>');
+  zip.file('xl/_rels/workbook.xml.rels',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+    '</Relationships>');
+  zip.file('xl/styles.xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="4">' +
+    '<font><sz val="11"/><color rgb="FF0F172A"/><name val="Calibri"/></font>' +
+    '<font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>' +
+    '<font><b/><sz val="11"/><color rgb="FF0A2240"/><name val="Calibri"/></font>' +
+    '<font><b/><sz val="10"/><color rgb="FF475569"/><name val="Calibri"/></font>' +
+    '</fonts>' +
+    '<fills count="5">' +
+    '<fill><patternFill patternType="none"/></fill>' +
+    '<fill><patternFill patternType="gray125"/></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF0A2240"/></patternFill></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFE0F2FE"/></patternFill></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFF8FAFC"/></patternFill></fill>' +
+    '</fills>' +
+    '<borders count="2">' +
+    '<border><left/><right/><top/><bottom/><diagonal/></border>' +
+    '<border><left style="thin"><color rgb="FFCBD5E1"/></left><right style="thin"><color rgb="FFCBD5E1"/></right><top style="thin"><color rgb="FFCBD5E1"/></top><bottom style="thin"><color rgb="FFCBD5E1"/></bottom><diagonal/></border>' +
+    '</borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="6">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment vertical="center"/></xf>' +
+    '<xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment vertical="center"/></xf>' +
+    '<xf numFmtId="0" fontId="3" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1"><alignment vertical="center" wrapText="1"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' +
+    '</cellXfs>' +
+    '</styleSheet>');
+  zip.file('xl/worksheets/sheet1.xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<cols><col min="1" max="1" width="16" customWidth="1"/><col min="2" max="2" width="32" customWidth="1"/><col min="3" max="3" width="28" customWidth="1"/><col min="4" max="4" width="16" customWidth="1"/><col min="5" max="5" width="18" customWidth="1"/><col min="6" max="6" width="18" customWidth="1"/></cols>' +
+    '<sheetData>' + rowXml + '</sheetData>' +
+    '</worksheet>');
+  return await zip.generateAsync({ type: 'base64' });
+}
+
+async function saveRoAllData(btn, showFeedback, downloadPdf, isAutoSave = false) {
+  if (btn && !isAutoSave) triggerRoButtonAnimation(btn);
   const dateEl = document.getElementById('roDocDate');
   if (dateEl && !dateEl.value.trim()) dateEl.value = formatRoMonthYear('');
   saveRoLocalDraft();
 
   if (!sessionToken) {
+    roDirtyForCloud = false;
     setRoSavingState('saved', 'Saved Locally ✓');
     if (showFeedback) {
       const lbl = document.getElementById('roSaveBtnLabel');
@@ -13761,15 +13942,24 @@ async function saveRoAllData(btn, showFeedback, downloadPdf) {
       printPkgNo: parseInt(document.getElementById('roPrintPkgInput')?.value, 10) || 1,
       packages: filledPkgs
     }),
-    withPdf: Boolean(downloadPdf)
+    withPdf: Boolean(downloadPdf),
+    isAutoSave: Boolean(isAutoSave)
   };
   payload.html = buildRordoPrintHtml(Object.assign({}, payload), headers, filledPkgs);
+  try {
+    payload.xlsxBase64 = await buildRecordOrderXlsxBase64(Object.assign({}, payload), headers, filledPkgs);
+  } catch (xlsxErr) {
+    console.warn('XLSX generation warning:', xlsxErr);
+  }
 
   const saveBtn = document.getElementById('roBtnSaveData');
   const pdfBtn = document.getElementById('roSavePdfBtn');
-  if (saveBtn) saveBtn.disabled = true;
-  if (pdfBtn) pdfBtn.disabled = true;
-  setRoSavingState('saving', 'Syncing Sheets & Drive...');
+  if (!isAutoSave) {
+    if (saveBtn) saveBtn.disabled = true;
+    if (pdfBtn) pdfBtn.disabled = true;
+  }
+  roCloudAutoSaveInFlight = true;
+  setRoSavingState('saving', isAutoSave ? 'Auto-Saving (5s) to Sheets & Drive...' : 'Syncing Sheets & Drive...');
 
   try {
     if (pendingRordoFile) {
@@ -13791,6 +13981,8 @@ async function saveRoAllData(btn, showFeedback, downloadPdf) {
     }
     if (res && res.nextRecordOrderNo) window.serverNextRecordOrderNo = res.nextRecordOrderNo;
     if (res && res.lastRecordOrderNo !== undefined) window.serverLastRecordOrderNo = res.lastRecordOrderNo;
+    roLastSavedFingerprint = getRoFormFingerprint();
+    roDirtyForCloud = false;
     savePortalCache(currentLoggedUser);
     saveRoLocalDraft();
     renderRecordOrdersOnlineTable();
@@ -13798,7 +13990,12 @@ async function saveRoAllData(btn, showFeedback, downloadPdf) {
     if (downloadPdf && res && res.pdfBase64) {
       downloadPdfBase64(res.rordoNo + '.pdf', res.pdfBase64, 'application/pdf');
     }
-    setRoSavingState('saved', res && res.updated ? `${res.rordoNo} Updated & Overwritten` : `${res.rordoNo} Saved in Drive & Sheets`);
+    setRoSavingState(
+      'saved',
+      isAutoSave
+        ? `${res.rordoNo} Auto-Saved (5s)`
+        : (res && res.updated ? `${res.rordoNo} Updated & Overwritten` : `${res.rordoNo} Saved in Drive & Sheets`)
+    );
     if (showFeedback) {
       const lbl = document.getElementById('roSaveBtnLabel');
       if (lbl) {
@@ -13809,7 +14006,7 @@ async function saveRoAllData(btn, showFeedback, downloadPdf) {
       showToast(
         res && res.updated
           ? `${res.rordoNo} updated & replaced in Sheets & Drive (${res.record.updatedAt || 'saved'})`
-          : `${res.rordoNo} recorded in Sheets & Drive (/Record Order Online/${yearVal}/${res.rordoNo})`,
+          : `${res.rordoNo} recorded in Sheets & Drive (${yearVal}/${res.rordoNo})`,
         'success'
       );
     }
@@ -13818,8 +14015,11 @@ async function saveRoAllData(btn, showFeedback, downloadPdf) {
     setRoSavingState('saved', 'Saved Locally (Cloud Error)');
     if (showFeedback) showToast('Save failed: ' + (e && e.message ? e.message : e), 'error');
   } finally {
-    if (saveBtn) saveBtn.disabled = false;
-    if (pdfBtn) pdfBtn.disabled = false;
+    roCloudAutoSaveInFlight = false;
+    if (!isAutoSave) {
+      if (saveBtn) saveBtn.disabled = false;
+      if (pdfBtn) pdfBtn.disabled = false;
+    }
   }
 }
 
@@ -13893,6 +14093,8 @@ function resetRecordOrderForm() {
   localStorage.removeItem(RO_STORAGE_KEY);
   highlightRoSelectedPackage();
   recalculateRoTotals();
+  roDirtyForCloud = false;
+  roLastSavedFingerprint = getRoFormFingerprint();
   setRoSavingState('saved', 'Ready for New Order');
 }
 
@@ -14040,6 +14242,7 @@ function copyRoToNextPackageAndPrint(btn) {
     nextRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   recalculateRoTotals();
+  roDirtyForCloud = true;
   saveRoLocalDraft();
   setTimeout(() => printRoSelectedPackage(), 180);
 }
@@ -14099,9 +14302,8 @@ function viewRecordOrderOnline(rordoNo) {
   if (!rec) return;
   const noEl = document.getElementById('rordoViewNo');
   const bodyEl = document.getElementById('rordoViewBody');
-  const editBtn = document.getElementById('rordoViewEditBtn');
   const pdfBtn = document.getElementById('rordoViewPdfBtn');
-  const txtBtn = document.getElementById('rordoViewTxtBtn');
+  const xlsxBtn = document.getElementById('rordoViewXlsxBtn');
   if (noEl) noEl.textContent = rec.rordoNo;
 
   const parsed = (() => {
@@ -14136,9 +14338,8 @@ function viewRecordOrderOnline(rordoNo) {
         <span><b>Gross KG:</b> ${rec.grossKg || 0}</span>
       </div>`;
   }
-  if (editBtn) editBtn.onclick = () => { closeRordoViewModal(); editRecordOrderOnline(rec.rordoNo); };
   if (pdfBtn) pdfBtn.onclick = () => downloadRecordOrderItem(rec.rordoNo, 'pdf');
-  if (txtBtn) txtBtn.onclick = () => downloadRecordOrderItem(rec.rordoNo, 'txt');
+  if (xlsxBtn) xlsxBtn.onclick = () => downloadRecordOrderItem(rec.rordoNo, 'xlsx');
   document.getElementById('rordoViewModal')?.classList.add('open');
 }
 
@@ -14176,6 +14377,19 @@ async function deleteRecordOrderOnlineEntry(rordoNo) {
     showToast(`Deleted ${rordoNo}.`, 'success');
   } catch (e) {
     showToast('Delete failed: ' + (e && e.message ? e.message : e), 'error');
+  }
+}
+
+async function transferRecordOrderOnline(rordoNo) {
+  const rec = (recordOrdersOnlineList || []).find(x => String(x.rordoNo || '').toUpperCase() === String(rordoNo || '').toUpperCase());
+  if (!rec) return;
+  try {
+    if (sessionToken && navigator.onLine !== false) {
+      await api('transferRecordOrderOnline', { rordoNo: rec.rordoNo }, true);
+    }
+    showToast(`Transfer selected for ${rec.rordoNo} — awaiting transfer workflow specification.`, 'info');
+  } catch (e) {
+    showToast(`Transfer selected for ${rec.rordoNo}.`, 'info');
   }
 }
 
@@ -14221,14 +14435,11 @@ function renderRecordOrdersOnlineTable() {
   }
   const canEdit = !isClientSelfAccount && (sessionIsAdmin || hasPageWrite('orders') || hasPageWrite('packing'));
   tb.innerHTML = filtered.map(ro => {
-    const folderLinkHtml = ro.folderLink
-      ? `<a href="${escRo(ro.folderLink)}" target="_blank" rel="noopener" class="badge bi" style="text-decoration:none" title="Open Drive Folder"><i class="ti ti-folder"></i> Folder</a>`
-      : '';
     const pdfBtnHtml = ro.pdfLink
       ? `<button type="button" class="badge br" style="border:none;cursor:pointer" onclick="downloadRecordOrderItem('${escRo(ro.rordoNo)}','pdf')"><i class="ti ti-file-type-pdf"></i> PDF</button>`
       : '';
-    const txtBtnHtml = ro.txtLink
-      ? `<button type="button" class="badge bg" style="border:none;cursor:pointer" onclick="downloadRecordOrderItem('${escRo(ro.rordoNo)}','txt')"><i class="ti ti-file-text"></i> TXT</button>`
+    const xlsxBtnHtml = (ro.xlsxLink || ro.txtLink)
+      ? `<button type="button" class="badge bg" style="border:none;cursor:pointer" onclick="downloadRecordOrderItem('${escRo(ro.rordoNo)}','xlsx')"><i class="ti ti-file-spreadsheet"></i> XLSX</button>`
       : '';
     const attBtnHtml = ro.fileLink
       ? `<button type="button" class="badge bo" style="border:none;cursor:pointer" onclick="downloadRecordOrderItem('${escRo(ro.rordoNo)}','file')"><i class="ti ti-paperclip"></i> File</button>`
@@ -14242,12 +14453,13 @@ function renderRecordOrdersOnlineTable() {
       <td>${ro.sheets || 0}</td>
       <td><b>${ro.foamKg || 0}</b> / ${ro.grossKg || 0} KG</td>
       <td style="font-size:10.5px;color:var(--ink-3)">${escRo(ro.updatedAt || ro.createdAt || '-')}</td>
-      <td><div style="display:flex;gap:4px;flex-wrap:wrap">${folderLinkHtml}${pdfBtnHtml}${txtBtnHtml}${attBtnHtml}</div></td>
+      <td><div style="display:flex;gap:4px;flex-wrap:wrap">${pdfBtnHtml}${xlsxBtnHtml}${attBtnHtml}</div></td>
       <td>
         <div style="display:flex;gap:5px;align-items:center">
           <button type="button" class="icon-btn" title="View Order" onclick="viewRecordOrderOnline('${escRo(ro.rordoNo)}')"><i class="ti ti-eye"></i></button>
           ${canEdit ? `<button type="button" class="icon-btn" title="Edit & Update in Packing Sheet" onclick="editRecordOrderOnline('${escRo(ro.rordoNo)}')"><i class="ti ti-edit"></i></button>` : ''}
           ${canEdit ? `<button type="button" class="icon-btn del" title="Delete Order" onclick="deleteRecordOrderOnlineEntry('${escRo(ro.rordoNo)}')"><i class="ti ti-trash"></i></button>` : ''}
+          ${canEdit ? `<button type="button" class="icon-btn" title="Transfer Order" style="color:#0284c7" onclick="transferRecordOrderOnline('${escRo(ro.rordoNo)}')"><i class="ti ti-arrows-exchange"></i></button>` : ''}
         </div>
       </td>
     </tr>`;
@@ -14292,8 +14504,11 @@ window.closeRordoViewModal = closeRordoViewModal;
 window.editRecordOrderOnline = editRecordOrderOnline;
 window.downloadRecordOrderItem = downloadRecordOrderItem;
 window.deleteRecordOrderOnlineEntry = deleteRecordOrderOnlineEntry;
+window.transferRecordOrderOnline = transferRecordOrderOnline;
 window.renderRecordOrdersOnlineTable = renderRecordOrdersOnlineTable;
 loadRoSavedData();
+roLastSavedFingerprint = getRoFormFingerprint();
+startRoFiveSecondAutoSave();
 renderRecordOrdersOnlineTable();
 updateInternetStatusLED();
 startAutoSyncPolling();
@@ -15095,19 +15310,64 @@ try {
       }
     }
 
+    function purgeOrderLocallyEverywhere(reqNo, ordNo) {
+      const normReq = String(reqNo || '').trim().toUpperCase();
+      const normOrd = String(ordNo || '').trim().toUpperCase();
+      const matchOrder = (o) => {
+        if (!o) return false;
+        const oOrd = String(o.ordNo || '').trim().toUpperCase();
+        const oReq = String(o.reqNo || '').trim().toUpperCase();
+        if (normOrd && oOrd === normOrd) return true;
+        if (normReq && (oReq === normReq || oOrd === normReq)) return true;
+        return false;
+      };
+      if (normReq || normOrd) {
+        orderRequestsList = (orderRequestsList || []).filter(rq => {
+          const rReq = String(rq.reqNo || '').trim().toUpperCase();
+          const rOrd = String(rq.ordNo || '').trim().toUpperCase();
+          return !(normReq && rReq === normReq) && !(normOrd && rOrd === normOrd);
+        });
+        completeShipmentsList = (completeShipmentsList || []).filter(cs => {
+          const cReq = String(cs.reqNo || '').trim().toUpperCase();
+          const cOrd = String(cs.ordNo || '').trim().toUpperCase();
+          return !(normReq && cReq === normReq) && !(normOrd && cOrd === normOrd);
+        });
+        packingOrders = (packingOrders || []).filter(o => !matchOrder(o));
+        foamOrdersList = (foamOrdersList || []).filter(o => !matchOrder(o));
+        mattressOrdersList = (mattressOrdersList || []).filter(o => !matchOrder(o));
+        if (window.myReqMap) {
+          Object.keys(window.myReqMap).forEach(k => {
+            const rq = window.myReqMap[k];
+            const ku = String(k).trim().toUpperCase();
+            if ((normOrd && ku === normOrd) || (normReq && ku === normReq) ||
+                (rq && ((normReq && String(rq.reqNo || '').trim().toUpperCase() === normReq) || (normOrd && String(rq.ordNo || '').trim().toUpperCase() === normOrd)))) {
+              delete window.myReqMap[k];
+            }
+          });
+        }
+        ['Orders', 'Foam', 'Mattress'].forEach(t => {
+          if (serverBaseline[t]) {
+            Array.from(serverBaseline[t].keys()).forEach(k => {
+              const ku = String(k).trim().toUpperCase();
+              if ((normOrd && ku === normOrd) || (normReq && ku === normReq)) {
+                serverBaseline[t].delete(k);
+              }
+            });
+          }
+        });
+      }
+    }
+    window.purgeOrderLocallyEverywhere = purgeOrderLocallyEverywhere;
+
     async function deleteAdminOrderRequest(reqNo, ordNo) {
-      if (!confirm(`Delete Order Request ${reqNo}${ordNo ? ' & Order ' + ordNo : ''}?\n\nThis removes the request, the linked order, all Google Drive files/folders, and deletes its number everywhere (Google Sheets, Drive & Site).`)) return;
+      if (!confirm(`Delete Order Request ${reqNo}${ordNo ? ' & Order ' + ordNo : ''}?\n\nThis removes the request, the linked order from Orders & My Order, all Google Drive files/folders, and deletes its number everywhere (Google Sheets, Drive & Site).`)) return;
       setSyncStatus('saving', 'Deleting order request & files…');
       try {
         const res = await api('deleteClientOrder', { reqNo: reqNo });
         const normOrd = String(ordNo || (res && res.ordNo) || '').trim().toUpperCase();
-        orderRequestsList = (orderRequestsList || []).filter(rq => String(rq.reqNo) !== String(reqNo));
-        completeShipmentsList = (completeShipmentsList || []).filter(cs => String(cs.reqNo || '').toUpperCase() !== String(reqNo).toUpperCase() && (!normOrd || String(cs.ordNo || '').toUpperCase() !== normOrd));
-        if (normOrd) {
-          packingOrders = (packingOrders || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
-          foamOrdersList = (foamOrdersList || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
-          mattressOrdersList = (mattressOrdersList || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
-          ['Orders', 'Foam', 'Mattress'].forEach(t => { if (serverBaseline[t]) serverBaseline[t].delete(normOrd); });
+        purgeOrderLocallyEverywhere(reqNo, normOrd);
+        if (res && Array.isArray(res.deletedOrdNos)) {
+          res.deletedOrdNos.forEach(dOrd => purgeOrderLocallyEverywhere(reqNo, dOrd));
         }
         if (res && (res.nextOrderNo || res.nextFoamOrderNo || res.nextMattressOrderNo || res.nextRorderNo || res.lastFoamOrderNo !== undefined || res.lastMattressOrderNo !== undefined || res.lastRorderNo !== undefined || res.lastCompleteOrderNo !== undefined)) {
           applyAdminSettingsToUI({
@@ -15123,9 +15383,14 @@ try {
           });
         }
         refreshUI();
+        renderOrdersTable();
+        renderProductionTable();
+        renderPackingTable();
+        renderMyOrder();
+        renderAdminOrderRequests();
         savePortalCache(currentLoggedUser);
         setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
-        showToast(`Deleted ${reqNo}${normOrd ? ' (' + normOrd + ')' : ''} & cleaned up all files and numbers.`, 'success');
+        showToast(`Deleted ${reqNo}${normOrd ? ' (' + normOrd + ')' : ''} from Request Order, Orders & My Order.`, 'success');
       } catch (err) {
         setSyncStatus('error', 'Delete failed: ' + err.message);
         showToast('Could not delete request: ' + err.message, 'error');
@@ -15178,19 +15443,17 @@ try {
       }
     }
 
-    // DELETE ORDER: removed from the site, Google Sheets and Google Drive (including its number)
+    // DELETE ORDER: removed from the site, Orders, My Order, Google Sheets and Google Drive (including its number)
     async function deleteMyOrderRequest(reqNo, ordNo) {
-      if (!confirm('Delete request ' + reqNo + ' and order ' + ordNo + '?\n\nIt is removed from the site, from Google Sheets and from Google Drive.')) return;
+      if (!confirm('Delete request ' + reqNo + ' and order ' + ordNo + '?\n\nIt is removed from Request Order, Orders, My Order, Google Sheets and Google Drive.')) return;
       setSyncStatus('saving', 'Deleting order…');
       try {
         const res = await api('deleteClientOrder', { reqNo: reqNo });
         const normOrd = String(ordNo || (res && res.ordNo) || '').trim().toUpperCase();
-        orderRequestsList = (orderRequestsList || []).filter(rq => String(rq.reqNo) !== String(reqNo));
-        completeShipmentsList = (completeShipmentsList || []).filter(cs => String(cs.reqNo || '').toUpperCase() !== String(reqNo).toUpperCase() && (!normOrd || String(cs.ordNo || '').toUpperCase() !== normOrd));
-        packingOrders = (packingOrders || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
-        foamOrdersList = (foamOrdersList || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
-        mattressOrdersList = (mattressOrdersList || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
-        ['Orders', 'Foam', 'Mattress'].forEach(t => { if (serverBaseline[t]) serverBaseline[t].delete(String(ordNo)); });
+        purgeOrderLocallyEverywhere(reqNo, normOrd);
+        if (res && Array.isArray(res.deletedOrdNos)) {
+          res.deletedOrdNos.forEach(dOrd => purgeOrderLocallyEverywhere(reqNo, dOrd));
+        }
         if (res && (res.nextOrderNo || res.nextFoamOrderNo || res.nextMattressOrderNo || res.nextRorderNo || res.lastFoamOrderNo !== undefined || res.lastMattressOrderNo !== undefined || res.lastRorderNo !== undefined || res.lastCompleteOrderNo !== undefined)) {
           applyAdminSettingsToUI({
             nextOrderNo: res.nextOrderNo,
@@ -15205,9 +15468,14 @@ try {
           });
         }
         refreshUI();
+        renderOrdersTable();
+        renderProductionTable();
+        renderPackingTable();
+        renderMyOrder();
+        renderAdminOrderRequests();
         savePortalCache(currentLoggedUser);
         setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
-        showToast('Order ' + ordNo + ' deleted.', 'success');
+        showToast('Order ' + (normOrd || reqNo) + ' deleted from Request Order, Orders & My Order.', 'success');
       } catch (err) {
         setSyncStatus('error', 'Delete failed: ' + err.message);
         showToast('Could not delete the order: ' + err.message, 'error');
