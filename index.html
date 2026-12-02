@@ -4678,6 +4678,12 @@ tbody tr{transition:background-color .15s ease}
 #page-recordorder .ro-status-main{font-size:12px;font-weight:800;color:#065f46;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #page-recordorder .ro-save-status-pill.is-saving .ro-status-main{color:#92400e}
 #page-recordorder .ro-status-sub{font-size:10.5px;font-weight:700;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-recordorder .ro-countdown-badge{
+  display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;padding:0 7px;
+  border-radius:8px;background:#0f172a;color:#38bdf8;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.12);flex-shrink:0;transition:all .2s ease;
+}
+#page-recordorder .ro-save-status-pill.is-saving .ro-countdown-badge{background:#b45309;color:#fef3c7}
 #page-recordorder .ro-btn-clear-mini{
   border:none;background:rgba(239,68,68,0.12);color:#dc2626;font-size:11px;font-weight:800;
   padding:5px 8px;border-radius:8px;cursor:pointer;transition:all .2s ease;white-space:nowrap;
@@ -6031,9 +6037,10 @@ tbody tr{transition:background-color .15s ease}
                 <div class="ro-save-status-pill is-saved" id="roSaveStatusPill">
                   <span class="ro-status-dot"></span>
                   <div class="ro-status-texts">
-                    <span class="ro-status-main" id="roSaveStatusText">Auto-Save Ready (5s)</span>
-                    <span class="ro-status-sub" id="roSaveTimeText">Sheets &amp; Drive Sync (5s)</span>
+                    <span class="ro-status-main" id="roSaveStatusText">Auto-Save Active</span>
+                    <span class="ro-status-sub" id="roSaveTimeText">Next auto-save in 5s</span>
                   </div>
+                  <span class="ro-countdown-badge" id="roCountdownBadge" title="Live 5-second auto-save countdown">5s</span>
                   <button type="button" class="ro-btn-clear-mini" title="Start new order / reset sheet" onclick="clearRoSavedData()">Reset</button>
                 </div>
 
@@ -6140,7 +6147,7 @@ tbody tr{transition:background-color .15s ease}
                     <th>Net / Gross KG</th>
                     <th>Last Modified</th>
                     <th>Drive Folder &amp; Files</th>
-                    <th>Actions (View / Edit / Del / Transfer)</th>
+                    <th>Actions (View / Edit / Del / Packing)</th>
                   </tr>
                 </thead>
                 <tbody id="rordoTableBody">
@@ -7256,6 +7263,52 @@ tbody tr{transition:background-color .15s ease}
   </div>
 </div>
 
+<!-- ═══ MODAL: Send Record Order Online to Packing (PDF & XLSM) ═══ -->
+<div class="modal" id="roTransferPackingModal">
+  <div class="modal-box" style="max-width:960px">
+    <div class="modal-head">
+      <div class="modal-title"><i class="ti ti-package-export"></i>Send to Packing List · <span id="roPackRordoNo" style="color:var(--royal)"></span></div>
+      <button class="modal-close" onclick="closeRoPackingModal()">×</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px">
+      <div>
+        <label style="font-size:11px;font-weight:800;color:#334155;display:block;margin-bottom:4px">Select Existing Order (Orders Page)</label>
+        <select class="fi" id="roPackOrdSelect" onchange="onRoPackOrderSelectChange(this.value)" style="padding:7px 10px;font-size:12px">
+          <option value="">-- Choose FORD / MORD Order --</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:800;color:#334155;display:block;margin-bottom:4px">Order No. (FORD / MORD) *</label>
+        <input class="fi" id="roPackOrdInput" type="text" placeholder="e.g. FORD-2026-001 or MORD-2026-001" oninput="updateRoPackingDrivePreview()">
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:800;color:#334155;display:block;margin-bottom:4px">Order Type (for numeric No.)</label>
+        <select class="fi" id="roPackPrefixSel" onchange="updateRoPackingDrivePreview()" style="padding:7px 10px;font-size:12px">
+          <option value="FORD">FORD (Foam Order)</option>
+          <option value="MORD">MORD (Mattress Order)</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:800;color:#334155;display:block;margin-bottom:4px">Packing Year Folder</label>
+        <input class="fi" id="roPackYearInput" type="number" min="2024" max="2099" value="2026" oninput="updateRoPackingDrivePreview()">
+      </div>
+    </div>
+    <div id="roPackDrivePathBox" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:12px;color:#1e3a8a;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <i class="ti ti-brand-google-drive" style="font-size:16px"></i>
+      <span>Drive Folder:</span>
+      <span id="roPackDrivePathText" style="font-family:monospace">FOAM_INDUSTRIES / Packing / 2026 / —</span>
+    </div>
+    <div id="roPackPreviewWrap" style="max-height:54vh;overflow:auto;border:1px solid #cbd5e1;border-radius:10px;padding:12px;background:#fff;margin-bottom:14px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div style="font-size:11.5px;color:#475569">Generates &amp; saves <b>.pdf</b> + <b>.xlsm</b> inside <code>Packing/&lt;Year&gt;/&lt;OrderNo&gt;/</code> for download on the Packing page.</div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn-outline" onclick="closeRoPackingModal()">Cancel</button>
+        <button type="button" class="btn-blue" id="roPackConfirmBtn" onclick="confirmTransferRecordToPacking()"><i class="ti ti-package-export"></i> Save to Packing (PDF &amp; XLSM)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ═══ MODAL: Add Client ═══ -->
 <div class="modal" id="addClientModal">
   <div class="modal-box">
@@ -7458,6 +7511,8 @@ let pendingRordoFile = null;
 let roTotalPackages = 0;
 let roAutoSaveTimer = null;
 let roFiveSecInterval = null;
+let roCountdownSec = 5;
+let roLastAutoSaveLabel = '';
 let roDirtyForCloud = false;
 let roCloudAutoSaveInFlight = false;
 let roLastSavedFingerprint = '';
@@ -7465,6 +7520,28 @@ let _roWasMatchedOrder = false;
 let _roAutoLoadedKey = null;
 let _roAutoPrefilledPackages = false;
 let _roServerLookupTimer = null;
+let _activeRoPackingState = null;
+
+// Guard against 10s background polling resurrecting orders that were just deleted
+const _recentlyDeletedOrderKeys = new Map();
+function markOrderRecentlyDeleted(reqNo, ordNo) {
+  const exp = Date.now() + 60000;
+  [reqNo, ordNo].forEach(k => {
+    const clean = String(k || '').replace(/^'+/, '').trim().toUpperCase();
+    if (clean) _recentlyDeletedOrderKeys.set(clean, exp);
+  });
+}
+function isOrderRecentlyDeleted(reqNo, ordNo) {
+  const now = Date.now();
+  for (const [k, exp] of _recentlyDeletedOrderKeys.entries()) {
+    if (exp <= now) _recentlyDeletedOrderKeys.delete(k);
+  }
+  const r = String(reqNo || '').replace(/^'+/, '').trim().toUpperCase();
+  const o = String(ordNo || '').replace(/^'+/, '').trim().toUpperCase();
+  return Boolean((r && _recentlyDeletedOrderKeys.has(r)) || (o && _recentlyDeletedOrderKeys.has(o)));
+}
+window.markOrderRecentlyDeleted = markOrderRecentlyDeleted;
+window.isOrderRecentlyDeleted = isOrderRecentlyDeleted;
 
 // ═══ LIVE INTERNET CONNECTIVITY LED MONITOR & 10s AUTO-SYNC ═══
 function updateInternetStatusLED() {
@@ -8065,23 +8142,27 @@ function hydratePortalCache(u) {
     if (!raw) return false;
     const snap = JSON.parse(raw);
     if (!snap || !snap.ts) return false;
-    const norm = arr => (Array.isArray(arr) ? arr : []).map(o => {
-      const c = Object.assign({}, o);
-      syncOrderAutoStatus(c);
-      return c;
-    });
+    const norm = arr => (Array.isArray(arr) ? arr : [])
+      .filter(o => o && !isOrderRecentlyDeleted(o.reqNo, o.ordNo))
+      .map(o => {
+        const c = Object.assign({}, o);
+        syncOrderAutoStatus(c);
+        return c;
+      });
     if (Array.isArray(snap.clientsList)) clientsList = snap.clientsList;
     if (Array.isArray(snap.packingOrders)) packingOrders = norm(snap.packingOrders);
     if (Array.isArray(snap.foamOrdersList)) foamOrdersList = norm(snap.foamOrdersList);
     if (Array.isArray(snap.mattressOrdersList)) mattressOrdersList = norm(snap.mattressOrdersList);
     if (Array.isArray(snap.orderRequestsList)) {
-      orderRequestsList = snap.orderRequestsList;
+      orderRequestsList = snap.orderRequestsList.filter(q => q && !isOrderRecentlyDeleted(q.reqNo, q.ordNo));
       const reqMap = {};
       orderRequestsList.forEach(q => { if (q && q.ordNo) reqMap[String(q.ordNo)] = q; });
       window.myReqMap = reqMap;
     }
     syncOrderRequestsIntoOrderLists();
-    if (Array.isArray(snap.completeShipmentsList)) completeShipmentsList = snap.completeShipmentsList;
+    if (Array.isArray(snap.completeShipmentsList)) {
+      completeShipmentsList = snap.completeShipmentsList.filter(cs => cs && !isOrderRecentlyDeleted(cs.reqNo, cs.ordNo));
+    }
     if (Array.isArray(snap.recordOrdersOnlineList)) recordOrdersOnlineList = snap.recordOrdersOnlineList;
     if (Array.isArray(snap.systemUsers) && snap.systemUsers.length) systemUsers = snap.systemUsers;
     if (snap.settings) applyAdminSettingsToUI(snap.settings);
@@ -8096,11 +8177,13 @@ function hydratePortalCache(u) {
 
 function syncOrderRequestsIntoOrderLists() {
   if (!Array.isArray(orderRequestsList) || !orderRequestsList.length) return 0;
+  orderRequestsList = orderRequestsList.filter(rq => rq && !isOrderRecentlyDeleted(rq.reqNo, rq.ordNo));
+  if (!orderRequestsList.length) return 0;
   const reqMap = window.myReqMap || {};
   const canPersist = !isClientSelfAccount && (hasPageWrite('orders') || hasPageWrite('packing'));
   let added = 0;
   orderRequestsList.forEach(rq => {
-    if (!rq) return;
+    if (!rq || isOrderRecentlyDeleted(rq.reqNo, rq.ordNo)) return;
     const rawOrd = String(rq.ordNo || '').trim();
     const ordNo = rawOrd || String(rq.reqNo || '').trim();
     if (!ordNo) return;
@@ -9309,6 +9392,8 @@ async function deleteOrder(ordNo) {
   const order = hit ? hit.order : null;
   if (!order) return;
   if (!confirm(`Delete order ${ordNo} (${order.client})?\n\nIt is removed from the site and from Google Sheets. Its PDF is moved to Google Drive Trash.`)) return;
+  const linkedReqNo = String(order.reqNo || ((window.myReqMap && window.myReqMap[String(ordNo).trim().toUpperCase()]) ? window.myReqMap[String(ordNo).trim().toUpperCase()].reqNo : '') || '').trim();
+  markOrderRecentlyDeleted(linkedReqNo, ordNo);
   setSyncStatus('saving', 'Deleting order…');
   let res = null;
   try {
@@ -9318,7 +9403,7 @@ async function deleteOrder(ordNo) {
     showToast('Delete failed: ' + e.message, 'error');
     return;
   }
-  purgeOrderLocallyEverywhere('', ordNo);
+  purgeOrderLocallyEverywhere(linkedReqNo, ordNo);
   if (res) {
     applyAdminSettingsToUI({
       nextOrderNo: res.nextOrderNo,
@@ -9332,6 +9417,9 @@ async function deleteOrder(ordNo) {
     });
   }
   refreshUI();
+  renderOrdersTable();
+  renderAdminOrderRequests();
+  renderMyOrder();
   savePortalCache(currentLoggedUser);
   scheduleDashboardAnalyticsSync();
   setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
@@ -9361,9 +9449,13 @@ function updateExportDate(ordNo, value) {
   showToast(`Export date of ${ordNo} updated`);
 }
 
-function reportPackingXlsx(ordNo) {
-  downloadServerFile(ordNo, 'xlsx', true);
+function reportPackingXlsm(ordNo) {
+  downloadServerFile(ordNo, 'xlsm', true);
 }
+function reportPackingXlsx(ordNo) {
+  downloadServerFile(ordNo, 'xlsm', true);
+}
+window.reportPackingXlsm = reportPackingXlsm;
 
 function queueSaveOrder(o) {
   const hit = findOrderRecord(o.ordNo);
@@ -10123,6 +10215,8 @@ function goPage(id) {
       roTotalPackages = 0;
       loadRoSavedData();
     }
+    roCountdownSec = 5;
+    if (typeof updateRoCountdownDisplay === 'function') updateRoCountdownDisplay();
   }
 }
 
@@ -10729,7 +10823,7 @@ function renderPackingTable() {
       <td><strong>${netKg.toLocaleString()}</strong></td>
       <td><strong>${Number(o.plasticKg || 0).toLocaleString()}</strong></td>
       <td><strong>${Number(o.grossKg || 0).toLocaleString()}</strong></td>
-      <td><div style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn-outline" type="button" onclick="reportPackingFile('${o.ordNo}')"><i class="ti ti-file-type-pdf"></i>Packing.pdf</button><button class="btn-outline" type="button" onclick="reportPackingXlsx('${o.ordNo}')"><i class="ti ti-file-spreadsheet"></i>Packing.xlsx</button></div></td>
+      <td><div style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn-outline" type="button" onclick="reportPackingFile('${o.ordNo}')"><i class="ti ti-file-type-pdf"></i>Packing.pdf</button><button class="btn-outline" type="button" onclick="reportPackingXlsm('${o.ordNo}')"><i class="ti ti-file-spreadsheet"></i>Packing.xlsm</button></div></td>
       <td>
         <select class="fi" style="padding:3px 4px;font-size:9px;width:auto" ${canFullPack ? '' : 'disabled'} onchange="updateOrderStatus('${o.ordNo}', this.value)">
           ${extraPackStage}
@@ -10755,7 +10849,7 @@ async function loadMyReqMap(force = false) {
   }
   try {
     const r = await api('listOrderRequests', {});
-    const list = Array.isArray(r.list) ? r.list : [];
+    const list = (Array.isArray(r.list) ? r.list : []).filter(q => q && !isOrderRecentlyDeleted(q.reqNo, q.ordNo));
     orderRequestsList = list;
     const m = {};
     list.forEach(q => {
@@ -10781,7 +10875,10 @@ function renderMyOrder() {
   const q = (searchInp && searchInp.value ? searchInp.value : '').trim().toLowerCase();
   if (clearBtn) clearBtn.style.display = q ? 'inline-block' : 'none';
 
-  const allList = getVisibleOrders().slice().sort((a, b) => String(b.ordNo).localeCompare(String(a.ordNo), undefined, { numeric: true }));
+  const allList = getVisibleOrders()
+    .filter(o => o && !isOrderRecentlyDeleted(o.reqNo, o.ordNo))
+    .slice()
+    .sort((a, b) => String(b.ordNo).localeCompare(String(a.ordNo), undefined, { numeric: true }));
   const csList = Array.isArray(completeShipmentsList) ? completeShipmentsList : [];
   const list = q ? allList.filter(o => {
     const rq = window.myReqMap[String(o.ordNo)] || {};
@@ -10808,7 +10905,8 @@ function renderMyOrder() {
       ? '<span class="badge bv"><i class="ti ti-bed"></i> Mattress</span>'
       : '<span class="badge bi"><i class="ti ti-layers-intersect"></i> Foam</span>';
     const stage = syncOrderAutoStatus((cs && cs.status) ? Object.assign({}, o, { status: cs.status }) : o);
-    const ready = o.packingPdfLink || o.packingLink || o.packingXlsxLink || o.packingName || Number(o.sheets) > 0 || Number(o.rolls) > 0;
+    const readyPdf = o.packingPdfLink || o.packingLink || o.packingXlsxLink || o.packingName || Number(o.sheets) > 0 || Number(o.rolls) > 0;
+    const readyXlsm = Boolean(o.packingXlsxLink || o.packingLink);
     const sheets = (cs && cs.sheets) ? cs.sheets : (o.sheets || 0);
     const rolls = (cs && cs.rolls) ? cs.rolls : (o.rolls || 0);
     const foamKg = (cs && cs.foamKg) ? cs.foamKg : (o.foamKg || 0);
@@ -10820,8 +10918,10 @@ function renderMyOrder() {
       docBtns += '<button class="btn-outline" type="button" onclick="downloadCompleteShipmentFile(\'' + cs.cordNo + '\',\'pdf\')"><i class="ti ti-file-type-pdf"></i>CORD PDF</button> ';
       if (cs.xlsxLink) docBtns += '<button class="btn-outline" type="button" onclick="downloadCompleteShipmentFile(\'' + cs.cordNo + '\',\'xlsx\')"><i class="ti ti-file-spreadsheet"></i>CORD Excel</button> ';
     }
-    docBtns += '<button class="btn-outline" type="button" ' + (ready ? '' : 'disabled title="The packing list is not ready yet"') +
-      ' onclick="reportPackingFile(\'' + o.ordNo + '\')"><i class="ti ti-file-type-pdf"></i>Packing.pdf</button>';
+    docBtns += '<button class="btn-outline" type="button" ' + (readyPdf ? '' : 'disabled title="The packing list is not ready yet"') +
+      ' onclick="reportPackingFile(\'' + o.ordNo + '\')"><i class="ti ti-file-type-pdf"></i>Packing.pdf</button> ';
+    docBtns += '<button class="btn-outline" type="button" ' + (readyXlsm ? '' : 'disabled title="The XLSM packing list is not ready yet"') +
+      ' onclick="reportPackingXlsm(\'' + o.ordNo + '\')"><i class="ti ti-file-spreadsheet"></i>Packing.xlsm</button>';
     return '<tr>' +
       '<td data-label="RORD NO."><b>' + (rq.reqNo || (cs && cs.reqNo) || '—') + '</b></td>' +
       '<td data-label="ORDER TYPE">' + ordTypeBadge + '</td>' +
@@ -11588,18 +11688,20 @@ async function saveSingleAdminSetting(settingKey, btnEl) {
 async function pullFromServer() {
   const r = await api('getAll');
   clientsList = Array.isArray(r.data.Clients) ? r.data.Clients : [];
-  const normalizeRows = arr => (Array.isArray(arr) ? arr : []).map(o => {
-    const copy = Object.assign({}, o);
-    syncOrderAutoStatus(copy);
-    return copy;
-  });
+  const normalizeRows = arr => (Array.isArray(arr) ? arr : [])
+    .filter(o => o && !isOrderRecentlyDeleted(o.reqNo, o.ordNo))
+    .map(o => {
+      const copy = Object.assign({}, o);
+      syncOrderAutoStatus(copy);
+      return copy;
+    });
   packingOrders = normalizeRows(r.data.Orders);
   foamOrdersList = normalizeRows(r.data.Foam);
   mattressOrdersList = normalizeRows(r.data.Mattress);
   if (Array.isArray(r.data.OrderRequests)) {
-    orderRequestsList = r.data.OrderRequests;
+    orderRequestsList = r.data.OrderRequests.filter(q => q && !isOrderRecentlyDeleted(q.reqNo, q.ordNo));
     const reqMap = {};
-    r.data.OrderRequests.forEach(q => {
+    orderRequestsList.forEach(q => {
       if (q && q.ordNo) {
         reqMap[String(q.ordNo)] = q;
         reqMap[String(q.ordNo).trim().toUpperCase()] = q;
@@ -11611,9 +11713,9 @@ async function pullFromServer() {
     try {
       const reqRes = await api('listOrderRequests', {});
       if (Array.isArray(reqRes && reqRes.list)) {
-        orderRequestsList = reqRes.list;
+        orderRequestsList = reqRes.list.filter(q => q && !isOrderRecentlyDeleted(q.reqNo, q.ordNo));
         const reqMap = {};
-        reqRes.list.forEach(q => {
+        orderRequestsList.forEach(q => {
           if (q && q.ordNo) {
             reqMap[String(q.ordNo)] = q;
             reqMap[String(q.ordNo).trim().toUpperCase()] = q;
@@ -11625,7 +11727,7 @@ async function pullFromServer() {
     } catch (err) { /* ignore if listOrderRequests unavailable for role */ }
   }
   if (Array.isArray(r.data.CompleteShipments)) {
-    completeShipmentsList = r.data.CompleteShipments;
+    completeShipmentsList = r.data.CompleteShipments.filter(cs => cs && !isOrderRecentlyDeleted(cs.reqNo, cs.ordNo));
   }
   if (Array.isArray(r.data.RecordOrdersOnline)) {
     recordOrdersOnlineList = r.data.RecordOrdersOnline;
@@ -13150,11 +13252,26 @@ function addRoMorePackages(count) {
   recalculateRoTotals();
 }
 
+function updateRoCountdownDisplay() {
+  const badge = document.getElementById('roCountdownBadge');
+  const timeEl = document.getElementById('roSaveTimeText');
+  if (badge) {
+    badge.textContent = roCloudAutoSaveInFlight ? '…' : `${Math.max(0, roCountdownSec)}s`;
+  }
+  if (timeEl) {
+    if (roCloudAutoSaveInFlight) {
+      timeEl.textContent = 'Syncing Sheets & Drive…';
+    } else {
+      const savedPart = roLastAutoSaveLabel ? ` · Last: ${roLastAutoSaveLabel}` : '';
+      timeEl.textContent = `Auto-save in ${Math.max(0, roCountdownSec)}s${savedPart}`;
+    }
+  }
+}
+
 function setRoSavingState(state, message) {
   const pill = document.getElementById('roSaveStatusPill');
   const txt = document.getElementById('roSaveStatusText');
-  const timeEl = document.getElementById('roSaveTimeText');
-  if (!pill || !txt || !timeEl) return;
+  if (!pill || !txt) return;
   pill.classList.remove('is-saving', 'is-saved');
   if (state === 'saving') {
     pill.classList.add('is-saving');
@@ -13162,8 +13279,9 @@ function setRoSavingState(state, message) {
   } else {
     pill.classList.add('is-saved');
     txt.textContent = message || 'Saved & Synced';
-    timeEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    roLastAutoSaveLabel = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   }
+  updateRoCountdownDisplay();
 }
 
 function getRoFormFingerprint() {
@@ -13178,37 +13296,49 @@ function getRoFormFingerprint() {
 
 function scheduleRoAutoSave() {
   roDirtyForCloud = true;
-  setRoSavingState('saving', 'Auto-saving (5s sync)...');
+  setRoSavingState('saving', `Pending auto-save (${roCountdownSec}s)...`);
   clearTimeout(roAutoSaveTimer);
   roAutoSaveTimer = setTimeout(() => {
-    saveRoLocalDraft();
+    saveRoLocalDraft(true);
   }, 420);
 }
 
 function startRoFiveSecondAutoSave() {
   if (roFiveSecInterval) clearInterval(roFiveSecInterval);
+  roCountdownSec = 5;
+  updateRoCountdownDisplay();
   roFiveSecInterval = setInterval(async () => {
     const pageEl = document.getElementById('page-recordorder');
     if (!pageEl || !pageEl.classList.contains('active')) return;
-    if (roDirtyForCloud) {
-      saveRoLocalDraft();
+    if (roCloudAutoSaveInFlight) {
+      updateRoCountdownDisplay();
+      return;
     }
-    if (!roDirtyForCloud || roCloudAutoSaveInFlight) return;
-    if (!sessionToken || (typeof navigator !== 'undefined' && navigator.onLine === false)) return;
-    if (typeof isClientSelfAccount !== 'undefined' && isClientSelfAccount) return;
+    roCountdownSec = Math.max(0, roCountdownSec - 1);
+    updateRoCountdownDisplay();
+    if (roCountdownSec > 0) return;
 
+    roCountdownSec = 5;
+    saveRoLocalDraft(true);
     const { headers, topOrderVal, packages } = collectRoHeadersAndPackages();
     const filledPkgs = packages.filter(p => p.item.trim() || p.dim.trim() || p.sheets.trim() || p.net.trim() || p.gross.trim());
     const hasMeaningfulData = Boolean((headers.imp_name || '').trim() || topOrderVal || filledPkgs.length);
-    if (!hasMeaningfulData) return;
-
     const fp = getRoFormFingerprint();
-    if (fp && fp === roLastSavedFingerprint) {
-      roDirtyForCloud = false;
+    const changed = Boolean(roDirtyForCloud || (fp && fp !== roLastSavedFingerprint));
+
+    if (!hasMeaningfulData || !changed) {
+      updateRoCountdownDisplay();
       return;
     }
-    await saveRoAllData(null, false, false, true);
-  }, 5000);
+    if (sessionToken && (typeof navigator === 'undefined' || navigator.onLine !== false) && !(typeof isClientSelfAccount !== 'undefined' && isClientSelfAccount)) {
+      await saveRoAllData(null, false, false, true);
+    } else {
+      roLastSavedFingerprint = fp;
+      roDirtyForCloud = false;
+      setRoSavingState('saved', 'Auto-Saved Locally (5s)');
+    }
+    updateRoCountdownDisplay();
+  }, 1000);
 }
 
 function updateRoOrderBadgeIndicator(status, labelText) {
@@ -13605,7 +13735,7 @@ function collectRoHeadersAndPackages() {
   return { headers, topOrderVal, packages, maxFilledPkg };
 }
 
-function saveRoLocalDraft() {
+function saveRoLocalDraft(silentStatus = false) {
   const { headers, topOrderVal, packages, maxFilledPkg } = collectRoHeadersAndPackages();
   if (topOrderVal && (headers.imp_name || '').trim()) {
     try {
@@ -13639,7 +13769,9 @@ function saveRoLocalDraft() {
   };
   try {
     localStorage.setItem(RO_STORAGE_KEY, JSON.stringify(payload));
-    setRoSavingState('saved', 'Auto-Saved Locally');
+    if (!silentStatus) {
+      setRoSavingState('saved', 'Auto-Saved Locally');
+    }
   } catch (e) {}
   return payload;
 }
@@ -13885,10 +14017,11 @@ async function saveRoAllData(btn, showFeedback, downloadPdf, isAutoSave = false)
   if (btn && !isAutoSave) triggerRoButtonAnimation(btn);
   const dateEl = document.getElementById('roDocDate');
   if (dateEl && !dateEl.value.trim()) dateEl.value = formatRoMonthYear('');
-  saveRoLocalDraft();
+  saveRoLocalDraft(true);
 
   if (!sessionToken) {
     roDirtyForCloud = false;
+    roLastSavedFingerprint = getRoFormFingerprint();
     setRoSavingState('saved', 'Saved Locally ✓');
     if (showFeedback) {
       const lbl = document.getElementById('roSaveBtnLabel');
@@ -13983,8 +14116,9 @@ async function saveRoAllData(btn, showFeedback, downloadPdf, isAutoSave = false)
     if (res && res.lastRecordOrderNo !== undefined) window.serverLastRecordOrderNo = res.lastRecordOrderNo;
     roLastSavedFingerprint = getRoFormFingerprint();
     roDirtyForCloud = false;
+    roCountdownSec = 5;
     savePortalCache(currentLoggedUser);
-    saveRoLocalDraft();
+    saveRoLocalDraft(true);
     renderRecordOrdersOnlineTable();
 
     if (downloadPdf && res && res.pdfBase64) {
@@ -14380,17 +14514,601 @@ async function deleteRecordOrderOnlineEntry(rordoNo) {
   }
 }
 
-async function transferRecordOrderOnline(rordoNo) {
+function aggregateRecordOrderItems(packages) {
+  const list = Array.isArray(packages) ? packages : [];
+  const groups = [];
+  const map = new Map();
+  list.forEach(p => {
+    if (!p) return;
+    const item = String(p.item || p.desc || '').trim();
+    const dim = String(p.dim || p.size || '').trim();
+    const sheets = Number(p.sheets) || 0;
+    const net = Number(p.net !== undefined && p.net !== '' ? p.net : p.kg) || 0;
+    const grossRaw = Number(p.gross) || 0;
+    const gross = grossRaw > 0 ? grossRaw : net;
+    if (!item && !dim && !sheets && !net && !gross) return;
+    const key = `${item.toLowerCase()}||${dim.toLowerCase()}`;
+    if (!map.has(key)) {
+      const entry = {
+        no: groups.length + 1,
+        item: item || '-',
+        dim: dim || '-',
+        sheets: 0,
+        rolls: 0,
+        net: 0,
+        gross: 0,
+        plastic: 0,
+        notes: String(p.notes || '').trim()
+      };
+      map.set(key, entry);
+      groups.push(entry);
+    }
+    const g = map.get(key);
+    g.sheets += sheets;
+    g.rolls += 1;
+    g.net += net;
+    g.gross += gross;
+    g.plastic = Math.max(0, Number((g.gross - g.net).toFixed(3)));
+  });
+  let totalSheets = 0, totalRolls = 0, totalNet = 0, totalGross = 0;
+  groups.forEach(g => {
+    totalSheets += g.sheets;
+    totalRolls += g.rolls;
+    totalNet += g.net;
+    totalGross += g.gross;
+  });
+  const totalPlastic = Math.max(0, Number((totalGross - totalNet).toFixed(3)));
+  return {
+    rows: groups,
+    totals: {
+      sheets: totalSheets,
+      rolls: totalRolls,
+      net: Number(totalNet.toFixed(3)),
+      gross: Number(totalGross.toFixed(3)),
+      plastic: totalPlastic
+    }
+  };
+}
+
+function buildAggregatedPackingPdfHtml(ordNo, meta, agg) {
+  const m = meta || {};
+  const rows = (agg && Array.isArray(agg.rows)) ? agg.rows : [];
+  const tot = (agg && agg.totals) || { sheets: 0, rolls: 0, net: 0, gross: 0, plastic: 0 };
+  const logoSrc = document.getElementById('roCompanyLogo')?.src || '';
+  const rowsHtml = rows.map(r => `
+    <tr>
+      <td style="background:#FFFF00;font-weight:700;text-align:center">${r.no}</td>
+      <td style="background:#8FB0D8;font-weight:700;text-align:center">${escRo(r.item)}</td>
+      <td style="background:#8FB0D8;font-weight:700;text-align:center">${escRo(r.dim)}</td>
+      <td style="background:#8FB0D8;font-weight:700;text-align:center">${Number(r.sheets) || 0}</td>
+      <td style="background:#8FB0D8;font-weight:700;text-align:center">${Number(r.rolls) || 0}</td>
+      <td style="background:#8FB0D8;font-weight:700;text-align:center">${(Number(r.net) || 0).toFixed(3)}</td>
+      <td style="background:#8FB0D8;font-weight:700;text-align:center">${(Number(r.gross) || 0).toFixed(3)}</td>
+      <td style="background:#8FB0D8;font-weight:700;text-align:center">${(Number(r.plastic) || 0).toFixed(3)}</td>
+      <td style="background:#8FB0D8;font-weight:700;text-align:center">${escRo(r.notes || '')}</td>
+    </tr>
+  `).join('');
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Packing List - ${escRo(ordNo)}</title>
+  <style>
+    @page{size:A4 landscape;margin:10mm}
+    body{font-family:Calibri,Arial,sans-serif;color:#000;margin:0;padding:12px;font-size:11px}
+    .logo{margin-bottom:8px}.logo img{height:68px;object-fit:contain}
+    table{border-collapse:collapse;width:100%}
+    td,th{border:1px solid #000;padding:4px 7px}
+    .meta{width:46%;margin-bottom:14px}
+    .meta td.lbl{background:#7A9CC6;font-weight:700;width:36%;white-space:nowrap}
+    .meta td.val{background:#FFFFFF;font-weight:600}
+    .items th{background:#FFFF00;font-weight:700;text-align:center;font-size:11.5px}
+    .tot td{background:#FFFFFF;font-weight:700;text-align:center}
+  </style></head><body>
+    <div class="logo">${logoSrc ? `<img src="${logoSrc}" alt="FOAM INDUSTRIES">` : '<b>FOAM INDUSTRIES</b>'}</div>
+    <table class="meta">
+      <tr><td class="lbl">Date :</td><td class="val">${escRo(m.date || '')}</td></tr>
+      <tr><td class="lbl">Customer Name :</td><td class="val">${escRo(m.customerName || '')}</td></tr>
+      <tr><td class="lbl">Address :</td><td class="val">${escRo(m.address || '')}</td></tr>
+      <tr><td class="lbl">Order No :</td><td class="val">${escRo(ordNo)}</td></tr>
+      <tr><td class="lbl">VAT No :</td><td class="val">${escRo(m.vatNo || '')}</td></tr>
+      <tr><td class="lbl">Mobile :</td><td class="val">${escRo(m.mobile || '')}</td></tr>
+      <tr><td class="lbl">Email :</td><td class="val">${escRo(m.email || '')}</td></tr>
+      <tr><td class="lbl">Contact Person :</td><td class="val">${escRo(m.contactPerson || '')}</td></tr>
+    </table>
+    <table class="items">
+      <thead>
+        <tr>
+          <th>No.</th><th>Item</th><th>Diemension</th><th>No Of Sheets</th><th>No Of Rolls</th>
+          <th>Net Weight (KG)</th><th>Gross Weight (KG)</th><th>Plastic Weight (KG)</th><th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+      <tfoot>
+        <tr class="tot">
+          <td style="text-align:left">Total</td><td></td><td></td>
+          <td>${Number(tot.sheets) || 0}</td>
+          <td>${Number(tot.rolls) || 0}</td>
+          <td>${(Number(tot.net) || 0).toFixed(3)}</td>
+          <td>${(Number(tot.gross) || 0).toFixed(3)}</td>
+          <td>${(Number(tot.plastic) || 0).toFixed(3)}</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </body></html>`;
+}
+
+async function buildAggregatedPackingXlsmBase64(ordNo, meta, agg) {
+  if (typeof JSZip === 'undefined') return '';
+  const m = meta || {};
+  const rows = (agg && Array.isArray(agg.rows)) ? agg.rows : [];
+  const tot = (agg && agg.totals) || { sheets: 0, rolls: 0, net: 0, gross: 0, plastic: 0 };
+  const escXml = s => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  const colLetter = c => {
+    let s = '';
+    while (c > 0) { const r = (c - 1) % 26; s = String.fromCharCode(65 + r) + s; c = Math.floor((c - 1) / 26); }
+    return s;
+  };
+
+  // Style indices:
+  // 0: default
+  // 1: Meta label (#7A9CC6 bold black + thin border)
+  // 2: Meta value (#FFFFFF normal black + thin border)
+  // 3: Table header (#FFFF00 bold centered + thin border)
+  // 4: Data No. col (#FFFF00 bold centered integer + thin border)
+  // 5: Data text col (#8FB0D8 bold centered + thin border)
+  // 6: Data integer col (#8FB0D8 bold centered 0 + thin border)
+  // 7: Data decimal col (#8FB0D8 bold centered 0.000 + thin border)
+  // 8: Total label (#FFFFFF bold left + thin border)
+  // 9: Total blank (#FFFFFF bold centered + thin border)
+  // 10: Total integer (#FFFFFF bold centered 0 + thin border)
+  // 11: Total decimal (#FFFFFF bold centered 0.000 + thin border)
+  const sheetRows = [];
+  for (let i = 0; i < 4; i++) {
+    sheetRows.push({ cells: [], ht: 20 }); // Space for top-left Company Logo
+  }
+  const metaPairs = [
+    ['Date :', m.date || ''],
+    ['Customer Name :', m.customerName || ''],
+    ['Address :', m.address || ''],
+    ['Order No :', ordNo || ''],
+    ['VAT No :', m.vatNo || ''],
+    ['Mobile :', m.mobile || ''],
+    ['Email :', m.email || ''],
+    ['Contact Person :', m.contactPerson || '']
+  ];
+  metaPairs.forEach(([k, v]) => {
+    sheetRows.push({
+      ht: 21,
+      cells: [
+        { v: k, s: 1 },
+        { v: v, s: 2 },
+        { v: '', s: 2 }
+      ]
+    });
+  });
+  sheetRows.push({ cells: [], ht: 12 });
+  sheetRows.push({
+    ht: 24,
+    cells: [
+      { v: 'No.', s: 3 },
+      { v: 'Item', s: 3 },
+      { v: 'Diemension', s: 3 },
+      { v: 'No Of Sheets', s: 3 },
+      { v: 'No Of Rolls', s: 3 },
+      { v: 'Net Weight (KG)', s: 3 },
+      { v: 'Gross Weight (KG)', s: 3 },
+      { v: 'Plastic Weight (KG)', s: 3 },
+      { v: 'Notes', s: 3 }
+    ]
+  });
+  rows.forEach(r => {
+    sheetRows.push({
+      ht: 21,
+      cells: [
+        { v: Number(r.no) || 0, s: 4, num: true },
+        { v: r.item || '', s: 5 },
+        { v: r.dim || '', s: 5 },
+        { v: Number(r.sheets) || 0, s: 6, num: true },
+        { v: Number(r.rolls) || 0, s: 6, num: true },
+        { v: Number(r.net) || 0, s: 7, num: true },
+        { v: Number(r.gross) || 0, s: 7, num: true },
+        { v: Number(r.plastic) || 0, s: 7, num: true },
+        { v: r.notes || '', s: 5 }
+      ]
+    });
+  });
+  sheetRows.push({
+    ht: 22,
+    cells: [
+      { v: 'Total', s: 8 },
+      { v: '', s: 9 },
+      { v: '', s: 9 },
+      { v: Number(tot.sheets) || 0, s: 10, num: true },
+      { v: Number(tot.rolls) || 0, s: 10, num: true },
+      { v: Number(tot.net) || 0, s: 11, num: true },
+      { v: Number(tot.gross) || 0, s: 11, num: true },
+      { v: Number(tot.plastic) || 0, s: 11, num: true },
+      { v: '', s: 9 }
+    ]
+  });
+
+  const merges = [];
+  for (let r = 5; r <= 12; r++) {
+    merges.push(`<mergeCell ref="B${r}:C${r}"/>`);
+  }
+
+  const rowXml = sheetRows.map((rObj, rIdx) => {
+    const rn = rIdx + 1;
+    if (!rObj.cells.length) return `<row r="${rn}" ht="${rObj.ht}" customHeight="1"/>`;
+    const cellsXml = rObj.cells.map((c, cIdx) => {
+      const ref = `${colLetter(cIdx + 1)}${rn}`;
+      if (c.num) {
+        return `<c r="${ref}" s="${c.s || 0}"><v>${Number(c.v) || 0}</v></c>`;
+      }
+      return `<c r="${ref}" t="inlineStr" s="${c.s || 0}"><is><t>${escXml(c.v)}</t></is></c>`;
+    }).join('');
+    return `<row r="${rn}" ht="${rObj.ht}" customHeight="1">${cellsXml}</row>`;
+  }).join('');
+
+  const logoSrc = document.getElementById('roCompanyLogo')?.src || '';
+  const logoMatch = /^data:image\/(png|jpe?g);base64,(.+)$/i.exec(logoSrc);
+  const hasLogo = Boolean(logoMatch);
+  const imgExt = logoMatch && logoMatch[1].toLowerCase() === 'png' ? 'png' : 'jpg';
+  const imgB64 = logoMatch ? logoMatch[2] : '';
+
+  const zip = new JSZip();
+  zip.file('[Content_Types].xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Default Extension="jpg" ContentType="image/jpeg"/>' +
+    '<Default Extension="png" ContentType="image/png"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.ms-excel.sheet.macroEnabled.main+xml"/>' +
+    '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+    (hasLogo ? '<Override PartName="/xl/drawings/drawing1.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>' : '') +
+    '</Types>');
+  zip.file('_rels/.rels',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+    '</Relationships>');
+  zip.file('xl/workbook.xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<sheets><sheet name="Packing List" sheetId="1" r:id="rId1"/></sheets>' +
+    '</workbook>');
+  zip.file('xl/_rels/workbook.xml.rels',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+    '</Relationships>');
+  zip.file('xl/styles.xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<numFmts count="1"><numFmt numFmtId="164" formatCode="0.000"/></numFmts>' +
+    '<fonts count="2">' +
+    '<font><sz val="11"/><color rgb="FF000000"/><name val="Calibri"/></font>' +
+    '<font><b/><sz val="11"/><color rgb="FF000000"/><name val="Calibri"/></font>' +
+    '</fonts>' +
+    '<fills count="6">' +
+    '<fill><patternFill patternType="none"/></fill>' +
+    '<fill><patternFill patternType="gray125"/></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF7A9CC6"/></patternFill></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFFFFFFF"/></patternFill></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFFFFF00"/></patternFill></fill>' +
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF8FB0D8"/></patternFill></fill>' +
+    '</fills>' +
+    '<borders count="2">' +
+    '<border><left/><right/><top/><bottom/><diagonal/></border>' +
+    '<border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border>' +
+    '</borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="12">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="left" vertical="center"/></xf>' +
+    '<xf numFmtId="0" fontId="0" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="left" vertical="center"/></xf>' +
+    '<xf numFmtId="0" fontId="1" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' +
+    '<xf numFmtId="1" fontId="1" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' +
+    '<xf numFmtId="0" fontId="1" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' +
+    '<xf numFmtId="1" fontId="1" fillId="5" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' +
+    '<xf numFmtId="164" fontId="1" fillId="5" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' +
+    '<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="left" vertical="center"/></xf>' +
+    '<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' +
+    '<xf numFmtId="1" fontId="1" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' +
+    '<xf numFmtId="164" fontId="1" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="center" vertical="center"/></xf>' +
+    '</cellXfs>' +
+    '</styleSheet>');
+
+  if (hasLogo) {
+    zip.file(`xl/media/image1.${imgExt}`, imgB64, { base64: true });
+    zip.file('xl/drawings/_rels/drawing1.xml.rels',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image1.${imgExt}"/>` +
+      '</Relationships>');
+    zip.file('xl/drawings/drawing1.xml',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">' +
+      '<xdr:twoCellAnchor>' +
+      '<xdr:from><xdr:col>0</xdr:col><xdr:colOff>30000</xdr:colOff><xdr:row>0</xdr:row><xdr:rowOff>20000</xdr:rowOff></xdr:from>' +
+      '<xdr:to><xdr:col>1</xdr:col><xdr:colOff>150000</xdr:colOff><xdr:row>4</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to>' +
+      '<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="2" name="CompanyLogo"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr>' +
+      '<xdr:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>' +
+      '<xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr>' +
+      '</xdr:pic><xdr:clientData/>' +
+      '</xdr:twoCellAnchor></xdr:wsDr>');
+    zip.file('xl/worksheets/_rels/sheet1.xml.rels',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing1.xml"/>' +
+      '</Relationships>');
+  }
+
+  zip.file('xl/worksheets/sheet1.xml',
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<cols>' +
+      '<col min="1" max="1" width="16" customWidth="1"/>' +
+      '<col min="2" max="2" width="22" customWidth="1"/>' +
+      '<col min="3" max="3" width="18" customWidth="1"/>' +
+      '<col min="4" max="4" width="14" customWidth="1"/>' +
+      '<col min="5" max="5" width="13" customWidth="1"/>' +
+      '<col min="6" max="6" width="18" customWidth="1"/>' +
+      '<col min="7" max="7" width="19" customWidth="1"/>' +
+      '<col min="8" max="8" width="20" customWidth="1"/>' +
+      '<col min="9" max="9" width="22" customWidth="1"/>' +
+    '</cols>' +
+    '<sheetData>' + rowXml + '</sheetData>' +
+    `<mergeCells count="${merges.length}">${merges.join('')}</mergeCells>` +
+    '<pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/>' +
+    (hasLogo ? '<drawing r:id="rId1"/>' : '') +
+    '</worksheet>');
+  return await zip.generateAsync({ type: 'base64' });
+}
+
+function resolvePackingOrdAndYear() {
+  const rawOrd = (document.getElementById('roPackOrdInput')?.value || '').trim().toUpperCase();
+  const pref = (document.getElementById('roPackPrefixSel')?.value || 'FORD').trim().toUpperCase();
+  const yrInp = (document.getElementById('roPackYearInput')?.value || '').trim();
+  let yr = /^\d{4}$/.test(yrInp) ? yrInp : String(new Date().getFullYear());
+  const ym = /^(?:FORD|MORD|ORD)-(\d{4})-/i.exec(rawOrd);
+  if (ym) yr = ym[1];
+  let ordNo = rawOrd;
+  if (/^\d+$/.test(rawOrd)) {
+    ordNo = `${pref}-${yr}-${rawOrd.padStart(3, '0')}`;
+  }
+  return { ordNo, yr, pref };
+}
+
+function updateRoPackingDrivePreview() {
+  if (!_activeRoPackingState) return;
+  const { ordNo, yr } = resolvePackingOrdAndYear();
+  const yrEl = document.getElementById('roPackYearInput');
+  const m = /^(?:FORD|MORD|ORD)-(\d{4})-/i.exec(ordNo);
+  if (m && yrEl && document.activeElement !== yrEl) {
+    yrEl.value = m[1];
+  }
+  const effectiveYr = m ? m[1] : yr;
+  const pathEl = document.getElementById('roPackDrivePathText');
+  if (pathEl) {
+    pathEl.textContent = ordNo
+      ? `FOAM_INDUSTRIES / Packing / ${effectiveYr} / ${ordNo} / (${ordNo}.pdf & ${ordNo}.xlsm)`
+      : `FOAM_INDUSTRIES / Packing / ${effectiveYr} / <Order No>`;
+  }
+  const ordCell = document.getElementById('roPackPreviewOrdCell');
+  if (ordCell) ordCell.textContent = ordNo || '—';
+}
+
+function onRoPackOrderSelectChange(val) {
+  const inp = document.getElementById('roPackOrdInput');
+  const prefSel = document.getElementById('roPackPrefixSel');
+  const yrInp = document.getElementById('roPackYearInput');
+  if (!val) { updateRoPackingDrivePreview(); return; }
+  if (inp) inp.value = val;
+  if (prefSel) prefSel.value = /^MORD-/i.test(val) ? 'MORD' : 'FORD';
+  const m = /^(?:FORD|MORD|ORD)-(\d{4})-/i.exec(val);
+  if (m && yrInp) yrInp.value = m[1];
+  updateRoPackingDrivePreview();
+}
+
+function renderRoPackingModalPreview() {
+  const wrap = document.getElementById('roPackPreviewWrap');
+  if (!wrap || !_activeRoPackingState) return;
+  const { meta, agg } = _activeRoPackingState;
+  const { ordNo } = resolvePackingOrdAndYear();
+  const logoSrc = document.getElementById('roCompanyLogo')?.src || '';
+  const rowsHtml = agg.rows.map((r, idx) => `
+    <tr>
+      <td style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:4px 6px">${r.no}</td>
+      <td style="border:1px solid #000;background:#8FB0D8;font-weight:700;text-align:center;padding:4px 6px">${escRo(r.item)}</td>
+      <td style="border:1px solid #000;background:#8FB0D8;font-weight:700;text-align:center;padding:4px 6px">${escRo(r.dim)}</td>
+      <td style="border:1px solid #000;background:#8FB0D8;font-weight:700;text-align:center;padding:4px 6px">${r.sheets}</td>
+      <td style="border:1px solid #000;background:#8FB0D8;font-weight:700;text-align:center;padding:4px 6px">${r.rolls}</td>
+      <td style="border:1px solid #000;background:#8FB0D8;font-weight:700;text-align:center;padding:4px 6px">${r.net.toFixed(3)}</td>
+      <td style="border:1px solid #000;background:#8FB0D8;font-weight:700;text-align:center;padding:4px 6px">${r.gross.toFixed(3)}</td>
+      <td style="border:1px solid #000;background:#8FB0D8;font-weight:700;text-align:center;padding:4px 6px">${r.plastic.toFixed(3)}</td>
+      <td style="border:1px solid #000;background:#8FB0D8;font-weight:700;padding:2px 4px">
+        <input type="text" value="${escRo(r.notes || '')}" placeholder="Notes..." oninput="if(_activeRoPackingState && _activeRoPackingState.agg.rows[${idx}]) _activeRoPackingState.agg.rows[${idx}].notes = this.value" style="width:100%;border:none;background:transparent;text-align:center;font-weight:700;font-size:11px;outline:none">
+      </td>
+    </tr>
+  `).join('');
+  wrap.innerHTML = `
+    <div style="font-family:Calibri,Arial,sans-serif;color:#000;font-size:11.5px">
+      ${logoSrc ? `<div style="margin-bottom:8px"><img src="${logoSrc}" alt="FOAM INDUSTRIES" style="height:60px;object-fit:contain"></div>` : ''}
+      <table style="border-collapse:collapse;width:420px;max-width:100%;margin-bottom:12px">
+        <tr><td style="border:1px solid #000;background:#7A9CC6;font-weight:700;padding:4px 8px;width:140px">Date :</td><td style="border:1px solid #000;background:#fff;padding:4px 8px">${escRo(meta.date || '')}</td></tr>
+        <tr><td style="border:1px solid #000;background:#7A9CC6;font-weight:700;padding:4px 8px">Customer Name :</td><td style="border:1px solid #000;background:#fff;padding:4px 8px">${escRo(meta.customerName || '')}</td></tr>
+        <tr><td style="border:1px solid #000;background:#7A9CC6;font-weight:700;padding:4px 8px">Address :</td><td style="border:1px solid #000;background:#fff;padding:4px 8px">${escRo(meta.address || '')}</td></tr>
+        <tr><td style="border:1px solid #000;background:#7A9CC6;font-weight:700;padding:4px 8px">Order No :</td><td id="roPackPreviewOrdCell" style="border:1px solid #000;background:#fff;padding:4px 8px;font-weight:700">${escRo(ordNo || '—')}</td></tr>
+        <tr><td style="border:1px solid #000;background:#7A9CC6;font-weight:700;padding:4px 8px">VAT No :</td><td style="border:1px solid #000;background:#fff;padding:4px 8px">${escRo(meta.vatNo || '')}</td></tr>
+        <tr><td style="border:1px solid #000;background:#7A9CC6;font-weight:700;padding:4px 8px">Mobile :</td><td style="border:1px solid #000;background:#fff;padding:4px 8px">${escRo(meta.mobile || '')}</td></tr>
+        <tr><td style="border:1px solid #000;background:#7A9CC6;font-weight:700;padding:4px 8px">Email :</td><td style="border:1px solid #000;background:#fff;padding:4px 8px">${escRo(meta.email || '')}</td></tr>
+        <tr><td style="border:1px solid #000;background:#7A9CC6;font-weight:700;padding:4px 8px">Contact Person :</td><td style="border:1px solid #000;background:#fff;padding:4px 8px">${escRo(meta.contactPerson || '')}</td></tr>
+      </table>
+      <table style="border-collapse:collapse;width:100%;min-width:740px">
+        <thead>
+          <tr>
+            <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">No.</th>
+            <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">Item</th>
+            <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">Diemension</th>
+            <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">No Of Sheets</th>
+            <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">No Of Rolls</th>
+            <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">Net Weight (KG)</th>
+            <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">Gross Weight (KG)</th>
+            <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">Plastic Weight (KG)</th>
+            <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">Notes</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml || '<tr><td colspan="9" style="border:1px solid #000;text-align:center;padding:10px">No item packages found.</td></tr>'}</tbody>
+        <tfoot>
+          <tr>
+            <td style="border:1px solid #000;background:#fff;font-weight:700;text-align:left;padding:5px 6px">Total</td>
+            <td style="border:1px solid #000;background:#fff"></td>
+            <td style="border:1px solid #000;background:#fff"></td>
+            <td style="border:1px solid #000;background:#fff;font-weight:700;text-align:center;padding:5px 6px">${agg.totals.sheets}</td>
+            <td style="border:1px solid #000;background:#fff;font-weight:700;text-align:center;padding:5px 6px">${agg.totals.rolls}</td>
+            <td style="border:1px solid #000;background:#fff;font-weight:700;text-align:center;padding:5px 6px">${agg.totals.net.toFixed(3)}</td>
+            <td style="border:1px solid #000;background:#fff;font-weight:700;text-align:center;padding:5px 6px">${agg.totals.gross.toFixed(3)}</td>
+            <td style="border:1px solid #000;background:#fff;font-weight:700;text-align:center;padding:5px 6px">${agg.totals.plastic.toFixed(3)}</td>
+            <td style="border:1px solid #000;background:#fff"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>`;
+}
+
+function openSendToPackingModal(rordoNo) {
   const rec = (recordOrdersOnlineList || []).find(x => String(x.rordoNo || '').toUpperCase() === String(rordoNo || '').toUpperCase());
   if (!rec) return;
-  try {
-    if (sessionToken && navigator.onLine !== false) {
-      await api('transferRecordOrderOnline', { rordoNo: rec.rordoNo }, true);
-    }
-    showToast(`Transfer selected for ${rec.rordoNo} — awaiting transfer workflow specification.`, 'info');
-  } catch (e) {
-    showToast(`Transfer selected for ${rec.rordoNo}.`, 'info');
+  const parsed = (() => {
+    try {
+      const p = JSON.parse(rec.itemsJson || '[]');
+      return Array.isArray(p) ? { headers: {}, packages: p } : (p || { headers: {}, packages: [] });
+    } catch (e) { return { headers: {}, packages: [] }; }
+  })();
+  const h = parsed.headers || {};
+  const pkgs = Array.isArray(parsed.packages) ? parsed.packages : [];
+  const agg = aggregateRecordOrderItems(pkgs);
+  const clientName = String(h.imp_name || rec.client || '').trim();
+  const clObj = (clientsList || []).find(c => String(c.name || '').trim().toLowerCase() === clientName.toLowerCase()) || {};
+  const meta = {
+    date: String(h.imp_date || rec.orderDate || formatRoMonthYear('')).trim(),
+    customerName: clientName,
+    address: String(h.imp_addr || clObj.address || rec.dest || '').trim(),
+    vatNo: String(h.imp_vat || clObj.vat || '').trim(),
+    mobile: String(h.imp_mobile || rec.mobile || clObj.mobile || '').trim(),
+    email: String(h.imp_email || rec.email || clObj.email || '').trim(),
+    contactPerson: String(h.imp_contact || rec.contact || clObj.contact || '').trim()
+  };
+
+  const rawOrdHint = String(h.imp_order || parsed.orderNo || '').trim().toUpperCase();
+  const combinedOrders = getCombinedOrders().filter(o => o && o.ordNo && !isOrderRecentlyDeleted(o.reqNo, o.ordNo));
+  let matchedOrd = combinedOrders.find(o => String(o.ordNo || '').trim().toUpperCase() === rawOrdHint) || null;
+  if (!matchedOrd && clientName) {
+    matchedOrd = combinedOrders.find(o => String(o.client || '').trim().toLowerCase() === clientName.toLowerCase() && /^(FORD|MORD)-/i.test(String(o.ordNo || ''))) || null;
   }
+  const initialOrd = (matchedOrd && matchedOrd.ordNo) || rawOrdHint || (typeof nextFoamOrderNumber === 'function' ? nextFoamOrderNumber(rec.year || new Date().getFullYear()) : '');
+  const yrMatch = /^(?:FORD|MORD|ORD)-(\d{4})-/i.exec(initialOrd);
+  const initYr = yrMatch ? yrMatch[1] : String(rec.year || new Date().getFullYear());
+  const initPref = /^MORD-/i.test(initialOrd) ? 'MORD' : 'FORD';
+
+  _activeRoPackingState = { rec, meta, agg };
+
+  const rordoLbl = document.getElementById('roPackRordoNo');
+  const ordSel = document.getElementById('roPackOrdSelect');
+  const ordInp = document.getElementById('roPackOrdInput');
+  const prefSel = document.getElementById('roPackPrefixSel');
+  const yrInp = document.getElementById('roPackYearInput');
+
+  if (rordoLbl) rordoLbl.textContent = rec.rordoNo;
+  if (ordSel) {
+    const sortedOrds = combinedOrders.slice().sort((a, b) => String(b.ordNo).localeCompare(String(a.ordNo), undefined, { numeric: true }));
+    ordSel.innerHTML = '<option value="">-- Choose FORD / MORD Order --</option>' +
+      sortedOrds.map(o => `<option value="${escRo(o.ordNo)}">${escRo(o.ordNo)} · ${escRo(o.client || '')}</option>`).join('');
+    if (matchedOrd) ordSel.value = matchedOrd.ordNo;
+  }
+  if (ordInp) ordInp.value = initialOrd;
+  if (prefSel) prefSel.value = initPref;
+  if (yrInp) yrInp.value = initYr;
+
+  renderRoPackingModalPreview();
+  updateRoPackingDrivePreview();
+  document.getElementById('roTransferPackingModal')?.classList.add('open');
+}
+
+function closeRoPackingModal() {
+  document.getElementById('roTransferPackingModal')?.classList.remove('open');
+}
+
+async function confirmTransferRecordToPacking() {
+  if (!_activeRoPackingState) return;
+  const { rec, meta, agg } = _activeRoPackingState;
+  const { ordNo, yr, pref } = resolvePackingOrdAndYear();
+  if (!ordNo) {
+    showToast('Please enter or select the Order No. (FORD-... or MORD-...).', 'error');
+    return;
+  }
+  if (!agg.rows.length) {
+    showToast('This order has no package rows to aggregate into Packing.', 'error');
+    return;
+  }
+  const btn = document.getElementById('roPackConfirmBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i class="ti ti-loader-2"></i> Saving Packing PDF &amp; XLSM…';
+  }
+  setSyncStatus('saving', `Generating Packing PDF & XLSM for ${ordNo}…`);
+  try {
+    const packingHtml = buildAggregatedPackingPdfHtml(ordNo, meta, agg);
+    const xlsmBase64 = await buildAggregatedPackingXlsmBase64(ordNo, meta, agg);
+    const logoDataUrl = document.getElementById('roCompanyLogo')?.src || '';
+    const res = await api('transferRecordToPacking', {
+      rordoNo: rec.rordoNo,
+      ordNo: ordNo,
+      orderPrefix: pref,
+      year: yr,
+      meta: meta,
+      aggregated: agg,
+      packingHtml: packingHtml,
+      xlsmBase64: xlsmBase64,
+      logoDataUrl: logoDataUrl
+    }, true);
+
+    if (res && res.order) {
+      const targetList = /^MORD-/i.test(ordNo) || res.targetTable === 'Mattress' ? mattressOrdersList : (res.targetTable === 'Orders' ? packingOrders : foamOrdersList);
+      upsertOrderLocally(targetList, res.order);
+      if (serverBaseline[res.targetTable || 'Foam']) {
+        serverBaseline[res.targetTable || 'Foam'].set(String(res.order.ordNo), JSON.stringify(res.order));
+      }
+    }
+    if (res && res.record) {
+      const rIdx = recordOrdersOnlineList.findIndex(x => String(x.rordoNo || '').toUpperCase() === String(res.record.rordoNo || '').toUpperCase());
+      if (rIdx >= 0) recordOrdersOnlineList[rIdx] = res.record;
+    }
+    refreshUI();
+    renderRecordOrdersOnlineTable();
+    renderPackingTable();
+    renderMyOrder();
+    savePortalCache(currentLoggedUser);
+    closeRoPackingModal();
+    setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+    showToast(`Saved ${ordNo}.pdf & ${ordNo}.xlsm into Packing/${res.year || yr}/${ordNo}/`, 'success');
+  } catch (e) {
+    setSyncStatus('error', 'Packing failed: ' + (e && e.message ? e.message : e));
+    showToast('Packing transfer failed: ' + (e && e.message ? e.message : e), 'error');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="ti ti-package-export"></i> Save to Packing (PDF &amp; XLSM)';
+    }
+  }
+}
+
+async function transferRecordOrderOnline(rordoNo) {
+  openSendToPackingModal(rordoNo);
 }
 
 function renderRecordOrdersOnlineTable() {
@@ -14455,11 +15173,11 @@ function renderRecordOrdersOnlineTable() {
       <td style="font-size:10.5px;color:var(--ink-3)">${escRo(ro.updatedAt || ro.createdAt || '-')}</td>
       <td><div style="display:flex;gap:4px;flex-wrap:wrap">${pdfBtnHtml}${xlsxBtnHtml}${attBtnHtml}</div></td>
       <td>
-        <div style="display:flex;gap:5px;align-items:center">
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
           <button type="button" class="icon-btn" title="View Order" onclick="viewRecordOrderOnline('${escRo(ro.rordoNo)}')"><i class="ti ti-eye"></i></button>
           ${canEdit ? `<button type="button" class="icon-btn" title="Edit & Update in Packing Sheet" onclick="editRecordOrderOnline('${escRo(ro.rordoNo)}')"><i class="ti ti-edit"></i></button>` : ''}
           ${canEdit ? `<button type="button" class="icon-btn del" title="Delete Order" onclick="deleteRecordOrderOnlineEntry('${escRo(ro.rordoNo)}')"><i class="ti ti-trash"></i></button>` : ''}
-          ${canEdit ? `<button type="button" class="icon-btn" title="Transfer Order" style="color:#0284c7" onclick="transferRecordOrderOnline('${escRo(ro.rordoNo)}')"><i class="ti ti-arrows-exchange"></i></button>` : ''}
+          ${canEdit ? `<button type="button" class="badge bi" title="Send to Packing (PDF & XLSM)" style="border:none;cursor:pointer;padding:5px 9px;font-size:11px;display:inline-flex;align-items:center;gap:4px" onclick="openSendToPackingModal('${escRo(ro.rordoNo)}')"><i class="ti ti-package-export"></i> Packing</button>` : ''}
         </div>
       </td>
     </tr>`;
@@ -14504,6 +15222,11 @@ window.closeRordoViewModal = closeRordoViewModal;
 window.editRecordOrderOnline = editRecordOrderOnline;
 window.downloadRecordOrderItem = downloadRecordOrderItem;
 window.deleteRecordOrderOnlineEntry = deleteRecordOrderOnlineEntry;
+window.openSendToPackingModal = openSendToPackingModal;
+window.closeRoPackingModal = closeRoPackingModal;
+window.onRoPackOrderSelectChange = onRoPackOrderSelectChange;
+window.updateRoPackingDrivePreview = updateRoPackingDrivePreview;
+window.confirmTransferRecordToPacking = confirmTransferRecordToPacking;
 window.transferRecordOrderOnline = transferRecordOrderOnline;
 window.renderRecordOrdersOnlineTable = renderRecordOrdersOnlineTable;
 loadRoSavedData();
@@ -15184,6 +15907,7 @@ try {
     async function loadOrderRequests(force = false) {
       const tb = document.getElementById('orReqRows');
       if (!force && (Date.now() - _lastOrderReqFetchTs) < 25000 && Array.isArray(orderRequestsList)) {
+        orderRequestsList = orderRequestsList.filter(q => q && !isOrderRecentlyDeleted(q.reqNo, q.ordNo));
         const sorted = orderRequestsList.slice().sort((a, b) => reqSeq(b) - reqSeq(a));
         syncOrderRequestsIntoOrderLists();
         if (tb) renderSingleOrReqRow(sorted[0] || null);
@@ -15193,7 +15917,10 @@ try {
       }
       try {
         const r = await api('listOrderRequests', {});
-        const list = (r.list || []).slice().sort((a, b) => reqSeq(b) - reqSeq(a));
+        const list = (r.list || [])
+          .filter(q => q && !isOrderRecentlyDeleted(q.reqNo, q.ordNo))
+          .slice()
+          .sort((a, b) => reqSeq(b) - reqSeq(a));
         orderRequestsList = list;
         const m = {};
         list.forEach(q => {
@@ -15311,26 +16038,45 @@ try {
     }
 
     function purgeOrderLocallyEverywhere(reqNo, ordNo) {
-      const normReq = String(reqNo || '').trim().toUpperCase();
-      const normOrd = String(ordNo || '').trim().toUpperCase();
+      const normReq = String(reqNo || '').replace(/^'+/, '').trim().toUpperCase();
+      const normOrd = String(ordNo || '').replace(/^'+/, '').trim().toUpperCase();
+      const extraOrds = new Set();
+      if (normOrd) extraOrds.add(normOrd);
+      if (normReq) {
+        (orderRequestsList || []).forEach(rq => {
+          if (rq && String(rq.reqNo || '').replace(/^'+/, '').trim().toUpperCase() === normReq && rq.ordNo) {
+            extraOrds.add(String(rq.ordNo).replace(/^'+/, '').trim().toUpperCase());
+          }
+        });
+        [foamOrdersList, mattressOrdersList, packingOrders, completeShipmentsList].forEach(arr => {
+          (arr || []).forEach(o => {
+            if (o && String(o.reqNo || '').replace(/^'+/, '').trim().toUpperCase() === normReq && o.ordNo) {
+              extraOrds.add(String(o.ordNo).replace(/^'+/, '').trim().toUpperCase());
+            }
+          });
+        });
+      }
+      extraOrds.forEach(eo => markOrderRecentlyDeleted(normReq, eo));
+      if (normReq || normOrd) markOrderRecentlyDeleted(normReq, normOrd);
+
       const matchOrder = (o) => {
         if (!o) return false;
-        const oOrd = String(o.ordNo || '').trim().toUpperCase();
-        const oReq = String(o.reqNo || '').trim().toUpperCase();
-        if (normOrd && oOrd === normOrd) return true;
+        const oOrd = String(o.ordNo || '').replace(/^'+/, '').trim().toUpperCase();
+        const oReq = String(o.reqNo || '').replace(/^'+/, '').trim().toUpperCase();
+        if (oOrd && extraOrds.has(oOrd)) return true;
         if (normReq && (oReq === normReq || oOrd === normReq)) return true;
         return false;
       };
-      if (normReq || normOrd) {
+      if (normReq || extraOrds.size > 0) {
         orderRequestsList = (orderRequestsList || []).filter(rq => {
-          const rReq = String(rq.reqNo || '').trim().toUpperCase();
-          const rOrd = String(rq.ordNo || '').trim().toUpperCase();
-          return !(normReq && rReq === normReq) && !(normOrd && rOrd === normOrd);
+          const rReq = String(rq.reqNo || '').replace(/^'+/, '').trim().toUpperCase();
+          const rOrd = String(rq.ordNo || '').replace(/^'+/, '').trim().toUpperCase();
+          return !(normReq && rReq === normReq) && !(rOrd && extraOrds.has(rOrd));
         });
         completeShipmentsList = (completeShipmentsList || []).filter(cs => {
-          const cReq = String(cs.reqNo || '').trim().toUpperCase();
-          const cOrd = String(cs.ordNo || '').trim().toUpperCase();
-          return !(normReq && cReq === normReq) && !(normOrd && cOrd === normOrd);
+          const cReq = String(cs.reqNo || '').replace(/^'+/, '').trim().toUpperCase();
+          const cOrd = String(cs.ordNo || '').replace(/^'+/, '').trim().toUpperCase();
+          return !(normReq && cReq === normReq) && !(cOrd && extraOrds.has(cOrd));
         });
         packingOrders = (packingOrders || []).filter(o => !matchOrder(o));
         foamOrdersList = (foamOrdersList || []).filter(o => !matchOrder(o));
@@ -15338,9 +16084,10 @@ try {
         if (window.myReqMap) {
           Object.keys(window.myReqMap).forEach(k => {
             const rq = window.myReqMap[k];
-            const ku = String(k).trim().toUpperCase();
-            if ((normOrd && ku === normOrd) || (normReq && ku === normReq) ||
-                (rq && ((normReq && String(rq.reqNo || '').trim().toUpperCase() === normReq) || (normOrd && String(rq.ordNo || '').trim().toUpperCase() === normOrd)))) {
+            const ku = String(k).replace(/^'+/, '').trim().toUpperCase();
+            if (extraOrds.has(ku) || (normReq && ku === normReq) ||
+                (rq && ((normReq && String(rq.reqNo || '').replace(/^'+/, '').trim().toUpperCase() === normReq) ||
+                        (rq.ordNo && extraOrds.has(String(rq.ordNo).replace(/^'+/, '').trim().toUpperCase()))))) {
               delete window.myReqMap[k];
             }
           });
@@ -15348,26 +16095,35 @@ try {
         ['Orders', 'Foam', 'Mattress'].forEach(t => {
           if (serverBaseline[t]) {
             Array.from(serverBaseline[t].keys()).forEach(k => {
-              const ku = String(k).trim().toUpperCase();
-              if ((normOrd && ku === normOrd) || (normReq && ku === normReq)) {
+              const ku = String(k).replace(/^'+/, '').trim().toUpperCase();
+              if (extraOrds.has(ku) || (normReq && ku === normReq)) {
                 serverBaseline[t].delete(k);
               }
             });
           }
         });
       }
+      return Array.from(extraOrds);
     }
     window.purgeOrderLocallyEverywhere = purgeOrderLocallyEverywhere;
 
     async function deleteAdminOrderRequest(reqNo, ordNo) {
       if (!confirm(`Delete Order Request ${reqNo}${ordNo ? ' & Order ' + ordNo : ''}?\n\nThis removes the request, the linked order from Orders & My Order, all Google Drive files/folders, and deletes its number everywhere (Google Sheets, Drive & Site).`)) return;
+      const purgedOrds = purgeOrderLocallyEverywhere(reqNo, ordNo);
+      const hintOrd = String(ordNo || purgedOrds[0] || '').trim();
       setSyncStatus('saving', 'Deleting order request & files…');
       try {
-        const res = await api('deleteClientOrder', { reqNo: reqNo });
-        const normOrd = String(ordNo || (res && res.ordNo) || '').trim().toUpperCase();
+        const res = await api('deleteClientOrder', { reqNo: reqNo, ordNo: hintOrd });
+        const normOrd = String(hintOrd || (res && res.ordNo) || '').trim().toUpperCase();
         purgeOrderLocallyEverywhere(reqNo, normOrd);
         if (res && Array.isArray(res.deletedOrdNos)) {
           res.deletedOrdNos.forEach(dOrd => purgeOrderLocallyEverywhere(reqNo, dOrd));
+        }
+        if ((!res || !res.cascadeV2) && normOrd && !isClientSelfAccount && (hasPageWrite('orders') || hasPageWrite('packing') || sessionIsAdmin)) {
+          const fallbackTbls = /^MORD-/i.test(normOrd) ? ['Mattress', 'Orders'] : ['Foam', 'Orders'];
+          for (const tbl of fallbackTbls) {
+            try { await api('remove', { table: tbl, key: normOrd }, true); } catch (_) {}
+          }
         }
         if (res && (res.nextOrderNo || res.nextFoamOrderNo || res.nextMattressOrderNo || res.nextRorderNo || res.lastFoamOrderNo !== undefined || res.lastMattressOrderNo !== undefined || res.lastRorderNo !== undefined || res.lastCompleteOrderNo !== undefined)) {
           applyAdminSettingsToUI({
@@ -15446,13 +16202,21 @@ try {
     // DELETE ORDER: removed from the site, Orders, My Order, Google Sheets and Google Drive (including its number)
     async function deleteMyOrderRequest(reqNo, ordNo) {
       if (!confirm('Delete request ' + reqNo + ' and order ' + ordNo + '?\n\nIt is removed from Request Order, Orders, My Order, Google Sheets and Google Drive.')) return;
+      const purgedOrds = purgeOrderLocallyEverywhere(reqNo, ordNo);
+      const hintOrd = String(ordNo || purgedOrds[0] || '').trim();
       setSyncStatus('saving', 'Deleting order…');
       try {
-        const res = await api('deleteClientOrder', { reqNo: reqNo });
-        const normOrd = String(ordNo || (res && res.ordNo) || '').trim().toUpperCase();
+        const res = await api('deleteClientOrder', { reqNo: reqNo, ordNo: hintOrd });
+        const normOrd = String(hintOrd || (res && res.ordNo) || '').trim().toUpperCase();
         purgeOrderLocallyEverywhere(reqNo, normOrd);
         if (res && Array.isArray(res.deletedOrdNos)) {
           res.deletedOrdNos.forEach(dOrd => purgeOrderLocallyEverywhere(reqNo, dOrd));
+        }
+        if ((!res || !res.cascadeV2) && normOrd && !isClientSelfAccount && (hasPageWrite('orders') || hasPageWrite('packing') || sessionIsAdmin)) {
+          const fallbackTbls = /^MORD-/i.test(normOrd) ? ['Mattress', 'Orders'] : ['Foam', 'Orders'];
+          for (const tbl of fallbackTbls) {
+            try { await api('remove', { table: tbl, key: normOrd }, true); } catch (_) {}
+          }
         }
         if (res && (res.nextOrderNo || res.nextFoamOrderNo || res.nextMattressOrderNo || res.nextRorderNo || res.lastFoamOrderNo !== undefined || res.lastMattressOrderNo !== undefined || res.lastRorderNo !== undefined || res.lastCompleteOrderNo !== undefined)) {
           applyAdminSettingsToUI({
