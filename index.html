@@ -8593,13 +8593,13 @@ function savePortalCache(u) {
       systemUsers: (Array.isArray(systemUsers) ? systemUsers : []).slice(0, 60),
       settings: {
         whatsapp: companyWhatsAppNumber || '',
-        nextOrderNo: document.getElementById('setNextOrder')?.value || '',
-        nextFoamOrderNo: document.getElementById('setNextFoamOrder')?.value || '',
-        nextMattressOrderNo: document.getElementById('setNextMattressOrder')?.value || '',
-        nextRorderNo: document.getElementById('setNextRorder')?.value || '',
-        nextFoamQuotationNo: document.getElementById('setNextFoamQuotation')?.value || '',
-        nextMattressQuotationNo: document.getElementById('setNextMattressQuotation')?.value || '',
-        nextCompleteOrderNo: document.getElementById('setNextCompleteOrder')?.value || '',
+        nextOrderNo: document.getElementById('setNextOrder')?.value || window.serverNextOrderNo || '',
+        nextFoamOrderNo: document.getElementById('setNextFoamOrder')?.value || window.serverNextFoamOrderNo || '',
+        nextMattressOrderNo: document.getElementById('setNextMattressOrder')?.value || window.serverNextMattressOrderNo || '',
+        nextRorderNo: document.getElementById('setNextRorder')?.value || window.serverNextRorderNo || '',
+        nextFoamQuotationNo: document.getElementById('setNextFoamQuotation')?.value || window.serverNextFoamQuotationNo || '',
+        nextMattressQuotationNo: document.getElementById('setNextMattressQuotation')?.value || window.serverNextMattressQuotationNo || '',
+        nextCompleteOrderNo: document.getElementById('setNextCompleteOrder')?.value || window.serverNextCompleteOrderNo || '',
         nextRecordOrderNo: window.serverNextRecordOrderNo || '',
         lastFoamOrderNo: window.serverLastFoamOrderNo || '',
         lastMattressOrderNo: window.serverLastMattressOrderNo || '',
@@ -11044,7 +11044,7 @@ function allKnownOrdersForNumbering() {
     ...(Array.isArray(packingOrders) ? packingOrders : []),
     ...(Array.isArray(orderRequestsList) ? orderRequestsList : []),
     ...(Array.isArray(completeShipmentsList) ? completeShipmentsList : [])
-  ];
+  ].filter(o => o && !isOrderRecentlyDeleted(o.reqNo, o.ordNo));
 }
 
 function nextPrefixedOrderNumber(prefix, list, serverHint, yearOverride) {
@@ -11915,10 +11915,26 @@ async function flushChanges() {
     }
     nexts[table] = now;
   }
+  let batchRes = null;
   if (ops.length) {
-    await api('batchSave', { ops: ops });
+    batchRes = await api('batchSave', { ops: ops });
   }
   Object.keys(nexts).forEach(t => { serverBaseline[t] = nexts[t]; });
+  if (batchRes) {
+    if (batchRes.rev) serverDataRev = String(batchRes.rev);
+    if (batchRes.nextOrderNo || batchRes.nextFoamOrderNo || batchRes.nextMattressOrderNo || batchRes.nextRorderNo || batchRes.lastFoamOrderNo !== undefined || batchRes.lastMattressOrderNo !== undefined || batchRes.lastRorderNo !== undefined) {
+      applyAdminSettingsToUI({
+        nextOrderNo: batchRes.nextOrderNo,
+        nextFoamOrderNo: batchRes.nextFoamOrderNo,
+        nextMattressOrderNo: batchRes.nextMattressOrderNo,
+        nextRorderNo: batchRes.nextRorderNo,
+        lastFoamOrderNo: batchRes.lastFoamOrderNo,
+        lastMattressOrderNo: batchRes.lastMattressOrderNo,
+        lastRorderNo: batchRes.lastRorderNo,
+        lastCompleteOrderNo: batchRes.lastCompleteOrderNo
+      });
+    }
+  }
   return ops.length;
 }
 
@@ -16301,10 +16317,20 @@ try {
       const nextPreview = isMat
         ? (typeof nextMattressOrderNumber === 'function' ? nextMattressOrderNumber(yr) : (window.serverNextMattressOrderNo || `MORD-${yr}-001`))
         : (typeof nextFoamOrderNumber === 'function' ? nextFoamOrderNumber(yr) : (window.serverNextFoamOrderNo || `FORD-${yr}-001`));
+      const lastServerCode = isMat
+        ? (window.serverLastMattressOrderNo || '')
+        : (window.serverLastFoamOrderNo || '');
+      const lastLocalCode = typeof computeLastCodeFromList === 'function'
+        ? computeLastCodeFromList(typeof allKnownOrdersForNumbering === 'function' ? allKnownOrdersForNumbering() : [], 'ordNo', isMat ? /^MORD-(\d{4})-(\d+)$/i : /^FORD-(\d{4})-(\d+)$/i)
+        : '';
+      const lastDisplay = lastServerCode || lastLocalCode;
+      const lastBadge = lastDisplay
+        ? ` <span style="opacity:.78;font-weight:600;font-size:.86em;">(Last: ${lastDisplay})</span>`
+        : ` <span style="opacity:.78;font-weight:600;font-size:.86em;">(New sequence)</span>`;
       if (tag) {
         tag.innerHTML = isMat
-          ? `<span style="color:#6d28d9"><i class="ti ti-bed"></i> ${nextPreview} → Auto to Mattress Orders</span>`
-          : `<span style="color:#1d4ed8"><i class="ti ti-layers-intersect"></i> ${nextPreview} → Auto to Foam Orders</span>`;
+          ? `<span style="color:#6d28d9"><i class="ti ti-bed"></i> <strong>${nextPreview}</strong> → Auto to Mattress Orders${lastBadge}</span>`
+          : `<span style="color:#1d4ed8"><i class="ti ti-layers-intersect"></i> <strong>${nextPreview}</strong> → Auto to Foam Orders${lastBadge}</span>`;
       }
       if (specEl) {
         specEl.placeholder = isMat
@@ -16544,12 +16570,22 @@ try {
         });
         window.myReqMap = m;
         _lastOrderReqFetchTs = Date.now();
+        if (r && r.rev) serverDataRev = String(r.rev);
         syncOrderRequestsIntoOrderLists();
         if (tb) renderSingleOrReqRow(list[0] || null);
         renderAdminOrderRequests();
         renderOrdersTable();
         updateDashboard();
-        applyAdminSettingsToUI({});
+        applyAdminSettingsToUI({
+          nextOrderNo: r && r.nextOrderNo ? r.nextOrderNo : '',
+          nextFoamOrderNo: r && r.nextFoamOrderNo ? r.nextFoamOrderNo : '',
+          nextMattressOrderNo: r && r.nextMattressOrderNo ? r.nextMattressOrderNo : '',
+          nextRorderNo: r && r.nextRorderNo ? r.nextRorderNo : '',
+          lastFoamOrderNo: r && r.lastFoamOrderNo !== undefined ? r.lastFoamOrderNo : undefined,
+          lastMattressOrderNo: r && r.lastMattressOrderNo !== undefined ? r.lastMattressOrderNo : undefined,
+          lastRorderNo: r && r.lastRorderNo !== undefined ? r.lastRorderNo : undefined
+        });
+        onClientOrCategoryChange();
         savePortalCache(currentLoggedUser);
       } catch (e) {
         if (tb) tb.innerHTML = '<tr><td colspan="5">' + e.message + '</td></tr>';
@@ -16716,6 +16752,48 @@ try {
           }
         });
       }
+      // Optimistically reconcile next-sequence hints if the deleted code(s) were at the tip
+      const allCleared = [normOrd, normReq].concat(Array.from(extraOrds)).filter(Boolean);
+      const yrNow = String(new Date().getFullYear());
+      const reconcileLocalHint = (prefix, curHint, fieldName) => {
+        const rx = new RegExp('^' + prefix + '-(\\d{4})-(\\d+)$', 'i');
+        let maxLocal = 0, w = 3;
+        allKnownOrdersForNumbering().forEach(o => {
+          [o && o.ordNo, o && o.reqNo, o && o[fieldName]].forEach(v => {
+            const m = rx.exec(String(v || '').trim());
+            if (m && m[1] === yrNow && +m[2] > maxLocal) {
+              maxLocal = +m[2];
+              w = Math.max(w, m[2].length);
+            }
+          });
+        });
+        const sm = rx.exec(String(curHint || '').trim());
+        const curNum = (sm && sm[1] === yrNow) ? +sm[2] : 0;
+        const deletedHigher = allCleared.some(code => {
+          const dm = rx.exec(code);
+          return dm && dm[1] === yrNow && +dm[2] > maxLocal;
+        });
+        if (deletedHigher && curNum > maxLocal + 1) {
+          return `${prefix}-${yrNow}-${String(maxLocal + 1).padStart(Math.max(w, sm ? sm[2].length : 3), '0')}`;
+        }
+        return curHint;
+      };
+      if (allCleared.length) {
+        const clearedSet = new Set(allCleared.map(c => String(c || '').trim().toUpperCase()));
+        window.serverNextFoamOrderNo = reconcileLocalHint('FORD', window.serverNextFoamOrderNo, 'ordNo');
+        window.serverNextMattressOrderNo = reconcileLocalHint('MORD', window.serverNextMattressOrderNo, 'ordNo');
+        window.serverNextRorderNo = reconcileLocalHint('RORD', window.serverNextRorderNo, 'reqNo');
+        if (window.serverLastFoamOrderNo && clearedSet.has(String(window.serverLastFoamOrderNo).trim().toUpperCase())) {
+          window.serverLastFoamOrderNo = typeof computeLastCodeFromList === 'function' ? computeLastCodeFromList(allKnownOrdersForNumbering(), 'ordNo', /^FORD-(\d{4})-(\d+)$/i) : '';
+        }
+        if (window.serverLastMattressOrderNo && clearedSet.has(String(window.serverLastMattressOrderNo).trim().toUpperCase())) {
+          window.serverLastMattressOrderNo = typeof computeLastCodeFromList === 'function' ? computeLastCodeFromList(allKnownOrdersForNumbering(), 'ordNo', /^MORD-(\d{4})-(\d+)$/i) : '';
+        }
+        if (window.serverLastRorderNo && clearedSet.has(String(window.serverLastRorderNo).trim().toUpperCase())) {
+          window.serverLastRorderNo = typeof computeLastCodeFromList === 'function' ? computeLastCodeFromList(orderRequestsList, 'reqNo', /^RORD-(\d{4})-(\d+)$/i) : '';
+        }
+      }
+      if (typeof onClientOrCategoryChange === 'function') onClientOrCategoryChange();
       return Array.from(extraOrds);
     }
     window.purgeOrderLocallyEverywhere = purgeOrderLocallyEverywhere;
@@ -16883,7 +16961,13 @@ try {
         if (typeof checkServerRevisionAndSync === 'function') checkServerRevisionAndSync(false);
         loadMyReqMap(true).then(renderMyOrder);
       }
-      if (id === 'orderrequest') { prefillOrderRequest(); loadOrderRequests(true); loadShowcasePhotosIfNeeded(); }
+      if (id === 'orderrequest') {
+        prefillOrderRequest();
+        if (typeof onClientOrCategoryChange === 'function') onClientOrCategoryChange();
+        if (typeof checkServerRevisionAndSync === 'function') checkServerRevisionAndSync(false);
+        loadOrderRequests(true);
+        loadShowcasePhotosIfNeeded();
+      }
       if (id === 'clientrequests') {
         renderAdminOrderRequests();
         if (typeof checkServerRevisionAndSync === 'function') checkServerRevisionAndSync(false);
