@@ -6053,7 +6053,7 @@ tbody tr{transition:background-color .15s ease}
                     </div>
                   </div>
                   <div class="ro-badge-text">
-                    <span id="roLiveStatsSub">Sheets: 0 | Net: 0.00 KG</span>
+                    <span id="roLiveStatsSub">Sheets: 0 | Net: 0.00 KG | Gross: 0.00 KG</span>
                   </div>
                 </div>
               </div>
@@ -6062,7 +6062,6 @@ tbody tr{transition:background-color .15s ease}
             <!-- Edit Mode Banner (when editing an existing RORDO order) -->
             <div class="rordo-edit-banner ro-edit-banner" id="rordoEditBanner">
               <span><i class="ti ti-pencil"></i> Editing Order <strong id="rordoEditCodeLbl"></strong> — saving will remove the old Drive files and recreate them with the exact same name &amp; latest timestamp.</span>
-              <button type="button" class="btn-outline" style="height:28px;padding:0 10px;font-size:11px" onclick="resetRecordOrderForm()"><i class="ti ti-x"></i> Cancel Edit</button>
             </div>
 
             <!-- Compact Google Sheets / Drive Auto-Numbering Strip -->
@@ -6074,13 +6073,6 @@ tbody tr{transition:background-color .15s ease}
                   <input id="roYear" type="number" min="2024" max="2099" value="2026" onchange="onRordoYearOrDateChange()" style="width:74px;height:28px;border:1px solid #cbd5e1;border-radius:8px;text-align:center;font-weight:800;background:#fff">
                 </label>
                 <span style="font-size:11px;color:#059669;font-weight:700;display:inline-flex;align-items:center;gap:4px"><i class="ti ti-brand-google-drive"></i> /Record Order Online/<span id="roYearFolderLbl">2026</span>/</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
-                <input type="file" id="roFileInput" hidden onchange="onRordoFilePicked(this)">
-                <button type="button" class="btn-outline" style="height:30px;padding:0 10px;font-size:11.5px" onclick="document.getElementById('roFileInput').click()"><i class="ti ti-paperclip"></i> <span id="roFileLabel">Attach File</span></button>
-                <button type="button" id="roClearFileBtn" class="btn-outline" style="display:none;height:30px;padding:0 8px;font-size:11px;color:#dc2626" onclick="clearRordoPendingFile()">×</button>
-                <button type="button" class="btn-outline" style="height:30px;padding:0 10px;font-size:11.5px" onclick="addRoMorePackages(10)"><i class="ti ti-row-insert-bottom"></i> +10 Pkgs</button>
-                <button type="button" class="btn-outline btn-pdf-anim" id="roSavePdfBtn" style="height:30px;padding:0 10px;font-size:11.5px" onclick="saveRoAllData(this, true, true)"><i class="ti ti-file-type-pdf"></i> Save &amp; PDF</button>
               </div>
             </div>
 
@@ -11713,6 +11705,8 @@ function refreshUI() {
   updateDashboard();
   generateClientReport(false);
   if (typeof refreshLastOrderHints === 'function') refreshLastOrderHints();
+  // keep My Order, the request row and the "Assigned Prefix & Order List" tag in step with the server after every sync / delete
+  if (typeof window.refreshOrderRequestClientViews === 'function') window.refreshOrderRequestClientViews();
 }
 
 // Fast queueSync that never leaves "Saving…" stuck and coalesces bursts cleanly
@@ -13540,7 +13534,7 @@ function recalculateRoTotals() {
   const tEl = document.getElementById('roLiveStatsTitle');
   const sEl = document.getElementById('roLiveStatsSub');
   if (tEl) tEl.textContent = `Active: ${filledPkgs} / ${roTotalPackages} Pkgs`;
-  if (sEl) sEl.textContent = `Sheets: ${totalSheets} | Net: ${totalNet.toFixed(2)} KG`;
+  if (sEl) sEl.textContent = `Sheets: ${totalSheets} | Net: ${totalNet.toFixed(2)} KG | Gross: ${totalGross.toFixed(2)} KG`;
   return { filledPkgs, totalSheets, totalNet, totalGross };
 }
 
@@ -14949,6 +14943,28 @@ try {
       return m ? (+m[1]) * 1000000 + (+m[2]) : 0;
     }
 
+    // Re-syncs everything that depends on the request list: My Order, the latest-request row and the prefix / next-number tag
+    function refreshOrderRequestClientViews() {
+      try {
+        const list = Array.isArray(orderRequestsList) ? orderRequestsList : [];
+        const alive = new Set(list.filter(Boolean).map(q => String(q.reqNo)));
+        const map = window.myReqMap || {};
+        Object.keys(map).forEach(k => {
+          const rq = map[k];
+          if (rq && rq.reqNo && !alive.has(String(rq.reqNo))) delete map[k];
+        });
+        window.myReqMap = map;
+        const tb = document.getElementById('orReqRows');
+        if (tb) {
+          const sorted = list.slice().sort((a, b) => reqSeq(b) - reqSeq(a));
+          renderSingleOrReqRow(sorted[0] || null);
+        }
+        if (typeof onClientOrCategoryChange === 'function') onClientOrCategoryChange();
+        if (document.getElementById('myOrderBody')) renderMyOrder();
+      } catch (e) { console.warn('refreshOrderRequestClientViews:', e); }
+    }
+    window.refreshOrderRequestClientViews = refreshOrderRequestClientViews;
+
     // only the latest requested order is shown on client form, while full list powers admin Order Request view
     async function loadOrderRequests(force = false) {
       const tb = document.getElementById('orReqRows');
@@ -15086,6 +15102,7 @@ try {
         const res = await api('deleteClientOrder', { reqNo: reqNo });
         const normOrd = String(ordNo || (res && res.ordNo) || '').trim().toUpperCase();
         orderRequestsList = (orderRequestsList || []).filter(rq => String(rq.reqNo) !== String(reqNo));
+        completeShipmentsList = (completeShipmentsList || []).filter(cs => String(cs.reqNo || '').toUpperCase() !== String(reqNo).toUpperCase() && (!normOrd || String(cs.ordNo || '').toUpperCase() !== normOrd));
         if (normOrd) {
           packingOrders = (packingOrders || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
           foamOrdersList = (foamOrdersList || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
@@ -15098,6 +15115,7 @@ try {
             nextFoamOrderNo: res.nextFoamOrderNo,
             nextMattressOrderNo: res.nextMattressOrderNo,
             nextRorderNo: res.nextRorderNo,
+            nextCompleteOrderNo: res.nextCompleteOrderNo,
             lastFoamOrderNo: res.lastFoamOrderNo,
             lastMattressOrderNo: res.lastMattressOrderNo,
             lastRorderNo: res.lastRorderNo,
@@ -15105,6 +15123,7 @@ try {
           });
         }
         refreshUI();
+        savePortalCache(currentLoggedUser);
         setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
         showToast(`Deleted ${reqNo}${normOrd ? ' (' + normOrd + ')' : ''} & cleaned up all files and numbers.`, 'success');
       } catch (err) {
@@ -15167,6 +15186,7 @@ try {
         const res = await api('deleteClientOrder', { reqNo: reqNo });
         const normOrd = String(ordNo || (res && res.ordNo) || '').trim().toUpperCase();
         orderRequestsList = (orderRequestsList || []).filter(rq => String(rq.reqNo) !== String(reqNo));
+        completeShipmentsList = (completeShipmentsList || []).filter(cs => String(cs.reqNo || '').toUpperCase() !== String(reqNo).toUpperCase() && (!normOrd || String(cs.ordNo || '').toUpperCase() !== normOrd));
         packingOrders = (packingOrders || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
         foamOrdersList = (foamOrdersList || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
         mattressOrdersList = (mattressOrdersList || []).filter(o => String(o.ordNo || '').trim().toUpperCase() !== normOrd);
@@ -15177,14 +15197,15 @@ try {
             nextFoamOrderNo: res.nextFoamOrderNo,
             nextMattressOrderNo: res.nextMattressOrderNo,
             nextRorderNo: res.nextRorderNo,
+            nextCompleteOrderNo: res.nextCompleteOrderNo,
             lastFoamOrderNo: res.lastFoamOrderNo,
             lastMattressOrderNo: res.lastMattressOrderNo,
             lastRorderNo: res.lastRorderNo,
             lastCompleteOrderNo: res.lastCompleteOrderNo
           });
         }
-        renderSingleOrReqRow((res && res.latestRequest) || null);
         refreshUI();
+        savePortalCache(currentLoggedUser);
         setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
         showToast('Order ' + ordNo + ' deleted.', 'success');
       } catch (err) {
