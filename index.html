@@ -5641,7 +5641,6 @@ tbody tr{transition:background-color .15s ease}
             <div class="page-sub">Choose a client, prepare the quotation, then preview/print it or save it as PDF.</div>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <span id="qtDriveRouteChip" style="display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:10px;background:rgba(29,78,216,0.09);border:1px solid rgba(29,78,216,0.22);color:var(--royal);font-size:11px;font-weight:700"><i class="ti ti-folder-filled"></i><span>Drive: Foam Quotation / 2026 / Quotation FQORD-2026-001</span></span>
             <img id="qtLogoPreview" alt="" style="height:38px;width:auto;max-width:160px;object-fit:contain;display:none;border-radius:6px">
             <input type="file" id="qtLogoInput" accept="image/*" style="display:none" onchange="uploadCompanyLogo(this)">
             <button class="qt-glass-btn" type="button" onclick="document.getElementById('qtLogoInput').click()" style="height:38px"><i class="ti ti-photo"></i>Company logo</button>
@@ -5712,7 +5711,7 @@ tbody tr{transition:background-color .15s ease}
         <div class="page-header">
           <div>
             <div class="page-title"><span class="pt-ico foam"><i class="ti ti-layers-intersect"></i></span><span>Foam Orders</span></div>
-            <div class="page-sub">Manage Foam export purchase orders (FORD-YYYY-001), automatic Google Sheets &amp; Drive folders, and dispatch status.</div>
+            <div class="page-sub">Manage Foam export purchase orders (FORD-YYYY-001).</div>
           </div>
           <div class="header-btn-group">
             <button class="btn-blue" data-write="orders" onclick="openAddOrderModal('Foam')"><i class="ti ti-plus"></i>New Foam Order</button>
@@ -5763,7 +5762,6 @@ tbody tr{transition:background-color .15s ease}
         <div class="tbl-wrap">
           <div class="tbl-head">
             <span class="tbl-head-title">Foam Export Purchase Orders</span>
-            <span class="badge bi">Drive: /FOAM_INDUSTRIES/Foam/&lt;Year&gt; · Auto Status</span>
           </div>
           <div class="tbl-scroll">
             <table>
@@ -5790,7 +5788,7 @@ tbody tr{transition:background-color .15s ease}
         <div class="page-header">
           <div>
             <div class="page-title"><span class="pt-ico mattress"><i class="ti ti-bed"></i></span><span>Mattress Orders</span></div>
-            <div class="page-sub">Manage Mattress export purchase orders (MORD-YYYY-001), automatic Google Sheets &amp; Drive folders, and dispatch status.</div>
+            <div class="page-sub">Manage Mattress export purchase orders (MORD-YYYY-001).</div>
           </div>
           <div class="header-btn-group">
             <button class="btn-blue" data-write="orders" onclick="openAddOrderModal('Mattress')"><i class="ti ti-plus"></i>New Mattress Order</button>
@@ -5841,7 +5839,6 @@ tbody tr{transition:background-color .15s ease}
         <div class="tbl-wrap">
           <div class="tbl-head">
             <span class="tbl-head-title">Mattress Export Purchase Orders</span>
-            <span class="badge bi">Drive: /FOAM_INDUSTRIES/Mattress/&lt;Year&gt; · Auto Status</span>
           </div>
           <div class="tbl-scroll">
             <table>
@@ -5869,7 +5866,7 @@ tbody tr{transition:background-color .15s ease}
         <div class="page-header">
           <div>
             <div class="page-title"><span class="pt-ico req"><i class="ti ti-clipboard-check"></i></span><span>Order Request</span></div>
-            <div class="page-sub">Client-submitted order requests (RORD) automatically assigned after the last Foam (FORD) or Mattress (MORD) order, synced with Google Sheets &amp; Drive.</div>
+            <div class="page-sub">Client-submitted order requests (RORD) automatically assigned after the last Foam (FORD) or Mattress (MORD) order.</div>
           </div>
           <div class="header-btn-group">
             <button class="btn-outline" type="button" onclick="refreshAdminOrderRequests()"><i class="ti ti-refresh"></i>Refresh</button>
@@ -5917,7 +5914,6 @@ tbody tr{transition:background-color .15s ease}
         <div class="tbl-wrap">
           <div class="tbl-head">
             <span class="tbl-head-title" id="crTableTitle">Client Order Requests — 0</span>
-            <span class="badge bi">Drive: /FOAM_INDUSTRIES/ReqOrder &amp; Foam/Mattress · Auto Sync</span>
           </div>
           <div class="tbl-scroll">
             <table>
@@ -6288,7 +6284,7 @@ tbody tr{transition:background-color .15s ease}
         <div class="page-header">
           <div>
             <div class="page-title"><span class="pt-ico complete"><i class="ti ti-package-export"></i></span><span>Complete Shipment Details</span></div>
-            <div class="page-sub">Manage full client shipment records synced to Google Sheets, Google Drive (<code>Complete Shipment Details / Year / CORD-YYYY-NNN.pdf &amp; .xlsx</code>), and client tracking pages.</div>
+            <div class="page-sub">Manage full client shipment records.</div>
           </div>
           <div class="header-btn-group">
             <span class="cs-badge-cord" id="csNextCordChip"><i class="ti ti-hash"></i><span id="csNextCordLabel">CORD-2026-001</span></span>
@@ -6470,7 +6466,6 @@ tbody tr{transition:background-color .15s ease}
         <div class="tbl-wrap">
           <div class="tbl-head">
             <span class="tbl-head-title" id="csTableCountTitle">Complete Shipments — 0 total</span>
-            <span style="font-size:11px;font-weight:700;color:var(--emerald);display:inline-flex;align-items:center;gap:5px"><i class="ti ti-brand-google-drive"></i>/FOAM_INDUSTRIES/Complete Shipment Details/&lt;Year&gt;</span>
           </div>
           <div class="tbl-scroll">
             <table>
