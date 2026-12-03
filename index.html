@@ -4989,6 +4989,61 @@ tbody tr{transition:background-color .15s ease}
 @media (prefers-reduced-motion:reduce){
   #page-blocks .blk-hero,#page-blocks .blk-hero-cube,#page-blocks .blk-3d-stage,#page-blocks .blk-card,.nav-item[data-page="blocks"] .nav-ico i{animation:none !important;transition:none !important}
 }
+
+/* ═══ UI REFINEMENTS (Record Order Online / Blocks Warehouse / Users) ═══ */
+/* 1) Active sidebar state = same blue as every other button */
+.nav-item[data-page="recordorder"],.nav-item[data-page="blocks"]{background:transparent;border:none;border-radius:11px;box-shadow:none;color:var(--ink-2)}
+.nav-item[data-page="recordorder"]::after{display:none !important}
+.nav-item[data-page="recordorder"]:hover,.nav-item[data-page="blocks"]:hover{background:rgba(255,255,255,0.92);color:var(--ink);box-shadow:none}
+.nav-item.active[data-page="recordorder"],.nav-item.active[data-page="blocks"]{
+  background:linear-gradient(135deg,var(--royal) 0%,var(--cyan) 100%) !important;
+  color:#ffffff !important;font-weight:700 !important;
+  box-shadow:0 8px 20px rgba(29,78,216,0.28) !important;
+}
+.nav-item.active[data-page="blocks"] .nav-badge,.nav-item.active[data-page="recordorder"] .nav-badge{background:#ffffff;color:var(--royal)}
+.mb-item.active[data-page="blocks"]{color:var(--royal);background:#eff6ff}
+
+/* 2) Save Data button + live 5s counter beside it */
+#page-recordorder .ro-save-row{display:flex;align-items:center;gap:8px;width:100%;min-width:0}
+#page-recordorder .ro-save-row .ro-btn{flex:1;width:auto;min-width:0}
+#page-recordorder .ro-countdown-badge.ro-countdown-side{min-width:54px;height:50px;padding:0 10px;border-radius:12px;font-size:17px;box-shadow:0 6px 16px rgba(15,23,42,0.18),inset 0 1px 0 rgba(255,255,255,0.12)}
+#page-recordorder .ro-save-row.is-saving .ro-countdown-badge{background:#b45309;color:#fef3c7}
+
+/* 3) Blocks warehouse: sponge-block pattern + glass cards */
+#page-blocks{position:relative;isolation:isolate;border-radius:20px;padding:12px;min-height:calc(100dvh - 120px)}
+#page-blocks::before{
+  content:"";position:absolute;inset:0;z-index:-2;border-radius:20px;pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 8%,rgba(56,189,248,.22),transparent 38%),
+    radial-gradient(circle at 90% 18%,rgba(245,158,11,.20),transparent 40%),
+    radial-gradient(circle at 70% 92%,rgba(236,72,153,.16),transparent 42%),
+    linear-gradient(160deg,#f8fbff 0%,#eef4fb 50%,#fdf6ea 100%);
+}
+#page-blocks::after{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:20px;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 xmlns:xlink=%22http://www.w3.org/1999/xlink%22 width=%22112%22 height=%22192%22 viewBox=%220 0 112 192%22%3E%3Cdefs%3E%3Cg id=%22c0%22%3E%3Cpolygon points=%2256,0 112,32 56,64 0,32%22 fill=%22%23fde68a%22/%3E%3Cpolygon points=%220,32 56,64 56,128 0,96%22 fill=%22%23fbbf24%22/%3E%3Cpolygon points=%22112,32 56,64 56,128 112,96%22 fill=%22%23f59e0b%22/%3E%3Cpolygon points=%2256,0 112,32 56,64 0,32 56,0%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.75%22 stroke-width=%221.6%22/%3E%3Cpolyline points=%220,32 56,64 112,32%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.7%22 stroke-width=%221.4%22/%3E%3Cline x1=%2256%22 y1=%2264%22 x2=%2256%22 y2=%22128%22 stroke=%22%23fff%22 stroke-opacity=%22.7%22 stroke-width=%221.4%22/%3E%3Cpolygon points=%220,32 0,96 56,128 112,96 112,32%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.5%22 stroke-width=%221%22/%3E%3Cellipse cx=%2261%22 cy=%2249%22 rx=%222.2%22 ry=%222.4%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2226%22 cy=%2239%22 rx=%223%22 ry=%221.2%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2266%22 cy=%2237%22 rx=%223%22 ry=%221.2%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2224%22 cy=%2241%22 rx=%222.2%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2228%22 cy=%2260%22 rx=%221.6%22 ry=%222.4%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2274%22 cy=%2237%22 rx=%223%22 ry=%221.2%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2248%22 cy=%2237%22 rx=%223%22 ry=%222.4%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2270%22 cy=%2236%22 rx=%221.6%22 ry=%221.2%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2291%22 cy=%2247%22 rx=%222.2%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Ccircle cx=%2228%22 cy=%2289%22 r=%221%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2283%22 cy=%2259%22 r=%222%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2297%22 cy=%2243%22 r=%221%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2284%22 cy=%2293%22 r=%222%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2234%22 cy=%2267%22 r=%221%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2280%22 cy=%2228%22 r=%222%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3C/g%3E%3Cg id=%22c1%22%3E%3Cpolygon points=%2256,0 112,32 56,64 0,32%22 fill=%22%23fef3c7%22/%3E%3Cpolygon points=%220,32 56,64 56,128 0,96%22 fill=%22%23fcd34d%22/%3E%3Cpolygon points=%22112,32 56,64 56,128 112,96%22 fill=%22%23f97316%22/%3E%3Cpolygon points=%2256,0 112,32 56,64 0,32 56,0%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.75%22 stroke-width=%221.6%22/%3E%3Cpolyline points=%220,32 56,64 112,32%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.7%22 stroke-width=%221.4%22/%3E%3Cline x1=%2256%22 y1=%2264%22 x2=%2256%22 y2=%22128%22 stroke=%22%23fff%22 stroke-opacity=%22.7%22 stroke-width=%221.4%22/%3E%3Cpolygon points=%220,32 0,96 56,128 112,96 112,32%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.5%22 stroke-width=%221%22/%3E%3Cellipse cx=%2227%22 cy=%2256%22 rx=%222.2%22 ry=%222.4%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2288%22 cy=%2284%22 rx=%222.2%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2278%22 cy=%2276%22 rx=%222.2%22 ry=%221.2%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2243%22 cy=%2261%22 rx=%221.6%22 ry=%222.4%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2258%22 cy=%2297%22 rx=%222.2%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2277%22 cy=%2266%22 rx=%223%22 ry=%221.2%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2235%22 cy=%2295%22 rx=%222.2%22 ry=%221.2%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2263%22 cy=%2249%22 rx=%222.2%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2225%22 cy=%2239%22 rx=%223%22 ry=%222.4%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Ccircle cx=%2250%22 cy=%2263%22 r=%222%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2254%22 cy=%2296%22 r=%221.4%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2284%22 cy=%2278%22 r=%221%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2221%22 cy=%2254%22 r=%221.4%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2299%22 cy=%22105%22 r=%221%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2217%22 cy=%22109%22 r=%221.4%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3C/g%3E%3Cg id=%22c2%22%3E%3Cpolygon points=%2256,0 112,32 56,64 0,32%22 fill=%22%23bae6fd%22/%3E%3Cpolygon points=%220,32 56,64 56,128 0,96%22 fill=%22%237dd3fc%22/%3E%3Cpolygon points=%22112,32 56,64 56,128 112,96%22 fill=%22%2338bdf8%22/%3E%3Cpolygon points=%2256,0 112,32 56,64 0,32 56,0%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.75%22 stroke-width=%221.6%22/%3E%3Cpolyline points=%220,32 56,64 112,32%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.7%22 stroke-width=%221.4%22/%3E%3Cline x1=%2256%22 y1=%2264%22 x2=%2256%22 y2=%22128%22 stroke=%22%23fff%22 stroke-opacity=%22.7%22 stroke-width=%221.4%22/%3E%3Cpolygon points=%220,32 0,96 56,128 112,96 112,32%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.5%22 stroke-width=%221%22/%3E%3Cellipse cx=%2277%22 cy=%2266%22 rx=%223%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2264%22 cy=%2232%22 rx=%222.2%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2241%22 cy=%2244%22 rx=%222.2%22 ry=%221.2%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2247%22 cy=%2266%22 rx=%221.6%22 ry=%222.4%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2251%22 cy=%2280%22 rx=%222.2%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2230%22 cy=%2251%22 rx=%222.2%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2290%22 cy=%2265%22 rx=%221.6%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2290%22 cy=%2265%22 rx=%223%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2265%22 cy=%2278%22 rx=%221.6%22 ry=%221.2%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Ccircle cx=%2220%22 cy=%2242%22 r=%221%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2239%22 cy=%22104%22 r=%221%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2211%22 cy=%2282%22 r=%222%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2233%22 cy=%2253%22 r=%221.4%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2210%22 cy=%2238%22 r=%221.4%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2278%22 cy=%2267%22 r=%222%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3C/g%3E%3Cg id=%22c3%22%3E%3Cpolygon points=%2256,0 112,32 56,64 0,32%22 fill=%22%23fbcfe8%22/%3E%3Cpolygon points=%220,32 56,64 56,128 0,96%22 fill=%22%23f9a8d4%22/%3E%3Cpolygon points=%22112,32 56,64 56,128 112,96%22 fill=%22%23ec4899%22/%3E%3Cpolygon points=%2256,0 112,32 56,64 0,32 56,0%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.75%22 stroke-width=%221.6%22/%3E%3Cpolyline points=%220,32 56,64 112,32%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.7%22 stroke-width=%221.4%22/%3E%3Cline x1=%2256%22 y1=%2264%22 x2=%2256%22 y2=%22128%22 stroke=%22%23fff%22 stroke-opacity=%22.7%22 stroke-width=%221.4%22/%3E%3Cpolygon points=%220,32 0,96 56,128 112,96 112,32%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.5%22 stroke-width=%221%22/%3E%3Cellipse cx=%2292%22 cy=%2270%22 rx=%221.6%22 ry=%222.4%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2285%22 cy=%2236%22 rx=%222.2%22 ry=%222.4%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2291%22 cy=%2280%22 rx=%222.2%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2270%22 cy=%2243%22 rx=%222.2%22 ry=%222.4%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2271%22 cy=%2237%22 rx=%221.6%22 ry=%221.2%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2246%22 cy=%2286%22 rx=%221.6%22 ry=%221.2%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2263%22 cy=%2236%22 rx=%221.6%22 ry=%221.2%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2292%22 cy=%2249%22 rx=%223%22 ry=%221.2%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2266%22 cy=%2233%22 rx=%221.6%22 ry=%221.2%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Ccircle cx=%2288%22 cy=%2268%22 r=%221%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2291%22 cy=%2252%22 r=%221.4%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2287%22 cy=%2266%22 r=%221.4%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2225%22 cy=%2234%22 r=%221.4%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2269%22 cy=%2281%22 r=%221.4%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2249%22 cy=%2230%22 r=%221%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3C/g%3E%3Cg id=%22c4%22%3E%3Cpolygon points=%2256,0 112,32 56,64 0,32%22 fill=%22%23bbf7d0%22/%3E%3Cpolygon points=%220,32 56,64 56,128 0,96%22 fill=%22%2386efac%22/%3E%3Cpolygon points=%22112,32 56,64 56,128 112,96%22 fill=%22%2334d399%22/%3E%3Cpolygon points=%2256,0 112,32 56,64 0,32 56,0%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.75%22 stroke-width=%221.6%22/%3E%3Cpolyline points=%220,32 56,64 112,32%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.7%22 stroke-width=%221.4%22/%3E%3Cline x1=%2256%22 y1=%2264%22 x2=%2256%22 y2=%22128%22 stroke=%22%23fff%22 stroke-opacity=%22.7%22 stroke-width=%221.4%22/%3E%3Cpolygon points=%220,32 0,96 56,128 112,96 112,32%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.5%22 stroke-width=%221%22/%3E%3Cellipse cx=%2233%22 cy=%2273%22 rx=%223%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2281%22 cy=%2250%22 rx=%223%22 ry=%221.2%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2246%22 cy=%2297%22 rx=%222.2%22 ry=%221.2%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2289%22 cy=%2233%22 rx=%223%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2231%22 cy=%2263%22 rx=%223%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2241%22 cy=%2275%22 rx=%221.6%22 ry=%222.4%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2289%22 cy=%2294%22 rx=%222.2%22 ry=%222.4%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2248%22 cy=%2254%22 rx=%221.6%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Cellipse cx=%2249%22 cy=%2255%22 rx=%223%22 ry=%221.8%22 fill=%22%237c2d12%22 fill-opacity=%22.14%22/%3E%3Ccircle cx=%2255%22 cy=%2223%22 r=%221%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2245%22 cy=%2280%22 r=%221.4%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2234%22 cy=%22108%22 r=%222%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2254%22 cy=%2277%22 r=%222%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2254%22 cy=%2266%22 r=%221%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3Ccircle cx=%2238%22 cy=%2233%22 r=%221%22 fill=%22%23ffffff%22 fill-opacity=%22.55%22/%3E%3C/g%3E%3C/defs%3E%3Cuse xlink:href=%22%23c0%22 x=%22-56%22 y=%22-96%22/%3E%3Cuse xlink:href=%22%23c2%22 x=%2256%22 y=%22-96%22/%3E%3Cuse xlink:href=%22%23c4%22 x=%22168%22 y=%22-96%22/%3E%3Cuse xlink:href=%22%23c1%22 x=%22280%22 y=%22-96%22/%3E%3Cuse xlink:href=%22%23c3%22 x=%22-112%22 y=%220%22/%3E%3Cuse xlink:href=%22%23c0%22 x=%220%22 y=%220%22/%3E%3Cuse xlink:href=%22%23c2%22 x=%22112%22 y=%220%22/%3E%3Cuse xlink:href=%22%23c4%22 x=%22224%22 y=%220%22/%3E%3Cuse xlink:href=%22%23c1%22 x=%22-56%22 y=%2296%22/%3E%3Cuse xlink:href=%22%23c3%22 x=%2256%22 y=%2296%22/%3E%3Cuse xlink:href=%22%23c0%22 x=%22168%22 y=%2296%22/%3E%3Cuse xlink:href=%22%23c2%22 x=%22280%22 y=%2296%22/%3E%3Cuse xlink:href=%22%23c4%22 x=%22-112%22 y=%22192%22/%3E%3Cuse xlink:href=%22%23c1%22 x=%220%22 y=%22192%22/%3E%3Cuse xlink:href=%22%23c3%22 x=%22112%22 y=%22192%22/%3E%3Cuse xlink:href=%22%23c0%22 x=%22224%22 y=%22192%22/%3E%3C/svg%3E");background-size:140px 240px;background-repeat:repeat;opacity:.34;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.55) 100%);
+}
+#page-blocks .blk-kpi,#page-blocks .blk-date-bar,#page-blocks .blk-form-card,#page-blocks .blk-card,#page-blocks .blk-preview-box{
+  background:rgba(255,255,255,.52) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);
+  border:1px solid rgba(255,255,255,.7) !important;
+  box-shadow:0 10px 30px rgba(15,23,42,.10),inset 0 1px 0 rgba(255,255,255,.85) !important;
+}
+#page-blocks .blk-card:hover{background:rgba(255,255,255,.68) !important;border-color:var(--blk-c,#f59e0b) !important}
+#page-blocks .blk-stepper{background:rgba(255,255,255,.6);border-color:rgba(203,213,225,.8)}
+#page-blocks .tbl-scroll,#page-blocks table{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+/* 4) Permissions modal: large, proportional, no bottom scrollbar */
+#permModal .perm-modal-box{max-width:min(980px,96vw);width:100%;padding:26px 28px}
+#permModal .perm-modal-scroll{overflow-x:visible;overflow-y:visible}
+#permModal .perm-table{min-width:0;width:100%;table-layout:fixed}
+#permModal .perm-table th:first-child,#permModal .perm-table td:first-child{width:34%}
+#permModal .perm-table th{padding:12px 10px;font-size:12.5px}
+#permModal .perm-table td{padding:11px 10px;font-size:13.5px}
+#permModal .perm-table td:first-child i{font-size:19px}
+#permModal .perm-table input[type=radio]{width:19px;height:19px}
+@media (max-width:640px){#permModal .perm-modal-box{padding:16px}#permModal .perm-table th{font-size:10.5px;padding:8px 4px}#permModal .perm-table td{font-size:11.5px;padding:8px 4px}#permModal .perm-table td:first-child{width:38%}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -6226,10 +6281,13 @@ tbody tr{transition:background-color .15s ease}
                 </button>
 
                 <!-- Row 3: Animated Rainbow Save Button (Sheets + Drive + Local) + Interactive Auto-Save Status -->
-                <button type="button" class="ro-btn ro-btn-save-rainbow" id="roBtnSaveData" onclick="saveRoAllData(this, true)">
-                  <i class="ti ti-device-floppy" id="roSaveIcon"></i>
-                  <span id="roSaveBtnLabel">Save Data (Auto)</span>
-                </button>
+                <div class="ro-save-row">
+                  <button type="button" class="ro-btn ro-btn-save-rainbow" id="roBtnSaveData" onclick="saveRoAllData(this, true)">
+                    <i class="ti ti-device-floppy" id="roSaveIcon"></i>
+                    <span id="roSaveBtnLabel">Save Data</span>
+                  </button>
+                  <span class="ro-countdown-badge ro-countdown-side" id="roCountdownBadge" title="Live 5-second auto-save countdown (Google Sheets + Drive)">5s</span>
+                </div>
 
                 <div class="ro-save-status-pill is-saved" id="roSaveStatusPill">
                   <span class="ro-status-dot"></span>
@@ -6237,7 +6295,6 @@ tbody tr{transition:background-color .15s ease}
                     <span class="ro-status-main" id="roSaveStatusText">Auto-Save Active</span>
                     <span class="ro-status-sub" id="roSaveTimeText">Next auto-save in 5s</span>
                   </div>
-                  <span class="ro-countdown-badge" id="roCountdownBadge" title="Live 5-second auto-save countdown">5s</span>
                   <button type="button" class="ro-btn-clear-mini" title="Start new order / reset sheet" onclick="clearRoSavedData()">Reset</button>
                 </div>
 
@@ -7605,12 +7662,12 @@ tbody tr{transition:background-color .15s ease}
 
 <!-- ═══ MODAL: Permissions ═══ -->
 <div class="modal" id="permModal">
-  <div class="modal-box" style="max-width:560px">
+  <div class="modal-box perm-modal-box">
     <div class="modal-head">
       <div class="modal-title"><i class="ti ti-shield-lock"></i>Permissions · <span id="pmUserName"></span></div>
       <button class="modal-close" onclick="document.getElementById('permModal').classList.remove('open')">×</button>
     </div>
-    <div class="tbl-scroll" style="margin-bottom:14px"><div id="pmPermBox"></div></div>
+    <div class="tbl-scroll perm-modal-scroll" style="margin-bottom:14px"><div id="pmPermBox"></div></div>
     <div style="display:flex;justify-content:flex-end;gap:8px">
       <button class="btn-outline" onclick="document.getElementById('permModal').classList.remove('open')">Cancel</button>
       <button class="btn-blue" onclick="savePermissions()"><i class="ti ti-check"></i>Save permissions</button>
@@ -13902,6 +13959,8 @@ function setRoSavingState(state, message) {
   const txt = document.getElementById('roSaveStatusText');
   if (!pill || !txt) return;
   pill.classList.remove('is-saving', 'is-saved');
+  const saveRowEl = document.querySelector('#page-recordorder .ro-save-row');
+  if (saveRowEl) saveRowEl.classList.toggle('is-saving', state === 'saving');
   if (state === 'saving') {
     pill.classList.add('is-saving');
     txt.textContent = message || 'Saving changes...';
@@ -13952,17 +14011,14 @@ function startRoFiveSecondAutoSave() {
     const { headers, topOrderVal, packages } = collectRoHeadersAndPackages();
     const filledPkgs = packages.filter(p => p.item.trim() || p.dim.trim() || p.sheets.trim() || p.net.trim() || p.gross.trim());
     const hasMeaningfulData = Boolean((headers.imp_name || '').trim() || topOrderVal || filledPkgs.length);
-    const fp = getRoFormFingerprint();
-    const changed = Boolean(roDirtyForCloud || (fp && fp !== roLastSavedFingerprint));
-
-    if (!hasMeaningfulData || !changed) {
+    if (!hasMeaningfulData) {
       updateRoCountdownDisplay();
       return;
     }
     if (sessionToken && (typeof navigator === 'undefined' || navigator.onLine !== false) && !(typeof isClientSelfAccount !== 'undefined' && isClientSelfAccount)) {
       await saveRoAllData(null, false, false, true);
     } else {
-      roLastSavedFingerprint = fp;
+      roLastSavedFingerprint = getRoFormFingerprint();
       roDirtyForCloud = false;
       setRoSavingState('saved', 'Auto-Saved Locally (5s)');
     }
@@ -18490,7 +18546,6 @@ function renderBlocksWarehouse() {
               ${canW ? `<button class="blk-step-btn plus" type="button" onclick="adjustBlkQty('${escAttr(b.blockId)}', 1)" title="إضافة 1 بلوك">+1</button>` : ''}
             </div>
             <div style="display:flex;gap:5px;align-items:center">
-              ${b.driveFolderLink ? `<a class="icon-btn" href="${escAttr(b.driveFolderLink)}" target="_blank" rel="noopener" title="فتح مجلد Drive"><i class="ti ti-brand-google-drive"></i></a>` : ''}
               ${canW ? `<button class="icon-btn" type="button" onclick="editBlockItem('${escAttr(b.blockId)}')" title="تعديل"><i class="ti ti-edit"></i></button>` : ''}
               ${canW ? `<button class="icon-btn del" type="button" onclick="deleteBlockEntry('${escAttr(b.blockId)}')" title="حذف"><i class="ti ti-trash"></i></button>` : ''}
             </div>
