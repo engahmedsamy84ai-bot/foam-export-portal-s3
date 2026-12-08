@@ -4908,6 +4908,40 @@ tbody tr{transition:background-color .15s ease}
 }
 #page-blocks .blk-btn-glass:hover{background:rgba(255,255,255,.26);transform:translateY(-1px)}
 #page-blocks .blk-btn-glass.blk-btn-wa{background:rgba(37,211,102,.30);border-color:rgba(37,211,102,.75)}
+/* animated download buttons (Excel / PDF) */
+#page-blocks .blk-dl-btn{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;color:#fff;
+  padding:8px 16px 8px 12px;border-radius:14px;font-family:'Cairo','Inter',sans-serif;
+  background-size:240% 240%;animation:blkDlShift 4.5s ease-in-out infinite;
+  box-shadow:0 8px 20px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+#page-blocks .blk-dl-xls{background-image:linear-gradient(120deg,#047857,#22c55e,#10b981,#16a34a)}
+#page-blocks .blk-dl-pdf{background-image:linear-gradient(120deg,#b91c1c,#f97316,#ef4444,#ea580c)}
+#page-blocks .blk-dl-btn::after{
+  content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:blkDlShine 3.2s ease-in-out infinite;
+}
+#page-blocks .blk-dl-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.45);filter:saturate(1.15)}
+#page-blocks .blk-dl-btn:active{transform:translateY(0) scale(.96)}
+#page-blocks .blk-dl-ico{position:relative;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:20px;animation:blkDlFloat 2.4s ease-in-out infinite}
+#page-blocks .blk-dl-ico .blk-dl-arrow{position:absolute;right:-5px;bottom:-5px;font-size:13px;background:#fff;color:#0f172a;border-radius:50%;padding:2px;animation:blkDlBounce 1.2s ease-in-out infinite}
+#page-blocks .blk-dl-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;position:relative;z-index:1}
+#page-blocks .blk-dl-txt b{font-size:13.5px;font-weight:900}
+#page-blocks .blk-dl-txt small{font-size:10.5px;font-weight:700;opacity:.92}
+#page-blocks .blk-dl-prog{position:absolute;left:0;bottom:0;height:4px;width:0;background:#fff;opacity:.9;border-radius:0 3px 3px 0}
+#page-blocks .blk-dl-btn.is-busy{pointer-events:none;filter:saturate(.9) brightness(.95)}
+#page-blocks .blk-dl-btn.is-busy .blk-dl-prog{animation:blkDlProg 9s cubic-bezier(.2,.7,.2,1) forwards}
+#page-blocks .blk-dl-btn.is-busy .blk-dl-arrow{animation:blkDlSpin .8s linear infinite}
+#page-blocks .blk-dl-btn.is-done .blk-dl-prog{width:100%;animation:none}
+#page-blocks .blk-dl-btn.is-done{animation:blkDlPop .5s ease}
+@keyframes blkDlShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes blkDlShine{0%,55%{left:-70%}100%{left:130%}}
+@keyframes blkDlFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px) rotate(-4deg)}}
+@keyframes blkDlBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes blkDlSpin{to{transform:rotate(360deg)}}
+@keyframes blkDlProg{0%{width:0}60%{width:78%}100%{width:94%}}
+@keyframes blkDlPop{0%{transform:scale(1)}40%{transform:scale(1.09)}100%{transform:scale(1)}}
 #page-blocks .blk-btn-glass.blk-btn-wa:hover{background:rgba(37,211,102,.5)}
 #page-blocks .blk-btn-glass.is-busy{opacity:.65;pointer-events:none}
 #page-users input.um-contact{width:100%;min-width:150px;border:1px solid #cbd5e1;border-radius:6px;padding:4px 7px;font-size:12px;font-family:inherit;background:#fff;color:#0f172a}
@@ -7096,10 +7130,19 @@ tbody tr{transition:background-color .15s ease}
           </div>
           <div class="blk-hero-actions">
             <button class="blk-btn-primary" type="button" data-write="blocks" onclick="toggleBlkFormCard(true)"><i class="ti ti-plus"></i><span>إضافة بلوك جديد</span></button>
-            <button class="blk-btn-glass" type="button" onclick="generateBlocksReport(true)"><i class="ti ti-file-analytics"></i><span>عمل تقرير &amp; Drive</span></button>
+            <button class="blk-dl-btn blk-dl-xls" id="blkDlXlsBtn" type="button" onclick="downloadBlocksDailyReport('xlsx', this)" title="تحميل جرد اليوم Excel (بآخر القيم المسجلة) + حفظ تلقائي في Drive وGoogle Sheets">
+              <span class="blk-dl-ico"><i class="ti ti-file-spreadsheet"></i><i class="ti ti-download blk-dl-arrow"></i></span>
+              <span class="blk-dl-txt"><b>تحميل Excel</b><small id="blkDlXlsSub">جرد اليوم</small></span>
+              <span class="blk-dl-prog"></span>
+            </button>
+            <button class="blk-dl-btn blk-dl-pdf" id="blkDlPdfBtn" type="button" onclick="downloadBlocksDailyReport('pdf', this)" title="تحميل جرد اليوم PDF (بآخر القيم المسجلة) + حفظ تلقائي في Drive وGoogle Sheets">
+              <span class="blk-dl-ico"><i class="ti ti-file-type-pdf"></i><i class="ti ti-download blk-dl-arrow"></i></span>
+              <span class="blk-dl-txt"><b>تحميل PDF</b><small id="blkDlPdfSub">جرد اليوم</small></span>
+              <span class="blk-dl-prog"></span>
+            </button>
             <button class="blk-btn-glass" id="blkSendEmailBtn" type="button" onclick="sendBlocksInventoryReport('email', this)" title="إرسال تقرير الجرد PDF على الإيميل المسجل في إدارة المستخدمين"><i class="ti ti-mail"></i><span>إرسال التقرير Email</span></button>
             <button class="blk-btn-glass blk-btn-wa" id="blkSendWaBtn" type="button" onclick="sendBlocksInventoryReport('whatsapp', this)" title="إرسال تقرير الجرد PDF على رقم الواتس اب المسجل في إدارة المستخدمين"><i class="ti ti-brand-whatsapp"></i><span>إرسال التقرير WhatsApp</span></button>
-            <a class="blk-btn-glass" id="blkTodayDriveBtn" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none"><i class="ti ti-brand-google-drive"></i><span>مجلد جرد اليوم</span></a>
+            <button class="blk-btn-glass" id="blkTodayDriveBtn" type="button" onclick="openBlocksTodayInventoryPdf(this)" title="فتح ملف PDF جرد اليوم (لوجو + بيانات الشركة + آخر القيم)"><i class="ti ti-file-type-pdf"></i><span>جرد اليوم PDF</span></button>
             <button class="blk-btn-glass" type="button" onclick="blkForceRefresh()"><i class="ti ti-refresh"></i><span>تحديث فورى</span></button>
             <button class="blk-btn-glass" type="button" onclick="document.getElementById('blkBgFile').click()" title="اختيار صورة بلوكات إسفنج كخلفية للصفحة"><i class="ti ti-photo"></i><span>صورة الخلفية</span></button>
             <button class="blk-btn-glass" type="button" onclick="blkBgReset()" title="الرجوع للخلفية الافتراضية"><i class="ti ti-photo-off"></i></button>
@@ -18857,6 +18900,73 @@ async function saveUserReportContactFromRow(inputEl) {
     setSyncStatus('error', 'Save failed: ' + e.message);
   }
 }
+
+// ====== Blocks warehouse: today's inventory as Excel / PDF (latest recorded values, saved in Drive Year/Month/Day + Google Sheets) ======
+function blkBase64ToBlob(b64, mime) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: mime || 'application/octet-stream' });
+}
+
+function blkCurrentLogoDataUrl() {
+  const logoEl = document.getElementById('roCompanyLogo');
+  return (logoEl && /^data:image\//i.test(logoEl.src || '')) ? logoEl.src : '';
+}
+
+async function downloadBlocksDailyReport(kind, btn) {
+  if (btn && btn.classList.contains('is-busy')) return;
+  const sub = btn ? btn.querySelector('small') : null;
+  const oldSub = sub ? sub.textContent : '';
+  if (btn) { btn.classList.remove('is-done'); btn.classList.add('is-busy'); }
+  if (sub) sub.textContent = 'جاري التجهيز…';
+  try {
+    setSyncStatus('saving', 'Building today\'s inventory ' + kind.toUpperCase() + '…');
+    await blkFlushAllPendingQty();                         // latest +1 / -1 values first
+    const r = await api('blocksDailyReport', { kind, purpose: 'download', logoDataUrl: blkCurrentLogoDataUrl() });
+    if (r && r.rev) serverDataRev = String(r.rev);
+    downloadPdfBase64(r.fileName, r.base64, r.mime);
+    if (btn) { btn.classList.remove('is-busy'); btn.classList.add('is-done'); }
+    if (sub) sub.textContent = 'تم ✓ ' + r.date;
+    setSyncStatus('ok', 'Inventory ' + kind.toUpperCase() + ' saved to Drive & Sheets');
+    showToast('تم تحميل ' + r.fileName + ' — وحُفظ في Drive (السنة/الشهر/اليوم) وسُجّل في Google Sheets', 'success');
+    setTimeout(() => { if (btn) btn.classList.remove('is-done'); if (sub) sub.textContent = oldSub; }, 3500);
+  } catch (e) {
+    if (btn) btn.classList.remove('is-busy', 'is-done');
+    if (sub) sub.textContent = oldSub;
+    setSyncStatus('error', 'Report failed: ' + e.message);
+    showToast('تعذر تجهيز الملف: ' + e.message, 'error');
+  }
+}
+
+// "جرد اليوم": opens only the PDF (logo + company data, small font, colored header) — never Google Drive
+async function openBlocksTodayInventoryPdf(btn) {
+  if (btn && btn.classList.contains('is-busy')) return;
+  const win = window.open('', '_blank');
+  if (win) { try { win.document.write('<title>جرد اليوم</title><body style="font-family:Arial;padding:30px;color:#1e3a8a">Preparing today\'s inventory PDF…</body>'); } catch (_) {} }
+  const span = btn ? btn.querySelector('span') : null;
+  const oldTxt = span ? span.textContent : '';
+  if (btn) btn.classList.add('is-busy');
+  if (span) span.textContent = 'جاري فتح PDF…';
+  try {
+    await blkFlushAllPendingQty();
+    const r = await api('blocksDailyReport', { kind: 'pdf', purpose: 'open', logoDataUrl: blkCurrentLogoDataUrl() });
+    if (r && r.rev) serverDataRev = String(r.rev);
+    const url = URL.createObjectURL(blkBase64ToBlob(r.base64, 'application/pdf'));
+    if (win) { win.location.href = url; }
+    else { downloadPdfBase64(r.fileName, r.base64, 'application/pdf'); }
+    setSyncStatus('ok', 'Today\'s inventory PDF · saved to Drive & Sheets');
+  } catch (e) {
+    if (win) { try { win.close(); } catch (_) {} }
+    setSyncStatus('error', 'PDF failed: ' + e.message);
+    showToast('تعذر فتح ملف الجرد: ' + e.message, 'error');
+  } finally {
+    if (btn) btn.classList.remove('is-busy');
+    if (span) span.textContent = oldTxt;
+  }
+}
+window.downloadBlocksDailyReport = downloadBlocksDailyReport;
+window.openBlocksTodayInventoryPdf = openBlocksTodayInventoryPdf;
 
 // ====== Blocks warehouse: send the colored PDF inventory report by e-mail / WhatsApp ======
 async function blkFlushAllPendingQty() {
