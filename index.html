@@ -2225,6 +2225,23 @@ td:first-child{color:var(--ink);font-weight:700}
   }
   body.printing-rordo-sheet #page-recordorder #roExporterFields .ro-info-row input[data-rohdr="exp_company"]{font-size:24px !important}
 
+  /* glass look is screen-only: the printed sheet stays solid like before */
+  body.printing-rordo-sheet #page-recordorder .ro-top-hero-section,
+  body.printing-rordo-sheet #page-recordorder .ro-logo-wrapper,
+  body.printing-rordo-sheet #page-recordorder .ro-table-viewport{
+    background:#ffffff !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  }
+  body.printing-rordo-sheet #page-recordorder table.ro-excel-grid thead tr.ro-head-r1 th{
+    background:linear-gradient(180deg,#f0f9ff 0%,#e0f2fe 100%) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  }
+  body.printing-rordo-sheet #page-recordorder table.ro-excel-grid thead tr.ro-head-r2 th{
+    background:linear-gradient(180deg,#f8fafc 0%,#e2e8f0 100%) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  }
+  body.printing-rordo-sheet #page-recordorder table.ro-excel-grid tbody tr.print-target td{
+    background:#ffffff !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  }
+  body.printing-rordo-sheet #page-recordorder table.ro-excel-grid tbody tr.ro-made-row.print-target td.ro-made-banner{background:#f8fafc !important}
+
   /* long Address: the input row is swapped for a wrapping text row, so the rest continues on a new line below */
   body.printing-rordo-sheet #page-recordorder #roImporterFields .ro-info-row.ro-print-wrapped-src{display:none !important}
   body.printing-rordo-sheet #page-recordorder #roImporterFields .ro-info-row.ro-print-wrap-row{
@@ -4571,7 +4588,7 @@ tbody tr{transition:background-color .15s ease}
 @keyframes roSavePop{0%{transform:scale(1)}35%{transform:scale(1.06) translateY(-2px)}70%{transform:scale(0.97)}100%{transform:scale(1)}}
 @keyframes roBadgeGlow{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,0.35)}50%{box-shadow:0 0 0 7px rgba(16,185,129,0)}}
 @keyframes roOrderPulseBorder{0%,100%{border-color:#3b82f6;box-shadow:0 4px 14px rgba(37,99,235,0.14)}50%{border-color:#06b6d4;box-shadow:0 6px 20px rgba(6,182,212,0.28)}}
-@keyframes roFieldFillFlash{0%{background-color:#dbeafe;transform:scale(1.02)}100%{background-color:#f0fdf4;transform:scale(1)}}
+@keyframes roFieldFillFlash{0%{background-color:rgba(219,234,254,0.75);transform:scale(1.02)}100%{background-color:rgba(240,253,244,0.35);transform:scale(1)}}
 
 #page-recordorder{
   --ro-navy:#0f172a;
@@ -4855,6 +4872,77 @@ tbody tr{transition:background-color .15s ease}
 #page-recordorder table.ro-excel-grid tbody tr.ro-made-row.active-pkg td.ro-made-banner{
   background:#eff6ff;color:#1d4ed8;
 }
+
+/* ── Record Order Online: transparent GLASS look so the uploaded background image shows through ── */
+#page-recordorder .ro-sheet-wrapper{
+  background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.45);
+  backdrop-filter:blur(6px) saturate(140%);-webkit-backdrop-filter:blur(6px) saturate(140%);
+  box-shadow:0 14px 36px rgba(15,23,42,0.10);
+}
+#page-recordorder .ro-sheet-container{
+  background:rgba(255,255,255,0.20);border:1px solid rgba(255,255,255,0.55);
+  backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:0 16px 42px rgba(15,23,42,0.12),inset 0 1px 0 rgba(255,255,255,0.6);
+}
+#page-recordorder .ro-top-hero-section{background:rgba(255,255,255,0.16);border-bottom:1px solid rgba(255,255,255,0.55)}
+#page-recordorder .ro-logo-wrapper{background:rgba(255,255,255,0.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#page-recordorder .ro-change-logo-btn{background:rgba(255,255,255,0.40);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#page-recordorder .ro-info-row input:hover,
+#page-recordorder .ro-info-row input:focus{background:rgba(240,249,255,0.55)}
+
+#page-recordorder .ro-order-lookup-bar,
+#page-recordorder .ro-control-box,
+#page-recordorder .ro-animated-logistics-badge,
+#page-recordorder .ro-qty-mode-box{
+  background:rgba(255,255,255,0.32);border-color:rgba(255,255,255,0.70);
+  backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.65),0 4px 14px rgba(15,23,42,0.08);
+}
+#page-recordorder .ro-order-lookup-bar{border-color:rgba(96,165,250,0.85)}
+#page-recordorder .ro-save-status-pill,
+#page-recordorder .ro-save-status-pill.is-saved{
+  background:rgba(220,252,231,0.38);border-color:rgba(34,197,94,0.75);
+  backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);
+}
+#page-recordorder .ro-save-status-pill.is-saving{background:rgba(254,243,199,0.45);border-color:#f59e0b}
+#page-recordorder .ro-badge-text span{background:rgba(255,255,255,0.55)}
+#page-recordorder .ro-anim-svg-box{background:rgba(255,255,255,0.70)}
+
+#page-recordorder .rordo-cloud-bar{
+  background:rgba(255,255,255,0.22);border-bottom:1px solid rgba(255,255,255,0.55);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+#page-recordorder .ro-edit-banner{background:rgba(254,243,199,0.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+#page-recordorder .ro-table-viewport{background:rgba(255,255,255,0.12);border-top:1px solid rgba(148,163,184,0.7)}
+#page-recordorder table.ro-excel-grid thead th{
+  background:rgba(240,249,255,0.70);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+#page-recordorder table.ro-excel-grid thead tr.ro-head-r2 th{background:rgba(248,250,252,0.70)}
+#page-recordorder table.ro-excel-grid thead th.ro-freeze-col-a,
+#page-recordorder table.ro-excel-grid thead th.ro-freeze-col-b{background:rgba(240,249,255,0.85)}
+#page-recordorder table.ro-excel-grid thead tr.ro-head-r2 th.ro-freeze-col-a,
+#page-recordorder table.ro-excel-grid thead tr.ro-head-r2 th.ro-freeze-col-b{background:rgba(248,250,252,0.85)}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row td{background:rgba(255,255,255,0.34)}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row:hover td{background-color:rgba(248,250,252,0.55)}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row.has-data td{background-color:rgba(240,253,244,0.55)}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row.active-pkg td{background-color:rgba(239,246,255,0.62)}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row td input{background:rgba(255,255,255,0.22)}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row td input.filled-cell{background:rgba(16,185,129,0.10)}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row td input:focus{background:rgba(255,255,255,0.85)}
+/* frozen columns A & B stay a little more solid so scrolled cells don't show through the text */
+#page-recordorder table.ro-excel-grid tbody td.ro-freeze-col-a,
+#page-recordorder table.ro-excel-grid tbody td.ro-freeze-col-b{
+  background:rgba(255,255,255,0.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row td.ro-pkg-num-cell{background:rgba(248,250,252,0.82) !important}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row.has-data td.ro-pkg-num-cell{background:rgba(220,252,231,0.85) !important}
+#page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row.active-pkg td.ro-pkg-num-cell{background:rgba(219,234,254,0.88) !important}
+#page-recordorder table.ro-excel-grid tbody tr.ro-made-row td.ro-made-banner{background:rgba(248,250,252,0.38)}
+#page-recordorder table.ro-excel-grid tbody tr.ro-made-row.has-data td.ro-made-banner{
+  background:linear-gradient(90deg,rgba(236,253,245,0.55) 0%,rgba(240,249,255,0.55) 50%,rgba(236,253,245,0.55) 100%);
+}
+#page-recordorder table.ro-excel-grid tbody tr.ro-made-row.active-pkg td.ro-made-banner{background:rgba(239,246,255,0.62)}
 
 @media (max-width:1280px){
   #page-recordorder .ro-top-hero-section{grid-template-columns:1fr}
