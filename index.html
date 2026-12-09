@@ -2225,6 +2225,16 @@ td:first-child{color:var(--ink);font-weight:700}
   }
   body.printing-rordo-sheet #page-recordorder #roExporterFields .ro-info-row input[data-rohdr="exp_company"]{font-size:24px !important}
 
+  /* long Address: the input row is swapped for a wrapping text row, so the rest continues on a new line below */
+  body.printing-rordo-sheet #page-recordorder #roImporterFields .ro-info-row.ro-print-wrapped-src{display:none !important}
+  body.printing-rordo-sheet #page-recordorder #roImporterFields .ro-info-row.ro-print-wrap-row{
+    display:flex !important;align-items:flex-start !important;gap:4px !important;
+  }
+  body.printing-rordo-sheet #page-recordorder #roImporterFields .ro-print-wrap-row .ro-print-wrap-val{
+    flex:1 1 auto !important;min-width:0 !important;white-space:normal !important;overflow-wrap:anywhere !important;word-break:break-word !important;
+    font-size:20px !important;font-weight:900 !important;color:#000000 !important;line-height:1.3 !important;padding:1px 2px !important;
+  }
+
   /* package table (Package No. -> Gross Weight) + recorded values: +3 font steps, bold */
   body.printing-rordo-sheet #page-recordorder table.ro-excel-grid thead tr.ro-head-r1 th{font-size:17.5px !important;font-weight:900 !important;height:auto !important;color:#000000 !important}
   body.printing-rordo-sheet #page-recordorder table.ro-excel-grid thead tr.ro-head-r2 th{font-size:16px !important;font-weight:900 !important;height:auto !important;color:#000000 !important}
@@ -4747,6 +4757,28 @@ tbody tr{transition:background-color .15s ease}
 #page-recordorder .ro-badge-text strong{font-size:12.5px;font-weight:800;color:#0369a1}
 #page-recordorder .ro-badge-text span{font-size:11.5px;font-weight:700;color:#334155;background:rgba(255,255,255,0.85);padding:4px 9px;border-radius:8px}
 
+/* Quantity Column selector (NO OF SHEETS / NO OF BLOCKS / NO OF MATTERS) — same style as the live stats bar */
+#page-recordorder .ro-qty-mode-box{
+  grid-column:span 2;display:flex;align-items:center;justify-content:space-between;gap:10px;height:48px;
+  padding:0 13px;border-radius:12px;background:linear-gradient(135deg,#eff6ff 0%,#e0f2fe 100%);
+  border:1px solid #bae6fd;box-shadow:inset 0 1px 0 #ffffff,0 4px 12px rgba(2,132,199,0.08);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+#page-recordorder .ro-qty-mode-box:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(2,132,199,0.16);border-color:var(--ro-royal-light)}
+#page-recordorder .ro-qty-mode-box .ro-anim-svg-box i{font-size:19px;color:#1d4ed8}
+#page-recordorder .ro-qty-mode-box label{font-size:12.5px;font-weight:800;color:#0369a1;white-space:nowrap;cursor:pointer}
+#page-recordorder .ro-qty-mode-box select{
+  min-width:150px;height:34px;padding:0 30px 0 10px;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:.2px;
+  color:var(--ro-amber-ink);background-color:var(--ro-amber-bg);border:2px solid #f59e0b;border-radius:8px;cursor:pointer;
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b45309' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6 -6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;transition:all .2s ease;
+}
+#page-recordorder .ro-qty-mode-box select:focus{outline:none;border-color:var(--ro-royal);transform:scale(1.03);animation:roPulseRing 1.2s ease}
+#page-recordorder .ro-qty-mode-box.qty-flash{animation:roSavePop .55s cubic-bezier(.34,1.56,.64,1)}
+/* print-only continuation of a long Address (hidden on screen) */
+#page-recordorder .ro-print-wrap-row{display:none}
+
 /* Compact Cloud RORDO Sync Strip */
 #page-recordorder .rordo-cloud-bar{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
@@ -4831,7 +4863,7 @@ tbody tr{transition:background-color .15s ease}
 @media (max-width:680px){
   #page-recordorder .ro-parties-grid{grid-template-columns:1fr}
   #page-recordorder .ro-right-control-grid{grid-template-columns:1fr}
-  #page-recordorder .ro-order-lookup-bar,#page-recordorder .ro-animated-logistics-badge{grid-column:span 1;height:auto;padding:10px 12px}
+  #page-recordorder .ro-order-lookup-bar,#page-recordorder .ro-animated-logistics-badge,#page-recordorder .ro-qty-mode-box{grid-column:span 1;height:auto;padding:10px 12px}
   #page-recordorder .ro-order-lookup-bar{grid-template-columns:1fr}
 }
 
@@ -6453,6 +6485,19 @@ tbody tr{transition:background-color .15s ease}
                     <span id="roLiveStatsSub">Sheets: 0 | Net: 0.00 KG | Gross: 0.00 KG</span>
                   </div>
                 </div>
+
+                <!-- Row 5: Quantity Column Type (controls the "No of Sheets" column, print, reports, Sheets & Drive) -->
+                <div class="ro-qty-mode-box" id="roQtyModeBox" title="Choose what the quantity column counts: Sheets, Blocks or Matters">
+                  <div class="ro-badge-left">
+                    <div class="ro-anim-svg-box"><i class="ti ti-list-numbers"></i></div>
+                    <label for="roQtyModeSelect">Quantity Column :</label>
+                  </div>
+                  <select id="roQtyModeSelect" onchange="onRoQtyModeChange(this.value)">
+                    <option value="sheets">NO OF SHEETS</option>
+                    <option value="blocks">NO OF BLOCKS</option>
+                    <option value="matters">NO OF MATTERS</option>
+                  </select>
+                </div>
               </div>
             </div>
 
@@ -6489,7 +6534,7 @@ tbody tr{transition:background-color .15s ease}
                     <th rowspan="2" class="ro-freeze-col-a">Package No.</th>
                     <th rowspan="2" class="ro-freeze-col-b">Item</th>
                     <th>Dimension</th>
-                    <th rowspan="2">No of Sheets</th>
+                    <th rowspan="2" id="roQtyColHead">No of Sheets</th>
                     <th>Net Weight</th>
                     <th>Gross Weight</th>
                   </tr>
@@ -14404,6 +14449,7 @@ function loadRecordOrderRecordIntoSheet(rec, opts = {}) {
     if (el && v !== undefined && document.activeElement !== el) el.value = String(v);
   };
   Object.entries(h).forEach(([k, v]) => setHdr(k, v));
+  applyRoQtyMode(h.qty_mode || h.qty_label || rec.qtyType || 'sheets', { skipRecalc: true });
   if (!h.imp_name && rec.client) setHdr('imp_name', rec.client);
   if (!h.imp_contact && rec.contact) setHdr('imp_contact', rec.contact);
   if (!h.imp_mobile && rec.mobile) setHdr('imp_mobile', rec.mobile);
@@ -14600,6 +14646,75 @@ function highlightRoSelectedPackage() {
   });
 }
 
+/* ── Quantity Column Type: NO OF SHEETS / NO OF BLOCKS / NO OF MATTERS ── */
+// function declarations (hoisted) so they are safe even if called before this point of the script runs
+function roQtyModeKey() { return 'foam_industries_ro_qty_mode'; }
+function roQtyModes() {
+  return {
+    sheets:  { key: 'sheets',  upper: 'NO OF SHEETS',  head: 'No of Sheets',  report: 'No Of Sheets',  short: 'Sheets' },
+    blocks:  { key: 'blocks',  upper: 'NO OF BLOCKS',  head: 'No of Blocks',  report: 'No Of Blocks',  short: 'Blocks' },
+    matters: { key: 'matters', upper: 'NO OF MATTERS', head: 'No of Matters', report: 'No Of Matters', short: 'Matters' }
+  };
+}
+function normalizeRoQtyMode(v) {
+  const s = String(v || '').trim().toLowerCase();
+  if (roQtyModes()[s]) return s;
+  if (s.indexOf('block') >= 0) return 'blocks';
+  if (s.indexOf('matter') >= 0 || s.indexOf('mattress') >= 0) return 'matters';
+  return 'sheets';
+}
+function getRoQtyInfo(mode) {
+  return roQtyModes()[normalizeRoQtyMode(mode)];
+}
+function getRoQtyMode() {
+  const sel = document.getElementById('roQtyModeSelect');
+  if (sel && sel.value) return normalizeRoQtyMode(sel.value);
+  try { return normalizeRoQtyMode(localStorage.getItem(roQtyModeKey())); } catch (e) { return 'sheets'; }
+}
+function applyRoQtyMode(mode, opts = {}) {
+  const key = normalizeRoQtyMode(mode);
+  const info = roQtyModes()[key];
+  const sel = document.getElementById('roQtyModeSelect');
+  if (sel && sel.value !== key) sel.value = key;
+  const th = document.getElementById('roQtyColHead');
+  if (th) th.textContent = info.head;
+  try { localStorage.setItem(roQtyModeKey(), key); } catch (e) {}   // remembered as the default for the next orders
+  if (!opts.skipRecalc) recalculateRoTotals();
+  return info;
+}
+function onRoQtyModeChange(val) {
+  const info = applyRoQtyMode(val);
+  const box = document.getElementById('roQtyModeBox');
+  if (box) { box.classList.remove('qty-flash'); void box.offsetWidth; box.classList.add('qty-flash'); }
+  scheduleRoAutoSave();            // local draft now, Google Sheets + Drive on the next 5s auto-save cycle
+  if (typeof showToast === 'function') showToast(`Quantity column set to ${info.upper}`, 'info');
+}
+function initRoQtyModeFromStorage() {
+  let stored = 'sheets';
+  try { stored = localStorage.getItem(roQtyModeKey()) || 'sheets'; } catch (e) {}
+  applyRoQtyMode(stored, { skipRecalc: true });
+}
+
+/* Print only: a long Address continues on a new line below instead of being cut off */
+function buildRoLongAddressPrintWrap() {
+  removeRoLongAddressPrintWrap();
+  const row = document.querySelector('#roImporterFields .ro-info-row[data-imp-field="imp_addr"]');
+  const inp = row ? row.querySelector('input[data-rohdr="imp_addr"]') : null;
+  if (!row || !inp) return;
+  const val = inp.value.trim();
+  if (!val || row.classList.contains('ro-print-empty') || row.classList.contains('ro-row-hidden')) return;
+  const lblText = (row.querySelector('span.lbl')?.textContent || 'Address :').trim();
+  const wrapRow = document.createElement('div');
+  wrapRow.className = 'ro-info-row ro-print-wrap-row';
+  wrapRow.innerHTML = `<span class="lbl">${escRo(lblText)}</span><span class="ro-print-wrap-val">${escRo(val)}</span>`;
+  row.classList.add('ro-print-wrapped-src');
+  row.insertAdjacentElement('afterend', wrapRow);
+}
+function removeRoLongAddressPrintWrap() {
+  document.querySelectorAll('#page-recordorder .ro-print-wrap-row').forEach(r => r.remove());
+  document.querySelectorAll('#page-recordorder .ro-print-wrapped-src').forEach(r => r.classList.remove('ro-print-wrapped-src'));
+}
+
 function recalculateRoTotals() {
   let filledPkgs = 0, totalSheets = 0, totalNet = 0, totalGross = 0;
   document.querySelectorAll('#page-recordorder tr.ro-pkg-row').forEach(tr => {
@@ -14626,7 +14741,7 @@ function recalculateRoTotals() {
   const tEl = document.getElementById('roLiveStatsTitle');
   const sEl = document.getElementById('roLiveStatsSub');
   if (tEl) tEl.textContent = `Active: ${filledPkgs} / ${roTotalPackages} Pkgs`;
-  if (sEl) sEl.textContent = `Sheets: ${totalSheets} | Net: ${totalNet.toFixed(2)} KG | Gross: ${totalGross.toFixed(2)} KG`;
+  if (sEl) sEl.textContent = `${getRoQtyInfo(getRoQtyMode()).short}: ${totalSheets} | Net: ${totalNet.toFixed(2)} KG | Gross: ${totalGross.toFixed(2)} KG`;
   return { filledPkgs, totalSheets, totalNet, totalGross };
 }
 
@@ -14642,6 +14757,9 @@ function collectRoHeadersAndPackages() {
   document.querySelectorAll('#page-recordorder input[data-rohdr]').forEach(inp => {
     headers[inp.dataset.rohdr] = inp.value;
   });
+  const qtyInfo = getRoQtyInfo(getRoQtyMode());
+  headers.qty_mode = qtyInfo.key;
+  headers.qty_label = qtyInfo.upper;
   const topOrderVal = (document.getElementById('roTopOrderInput')?.value || '').trim() || headers.imp_order || '';
   const packages = [];
   let maxFilledPkg = 1;
@@ -14739,6 +14857,7 @@ function clearRordoPendingFile() {
 function buildRordoPrintHtml(rec, headers, filledPackages) {
   const h = headers || {};
   const pkgs = Array.isArray(filledPackages) ? filledPackages : [];
+  const qtyHead = getRoQtyInfo(h.qty_mode || h.qty_label).head;
   const logoSrc = document.getElementById('roCompanyLogo')?.src || '';
   const impLines = [
     ['Date :', h.imp_date || rec.orderDate || ''],
@@ -14788,7 +14907,7 @@ function buildRordoPrintHtml(rec, headers, filledPackages) {
       <div>${impLines}</div>
     </div>
     <table>
-      <thead><tr><th>Package No.</th><th>Item</th><th>Dimension W(CM)*L(CM)*TH(MM)</th><th>No of Sheets</th><th>Net Weight KG</th><th>Gross Weight KG</th></tr></thead>
+      <thead><tr><th>Package No.</th><th>Item</th><th>Dimension W(CM)*L(CM)*TH(MM)</th><th>${escRo(qtyHead)}</th><th>Net Weight KG</th><th>Gross Weight KG</th></tr></thead>
       <tbody>${rowsHtml}</tbody>
       <tfoot><tr class="tot"><td colspan="3">Totals (${pkgs.length} Active Packages)</td><td style="text-align:center">${rec.sheets || 0}</td><td style="text-align:center">${rec.foamKg || 0} KG</td><td style="text-align:center">${rec.grossKg || 0} KG</td></tr></tfoot>
     </table>
@@ -14800,6 +14919,7 @@ async function buildRecordOrderXlsxBase64(rec, headers, filledPackages) {
   if (typeof JSZip === 'undefined') return '';
   const h = headers || {};
   const pkgs = Array.isArray(filledPackages) ? filledPackages : [];
+  const qtyHead = getRoQtyInfo(h.qty_mode || h.qty_label).head;
   const escXml = s => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
@@ -14825,7 +14945,7 @@ async function buildRecordOrderXlsxBase64(rec, headers, filledPackages) {
     { v: 'Package No.', s: 2 },
     { v: 'Item', s: 2 },
     { v: 'Dimension W(CM)*L(CM)*TH(MM)', s: 2 },
-    { v: 'No of Sheets', s: 2 },
+    { v: qtyHead, s: 2 },
     { v: 'Net Weight KG', s: 2 },
     { v: 'Gross Weight KG', s: 2 }
   ], 22);
@@ -14997,6 +15117,7 @@ async function saveRoAllDataCore(btn, showFeedback, downloadPdf, isAutoSave = fa
     productSpec: filledPkgs.map(p => p.item).filter(Boolean).slice(0, 3).join(', '),
     size: filledPkgs[0] ? filledPkgs[0].dim : '',
     sheets: stats.totalSheets,
+    qtyType: getRoQtyInfo(headers.qty_mode).upper,
     rolls: filledPkgs.length,
     foamKg: Number(stats.totalNet.toFixed(2)),
     mattressKg: 0,
@@ -15182,6 +15303,7 @@ function clearRoSavedData() {
 
 function loadRoSavedData() {
   populateRoOrderDatalist();
+  initRoQtyModeFromStorage();
   const dateEl = document.getElementById('roDocDate');
   if (dateEl && !dateEl.value.trim()) {
     dateEl.value = formatRoMonthYear('');
@@ -15213,6 +15335,7 @@ function loadRoSavedData() {
         const inp = document.querySelector(`#page-recordorder input[data-rohdr="${k}"]`);
         if (inp && typeof val === 'string') inp.value = val;
       });
+      if (data.headers.qty_mode || data.headers.qty_label) applyRoQtyMode(data.headers.qty_mode || data.headers.qty_label, { skipRecalc: true });
     }
     if (dateEl && !dateEl.value.trim()) dateEl.value = formatRoMonthYear('');
     const savedOrder = data.orderNo || (data.headers && data.headers.imp_order) || '';
@@ -15353,6 +15476,7 @@ function printRoSelectedPackage(btn) {
       row.classList.toggle('ro-print-empty', !inp || inp.value.trim() === '');
     });
   }
+  buildRoLongAddressPrintWrap();
 
   document.querySelectorAll('#page-recordorder tr.ro-pkg-row, #page-recordorder tr.ro-made-row').forEach(tr => {
     tr.classList.toggle('print-target', parseInt(tr.dataset.pkg, 10) === targetPkg);
@@ -15361,6 +15485,7 @@ function printRoSelectedPackage(btn) {
   const cleanupPrintMode = () => {
     document.body.classList.remove('printing-rordo-sheet');
     removeRoCertStripAfterPrint();
+    removeRoLongAddressPrintWrap();
     document.querySelectorAll('#page-recordorder #roImporterFields .ro-info-row.ro-print-empty').forEach(r => {
       r.classList.remove('ro-print-empty');
     });
@@ -15430,7 +15555,7 @@ function viewRecordOrderOnline(rordoNo) {
       </div>
       <div class="tbl-scroll" style="border:1px solid var(--line);border-radius:10px">
         <table>
-          <thead><tr><th>Pkg #</th><th>Item</th><th>Dimension</th><th>Sheets</th><th>Net KG</th><th>Gross KG</th></tr></thead>
+          <thead><tr><th>Pkg #</th><th>Item</th><th>Dimension</th><th>${escRo(getRoQtyInfo(h.qty_mode || h.qty_label || rec.qtyType).short)}</th><th>Net KG</th><th>Gross KG</th></tr></thead>
           <tbody>
             ${pkgs.length ? pkgs.map((p, i) => `<tr><td><b>${escRo(p.pkg || (i + 1))}</b></td><td>${escRo(p.item || p.desc || '-')}</td><td>${escRo(p.dim || p.size || '-')}</td><td>${p.sheets || 0}</td><td>${p.net || p.kg || 0}</td><td>${p.gross || p.kg || 0}</td></tr>`).join('') : '<tr><td colspan="6">No package rows saved.</td></tr>'}
           </tbody>
@@ -15438,7 +15563,7 @@ function viewRecordOrderOnline(rordoNo) {
       </div>
       <div style="margin-top:10px;font-size:12px;display:flex;gap:14px;flex-wrap:wrap">
         <span><b>Packages:</b> ${pkgs.length}</span>
-        <span><b>Total Sheets:</b> ${rec.sheets || 0}</span>
+        <span><b>Total ${escRo(getRoQtyInfo(h.qty_mode || h.qty_label || rec.qtyType).short)}:</b> ${rec.sheets || 0}</span>
         <span><b>Net KG:</b> ${rec.foamKg || 0}</span>
         <span><b>Gross KG:</b> ${rec.grossKg || 0}</span>
       </div>`;
@@ -15586,7 +15711,7 @@ function buildAggregatedPackingPdfHtml(ordNo, meta, agg) {
     <table class="items">
       <thead>
         <tr>
-          <th>No.</th><th>Item</th><th>Diemension</th><th>No Of Sheets</th><th>No Of Rolls</th>
+          <th>No.</th><th>Item</th><th>Diemension</th><th>${escRo(m.qtyLabel || 'No Of Sheets')}</th><th>No Of Rolls</th>
           <th>Net Weight (KG)</th><th>Gross Weight (KG)</th><th>Plastic Weight (KG)</th><th>Notes</th>
         </tr>
       </thead>
@@ -15664,7 +15789,7 @@ async function buildAggregatedPackingXlsmBase64(ordNo, meta, agg) {
       { v: 'No.', s: 3 },
       { v: 'Item', s: 3 },
       { v: 'Diemension', s: 3 },
-      { v: 'No Of Sheets', s: 3 },
+      { v: m.qtyLabel || 'No Of Sheets', s: 3 },
       { v: 'No Of Rolls', s: 3 },
       { v: 'Net Weight (KG)', s: 3 },
       { v: 'Gross Weight (KG)', s: 3 },
@@ -15925,7 +16050,7 @@ function renderRoPackingModalPreview() {
             <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">No.</th>
             <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">Item</th>
             <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">Diemension</th>
-            <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">No Of Sheets</th>
+            <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">${escRo(meta.qtyLabel || 'No Of Sheets')}</th>
             <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">No Of Rolls</th>
             <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">Net Weight (KG)</th>
             <th style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:5px 6px">Gross Weight (KG)</th>
@@ -15972,7 +16097,8 @@ function openSendToPackingModal(rordoNo) {
     vatNo: String(h.imp_vat || clObj.vat || '').trim(),
     mobile: String(h.imp_mobile || rec.mobile || clObj.mobile || '').trim(),
     email: String(h.imp_email || rec.email || clObj.email || '').trim(),
-    contactPerson: String(h.imp_contact || rec.contact || clObj.contact || '').trim()
+    contactPerson: String(h.imp_contact || rec.contact || clObj.contact || '').trim(),
+    qtyLabel: getRoQtyInfo(h.qty_mode || h.qty_label || rec.qtyType).report
   };
 
   const rawOrdHint = String(h.imp_order || parsed.orderNo || '').trim().toUpperCase();
@@ -16139,7 +16265,7 @@ function renderRecordOrdersOnlineTable() {
       <td>${escRo(ro.orderDate || '-')}</td>
       <td><strong>${escRo(ro.client)}</strong>${ro.notes ? `<br><span style="font-size:10.5px;color:var(--ink-3)">${escRo(ro.notes)}</span>` : ''}</td>
       <td>${ro.rolls || 0} Pkgs</td>
-      <td>${ro.sheets || 0}</td>
+      <td>${ro.sheets || 0}${(() => { const qk = getRoQtyInfo(ro.qtyType || (() => { try { const p = JSON.parse(ro.itemsJson || '{}'); return (p && p.headers && (p.headers.qty_mode || p.headers.qty_label)) || ''; } catch (e) { return ''; } })()); return qk.key === 'sheets' ? '' : ` <span style="font-size:10.5px;color:var(--ink-3)">${qk.short}</span>`; })()}</td>
       <td><b>${ro.foamKg || 0}</b> / ${ro.grossKg || 0} KG</td>
       <td style="font-size:10.5px;color:var(--ink-3)">${escRo(ro.updatedAt || ro.createdAt || '-')}</td>
       <td><div style="display:flex;gap:4px;flex-wrap:wrap">${pdfBtnHtml}${xlsxBtnHtml}${attBtnHtml}</div></td>
