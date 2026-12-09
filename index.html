@@ -2195,8 +2195,9 @@ td:first-child{color:var(--ink);font-weight:700}
     display:table-row !important;
   }
   body.printing-rordo-sheet #page-recordorder table.ro-excel-grid tbody tr.ro-made-row.print-target td.ro-made-banner{
-    font-size:36px !important;
-    height:68px !important;
+    font-size:39px !important;
+    font-weight:900 !important;
+    height:72px !important;
     letter-spacing:6px !important;
     background:#f8fafc !important;
     color:#0f172a !important;
@@ -2220,9 +2221,15 @@ td:first-child{color:var(--ink);font-weight:700}
   body.printing-rordo-sheet #page-recordorder #roImporterFields .ro-info-row span.lbl,
   body.printing-rordo-sheet #page-recordorder #roExporterFields .ro-info-row input,
   body.printing-rordo-sheet #page-recordorder #roImporterFields .ro-info-row input{
-    font-size:17px !important;font-weight:900 !important;color:#000000 !important;
+    font-size:20px !important;font-weight:900 !important;color:#000000 !important;
   }
-  body.printing-rordo-sheet #page-recordorder #roExporterFields .ro-info-row input[data-rohdr="exp_company"]{font-size:21px !important}
+  body.printing-rordo-sheet #page-recordorder #roExporterFields .ro-info-row input[data-rohdr="exp_company"]{font-size:24px !important}
+
+  /* package table (Package No. -> Gross Weight) + recorded values: +3 font steps, bold */
+  body.printing-rordo-sheet #page-recordorder table.ro-excel-grid thead tr.ro-head-r1 th{font-size:17.5px !important;font-weight:900 !important;height:auto !important;color:#000000 !important}
+  body.printing-rordo-sheet #page-recordorder table.ro-excel-grid thead tr.ro-head-r2 th{font-size:16px !important;font-weight:900 !important;height:auto !important;color:#000000 !important}
+  body.printing-rordo-sheet #page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row.print-target td{font-size:21px !important;font-weight:900 !important;height:60px !important;color:#000000 !important}
+  body.printing-rordo-sheet #page-recordorder table.ro-excel-grid tbody tr.ro-pkg-row.print-target td input{font-size:20px !important;font-weight:900 !important;height:58px !important;color:#000000 !important}
 
   /* remove the line between "Dimension" and "W(CM)*L(CM)*TH(MM)" */
   body.printing-rordo-sheet #page-recordorder table.ro-excel-grid thead tr.ro-head-r1 th:nth-child(3){border-bottom:none !important}
@@ -4873,34 +4880,35 @@ tbody tr{transition:background-color .15s ease}
   font-variant-numeric:tabular-nums;
 }
 #page-blocks .blk-hero{
-  position:relative;overflow:hidden;border-radius:18px;padding:20px 24px;margin-bottom:16px;
+  position:relative;overflow:hidden;border-radius:16px;padding:10px 14px;margin-bottom:12px;
   color:#fff;
   background:linear-gradient(125deg,#0f172a 0%,#1e3a8a 28%,#7c3aed 58%,#db2777 82%,#f59e0b 100%);
   background-size:240% 240%;animation:blkHeroShift 14s ease infinite;
   box-shadow:0 14px 34px rgba(30,58,138,.24);
-  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;
 }
 #page-blocks .blk-hero::after{
   content:'';position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.22),transparent 42%),
              radial-gradient(circle at 12% 85%,rgba(56,189,248,.18),transparent 45%);
 }
-#page-blocks .blk-hero-left{position:relative;z-index:2;display:flex;align-items:center;gap:16px;min-width:260px;flex:1}
+#page-blocks .blk-hero-left{position:relative;z-index:2;display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto}
 #page-blocks .blk-hero-cube{
-  width:62px;height:62px;border-radius:16px;flex-shrink:0;
+  width:44px;height:44px;border-radius:13px;flex-shrink:0;
   background:rgba(255,255,255,.15);backdrop-filter:blur(8px);
   border:1px solid rgba(255,255,255,.28);
   display:flex;align-items:center;justify-content:center;
   animation:blkFloat3D 3.4s ease-in-out infinite;
   box-shadow:0 10px 24px rgba(15,23,42,.26);
 }
-#page-blocks .blk-hero-title{font-family:'Cairo','Inter',sans-serif;font-size:22px;font-weight:900;line-height:1.25;letter-spacing:-.2px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#page-blocks .blk-hero-title{font-family:'Cairo','Inter',sans-serif;font-size:18px;font-weight:900;line-height:1.2;letter-spacing:-.2px;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap}
+#page-blocks .blk-hero-title > span:first-child{white-space:nowrap}
 #page-blocks .blk-hero-badge{
-  font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;
+  font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;
   background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.32);letter-spacing:.3px;
 }
-#page-blocks .blk-hero-sub{font-family:'Cairo','Inter',sans-serif;font-size:12.5px;color:rgba(255,255,255,.88);margin-top:4px;font-weight:600}
-#page-blocks .blk-hero-actions{position:relative;z-index:2;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#page-blocks .blk-hero-sub{font-family:'Cairo','Inter',sans-serif;font-size:11px;color:rgba(255,255,255,.88);margin-top:1px;font-weight:600;white-space:nowrap}
+#page-blocks .blk-hero-actions{position:relative;z-index:2;display:flex;align-items:center;gap:7px;flex-wrap:wrap;flex:1 1 auto;justify-content:flex-end}
 #page-blocks .blk-btn-glass{
   border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.16);backdrop-filter:blur(8px);
   color:#fff;padding:9px 15px;border-radius:11px;font-size:12.5px;font-weight:700;cursor:pointer;
@@ -4955,6 +4963,22 @@ tbody tr{transition:background-color .15s ease}
   transition:transform .16s ease,box-shadow .16s ease;
 }
 #page-blocks .blk-btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(245,158,11,.46)}
+/* ── all header action buttons: same size, same animated colorful style ── */
+#page-blocks .blk-hero-actions .blk-dl-btn,
+#page-blocks .blk-hero-actions .blk-btn-primary{box-sizing:border-box;height:44px;width:146px;padding:0 10px 0 7px;border-radius:13px;justify-content:flex-start;gap:8px;white-space:nowrap}
+#page-blocks .blk-hero-actions .blk-btn-primary{justify-content:center;padding:0 10px}
+#page-blocks .blk-hero-actions .blk-dl-btn.blk-dl-mini{width:44px;padding:0;justify-content:center}
+#page-blocks .blk-hero-actions .blk-dl-btn.blk-dl-mini .blk-dl-txt{display:none}
+#page-blocks .blk-dl-ico{width:30px;height:30px;border-radius:50%;font-size:17px;flex-shrink:0}
+#page-blocks .blk-dl-ico::before{
+  content:'';position:absolute;inset:-3px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,rgba(255,255,255,.95),rgba(255,255,255,0) 38%,rgba(255,255,255,.9) 68%,rgba(255,255,255,0));
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));
+  animation:blkDlSpin 2.6s linear infinite;
+}
+#page-blocks .blk-dl-txt b{font-size:12.5px}
+#page-blocks .blk-dl-txt small{font-size:10px}
 
 #page-blocks .blk-kpis{
   display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px;
@@ -7140,12 +7164,30 @@ tbody tr{transition:background-color .15s ease}
               <span class="blk-dl-txt"><b>تحميل PDF</b><small id="blkDlPdfSub">جرد اليوم</small></span>
               <span class="blk-dl-prog"></span>
             </button>
-            <button class="blk-btn-glass" id="blkSendEmailBtn" type="button" onclick="sendBlocksInventoryReport('email', this)" title="إرسال تقرير الجرد PDF على الإيميل المسجل في إدارة المستخدمين"><i class="ti ti-mail"></i><span>إرسال التقرير Email</span></button>
-            <button class="blk-btn-glass blk-btn-wa" id="blkSendWaBtn" type="button" onclick="sendBlocksInventoryReport('whatsapp', this)" title="إرسال تقرير الجرد PDF على رقم الواتس اب المسجل في إدارة المستخدمين"><i class="ti ti-brand-whatsapp"></i><span>إرسال التقرير WhatsApp</span></button>
-            <button class="blk-btn-glass" id="blkTodayDriveBtn" type="button" onclick="openBlocksTodayInventoryPdf(this)" title="فتح ملف PDF جرد اليوم (لوجو + بيانات الشركة + آخر القيم)"><i class="ti ti-file-type-pdf"></i><span>جرد اليوم PDF</span></button>
-            <button class="blk-btn-glass" type="button" onclick="blkForceRefresh()"><i class="ti ti-refresh"></i><span>تحديث فورى</span></button>
-            <button class="blk-btn-glass" type="button" onclick="document.getElementById('blkBgFile').click()" title="اختيار صورة بلوكات إسفنج كخلفية للصفحة"><i class="ti ti-photo"></i><span>صورة الخلفية</span></button>
-            <button class="blk-btn-glass" type="button" onclick="blkBgReset()" title="الرجوع للخلفية الافتراضية"><i class="ti ti-photo-off"></i></button>
+            <button class="blk-dl-btn blk-dl-pdf" id="blkSendEmailBtn" type="button" onclick="sendBlocksInventoryReport('email', this)" title="إرسال تقرير الجرد PDF على الإيميل المسجل في إدارة المستخدمين">
+              <span class="blk-dl-ico"><i class="ti ti-mail"></i></span>
+              <span class="blk-dl-txt"><b>إرسال التقرير</b><small>Email</small></span>
+              <span class="blk-dl-prog"></span>
+            </button>
+            <button class="blk-dl-btn blk-dl-pdf" id="blkSendWaBtn" type="button" onclick="sendBlocksInventoryReport('whatsapp', this)" title="إرسال تقرير الجرد PDF على رقم الواتس اب المسجل في إدارة المستخدمين">
+              <span class="blk-dl-ico"><i class="ti ti-brand-whatsapp"></i></span>
+              <span class="blk-dl-txt"><b>إرسال التقرير</b><small>WhatsApp</small></span>
+              <span class="blk-dl-prog"></span>
+            </button>
+            <button class="blk-dl-btn blk-dl-pdf" id="blkRefreshBtn" type="button" onclick="blkRefreshWithAnim(this)" title="تحديث رصيد المخزن من السيرفر">
+              <span class="blk-dl-ico"><i class="ti ti-refresh"></i></span>
+              <span class="blk-dl-txt"><b>تحديث فورى</b><small>من السيرفر</small></span>
+              <span class="blk-dl-prog"></span>
+            </button>
+            <button class="blk-dl-btn blk-dl-pdf" id="blkBgBtn" type="button" onclick="document.getElementById('blkBgFile').click()" title="اختيار صورة بلوكات إسفنج كخلفية للصفحة">
+              <span class="blk-dl-ico"><i class="ti ti-photo"></i></span>
+              <span class="blk-dl-txt"><b>صورة الخلفية</b><small>اختيار صورة</small></span>
+              <span class="blk-dl-prog"></span>
+            </button>
+            <button class="blk-dl-btn blk-dl-pdf blk-dl-mini" id="blkBgResetBtn" type="button" onclick="blkBgReset()" title="الرجوع للخلفية الافتراضية">
+              <span class="blk-dl-ico"><i class="ti ti-photo-off"></i></span>
+              <span class="blk-dl-txt"><b></b></span>
+            </button>
             <input type="file" id="blkBgFile" accept="image/*" style="display:none" onchange="blkBgPick(this)">
           </div>
         </div>
@@ -18984,10 +19026,10 @@ async function sendBlocksInventoryReport(channel, btn) {
   if (btn && btn.classList.contains('is-busy')) return;
   // open the WhatsApp tab right now (inside the click) so the browser does not block it later
   const waWin = channel === 'whatsapp' ? window.open('', '_blank') : null;
-  const label = btn ? btn.querySelector('span') : null;
+  const label = btn ? btn.querySelector('small') : null;
   const oldLabel = label ? label.textContent : '';
-  if (btn) btn.classList.add('is-busy');
-  if (label) label.textContent = 'جاري إنشاء التقرير…';
+  if (btn) { btn.classList.remove('is-done'); btn.classList.add('is-busy'); }
+  if (label) label.textContent = 'جاري الإنشاء…';
   try {
     setSyncStatus('saving', 'Building inventory report PDF…');
     await blkFlushAllPendingQty();                       // report must contain the latest +1 / -1 counts
@@ -19001,6 +19043,8 @@ async function sendBlocksInventoryReport(channel, btn) {
       if (waWin) waWin.location.href = r.whatsappUrl; else window.open(r.whatsappUrl, '_blank');
     }
     setSyncStatus('ok', 'Report sent · saved in Sheets & Drive');
+    if (btn) btn.classList.add('is-done');
+    if (label) label.textContent = 'تم ✓';
     showToast((r.message || 'Report ready') + ' — PDF saved in Google Drive', 'success');
   } catch (e) {
     if (waWin) { try { waWin.close(); } catch (_) {} }
@@ -19008,9 +19052,28 @@ async function sendBlocksInventoryReport(channel, btn) {
     showToast('تعذر إرسال التقرير: ' + e.message, 'error');
   } finally {
     if (btn) btn.classList.remove('is-busy');
-    if (label) label.textContent = oldLabel;
+    setTimeout(() => { if (btn) btn.classList.remove('is-done'); if (label) label.textContent = oldLabel; }, 2500);
   }
 }
+
+async function blkRefreshWithAnim(btn) {
+  if (btn && btn.classList.contains('is-busy')) return;
+  const small = btn ? btn.querySelector('small') : null;
+  const old = small ? small.textContent : '';
+  if (btn) { btn.classList.remove('is-done'); btn.classList.add('is-busy'); }
+  if (small) small.textContent = 'جاري التحديث…';
+  try {
+    await blkForceRefresh();
+    if (btn) btn.classList.add('is-done');
+    if (small) small.textContent = 'تم ✓';
+  } catch (e) {
+    showToast('تعذر التحديث: ' + e.message, 'error');
+  } finally {
+    if (btn) btn.classList.remove('is-busy');
+    setTimeout(() => { if (btn) btn.classList.remove('is-done'); if (small) small.textContent = old; }, 2000);
+  }
+}
+window.blkRefreshWithAnim = blkRefreshWithAnim;
 window.sendBlocksInventoryReport = sendBlocksInventoryReport;
 window.saveUserReportContactFromRow = saveUserReportContactFromRow;
 
