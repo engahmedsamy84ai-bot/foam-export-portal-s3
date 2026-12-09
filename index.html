@@ -4952,7 +4952,26 @@ tbody tr{transition:background-color .15s ease}
 @keyframes blkDlPop{0%{transform:scale(1)}40%{transform:scale(1.09)}100%{transform:scale(1)}}
 #page-blocks .blk-btn-glass.blk-btn-wa:hover{background:rgba(37,211,102,.5)}
 #page-blocks .blk-btn-glass.is-busy{opacity:.65;pointer-events:none}
-#page-users input.um-contact{width:100%;min-width:150px;border:1px solid #cbd5e1;border-radius:6px;padding:4px 7px;font-size:12px;font-family:inherit;background:#fff;color:#0f172a}
+#page-users .tbl-scroll{overflow-x:visible}
+#page-users .tbl-wrap{overflow:visible}
+#page-users table{min-width:0;width:100%;table-layout:fixed}
+#page-users table th{font-size:9px !important;padding:6px 4px !important;letter-spacing:0 !important;white-space:normal !important;line-height:1.2;text-align:center}
+#page-users table td{font-size:10px !important;padding:5px 4px !important;white-space:normal !important;word-break:break-word;line-height:1.25;vertical-align:middle;text-align:center}
+#page-users table th:nth-child(1),#page-users table th:nth-child(2),#page-users table th:nth-child(3){width:8%}
+#page-users table th:nth-child(4){width:14%}
+#page-users table th:nth-child(5){width:10%}
+#page-users table th:nth-child(n+6):nth-child(-n+11){width:5.5%}
+#page-users table th:nth-child(12){width:12%}
+#page-users table th:nth-child(13){width:7%}
+#page-users table .badge{font-size:8.5px !important;padding:2px 5px !important;white-space:normal;line-height:1.15}
+#page-users table .blk-perm-chip{font-size:8px !important;padding:1px 4px !important;display:inline-block;margin:1px;line-height:1.3}
+#page-users table td[style*="max-width"]{max-width:none !important}
+#page-users table .icon-btn{width:24px;height:24px;font-size:13px}
+@media (max-width:900px){
+  #page-users .tbl-scroll{overflow-x:auto}
+  #page-users table{min-width:980px;table-layout:auto}
+}
+#page-users input.um-contact{width:100%;min-width:0;border:1px solid #cbd5e1;border-radius:6px;padding:3px 5px;font-size:10px;font-family:inherit;background:#fff;color:#0f172a;text-align:center}
 #page-users input.um-contact:focus{outline:none;border-color:#2563eb;background:#f0f9ff}
 #page-users input.um-contact.saved{border-color:#10b981;background:#ecfdf5}
 #page-users input.um-contact.err{border-color:#ef4444;background:#fef2f2}
@@ -5132,7 +5151,15 @@ tbody tr{transition:background-color .15s ease}
 }
 /* when a photo is chosen: show it sharp & clean (no white wash, no blur) */
 #page-blocks.blk-has-photo::after{background:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:none !important}
-#page-blocks.blk-has-photo::before{image-rendering:auto}
+#page-blocks.blk-has-photo::before{background-image:none !important}     /* the photo is painted by .content (whole page area) */
+.content.blk-bg-on{
+  background-color:#0b1220 !important;
+  background-image:var(--blk-bg-photo) !important;
+  background-size:100% 100% !important;          /* stretch to the full area, edge to edge */
+  background-position:center center !important;
+  background-repeat:no-repeat !important;
+  background-attachment:scroll;                   /* stays fixed while the page scrolls */
+}
 #page-blocks .blk-kpi,#page-blocks .blk-date-bar,#page-blocks .blk-form-card,#page-blocks .blk-card,#page-blocks .blk-preview-box{
   background:rgba(255,255,255,.52) !important;
   -webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);
@@ -18791,10 +18818,24 @@ async function applyBlocksBackground(force) {
   } catch (e) {}
   if (!u) { try { u = localStorage.getItem('foamBlocksBgPhoto') || ''; } catch (e) {} }   // older saved photo
   if (!u) u = BLOCKS_BG_IMAGE_URL;
-  if (u) el.style.setProperty('--blk-bg-photo', 'url("' + String(u).replace(/"/g, '%22') + '")');
-  else el.style.removeProperty('--blk-bg-photo');
+  const cssUrl = u ? 'url("' + String(u).replace(/"/g, '%22') + '")' : '';
+  const contentEl = document.querySelector('.content');
+  if (u) { el.style.setProperty('--blk-bg-photo', cssUrl); if (contentEl) contentEl.style.setProperty('--blk-bg-photo', cssUrl); }
+  else { el.style.removeProperty('--blk-bg-photo'); if (contentEl) contentEl.style.removeProperty('--blk-bg-photo'); }
   el.classList.toggle('blk-has-photo', !!u);
+  blkSyncContentBg();
 }
+// the photo covers the WHOLE content area only while the Blocks page is open
+function blkSyncContentBg() {
+  const c = document.querySelector('.content');
+  const p = document.getElementById('page-blocks');
+  if (!c || !p) return;
+  c.classList.toggle('blk-bg-on', p.classList.contains('active') && p.classList.contains('blk-has-photo'));
+}
+(function () {
+  const p = document.getElementById('page-blocks');
+  if (p && window.MutationObserver) new MutationObserver(blkSyncContentBg).observe(p, { attributes: true, attributeFilter: ['class'] });
+})();
 function blkBgPick(input) {
   const f = input && input.files && input.files[0];
   if (!f) return;
@@ -19126,7 +19167,7 @@ async function downloadBlocksSelectedReport(kind, btn) {
   try {
     setSyncStatus('saving', 'Building selected-date ' + kind.toUpperCase() + '…');
     await blkFlushAllPendingQty();
-    const r = await api('blocksSelectedReport', { action: 'download', kind, filter: blkSelFilter(), logoDataUrl: blkCurrentLogoDataUrl() });
+    const r = await api('blocksSelectedReport', { mode: 'download', kind, filter: blkSelFilter(), logoDataUrl: blkCurrentLogoDataUrl() });
     if (r && r.rev) serverDataRev = String(r.rev);
     downloadPdfBase64(r.fileName, r.base64, r.mime);
     if (btn) { btn.classList.remove('is-busy'); btn.classList.add('is-done'); }
@@ -19151,7 +19192,7 @@ async function sendBlocksSelectedReport(channel, btn) {
   try {
     setSyncStatus('saving', 'Building selected-date report…');
     await blkFlushAllPendingQty();
-    const r = await api('blocksSelectedReport', { action: 'send', channel, filter: blkSelFilter(), logoDataUrl: blkCurrentLogoDataUrl() });
+    const r = await api('blocksSelectedReport', { mode: 'send', channel, filter: blkSelFilter(), logoDataUrl: blkCurrentLogoDataUrl() });
     if (r && r.rev) serverDataRev = String(r.rev);
     if (channel === 'whatsapp' && r.whatsappUrl) { if (waWin) waWin.location.href = r.whatsappUrl; else window.open(r.whatsappUrl, '_blank'); }
     if (btn) btn.classList.add('is-done');
