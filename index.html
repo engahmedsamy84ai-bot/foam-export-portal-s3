@@ -5179,57 +5179,6 @@ tbody tr{transition:background-color .15s ease}
 #page-blocks .blk-date-bar .fi{background:rgba(255,255,255,.45) !important;border-color:rgba(255,255,255,.7) !important}
 #page-blocks .blk-date-bar .btn-outline{background:rgba(255,255,255,.40) !important;border-color:rgba(255,255,255,.7) !important}
 
-/* ═══ ALL PAGES (Dashboard … User management, except Blocks): same transparent glass look as the Blocks page ═══ */
-.page:not(#page-blocks) .card,
-.page:not(#page-blocks) .kpi,
-.page:not(#page-blocks) .tbl-wrap,
-.page:not(#page-blocks) .glass-panel,
-.page:not(#page-blocks) .section-card,
-.page:not(#page-blocks) .bars-stage,
-.page:not(#page-blocks) .sc-threads-card,
-.page:not(#page-blocks) .sc-conv-card,
-.page:not(#page-blocks) .admin-setting-card,
-.page:not(#page-blocks) .pl-item,
-.page:not(#page-blocks) .um-photo-slot,
-.page:not(#page-blocks) .um-ticker-box,
-.page:not(#page-blocks) .detail-item,
-.page:not(#page-blocks) .illustration-stage,
-.page:not(#page-blocks) .main-progress-track{
-  background:rgba(255,255,255,.16) !important;
-  -webkit-backdrop-filter:blur(9px) saturate(160%) !important;backdrop-filter:blur(9px) saturate(160%) !important;
-  border:1px solid rgba(255,255,255,.55) !important;
-  box-shadow:0 10px 30px rgba(15,23,42,.14),inset 0 1px 0 rgba(255,255,255,.55) !important;
-}
-.page:not(#page-blocks) .tbl-head,
-.page:not(#page-blocks) .sc-conv-head,
-.page:not(#page-blocks) .msg-mode-tabs,
-.page:not(#page-blocks) .cw-composer,
-.page:not(#page-blocks) .order-search-row,
-.page:not(#page-blocks) #scConvMessages{
-  background:rgba(255,255,255,.12) !important;border-color:rgba(255,255,255,.45) !important;
-}
-.page:not(#page-blocks) .tbl-scroll,
-.page:not(#page-blocks) .tbl-wrap table,
-.page:not(#page-blocks) .tbl-wrap tbody td{background:transparent !important}
-.page:not(#page-blocks) .tbl-wrap thead th{background:rgba(255,255,255,.30) !important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.page:not(#page-blocks) .tbl-wrap tbody tr:hover td{background:rgba(255,255,255,.26) !important}
-.page:not(#page-blocks) .search-box,
-.page:not(#page-blocks) .fi,
-.page:not(#page-blocks) textarea,
-.page:not(#page-blocks) select,
-.page:not(#page-blocks) #orderSearchInput{
-  background:rgba(255,255,255,.45) !important;border-color:rgba(255,255,255,.7) !important;
-}
-.page:not(#page-blocks) .fi:focus,.page:not(#page-blocks) textarea:focus,.page:not(#page-blocks) select:focus{background:rgba(255,255,255,.75) !important}
-/* Tracking + client Order Request pages had their own opaque gradient and 72%/55% white glass: make them transparent like Blocks */
-#page-tracking.page,#page-orderrequest.page{background:transparent !important;
-  --glass-bg:rgba(255,255,255,.16);--glass-sub:rgba(255,255,255,.14);--glass-border:rgba(255,255,255,.55)}
-#page-tracking .ambient-bg,#page-orderrequest .ambient-bg{display:none !important}
-#page-tracking .stage-card,#page-tracking .detail-item,#page-orderrequest .stage-card,#page-orderrequest .detail-item{
-  -webkit-backdrop-filter:blur(9px) saturate(160%);backdrop-filter:blur(9px) saturate(160%)}
-/* the printable client-report document stays a white sheet of paper */
-.page:not(#page-blocks) #clientReportDoc{background:#fff !important}
-
 #page-blocks .blk-kpis{
   display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px;
 }
@@ -5376,11 +5325,10 @@ tbody tr{transition:background-color .15s ease}
 .content.blk-bg-on{
   background-color:#0b1220 !important;
   background-image:var(--blk-bg-photo) !important;
-  background-size:cover !important;               /* HD: fills the whole area without stretching the photo */
+  background-size:100% 100% !important;          /* stretch to the full area, edge to edge */
   background-position:center center !important;
   background-repeat:no-repeat !important;
   background-attachment:scroll;                   /* stays fixed while the page scrolls */
-  image-rendering:high-quality;
 }
 #page-blocks .blk-kpi,#page-blocks .blk-date-bar,#page-blocks .blk-form-card,#page-blocks .blk-card,#page-blocks .blk-preview-box{
   background:rgba(255,255,255,.52) !important;
@@ -5413,10 +5361,8 @@ tbody tr{transition:background-color .15s ease}
 
 <!-- Global Clean Bright Shipping Backdrop -->
 <div class="global-backdrop">
-  <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=3840&q=90"
-       srcset="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1920&q=90 1920w, https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=2560&q=90 2560w, https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=3840&q=90 3840w"
-       sizes="100vw" decoding="async"
-       onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=3840&q=90';"
+  <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=2000&q=85"
+       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=85';"
        alt="Global Container Shipping Logistics">
 </div>
 
@@ -19172,12 +19118,12 @@ async function applyBlocksBackground(force) {
   el.classList.toggle('blk-has-photo', !!u);
   blkSyncContentBg();
 }
-// the chosen background photo covers the WHOLE content area on EVERY page (Dashboard … User management, Blocks)
+// the photo covers the WHOLE content area only while the Blocks page is open
 function blkSyncContentBg() {
   const c = document.querySelector('.content');
   const p = document.getElementById('page-blocks');
   if (!c || !p) return;
-  c.classList.toggle('blk-bg-on', p.classList.contains('blk-has-photo'));
+  c.classList.toggle('blk-bg-on', p.classList.contains('active') && p.classList.contains('blk-has-photo'));
 }
 (function () {
   const p = document.getElementById('page-blocks');
