@@ -3595,7 +3595,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 .admin-settings-head .sec-title i{font-size:16px;color:var(--royal)}
 .settings-sync-note{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--emerald)}
 .settings-sync-note i{font-size:14px}
-.admin-settings-grid{display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:7px}
+.admin-settings-grid{display:grid;grid-template-columns:repeat(9, minmax(0, 1fr));gap:7px}
 .admin-setting-card{
   position:relative;overflow:hidden;
   background:rgba(255,255,255,0.92);
@@ -3645,6 +3645,10 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 .as-ico.complete i{animation:asBoxAnim 2.5s ease-in-out infinite}
 .as-ico.whatsapp{background:linear-gradient(135deg,#059669,#22c55e)}
 .as-ico.whatsapp i{animation:asWaAnim 2.3s ease-in-out infinite}
+.as-ico.repmail{background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.as-ico.repmail i{animation:asDocAnim 2.4s ease-in-out infinite}
+.as-ico.repwa{background:linear-gradient(135deg,#047857,#25d366)}
+.as-ico.repwa i{animation:asWaAnim 2.3s ease-in-out infinite .3s}
 .as-last{font-size:9px;font-weight:700;color:var(--ink-3);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:11px;padding-left:2px}
 .admin-setting-card .setting-save-btn{margin-top:auto}
 @keyframes asFoamAnim{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.10)}}
@@ -5090,12 +5094,10 @@ tbody tr{transition:background-color .15s ease}
 #page-users table{min-width:0;width:100%;table-layout:fixed}
 #page-users table th{font-size:9px !important;padding:6px 4px !important;letter-spacing:0 !important;white-space:normal !important;line-height:1.2;text-align:center}
 #page-users table td{font-size:10px !important;padding:5px 4px !important;white-space:normal !important;word-break:break-word;line-height:1.25;vertical-align:middle;text-align:center}
-#page-users table th:nth-child(1),#page-users table th:nth-child(2),#page-users table th:nth-child(3){width:8%}
-#page-users table th:nth-child(4){width:14%}
-#page-users table th:nth-child(5){width:10%}
-#page-users table th:nth-child(n+6):nth-child(-n+11){width:5.5%}
-#page-users table th:nth-child(12){width:12%}
-#page-users table th:nth-child(13){width:7%}
+#page-users table th:nth-child(1),#page-users table th:nth-child(2),#page-users table th:nth-child(3){width:10%}
+#page-users table th:nth-child(n+4):nth-child(-n+9){width:7%}
+#page-users table th:nth-child(10){width:18%}
+#page-users table th:nth-child(11){width:10%}
 #page-users table .badge{font-size:8.5px !important;padding:2px 5px !important;white-space:normal;line-height:1.15}
 #page-users table .blk-perm-chip{font-size:8px !important;padding:1px 4px !important;display:inline-block;margin:1px;line-height:1.3}
 #page-users table td[style*="max-width"]{max-width:none !important}
@@ -5160,7 +5162,7 @@ tbody tr{transition:background-color .15s ease}
 /* ── selected-data row: starts from the right (label → PDF → Excel → Email → WhatsApp) ── */
 #page-blocks .blk-sel-actions{direction:rtl;justify-content:flex-start}
 #page-blocks .blk-sel-actions .blk-dl-btn{direction:ltr}
-#page-blocks .blk-sel-label{margin-inline-end:4px;margin-inline-start:0}
+#page-blocks .blk-sel-label{order:99;margin-right:auto !important;margin-left:0 !important}   /* buttons start on the right, the selected-date label sits on the left */
 
 /* ── transparent glass page: the uploaded background photo shows through clearly ── */
 #page-blocks::after{background:linear-gradient(135deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.04) 50%,rgba(255,255,255,.08) 100%);-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -5176,6 +5178,57 @@ tbody tr{transition:background-color .15s ease}
 #page-blocks #blkTableSection table,#page-blocks #blkTableSection th,#page-blocks #blkTableSection td{background:transparent !important}
 #page-blocks .blk-date-bar .fi{background:rgba(255,255,255,.45) !important;border-color:rgba(255,255,255,.7) !important}
 #page-blocks .blk-date-bar .btn-outline{background:rgba(255,255,255,.40) !important;border-color:rgba(255,255,255,.7) !important}
+
+/* ═══ ALL PAGES (Dashboard … User management, except Blocks): same transparent glass look as the Blocks page ═══ */
+.page:not(#page-blocks) .card,
+.page:not(#page-blocks) .kpi,
+.page:not(#page-blocks) .tbl-wrap,
+.page:not(#page-blocks) .glass-panel,
+.page:not(#page-blocks) .section-card,
+.page:not(#page-blocks) .bars-stage,
+.page:not(#page-blocks) .sc-threads-card,
+.page:not(#page-blocks) .sc-conv-card,
+.page:not(#page-blocks) .admin-setting-card,
+.page:not(#page-blocks) .pl-item,
+.page:not(#page-blocks) .um-photo-slot,
+.page:not(#page-blocks) .um-ticker-box,
+.page:not(#page-blocks) .detail-item,
+.page:not(#page-blocks) .illustration-stage,
+.page:not(#page-blocks) .main-progress-track{
+  background:rgba(255,255,255,.16) !important;
+  -webkit-backdrop-filter:blur(9px) saturate(160%) !important;backdrop-filter:blur(9px) saturate(160%) !important;
+  border:1px solid rgba(255,255,255,.55) !important;
+  box-shadow:0 10px 30px rgba(15,23,42,.14),inset 0 1px 0 rgba(255,255,255,.55) !important;
+}
+.page:not(#page-blocks) .tbl-head,
+.page:not(#page-blocks) .sc-conv-head,
+.page:not(#page-blocks) .msg-mode-tabs,
+.page:not(#page-blocks) .cw-composer,
+.page:not(#page-blocks) .order-search-row,
+.page:not(#page-blocks) #scConvMessages{
+  background:rgba(255,255,255,.12) !important;border-color:rgba(255,255,255,.45) !important;
+}
+.page:not(#page-blocks) .tbl-scroll,
+.page:not(#page-blocks) .tbl-wrap table,
+.page:not(#page-blocks) .tbl-wrap tbody td{background:transparent !important}
+.page:not(#page-blocks) .tbl-wrap thead th{background:rgba(255,255,255,.30) !important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.page:not(#page-blocks) .tbl-wrap tbody tr:hover td{background:rgba(255,255,255,.26) !important}
+.page:not(#page-blocks) .search-box,
+.page:not(#page-blocks) .fi,
+.page:not(#page-blocks) textarea,
+.page:not(#page-blocks) select,
+.page:not(#page-blocks) #orderSearchInput{
+  background:rgba(255,255,255,.45) !important;border-color:rgba(255,255,255,.7) !important;
+}
+.page:not(#page-blocks) .fi:focus,.page:not(#page-blocks) textarea:focus,.page:not(#page-blocks) select:focus{background:rgba(255,255,255,.75) !important}
+/* Tracking + client Order Request pages had their own opaque gradient and 72%/55% white glass: make them transparent like Blocks */
+#page-tracking.page,#page-orderrequest.page{background:transparent !important;
+  --glass-bg:rgba(255,255,255,.16);--glass-sub:rgba(255,255,255,.14);--glass-border:rgba(255,255,255,.55)}
+#page-tracking .ambient-bg,#page-orderrequest .ambient-bg{display:none !important}
+#page-tracking .stage-card,#page-tracking .detail-item,#page-orderrequest .stage-card,#page-orderrequest .detail-item{
+  -webkit-backdrop-filter:blur(9px) saturate(160%);backdrop-filter:blur(9px) saturate(160%)}
+/* the printable client-report document stays a white sheet of paper */
+.page:not(#page-blocks) #clientReportDoc{background:#fff !important}
 
 #page-blocks .blk-kpis{
   display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px;
@@ -5323,10 +5376,11 @@ tbody tr{transition:background-color .15s ease}
 .content.blk-bg-on{
   background-color:#0b1220 !important;
   background-image:var(--blk-bg-photo) !important;
-  background-size:100% 100% !important;          /* stretch to the full area, edge to edge */
+  background-size:cover !important;               /* HD: fills the whole area without stretching the photo */
   background-position:center center !important;
   background-repeat:no-repeat !important;
   background-attachment:scroll;                   /* stays fixed while the page scrolls */
+  image-rendering:high-quality;
 }
 #page-blocks .blk-kpi,#page-blocks .blk-date-bar,#page-blocks .blk-form-card,#page-blocks .blk-card,#page-blocks .blk-preview-box{
   background:rgba(255,255,255,.52) !important;
@@ -5359,8 +5413,10 @@ tbody tr{transition:background-color .15s ease}
 
 <!-- Global Clean Bright Shipping Backdrop -->
 <div class="global-backdrop">
-  <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=2000&q=85"
-       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=85';"
+  <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=3840&q=90"
+       srcset="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1920&q=90 1920w, https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=2560&q=90 2560w, https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=3840&q=90 3840w"
+       sizes="100vw" decoding="async"
+       onerror="this.onerror=null;this.removeAttribute('srcset');this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=3840&q=90';"
        alt="Global Container Shipping Logistics">
 </div>
 
@@ -6593,7 +6649,7 @@ tbody tr{transition:background-color .15s ease}
                     <i class="ti ti-device-floppy" id="roSaveIcon"></i>
                     <span id="roSaveBtnLabel">Save Data</span>
                   </button>
-                  <span class="ro-countdown-badge ro-countdown-side" id="roCountdownBadge" title="Live 5-second auto-save countdown (Google Sheets + Drive)">5s</span>
+                  <span class="ro-countdown-badge ro-countdown-side" id="roCountdownBadge" title="Live 10-second auto-save countdown (Google Sheets + Drive)">10s</span>
                 </div>
 
                 <div class="ro-save-status-pill is-saved" id="roSaveStatusPill">
@@ -7775,6 +7831,26 @@ tbody tr{transition:background-color .15s ease}
               <div class="as-last">&nbsp;</div>
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('whatsapp', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
+
+            <div class="admin-setting-card" data-setting="blocksReportEmail" style="--sc-accent:linear-gradient(90deg,#1d4ed8,#7c3aed)">
+              <div class="as-top">
+                <span class="as-ico repmail"><i class="ti ti-mail-forward"></i></span>
+                <label class="as-lbl" for="setBlocksReportEmail">Send report · Email</label>
+              </div>
+              <input class="fi" id="setBlocksReportEmail" type="email" placeholder="reports@company.com" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('blocksReportEmail',null);}">
+              <div class="as-last">Blocks reports (Email)</div>
+              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('blocksReportEmail', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
+            </div>
+
+            <div class="admin-setting-card" data-setting="blocksReportWhatsapp" style="--sc-accent:linear-gradient(90deg,#047857,#25d366)">
+              <div class="as-top">
+                <span class="as-ico repwa"><i class="ti ti-brand-whatsapp"></i></span>
+                <label class="as-lbl" for="setBlocksReportWhatsapp">Send report · WhatsApp</label>
+              </div>
+              <input class="fi" id="setBlocksReportWhatsapp" type="tel" placeholder="201xxxxxxxxx" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('blocksReportWhatsapp',null);}">
+              <div class="as-last">Blocks reports (WhatsApp)</div>
+              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('blocksReportWhatsapp', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
+            </div>
           </div>
         </div>
 
@@ -7852,8 +7928,6 @@ tbody tr{transition:background-color .15s ease}
                   <th>Username</th>
                   <th>Mobile</th>
                   <th>Job title</th>
-                  <th>Report Email</th>
-                  <th>WhatsApp</th>
                   <th>Clients</th>
                   <th>Orders</th>
                   <th>Production</th>
@@ -8360,7 +8434,8 @@ let pendingRordoFile = null;
 let roTotalPackages = 0;
 let roAutoSaveTimer = null;
 let roFiveSecInterval = null;
-let roCountdownSec = 5;
+const RO_AUTO_SAVE_SEC = 10;            // auto-save every 10 seconds (Google Sheets + Google Drive)
+let roCountdownSec = RO_AUTO_SAVE_SEC;
 let roLastAutoSaveLabel = '';
 let roDirtyForCloud = false;
 let roCloudAutoSaveInFlight = false;
@@ -11192,7 +11267,7 @@ function goPage(id) {
       roTotalPackages = 0;
       loadRoSavedData();
     }
-    roCountdownSec = 5;
+    roCountdownSec = RO_AUTO_SAVE_SEC;
     if (typeof updateRoCountdownDisplay === 'function') updateRoCountdownDisplay();
   }
 }
@@ -11620,8 +11695,6 @@ function renderAllTables() {
           <td>${u.username}</td>
           <td>${u.mobile}</td>
           <td>${u.title}</td>
-          <td><input class="um-contact" type="email" data-um="reportEmail" data-user="${escAttr(u.username)}" value="${escAttr(u.reportEmail || '')}" placeholder="name@company.com" ${(canEditUsers || u.username === currentLoggedUser) ? '' : 'disabled'} onchange="saveUserReportContactFromRow(this)"></td>
-          <td><input class="um-contact" type="tel" data-um="whatsapp" data-user="${escAttr(u.username)}" value="${escAttr(u.whatsapp || '')}" placeholder="+20 100 000 0000" ${(canEditUsers || u.username === currentLoggedUser) ? '' : 'disabled'} onchange="saveUserReportContactFromRow(this)"></td>
           <td><span class="badge ${badgeCls(u.clients)}">${roleLabel(u.clients)}</span></td>
           <td><span class="badge ${badgeCls(u.orders)}">${roleLabel(u.orders)}</span></td>
           <td><span class="badge ${badgeCls(u.production)}">${roleLabel(u.production)}</span></td>
@@ -12634,8 +12707,12 @@ function applyAdminSettingsToUI(settings) {
       setNextMattressQuotation: s.nextMattressQuotationNo || window.serverNextMattressQuotationNo || ('MQORD-' + yrNow + '-001'),
       setNextRorder: s.nextRorderNo || window.serverNextRorderNo || '',
       setNextCompleteOrder: s.nextCompleteOrderNo || window.serverNextCompleteOrderNo || nextCompleteOrderNumberClient(),
-      setWhatsApp: s.whatsapp !== undefined ? String(s.whatsapp || '') : String(window.companyWhatsAppNumber || '')
+      setWhatsApp: s.whatsapp !== undefined ? String(s.whatsapp || '') : String(window.companyWhatsAppNumber || ''),
+      setBlocksReportEmail: s.blocksReportEmail !== undefined ? String(s.blocksReportEmail || '') : String(window.blocksReportEmailSetting || ''),
+      setBlocksReportWhatsapp: s.blocksReportWhatsapp !== undefined ? String(s.blocksReportWhatsapp || '') : String(window.blocksReportWhatsappSetting || '')
     };
+    if (s.blocksReportEmail !== undefined) window.blocksReportEmailSetting = String(s.blocksReportEmail || '');
+    if (s.blocksReportWhatsapp !== undefined) window.blocksReportWhatsappSetting = String(s.blocksReportWhatsapp || '');
     Object.entries(map).forEach(([id, val]) => {
       const el = document.getElementById(id);
       if (el && document.activeElement !== el) el.value = val;
@@ -12659,7 +12736,9 @@ async function saveSingleAdminSetting(settingKey, btnEl) {
     nextMattressQuotationNo: { id: 'setNextMattressQuotation', label: 'Next Quotation Mattress Number' },
     nextRorderNo: { id: 'setNextRorder', label: 'Next Request Order Number' },
     nextCompleteOrderNo: { id: 'setNextCompleteOrder', label: 'Next Complete Order No.' },
-    whatsapp: { id: 'setWhatsApp', label: 'WhatsApp number' }
+    whatsapp: { id: 'setWhatsApp', label: 'WhatsApp number' },
+    blocksReportEmail: { id: 'setBlocksReportEmail', label: 'Report e-mail' },
+    blocksReportWhatsapp: { id: 'setBlocksReportWhatsapp', label: 'Report WhatsApp' }
   };
   const cfg = fieldMap[settingKey];
   if (!cfg) return;
@@ -12859,7 +12938,9 @@ async function saveAdminSettings() {
     nextMattressQuotationNo: document.getElementById('setNextMattressQuotation')?.value.trim() || '',
     nextRorderNo: document.getElementById('setNextRorder')?.value.trim() || '',
     nextCompleteOrderNo: document.getElementById('setNextCompleteOrder')?.value.trim() || '',
-    whatsapp: document.getElementById('setWhatsApp')?.value.trim() || ''
+    whatsapp: document.getElementById('setWhatsApp')?.value.trim() || '',
+    blocksReportEmail: document.getElementById('setBlocksReportEmail')?.value.trim() || '',
+    blocksReportWhatsapp: document.getElementById('setBlocksReportWhatsapp')?.value.trim() || ''
   };
   try {
     const res = await api('saveSettings', payload);
@@ -14395,8 +14476,8 @@ function roWaitIdle(maxMs) {
 async function roAutoSaveTick() {
   const pageEl = document.getElementById('page-recordorder');
   if (!pageEl || !pageEl.classList.contains('active')) {
-    roNextAutoSaveAt = Date.now() + 5000;
-    roCountdownSec = 5;
+    roNextAutoSaveAt = Date.now() + RO_AUTO_SAVE_SEC * 1000;
+    roCountdownSec = RO_AUTO_SAVE_SEC;
     return;
   }
   if (roAutoTickBusy || roCloudAutoSaveInFlight) { updateRoCountdownDisplay(); return; }
@@ -14426,15 +14507,15 @@ async function roAutoSaveTick() {
       } else {
         roLastSavedFingerprint = getRoFormFingerprint();
         roDirtyForCloud = false;
-        setRoSavingState('saved', 'Auto-Saved Locally (5s)');
+        setRoSavingState('saved', 'Auto-Saved Locally (' + RO_AUTO_SAVE_SEC + 's)');
       }
     }
   } catch (e) {
-    console.warn('Auto-save (5s) failed:', e);
+    console.warn('Auto-save (' + RO_AUTO_SAVE_SEC + 's) failed:', e);
   } finally {
-    // the NEXT save is always 5 seconds after this one FINISHED (never back-to-back)
-    roNextAutoSaveAt = Date.now() + 5000;
-    roCountdownSec = 5;
+    // the NEXT save is always 10 seconds after this one FINISHED (never back-to-back)
+    roNextAutoSaveAt = Date.now() + RO_AUTO_SAVE_SEC * 1000;
+    roCountdownSec = RO_AUTO_SAVE_SEC;
     roAutoTickBusy = false;
     updateRoCountdownDisplay();
   }
@@ -14442,8 +14523,8 @@ async function roAutoSaveTick() {
 
 function startRoFiveSecondAutoSave() {
   if (roFiveSecInterval) clearInterval(roFiveSecInterval);
-  roCountdownSec = 5;
-  roNextAutoSaveAt = Date.now() + 5000;
+  roCountdownSec = RO_AUTO_SAVE_SEC;
+  roNextAutoSaveAt = Date.now() + RO_AUTO_SAVE_SEC * 1000;
   updateRoCountdownDisplay();
   roFiveSecInterval = setInterval(roAutoSaveTick, 250);
 }
@@ -15314,9 +15395,10 @@ async function saveRoAllDataCore(btn, showFeedback, downloadPdf, isAutoSave = fa
     if (res && res.lastRecordOrderNo !== undefined) window.serverLastRecordOrderNo = res.lastRecordOrderNo;
     roLastSavedFingerprint = getRoFormFingerprint();
     roDirtyForCloud = false;
-    roCountdownSec = 5;
-    roNextAutoSaveAt = Date.now() + 5000;
+    roCountdownSec = RO_AUTO_SAVE_SEC;
+    roNextAutoSaveAt = Date.now() + RO_AUTO_SAVE_SEC * 1000;
     savePortalCache(currentLoggedUser);
+    if (isAutoSave) showToast('تم الحفظ ✓ ' + res.rordoNo + ' — Google Sheets & Google Drive (تم استبدال الملفات القديمة)', 'success');
     saveRoLocalDraft(true);
     renderRecordOrdersOnlineTable();
 
@@ -15326,7 +15408,7 @@ async function saveRoAllDataCore(btn, showFeedback, downloadPdf, isAutoSave = fa
     setRoSavingState(
       'saved',
       isAutoSave
-        ? `${res.rordoNo} Auto-Saved (5s)`
+        ? `${res.rordoNo} تم الحفظ · Auto-Saved (${RO_AUTO_SAVE_SEC}s)`
         : (res && res.updated ? `${res.rordoNo} Updated & Overwritten` : `${res.rordoNo} Saved in Drive & Sheets`)
     );
     if (showFeedback) {
@@ -19090,12 +19172,12 @@ async function applyBlocksBackground(force) {
   el.classList.toggle('blk-has-photo', !!u);
   blkSyncContentBg();
 }
-// the photo covers the WHOLE content area only while the Blocks page is open
+// the chosen background photo covers the WHOLE content area on EVERY page (Dashboard … User management, Blocks)
 function blkSyncContentBg() {
   const c = document.querySelector('.content');
   const p = document.getElementById('page-blocks');
   if (!c || !p) return;
-  c.classList.toggle('blk-bg-on', p.classList.contains('active') && p.classList.contains('blk-has-photo'));
+  c.classList.toggle('blk-bg-on', p.classList.contains('blk-has-photo'));
 }
 (function () {
   const p = document.getElementById('page-blocks');
@@ -19523,7 +19605,7 @@ async function blkLocalXlsx(scope) {
   return name;
 }
 function blkWaNumber() {
-  return String(window.companyWhatsAppNumber || '').replace(/\D/g, '');
+  return String(window.blocksReportWhatsappSetting || window.companyWhatsAppNumber || '').replace(/\D/g, '');
 }
 async function blkReportFallback(action, scope, err, waWin) {
   const reason = (err && err.message) ? err.message : 'server not reachable';
@@ -19537,7 +19619,7 @@ async function blkReportFallback(action, scope, err, waWin) {
     return;
   }
   if (action === 'email') {
-    window.location.href = 'mailto:?subject=' + encodeURIComponent('Foam Industries – ' + blkReportMeta(scope).title + ' ' + blkReportMeta(scope).period) + '&body=' + encodeURIComponent(text);
+    window.location.href = 'mailto:' + encodeURIComponent(String(window.blocksReportEmailSetting || '').trim()) + '?subject=' + encodeURIComponent('Foam Industries – ' + blkReportMeta(scope).title + ' ' + blkReportMeta(scope).period) + '&body=' + encodeURIComponent(text);
     showToast('تعذر الإرسال من السيرفر (' + reason + ') — تم فتح برنامج البريد بملخص التقرير', 'error');
   }
 }
