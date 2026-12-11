@@ -4799,7 +4799,8 @@ tbody tr{transition:background-color .15s ease}
   transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
 }
 #page-recordorder .ro-qty-mode-box:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(2,132,199,0.16);border-color:var(--ro-royal-light)}
-#page-recordorder .ro-qty-mode-box .ro-anim-svg-box i{font-size:19px;color:#1d4ed8}
+#page-recordorder .ro-qty-mode-box .ro-anim-svg-box i{font-size:20px;color:#1d4ed8}
+#page-recordorder .ro-anim-svg-box i{width:20px;height:20px;line-height:20px;font-size:20px;display:flex;align-items:center;justify-content:center;text-align:center}
 #page-recordorder .ro-qty-mode-box label{font-size:12.5px;font-weight:800;color:#0369a1;white-space:nowrap;cursor:pointer}
 #page-recordorder .ro-qty-mode-box select{
   min-width:150px;height:34px;padding:0 30px 0 10px;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:.2px;
@@ -6571,6 +6572,18 @@ tbody tr{transition:background-color .15s ease}
 
               <!-- Right Column: 2 items per row stacked vertically -->
               <div class="ro-right-control-grid">
+                <!-- Row 0: Quantity Column Type (controls the "No of Sheets" column, print, reports, Sheets & Drive) -->
+                <div class="ro-qty-mode-box" id="roQtyModeBox" title="Choose what the quantity column counts: Sheets, Blocks or Matters">
+                  <div class="ro-badge-left">
+                    <div class="ro-anim-svg-box"><i class="ti ti-list-numbers"></i></div>
+                    <label for="roQtyModeSelect">Quantity Column :</label>
+                  </div>
+                  <select id="roQtyModeSelect" onchange="onRoQtyModeChange(this.value)">
+                    <option value="sheets">NO OF SHEETS</option>
+                    <option value="blocks">NO OF BLOCKS</option>
+                    <option value="matters">NO OF MATTERS</option>
+                  </select>
+                </div>
                 <!-- Top Row: Dynamic ORDER NO : Badge + Order Input -->
                 <div class="ro-order-lookup-bar" id="roOrderLookupBar">
                   <div class="ro-order-badge-box">
@@ -6612,7 +6625,6 @@ tbody tr{transition:background-color .15s ease}
                     <i class="ti ti-device-floppy" id="roSaveIcon"></i>
                     <span id="roSaveBtnLabel">Save Data</span>
                   </button>
-                  <span class="ro-countdown-badge ro-countdown-side" id="roCountdownBadge" title="Saving happens only when you press Save Data">Manual</span>
                 </div>
 
                 <div class="ro-save-status-pill is-saved" id="roSaveStatusPill">
@@ -6644,18 +6656,6 @@ tbody tr{transition:background-color .15s ease}
                   </div>
                 </div>
 
-                <!-- Row 5: Quantity Column Type (controls the "No of Sheets" column, print, reports, Sheets & Drive) -->
-                <div class="ro-qty-mode-box" id="roQtyModeBox" title="Choose what the quantity column counts: Sheets, Blocks or Matters">
-                  <div class="ro-badge-left">
-                    <div class="ro-anim-svg-box"><i class="ti ti-list-numbers"></i></div>
-                    <label for="roQtyModeSelect">Quantity Column :</label>
-                  </div>
-                  <select id="roQtyModeSelect" onchange="onRoQtyModeChange(this.value)">
-                    <option value="sheets">NO OF SHEETS</option>
-                    <option value="blocks">NO OF BLOCKS</option>
-                    <option value="matters">NO OF MATTERS</option>
-                  </select>
-                </div>
               </div>
             </div>
 
