@@ -5350,6 +5350,23 @@ tbody tr{transition:background-color .15s ease}
 #permModal .perm-table td:first-child i{font-size:19px}
 #permModal .perm-table input[type=radio]{width:19px;height:19px}
 @media (max-width:640px){#permModal .perm-modal-box{padding:16px}#permModal .perm-table th{font-size:10.5px;padding:8px 4px}#permModal .perm-table td{font-size:11.5px;padding:8px 4px}#permModal .perm-table td:first-child{width:38%}}
+/* ── Blocks: period reports (day / week / month / year) ── */
+#page-blocks .blkp-panel{margin:10px 0 14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 28px rgba(15,23,42,.12);direction:rtl}
+#page-blocks .blkp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:13px;color:#0f172a}
+#page-blocks .blkp-head span{font-size:11px;color:#64748b;font-weight:700}
+#page-blocks .blkp-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px}
+#page-blocks .blkp-kpi{border-radius:12px;padding:8px 10px;color:#fff;font-weight:800}
+#page-blocks .blkp-kpi small{display:block;font-size:10px;opacity:.9;font-weight:700}
+#page-blocks .blkp-kpi b{font-size:17px}
+#page-blocks .blkp-wrap{max-height:340px;overflow:auto;border-radius:10px;border:1px solid #e2e8f0;background:#fff}
+#page-blocks .blkp-tbl{width:100%;border-collapse:collapse;font-size:11.5px;direction:ltr}
+#page-blocks .blkp-tbl th{position:sticky;top:0;background:#0f172a;color:#fff;padding:6px 6px;font-size:10.5px;text-align:center;white-space:nowrap}
+#page-blocks .blkp-tbl td{padding:5px 6px;border-bottom:1px solid #eef2f7;text-align:center;white-space:nowrap}
+#page-blocks .blkp-tbl tr:nth-child(even) td{background:#f8fafc}
+#page-blocks .blkp-pos{color:#059669;font-weight:800}#page-blocks .blkp-neg{color:#dc2626;font-weight:800}
+#page-blocks .blkp-note{padding:10px;font-size:12px;color:#475569;font-weight:700}#page-blocks .blkp-note.err{color:#dc2626}
+#page-blocks .blkp-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:11px;color:#64748b;font-weight:700}
+#page-blocks .blkp-det{margin-top:8px}#page-blocks .blkp-det summary{cursor:pointer;font-weight:800;font-size:12px;color:#1e3a8a}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -5413,10 +5430,10 @@ tbody tr{transition:background-color .15s ease}
 
       <div id="signinPane">
         <div class="ff">
-          <label for="loginUser">Username</label>
+          <label for="loginUser">Username or email</label>
           <div class="iw">
             <i class="ico ti ti-user"></i>
-            <input class="fi" id="loginUser" type="text" placeholder="Enter your username" autocomplete="username">
+            <input class="fi" id="loginUser" type="text" placeholder="Enter your username or email" autocomplete="username">
           </div>
         </div>
 
@@ -7476,6 +7493,25 @@ tbody tr{transition:background-color .15s ease}
             <button class="btn-outline" type="button" onclick="setBlkFilterAllDates()" title="عرض كل الأيام والشهور"><i class="ti ti-calendar-stats"></i> الكل</button>
             <button class="btn-outline" type="button" id="blkViewToggleBtn" onclick="toggleBlkViewMode()"><i class="ti ti-table"></i> <span>جدول / بطاقات</span></button>
           </div>
+          <div class="blk-fld" style="min-width:150px">
+            <label for="blkPeriodSel">الفترة (Period)</label>
+            <select class="fi" id="blkPeriodSel" onchange="blkOnPeriodChange()">
+              <option value="none">— بدون (حسب الفلاتر) —</option>
+              <option value="day">يوم</option>
+              <option value="week">أسبوع</option>
+              <option value="month">شهر</option>
+              <option value="year">سنة</option>
+              <option value="all">كل الفترات</option>
+            </select>
+          </div>
+          <div class="blk-fld" id="blkPeriodDateBox" style="display:none">
+            <label for="blkPeriodDate">تاريخ الفترة (أي يوم داخلها)</label>
+            <input class="fi" id="blkPeriodDate" type="date" onchange="blkShowPeriod(); blkUpdateSelActions()">
+          </div>
+          <div class="blk-fld" id="blkPeriodItemBox" style="display:none;min-width:190px">
+            <label for="blkPeriodItem">صنف معيّن / كل الأصناف</label>
+            <select class="fi" id="blkPeriodItem" onchange="blkShowPeriod(); blkUpdateSelActions()"><option value="ALL">كل الأصناف</option></select>
+          </div>
           <div class="blk-sel-actions" id="blkSelActions">
             <span class="blk-sel-label"><i class="ti ti-calendar-check"></i> البيانات المحددة: <b id="blkSelLabel"></b></span>
             <button class="blk-dl-btn blk-dl-pdf" type="button" onclick="downloadBlocksSelectedReport('pdf', this)" title="تحميل بيانات اليوم المحدد PDF">
@@ -7496,6 +7532,9 @@ tbody tr{transition:background-color .15s ease}
             </button>
           </div>
         </div>
+
+        <!-- Period results (day / week / month / year) -->
+        <div class="blkp-panel" id="blkPeriodPanel" style="display:none"></div>
 
         <!-- Quick Add / Edit Sponge Block Drawer -->
         <div class="blk-form-card" id="blkFormCard" style="display:none">
@@ -8076,11 +8115,11 @@ tbody tr{transition:background-color .15s ease}
 
     <div id="forgotStep1">
       <p style="font-size:12px;color:var(--ink-3);margin-bottom:14px;line-height:1.5">
-        Enter your username. A 6-digit code will be sent to your email, and the admin will be notified.
+        Enter your username or the email on your account. A 6-digit code will be sent to that email, and the admin will be notified.
       </p>
       <div class="ff">
-        <label>Username</label>
-        <input class="fi" id="forgotInput" style="padding-left:12px" type="text" placeholder="your username">
+        <label>Username or email</label>
+        <input class="fi" id="forgotInput" style="padding-left:12px" type="text" placeholder="your username or email">
       </div>
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
         <button class="btn-outline" onclick="closeForgotModal()">Cancel</button>
@@ -8508,6 +8547,7 @@ window.addEventListener('online', () => {
   updateInternetStatusLED();
   showToast('Internet connection restored (Online).', 'success');
   if (sessionToken) checkServerRevisionAndSync(true);
+  if (typeof forceRoCloudSaveNow === 'function') forceRoCloudSaveNow();
 });
 window.addEventListener('offline', () => {
   updateInternetStatusLED();
@@ -10590,6 +10630,21 @@ async function doSignup() {
     showToast(e.message, 'error');
     return;
   }
+  // SECURITY: a new sign-up never gets in by itself. The admin approves it first.
+  if (res && res.pending) {
+    ['suUser', 'suMobile', 'suEmail', 'suPass', 'suPass2'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    showToast(res.message || 'Your request was sent. Waiting for the admin approval.', 'success');
+    dispatchEmailNotification(
+      'action',
+      username,
+      `New Client Sign-Up request: ${username}`,
+      `New user "${username}" asked for an account. Mobile: ${mobile}, Email: ${email}. It is waiting for approval in User management.`
+    );
+    return;
+  }
   const mergedMe = Object.assign({}, res.me || {}, clientPerms, {
     username: (res.me && res.me.username) || username,
     admin: false
@@ -10599,13 +10654,6 @@ async function doSignup() {
   refreshUI();
   generateClientReport(false);
   goPage('quotation');
-
-  dispatchEmailNotification(
-    'action',
-    username,
-    `New Client Sign-Up: ${username}`,
-    `New user "${username}" signed up via Sign Up with restricted access to Orders & own Client Data only. Mobile: ${mobile}, Email: ${email}.`
-  );
   showToast('Client account created.', 'success');
 }
 
@@ -10808,7 +10856,20 @@ async function savePermissions() {
   const u = systemUsers.find(x => x.username === permTarget);
   if (!u) return;
   const perms = readPerms('m');
-  if (u.title === 'Pending approval') u.title = 'Staff';
+  const pendingKind = /^Pending approval/i.test(String(u.title || '')) ? String(u.title) : '';
+  if (pendingKind) {
+    if (/client/i.test(pendingKind)) {
+      // Approving a client: client pages only, linked to its own name.
+      u.title = 'Self-Registered Client';
+      u.clientName = String(u.clientName || u.username || '').trim();
+      PERM_ROWS.forEach(function (r) { perms[r.key] = 'None'; });
+      perms.clients = 'Write';
+      perms.orders = 'Write';
+      perms.dashboard = 'None';
+    } else {
+      u.title = 'Staff';
+    }
+  }
   try {
     const r = await api('saveUser', { record: Object.assign({}, u, perms) });
     if (r && r.rev) serverDataRev = String(r.rev);
@@ -11108,7 +11169,7 @@ function showForgotStep(n) {
 async function submitForgotPassword() {
   const username = document.getElementById('forgotInput').value.trim();
   if (!username) {
-    showToast('Please enter your username.', 'error');
+    showToast('Please enter your username or email.', 'error');
     return;
   }
   try {
@@ -14405,6 +14466,7 @@ function scheduleRoAutoSave() {
 
 let roNextAutoSaveAt = 0;
 let roAutoTickBusy = false;
+let roCloudInFlightSince = 0;
 
 function roWaitIdle(maxMs) {
   return new Promise(resolve => {
@@ -14425,6 +14487,12 @@ async function roAutoSaveTick() {
     roNextAutoSaveAt = Date.now() + RO_AUTO_SAVE_SEC * 1000;
     roCountdownSec = RO_AUTO_SAVE_SEC;
     return;
+  }
+  // A save that never settles must not block every later auto-save forever.
+  if (roCloudAutoSaveInFlight && roCloudInFlightSince && Date.now() - roCloudInFlightSince > 180000) {
+    roCloudAutoSaveInFlight = false;
+    roCloudInFlightSince = 0;
+    console.warn('Auto-save watchdog: cleared a stuck in-flight flag.');
   }
   if (roAutoTickBusy || roCloudAutoSaveInFlight) { updateRoCountdownDisplay(); return; }
 
@@ -14451,9 +14519,10 @@ async function roAutoSaveTick() {
           await saveRoAllData(roSaveBtnEl, false, false, true);
         }
       } else {
-        roLastSavedFingerprint = getRoFormFingerprint();
-        roDirtyForCloud = false;
-        setRoSavingState('saved', 'Auto-Saved Locally (' + RO_AUTO_SAVE_SEC + 's)');
+        // Offline or no session: this data has NOT reached Sheets & Drive yet.
+        // Keep it dirty so it is pushed the moment the connection is back.
+        roDirtyForCloud = true;
+        setRoSavingState('saved', 'Saved on this device – will sync to Sheets & Drive when online');
       }
     }
   } catch (e) {
@@ -14473,6 +14542,15 @@ function startRoFiveSecondAutoSave() {
   roNextAutoSaveAt = Date.now() + RO_AUTO_SAVE_SEC * 1000;
   updateRoCountdownDisplay();
   roFiveSecInterval = setInterval(roAutoSaveTick, 250);
+}
+
+// Push whatever is waiting on the Record Order sheet right now, without waiting for the countdown.
+function forceRoCloudSaveNow() {
+  if (typeof roAutoSaveTick !== 'function') return;
+  if (typeof roAutoTickBusy !== 'undefined' && roAutoTickBusy) return;
+  roNextAutoSaveAt = 0;
+  roCountdownSec = 0;
+  roAutoSaveTick();
 }
 
 function updateRoOrderBadgeIndicator(status, labelText) {
@@ -14972,6 +15050,10 @@ function saveRoLocalDraft(silentStatus = false) {
     totalPackages: roTotalPackages,
     maxFilledPkg,
     packages,
+    // remember what the cloud last confirmed, and whether anything is still unsent,
+    // so a reload after a dropped connection still pushes what never reached Sheets & Drive
+    lastSavedFingerprint: roLastSavedFingerprint || '',
+    dirtyForCloud: Boolean(roDirtyForCloud),
     updatedAt: new Date().toISOString()
   };
   try {
@@ -15229,10 +15311,12 @@ async function saveRoAllData(btn, showFeedback, downloadPdf, isAutoSave = false)
     await roWaitIdle(120000);        // manual "Save Data" waits for the running save, then saves the newest data
   }
   roCloudAutoSaveInFlight = true;
+  roCloudInFlightSince = Date.now();
   try {
     return await saveRoAllDataCore(btn, showFeedback, downloadPdf, isAutoSave);
   } finally {
     roCloudAutoSaveInFlight = false;
+    roCloudInFlightSince = 0;
     updateRoCountdownDisplay();
   }
 }
@@ -15317,7 +15401,8 @@ async function saveRoAllDataCore(btn, showFeedback, downloadPdf, isAutoSave = fa
     if (pdfBtn) pdfBtn.disabled = true;
   }
   roCloudAutoSaveInFlight = true;
-  setRoSavingState('saving', isAutoSave ? 'Auto-Saving (5s) to Sheets & Drive...' : 'Syncing Sheets & Drive...');
+  roCloudInFlightSince = Date.now();
+  setRoSavingState('saving', isAutoSave ? 'Auto-Saving to Sheets & Drive...' : 'Syncing Sheets & Drive...');
 
   try {
     if (pendingRordoFile) {
@@ -15344,7 +15429,7 @@ async function saveRoAllDataCore(btn, showFeedback, downloadPdf, isAutoSave = fa
     roCountdownSec = RO_AUTO_SAVE_SEC;
     roNextAutoSaveAt = Date.now() + RO_AUTO_SAVE_SEC * 1000;
     savePortalCache(currentLoggedUser);
-    if (isAutoSave) showToast('تم الحفظ ✓ ' + res.rordoNo + ' — Google Sheets & Google Drive (تم استبدال الملفات القديمة)', 'success');
+    // The counter now confirms exactly like the Save Data button does.
     saveRoLocalDraft(true);
     renderRecordOrdersOnlineTable();
 
@@ -15357,7 +15442,7 @@ async function saveRoAllDataCore(btn, showFeedback, downloadPdf, isAutoSave = fa
         ? `${res.rordoNo} تم الحفظ · Auto-Saved (${RO_AUTO_SAVE_SEC}s)`
         : (res && res.updated ? `${res.rordoNo} Updated & Overwritten` : `${res.rordoNo} Saved in Drive & Sheets`)
     );
-    if (showFeedback) {
+    if (showFeedback || isAutoSave) {
       const lbl = document.getElementById('roSaveBtnLabel');
       if (lbl) {
         const oldText = lbl.textContent;
@@ -15374,11 +15459,13 @@ async function saveRoAllDataCore(btn, showFeedback, downloadPdf, isAutoSave = fa
     clearRordoPendingFile();
   } catch (e) {
     roDirtyForCloud = true;          // keep it dirty so the next 5s cycle retries automatically
-    setRoSavingState('saved', 'Saved Locally – cloud retry in 5s');
+    setRoSavingState('saved', 'Saved Locally – cloud retry in ' + RO_AUTO_SAVE_SEC + 's');
+    if (isAutoSave) console.warn('Auto-save to Sheets & Drive failed, will retry:', e);
     console.warn('Record Order cloud save failed:', e);
     if (showFeedback) showToast('Save failed: ' + (e && e.message ? e.message : e), 'error');
   } finally {
     roCloudAutoSaveInFlight = false;
+    roCloudInFlightSince = 0;
     if (!isAutoSave) {
       if (saveBtn) saveBtn.disabled = false;
       if (pdfBtn) pdfBtn.disabled = false;
@@ -15550,6 +15637,8 @@ function loadRoSavedData() {
       const chipEl = document.getElementById('roCurrentRordoChip');
       if (chipEl) chipEl.textContent = nextRecordOrderOnlineCode(activeYr);
     }
+    roLastSavedFingerprint = String(data.lastSavedFingerprint || '');
+    roDirtyForCloud = Boolean(data.dirtyForCloud);
     highlightRoSelectedPackage();
     recalculateRoTotals();
     setRoSavingState('saved', 'Continued Previous Session');
@@ -19434,13 +19523,18 @@ window.openBlocksTodayInventoryPdf = openBlocksTodayInventoryPdf;
 // ====== Blocks warehouse: report for the SELECTED day / month / year (download PDF / Excel, send by WhatsApp / Email) ======
 function blkSelFilter() {
   const g = id => (document.getElementById(id)?.value || 'ALL');
-  return { year: g('blkFilterYear'), month: g('blkFilterMonth'), day: g('blkFilterDay'), grade: g('blkFilterGrade'), q: String(document.getElementById('blkSearchInp')?.value || '').trim() };
+  const f = { year: g('blkFilterYear'), month: g('blkFilterMonth'), day: g('blkFilterDay'), grade: g('blkFilterGrade'), q: String(document.getElementById('blkSearchInp')?.value || '').trim() };
+  const per = document.getElementById('blkPeriodSel')?.value || 'none';
+  if (per !== 'none') { f.period = per; f.refDate = document.getElementById('blkPeriodDate')?.value || ''; f.item = g('blkPeriodItem'); }
+  return f;
 }
 function blkSelectionActive() {
   const f = blkSelFilter();
+  if (f.period) return true;
   return f.year !== 'ALL' && f.month !== 'ALL' && f.day !== 'ALL';
 }
 function blkUpdateSelActions() {
+  try { blkFillPeriodItems(); } catch (e) {}
   const box = document.getElementById('blkSelActions');
   if (!box) return;
   const on = blkSelectionActive();
@@ -19448,13 +19542,16 @@ function blkUpdateSelActions() {
   if (on) {
     const f = blkSelFilter();
     const lbl = document.getElementById('blkSelLabel');
-    if (lbl) lbl.textContent = f.year + '-' + String(f.month).padStart(2, '0') + '-' + String(f.day).padStart(2, '0') + (f.grade !== 'ALL' ? ' · ' + f.grade : '') + (f.q ? ' · "' + f.q + '"' : '');
+    if (lbl) {
+      if (f.period) lbl.textContent = (BLK_PERIOD_AR[f.period] || f.period) + (f.period !== 'all' ? ' · ' + (f.refDate || '') : '') + (f.item && f.item !== 'ALL' ? ' · ' + f.item : '') + (f.grade !== 'ALL' ? ' · ' + f.grade : '') + (f.q ? ' · "' + f.q + '"' : '');
+      else lbl.textContent = f.year + '-' + String(f.month).padStart(2, '0') + '-' + String(f.day).padStart(2, '0') + (f.grade !== 'ALL' ? ' · ' + f.grade : '') + (f.q ? ' · "' + f.q + '"' : '');
+    }
   }
 }
 /* ── local fallback for the report buttons (used only if the server cannot build / send the report) ── */
 function blkReportRows(scope) {
   const all = Array.isArray(blocksWarehouseList) ? blocksWarehouseList : [];
-  const rows = scope === 'selected' ? getFilteredBlocks() : all.filter(b => (Number(b.qty) || 0) > 0);
+  const rows = scope === 'selected' ? ((blkSelFilter().period && Array.isArray(window._blkPeriodRows)) ? window._blkPeriodRows : getFilteredBlocks()) : all.filter(b => (Number(b.qty) || 0) > 0);
   return rows.slice().sort((a, b) => String(a.grade || '').localeCompare(String(b.grade || '')) || String(a.blockCode || '').localeCompare(String(b.blockCode || '')));
 }
 function blkReportMeta(scope) {
@@ -19463,6 +19560,7 @@ function blkReportMeta(scope) {
   const today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
   if (scope !== 'selected') return { title: 'Sponge Blocks Inventory', period: today, slug: today };
   const f = blkSelFilter();
+  if (f.period) { const pl = f.period + (f.period !== 'all' ? ' ' + (f.refDate || '') : '') + (f.item && f.item !== 'ALL' ? ' | ' + f.item : ''); return { title: 'Sponge Blocks Period Report', period: pl, slug: pl.replace(/[^0-9A-Za-z-]+/g, '_') }; }
   const period = (f.year === 'ALL' ? 'All years' : f.year) + (f.month !== 'ALL' ? '-' + pad(f.month) : '') + (f.day !== 'ALL' ? '-' + pad(f.day) : '');
   return { title: 'Sponge Blocks Report', period: period + (f.grade !== 'ALL' ? ' | Grade ' + f.grade : '') + (f.q ? ' | "' + f.q + '"' : ''), slug: period.replace(/[^0-9A-Za-z-]+/g, '_') };
 }
@@ -19620,6 +19718,108 @@ async function sendBlocksSelectedReport(channel, btn) {
     setTimeout(() => { if (btn) btn.classList.remove('is-done'); if (small) small.textContent = old; }, 2500);
   }
 }
+// ====== Blocks warehouse: period reports (day / week / month / year) + item search + end-of-day inventory ======
+var _blkPeriodReq = 0, _blkPeriodTimer = null, _blkItemsSig = '';
+var BLK_PERIOD_AR = { day: 'يوم', week: 'أسبوع', month: 'شهر', year: 'سنة', all: 'كل الفترات' };
+
+function blkTodayLocal() {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function blkFillPeriodItems() {
+  const sel = document.getElementById('blkPeriodItem');
+  if (!sel) return;
+  const names = Array.from(new Set((blocksWarehouseList || []).map(b => String(b.itemName || '').trim()).filter(Boolean))).sort();
+  const sig = names.join('|');
+  if (sig === _blkItemsSig) return;
+  _blkItemsSig = sig;
+  const prev = sel.value || 'ALL';
+  sel.innerHTML = '<option value="ALL">كل الأصناف</option>' + names.map(n => `<option value="${escAttr(n)}">${escapeChatHtml(n)}</option>`).join('');
+  sel.value = names.indexOf(prev) >= 0 ? prev : 'ALL';
+}
+function blkOnPeriodChange() {
+  const per = document.getElementById('blkPeriodSel')?.value || 'none';
+  const on = per !== 'none';
+  const dBox = document.getElementById('blkPeriodDateBox'), iBox = document.getElementById('blkPeriodItemBox'), dInp = document.getElementById('blkPeriodDate');
+  if (dBox) dBox.style.display = (on && per !== 'all') ? '' : 'none';
+  if (iBox) iBox.style.display = on ? '' : 'none';
+  if (dInp && !dInp.value) dInp.value = blkTodayLocal();
+  blkFillPeriodItems();
+  blkUpdateSelActions();
+  blkShowPeriod();
+}
+function blkPeriodNum(v, d) { return (Number(v) || 0).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+function blkPeriodHtml(r) {
+  const n = blkPeriodNum, t = r.totals || {}, rg = r.range || {};
+  const sum = Array.isArray(r.summary) ? r.summary : [], dts = Array.isArray(r.dayTotals) ? r.dayTotals : [];
+  const k = (lbl, val, c) => `<div class="blkp-kpi" style="background:${c}"><small>${lbl}</small><b>${val}</b></div>`;
+  const chg = v => v > 0 ? `<span class="blkp-pos">+${n(v, 0)}</span>` : v < 0 ? `<span class="blkp-neg">${n(v, 0)}</span>` : '0';
+  let h = `<div class="blkp-head"><b><i class="ti ti-calendar-stats"></i> ${escapeChatHtml(rg.label || '')}</b><span>${r.fallbackFromEntries ? 'لا توجد لقطات جرد يومية بعد — القيم من تواريخ الإدخال' : 'أيام مسجّلة بالجرد: ' + (r.snapshotDays || 0)}</span></div>`;
+  h += '<div class="blkp-kpis">' + k('الأصناف', n(t.items, 0), 'linear-gradient(135deg,#2563eb,#1d4ed8)') + k('رصيد أول الفترة', n(t.openQty, 0), 'linear-gradient(135deg,#0ea5e9,#0284c7)') +
+    k('رصيد آخر الفترة', n(t.closeQty, 0), 'linear-gradient(135deg,#f97316,#ea580c)') + k('الفرق', n(t.change, 0), 'linear-gradient(135deg,#ec4899,#db2777)') +
+    k('الحجم m³', n(t.vol, 3), 'linear-gradient(135deg,#10b981,#059669)') + k('الوزن كجم', n(t.kg, 1), 'linear-gradient(135deg,#8b5cf6,#7c3aed)') + '</div>';
+  if (!sum.length) return h + '<div class="blkp-note">لا توجد بيانات جرد لهذه الفترة / هذا الصنف.</div>' + blkPeriodFoot();
+  h += '<div class="blkp-wrap"><table class="blkp-tbl"><thead><tr><th>#</th><th>الكود</th><th>الصنف</th><th>الدرجة</th><th>المقاس</th><th>أول الفترة</th><th>آخر الفترة</th><th>الفرق</th><th>m³</th><th>كجم</th><th>الرف</th></tr></thead><tbody>' +
+    sum.slice(0, 500).map((x, i) => `<tr><td>${i + 1}</td><td><b>${escapeChatHtml(x.blockCode)}</b></td><td>${escapeChatHtml(x.itemName)}</td><td>${escapeChatHtml(x.grade)}</td><td>${escapeChatHtml(x.lengthCm)}×${escapeChatHtml(x.widthCm)}×${escapeChatHtml(x.heightCm)}</td><td>${n(x.openQty, 0)}</td><td><b>${n(x.closeQty, 0)}</b></td><td>${chg(x.change)}</td><td>${n(x.totalVolumeM3, 3)}</td><td>${n(x.totalWeightKg, 1)}</td><td>${escapeChatHtml(x.rackLocation || '-')}</td></tr>`).join('') +
+    '</tbody></table></div>';
+  if (dts.length > 1) {
+    h += '<details class="blkp-det"><summary>إجماليات كل يوم (' + dts.length + ' يوم)</summary><div class="blkp-wrap"><table class="blkp-tbl"><thead><tr><th>التاريخ</th><th>الأصناف</th><th>إجمالي العدد</th><th>m³</th><th>كجم</th></tr></thead><tbody>' +
+      dts.map(d => `<tr><td><b>${escapeChatHtml(d.date)}</b></td><td>${n(d.items, 0)}</td><td>${n(d.qty, 0)}</td><td>${n(d.vol, 3)}</td><td>${n(d.kg, 1)}</td></tr>`).join('') + '</tbody></table></div></details>';
+  }
+  return h + blkPeriodFoot();
+}
+function blkPeriodFoot() {
+  const w = (typeof hasPageWrite === 'function') ? hasPageWrite('blocks') : false;
+  return '<div class="blkp-foot"><i class="ti ti-clock-hour-11"></i> يُسجَّل جرد كل الأصناف تلقائياً كل ليلة (≈ 11:30 م القاهرة) في Google Sheets + Drive.' +
+    (w ? ' <button class="btn-outline" type="button" onclick="blkSnapshotNow(this)"><i class="ti ti-device-floppy"></i> حفظ جرد اليوم الآن</button>' +
+      ' <button class="btn-outline" type="button" onclick="blkInstallDailyTrigger(this)"><i class="ti ti-alarm"></i> تفعيل الجرد التلقائي</button>' : '') + '</div>';
+}
+async function blkShowPeriod() {
+  const panel = document.getElementById('blkPeriodPanel');
+  if (!panel) return;
+  const f = blkSelFilter();
+  if (!f.period) { panel.style.display = 'none'; panel.innerHTML = ''; window._blkPeriodRows = null; return; }
+  const my = ++_blkPeriodReq;
+  panel.style.display = '';
+  panel.innerHTML = '<div class="blkp-note"><i class="ti ti-loader-2"></i> جاري تجهيز بيانات الفترة…</div>';
+  try {
+    if (typeof blkFlushAllPendingQty === 'function') await blkFlushAllPendingQty();
+    const r = await api('blocksPeriodData', { filter: f });
+    if (my !== _blkPeriodReq) return;
+    window._blkPeriodRows = Array.isArray(r.summary) ? r.summary : [];
+    panel.innerHTML = blkPeriodHtml(r);
+  } catch (e) {
+    if (my !== _blkPeriodReq) return;
+    panel.innerHTML = '<div class="blkp-note err">تعذر تحميل بيانات الفترة: ' + escapeChatHtml(e.message || e) + '</div>';
+  }
+}
+function blkShowPeriodSoon() { clearTimeout(_blkPeriodTimer); _blkPeriodTimer = setTimeout(() => { if (blkSelFilter().period) blkShowPeriod(); }, 600); }
+async function blkSnapshotNow(btn) {
+  if (btn) btn.disabled = true;
+  try {
+    setSyncStatus('saving', 'Recording today\'s inventory…');
+    const r = await api('blocksSnapshotNow', {});
+    if (r && r.rev) serverDataRev = String(r.rev);
+    setSyncStatus('ok', 'Inventory recorded in Sheets & Drive');
+    showToast('تم تسجيل جرد اليوم (' + r.items + ' صنف) في Google Sheets و Drive', 'success');
+    blkShowPeriod();
+  } catch (e) { setSyncStatus('error', e.message); showToast('تعذر تسجيل الجرد: ' + e.message, 'error'); }
+  finally { if (btn) btn.disabled = false; }
+}
+async function blkInstallDailyTrigger(btn) {
+  if (btn) btn.disabled = true;
+  try { const r = await api('installBlocksDailyTrigger', {}); showToast(r.message || 'تم تفعيل الجرد التلقائي', 'success'); }
+  catch (e) { showToast('تعذر التفعيل: ' + e.message + ' — شغّل authorizeAll() مرة واحدة من محرر Apps Script', 'error'); }
+  finally { if (btn) btn.disabled = false; }
+}
+(function blkInitPeriodUI() {
+  const dInp = document.getElementById('blkPeriodDate');
+  if (dInp && !dInp.value) dInp.value = blkTodayLocal();
+  ['blkFilterGrade'].forEach(id => document.getElementById(id)?.addEventListener('change', blkShowPeriodSoon));
+  document.getElementById('blkSearchInp')?.addEventListener('input', blkShowPeriodSoon);
+  window.blkOnPeriodChange = blkOnPeriodChange; window.blkShowPeriod = blkShowPeriod; window.blkSnapshotNow = blkSnapshotNow; window.blkInstallDailyTrigger = blkInstallDailyTrigger;
+})();
+
 window.downloadBlocksSelectedReport = downloadBlocksSelectedReport;
 window.sendBlocksSelectedReport = sendBlocksSelectedReport;
 window.blkUpdateSelActions = blkUpdateSelActions;
