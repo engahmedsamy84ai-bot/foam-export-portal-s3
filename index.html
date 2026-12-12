@@ -5120,6 +5120,8 @@ tbody tr{transition:background-color .15s ease}
 #page-blocks .blk-btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(245,158,11,.46)}
 /* selected day/month/year actions (appear under the filter bar) */
 #page-blocks .blk-date-bar{flex-wrap:wrap;direction:rtl}
+#page-blocks .blk-date-bar .blk-fld label{text-align:center !important;width:100% !important;display:block !important}
+#page-blocks .blk-date-bar select.fi{text-align:center !important;text-align-last:center !important}
 #page-blocks .blk-sel-actions{display:none;flex:1 1 100%;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;margin-top:2px;border-top:1px dashed rgba(100,116,139,.45)}
 #page-blocks .blk-sel-actions.show{display:flex;animation:blkSelIn .35s ease}
 #page-blocks .blk-sel-label{font-family:'Cairo','Inter',sans-serif;font-size:12.5px;font-weight:800;color:#0f172a;margin-inline-end:6px}
@@ -7480,20 +7482,13 @@ tbody tr{transition:background-color .15s ease}
             <label for="blkFilterGrade">الصنف / الكثافة</label>
             <select class="fi" id="blkFilterGrade" onchange="renderBlocksWarehouse()"></select>
           </div>
-          <div class="blk-fld" style="min-width:150px">
-            <label for="blkPeriodSel">الفترة (Period)</label>
-            <select class="fi" id="blkPeriodSel" onchange="blkOnPeriodChange()">
-              <option value="none">— بدون (حسب الفلاتر) —</option>
-              <option value="day">يوم</option>
-              <option value="week">أسبوع</option>
-              <option value="month">شهر</option>
-              <option value="year">سنة</option>
-              <option value="all">كل الفترات</option>
-            </select>
+          <div class="blk-fld">
+            <label for="blkPeriodFrom">من تاريخ الفترة</label>
+            <input class="fi" id="blkPeriodFrom" type="date" onchange="blkOnPeriodChange()">
           </div>
-          <div class="blk-fld" id="blkPeriodDateBox" style="display:none">
-            <label for="blkPeriodDate">تاريخ الفترة (أي يوم داخلها)</label>
-            <input class="fi" id="blkPeriodDate" type="date" onchange="blkShowPeriod(); blkUpdateSelActions()">
+          <div class="blk-fld">
+            <label for="blkPeriodTo">إلى تاريخ الفترة</label>
+            <input class="fi" id="blkPeriodTo" type="date" onchange="blkOnPeriodChange()">
           </div>
           <div class="blk-fld" id="blkPeriodItemBox" style="display:none;min-width:190px">
             <label for="blkPeriodItem">صنف معيّن / كل الأصناف</label>
@@ -19527,8 +19522,9 @@ window.openBlocksTodayInventoryPdf = openBlocksTodayInventoryPdf;
 function blkSelFilter() {
   const g = id => (document.getElementById(id)?.value || 'ALL');
   const f = { year: g('blkFilterYear'), month: g('blkFilterMonth'), day: g('blkFilterDay'), grade: g('blkFilterGrade'), q: String(document.getElementById('blkSearchInp')?.value || '').trim() };
-  const per = document.getElementById('blkPeriodSel')?.value || 'none';
-  if (per !== 'none') { f.period = per; f.refDate = document.getElementById('blkPeriodDate')?.value || ''; f.item = g('blkPeriodItem'); }
+  const pFrom = document.getElementById('blkPeriodFrom')?.value || '';
+  const pTo = document.getElementById('blkPeriodTo')?.value || '';
+  if (pFrom || pTo) { f.period = 'range'; f.from = pFrom || pTo; f.to = pTo || pFrom; f.item = g('blkPeriodItem'); }
   return f;
 }
 function blkSelectionActive() {
@@ -19741,12 +19737,15 @@ function blkFillPeriodItems() {
   sel.value = names.indexOf(prev) >= 0 ? prev : 'ALL';
 }
 function blkOnPeriodChange() {
-  const per = document.getElementById('blkPeriodSel')?.value || 'none';
-  const on = per !== 'none';
-  const dBox = document.getElementById('blkPeriodDateBox'), iBox = document.getElementById('blkPeriodItemBox'), dInp = document.getElementById('blkPeriodDate');
-  if (dBox) dBox.style.display = (on && per !== 'all') ? '' : 'none';
+  const fEl = document.getElementById('blkPeriodFrom'), tEl = document.getElementById('blkPeriodTo');
+  if (fEl && tEl) {
+    if (fEl.value && !tEl.value) tEl.value = fEl.value;
+    if (tEl.value && !fEl.value) fEl.value = tEl.value;
+    if (fEl.value && tEl.value && fEl.value > tEl.value) { const t = fEl.value; fEl.value = tEl.value; tEl.value = t; }
+  }
+  const on = !!(fEl && fEl.value);
+  const iBox = document.getElementById('blkPeriodItemBox');
   if (iBox) iBox.style.display = on ? '' : 'none';
-  if (dInp && !dInp.value) dInp.value = blkTodayLocal();
   blkFillPeriodItems();
   blkUpdateSelActions();
   blkShowPeriod();
@@ -19816,8 +19815,6 @@ async function blkInstallDailyTrigger(btn) {
   finally { if (btn) btn.disabled = false; }
 }
 (function blkInitPeriodUI() {
-  const dInp = document.getElementById('blkPeriodDate');
-  if (dInp && !dInp.value) dInp.value = blkTodayLocal();
   ['blkFilterGrade'].forEach(id => document.getElementById(id)?.addEventListener('change', blkShowPeriodSoon));
   document.getElementById('blkSearchInp')?.addEventListener('input', blkShowPeriodSoon);
   window.blkOnPeriodChange = blkOnPeriodChange; window.blkShowPeriod = blkShowPeriod; window.blkSnapshotNow = blkSnapshotNow; window.blkInstallDailyTrigger = blkInstallDailyTrigger;
