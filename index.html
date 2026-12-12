@@ -19128,7 +19128,7 @@ function blkRowYMD(b) {
 }
 function getFilteredBlocks() {
   const _bd = blkFullDate();
-  if (_bd) return (_blkBalKey === _bd && Array.isArray(_blkBalRows)) ? _blkBalRows : [];
+  if (_bd) return (_blkBalKey === blkBalFilterSig() && Array.isArray(_blkBalRows)) ? _blkBalRows : [];
   const yr = document.getElementById('blkFilterYear')?.value || 'ALL';
   const mo = document.getElementById('blkFilterMonth')?.value || 'ALL';
   const dy = document.getElementById('blkFilterDay')?.value || 'ALL';
@@ -19295,7 +19295,7 @@ function renderBlocksWarehouse() {
 
   const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   setT('blkKpiQty', totalQty.toLocaleString());
-  setT('blkKpiRowsSub', blkBalMode() ? `أرصدة يوم ${blkFullDate()}` : `${rows.length} سجل مطابق`);
+  setT('blkKpiRowsSub', blkBalMode() ? (`أرصدة يوم ${blkFullDate()}` + (_blkBalNote ? ` · ${_blkBalNote}` : '')) : `${rows.length} سجل مطابق`);
   setT('blkKpiVol', totalVol.toFixed(3));
   setT('blkKpiKg', totalKg.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
   setT('blkKpiGrades', String(activeGrades));
@@ -19766,22 +19766,34 @@ function blkBalMap(rows, date) {
     blockCode: r.blockCode, itemName: r.itemName, grade: r.grade,
     colorHex: r.colorHex, colorName: r.colorName,
     lengthCm: r.lengthCm, widthCm: r.widthCm, heightCm: r.heightCm,
-    qty: Number(r.closeQty) || 0,
+    qty: Number(r.qty != null ? r.qty : r.closeQty) || 0,
     totalVolumeM3: Number(r.totalVolumeM3) || 0, totalWeightKg: Number(r.totalWeightKg) || 0,
     rackLocation: r.rackLocation, entryDate: date, movementType: 'رصيد آخر اليوم'
   }));
 }
+var _blkBalNote = '';
+function blkBalFilterSig() {
+  const gr = document.getElementById('blkFilterGrade')?.value || 'ALL';
+  const q = String(document.getElementById('blkSearchInp')?.value || '').trim();
+  return blkFullDate() + '|' + gr + '|' + q;
+}
 async function blkEnsureDayBalance() {
   const date = blkFullDate();
-  if (!date) { _blkBalKey = ''; _blkBalRows = null; return; }
-  if (_blkBalKey === date || _blkBalBusy) return;
+  if (!date) { _blkBalKey = ''; _blkBalRows = null; _blkBalNote = ''; return; }
+  const sig = blkBalFilterSig();
+  if (_blkBalKey === sig || _blkBalBusy) return;
   _blkBalBusy = true;
   try {
-    const r = await api('blocksPeriodData', { filter: { period: 'day', refDate: date } });
-    _blkBalKey = date;
-    _blkBalRows = blkBalMap(r.summary, date);
+    const r = await api('blocksDayBalance', {
+      date: date,
+      grade: document.getElementById('blkFilterGrade')?.value || 'ALL',
+      q: String(document.getElementById('blkSearchInp')?.value || '').trim()
+    });
+    _blkBalKey = sig;
+    _blkBalNote = r && r.note ? r.note : '';
+    _blkBalRows = blkBalMap(r && r.items, date);
   } catch (e) {
-    _blkBalKey = date; _blkBalRows = [];
+    _blkBalKey = sig; _blkBalRows = []; _blkBalNote = '';
     showToast('تعذر تحميل رصيد اليوم: ' + e.message, 'error');
   } finally {
     _blkBalBusy = false;
