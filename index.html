@@ -316,6 +316,53 @@ html,body{
   50%{transform:scale(1.22);box-shadow:0 0 0 5px rgba(200,16,46,0.08)}
 }
 
+/* ── Live connection glow: badge, globe and status LED react to the internet ── */
+body.net-online .lb-sub{
+  border-color:rgba(16,185,129,.45);
+  animation:gpBadgeGlow 2.6s ease-in-out infinite;
+}
+@keyframes gpBadgeGlow{
+  0%,100%{box-shadow:0 4px 14px rgba(15,23,42,.06),0 0 0 0 rgba(16,185,129,.26),0 0 10px rgba(16,185,129,.12)}
+  50%{box-shadow:0 6px 22px rgba(15,23,42,.09),0 0 0 5px rgba(16,185,129,.10),0 0 24px rgba(34,211,238,.40)}
+}
+body.net-online .lb-sub .dot{
+  background:#10b981;
+  animation:gpDotOn 1.6s ease-in-out infinite;
+}
+@keyframes gpDotOn{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 2px rgba(16,185,129,.24),0 0 10px rgba(16,185,129,.75)}
+  50%{transform:scale(1.25);box-shadow:0 0 0 5px rgba(16,185,129,.10),0 0 18px rgba(16,185,129,.95)}
+}
+body.net-online .lb-sub .sub-globe{
+  color:#0ea5e9;
+  filter:drop-shadow(0 0 6px rgba(14,165,233,.75));
+  animation:navIcoSpin 6s linear infinite;
+}
+body.net-offline .lb-sub{
+  border-color:rgba(239,68,68,.42);
+  animation:none;
+  box-shadow:0 4px 14px rgba(15,23,42,.06),0 0 0 1px rgba(239,68,68,.16);
+}
+body.net-offline .lb-sub .dot{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.2),0 0 10px rgba(239,68,68,.7);animation:ledPulseRed 1.2s infinite}
+body.net-offline .lb-sub .sub-globe{color:#94a3b8;filter:none;opacity:.6;animation:none}
+.lb-sub.net-reconnect{animation:gpReconnect 1.7s ease-out 1}
+@keyframes gpReconnect{
+  0%{transform:scale(1);box-shadow:0 0 0 0 rgba(16,185,129,.8),0 0 0 rgba(34,211,238,.9)}
+  30%{transform:scale(1.06)}
+  60%{box-shadow:0 0 0 16px rgba(16,185,129,0),0 0 44px rgba(34,211,238,.85)}
+  100%{transform:scale(1);box-shadow:0 4px 14px rgba(15,23,42,.06)}
+}
+.net-pill .net-led{position:relative}
+body.net-online .net-pill.online{
+  border-color:rgba(16,185,129,.38);
+  box-shadow:0 8px 22px rgba(15,23,42,.1),0 0 0 1px rgba(16,185,129,.16),0 0 20px rgba(16,185,129,.22);
+}
+.net-pill.online .net-led::after{
+  content:"";position:absolute;inset:-4px;border-radius:50%;
+  border:2px solid rgba(16,185,129,.55);animation:ledRipple 1.8s ease-out infinite;
+}
+@keyframes ledRipple{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.95);opacity:0}}
+
 .ff{margin-bottom:13px;text-align:left}
 .ff label{
   display:block;
@@ -8546,6 +8593,21 @@ function updateInternetStatusLED() {
   const appPill = document.getElementById('appNetPill');
   const appLbl = document.getElementById('appNetLabel');
   const syncEl = document.getElementById('syncStatus');
+  const badge = document.querySelector('.lb-sub');
+
+  document.body.classList.toggle('net-online', !!isOnline);
+  document.body.classList.toggle('net-offline', !isOnline);
+  const wasOnline = window.__netWasOnline;
+  window.__netWasOnline = !!isOnline;
+  if (badge) {
+    badge.title = isOnline ? 'Connected to the internet · live sync active' : 'No internet connection · working locally';
+    if (isOnline && wasOnline === false) {
+      badge.classList.remove('net-reconnect');
+      void badge.offsetWidth;
+      badge.classList.add('net-reconnect');
+      setTimeout(() => badge.classList.remove('net-reconnect'), 1800);
+    }
+  }
 
   if (isOnline) {
     if (loginPill) loginPill.className = 'net-pill online';
