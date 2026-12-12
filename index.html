@@ -5119,7 +5119,7 @@ tbody tr{transition:background-color .15s ease}
 }
 #page-blocks .blk-btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(245,158,11,.46)}
 /* selected day/month/year actions (appear under the filter bar) */
-#page-blocks .blk-date-bar{flex-wrap:wrap}
+#page-blocks .blk-date-bar{flex-wrap:wrap;direction:rtl}
 #page-blocks .blk-sel-actions{display:none;flex:1 1 100%;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;margin-top:2px;border-top:1px dashed rgba(100,116,139,.45)}
 #page-blocks .blk-sel-actions.show{display:flex;animation:blkSelIn .35s ease}
 #page-blocks .blk-sel-label{font-family:'Cairo','Inter',sans-serif;font-size:12.5px;font-weight:800;color:#0f172a;margin-inline-end:6px}
@@ -7465,33 +7465,20 @@ tbody tr{transition:background-color .15s ease}
         <!-- Day / Month / Year Selection & Filter Bar -->
         <div class="blk-date-bar">
           <div class="blk-fld">
-            <label for="blkFilterYear">السنة (Year)</label>
-            <select class="fi" id="blkFilterYear" onchange="renderBlocksWarehouse()"></select>
+            <label for="blkFilterDay">اليوم (Day)</label>
+            <select class="fi" id="blkFilterDay" onchange="renderBlocksWarehouse()"></select>
           </div>
           <div class="blk-fld" style="min-width:140px">
             <label for="blkFilterMonth">الشهر (Month)</label>
             <select class="fi" id="blkFilterMonth" onchange="renderBlocksWarehouse()"></select>
           </div>
           <div class="blk-fld">
-            <label for="blkFilterDay">اليوم (Day)</label>
-            <select class="fi" id="blkFilterDay" onchange="renderBlocksWarehouse()"></select>
-          </div>
-          <div class="blk-fld">
-            <label for="blkQuickDate">تاريخ محدد سريع</label>
-            <input class="fi" id="blkQuickDate" type="date" onchange="applyBlkQuickDate(this.value)">
+            <label for="blkFilterYear">السنة (Year)</label>
+            <select class="fi" id="blkFilterYear" onchange="renderBlocksWarehouse()"></select>
           </div>
           <div class="blk-fld" style="min-width:130px">
             <label for="blkFilterGrade">الصنف / الكثافة</label>
             <select class="fi" id="blkFilterGrade" onchange="renderBlocksWarehouse()"></select>
-          </div>
-          <div class="blk-fld" style="flex:1;min-width:180px">
-            <label for="blkSearchInp">بحث سريع</label>
-            <input class="fi" id="blkSearchInp" type="text" placeholder="ابحث بالصنف أو المقاس أو الكود أو الرف..." oninput="renderBlocksWarehouse()">
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-            <button class="btn-outline" type="button" onclick="setBlkFilterToday()" title="عرض رصيد اليوم"><i class="ti ti-calendar-event"></i> اليوم</button>
-            <button class="btn-outline" type="button" onclick="setBlkFilterAllDates()" title="عرض كل الأيام والشهور"><i class="ti ti-calendar-stats"></i> الكل</button>
-            <button class="btn-outline" type="button" id="blkViewToggleBtn" onclick="toggleBlkViewMode()"><i class="ti ti-table"></i> <span>جدول / بطاقات</span></button>
           </div>
           <div class="blk-fld" style="min-width:150px">
             <label for="blkPeriodSel">الفترة (Period)</label>
@@ -7511,6 +7498,15 @@ tbody tr{transition:background-color .15s ease}
           <div class="blk-fld" id="blkPeriodItemBox" style="display:none;min-width:190px">
             <label for="blkPeriodItem">صنف معيّن / كل الأصناف</label>
             <select class="fi" id="blkPeriodItem" onchange="blkShowPeriod(); blkUpdateSelActions()"><option value="ALL">كل الأصناف</option></select>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <button class="btn-outline" type="button" onclick="setBlkFilterToday()" title="عرض رصيد اليوم"><i class="ti ti-calendar-event"></i> اليوم</button>
+            <button class="btn-outline" type="button" onclick="setBlkFilterAllDates()" title="عرض كل الأيام والشهور"><i class="ti ti-calendar-stats"></i> الكل</button>
+            <button class="btn-outline" type="button" id="blkViewToggleBtn" onclick="toggleBlkViewMode()"><i class="ti ti-table"></i> <span>جدول / بطاقات</span></button>
+          </div>
+          <div class="blk-fld" style="flex:1;min-width:180px">
+            <label for="blkSearchInp">بحث سريع</label>
+            <input class="fi" id="blkSearchInp" type="text" placeholder="ابحث بالصنف أو المقاس أو الكود أو الرف..." oninput="renderBlocksWarehouse()">
           </div>
           <div class="blk-sel-actions" id="blkSelActions">
             <span class="blk-sel-label"><i class="ti ti-calendar-check"></i> البيانات المحددة: <b id="blkSelLabel"></b></span>
@@ -19808,14 +19804,14 @@ async function blkSnapshotNow(btn) {
     const r = await api('blocksSnapshotNow', {});
     if (r && r.rev) serverDataRev = String(r.rev);
     setSyncStatus('ok', 'Inventory recorded in Sheets & Drive');
-    showToast('تم تسجيل جرد اليوم (' + r.items + ' صنف) في Google Sheets و Drive', 'success');
+    showToast('تم حفظ جرد اليوم الآن (' + r.items + ' صنف) في Google Sheets و Drive', 'success');
     blkShowPeriod();
   } catch (e) { setSyncStatus('error', e.message); showToast('تعذر تسجيل الجرد: ' + e.message, 'error'); }
   finally { if (btn) btn.disabled = false; }
 }
 async function blkInstallDailyTrigger(btn) {
   if (btn) btn.disabled = true;
-  try { const r = await api('installBlocksDailyTrigger', {}); showToast(r.message || 'تم تفعيل الجرد التلقائي', 'success'); }
+  try { const r = await api('installBlocksDailyTrigger', {}); showToast('تم تفعيل الجرد التلقائي — كل يوم الساعة 11:30 بالليل بيتحفظ جرد لجميع الكثافات بأعدادها النهائية', 'success'); }
   catch (e) { showToast('تعذر التفعيل: ' + e.message + ' — شغّل authorizeAll() مرة واحدة من محرر Apps Script', 'error'); }
   finally { if (btn) btn.disabled = false; }
 }
