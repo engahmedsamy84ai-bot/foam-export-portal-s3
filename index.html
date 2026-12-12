@@ -18941,7 +18941,7 @@ function initBlocksDateSelects() {
   if (!yrSel || !moSel || !dySel) return;
 
   const yearsSet = new Set([curY, String(Number(curY) + 1), String(Number(curY) - 1), '2024', '2025', '2026']);
-  (blocksWarehouseList || []).forEach(b => { if (b && b.year) yearsSet.add(String(b.year)); });
+  (blocksWarehouseList || []).forEach(b => { if (!b) return; const y = blkRowYMD(b).y; if (y) yearsSet.add(String(y)); });
   const years = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a));
   const prevY = yrSel.value || 'ALL';
   yrSel.innerHTML = `<option value="ALL">كل السنوات</option>` + years.map(y => `<option value="${y}">${y}</option>`).join('');
@@ -19117,7 +19117,18 @@ function resetBlkForm() {
   updateBlkLivePreview();
 }
 
+// Year/month/day of a block row. Older rows were saved before those columns existed,
+// so fall back to the row's own entry date instead of dropping the row from every filter.
+function blkRowYMD(b) {
+  const mE = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(b.entryDate || b.snapDate || ''));
+  const y = String(b.year || (mE ? mE[1] : '') || '');
+  const m = String(b.month || (mE ? mE[2] : '') || '').padStart(2, '0');
+  const d = String(b.day || (mE ? mE[3] : '') || '').padStart(2, '0');
+  return { y: y, m: m, d: d };
+}
 function getFilteredBlocks() {
+  const _bd = blkFullDate();
+  if (_bd) return (_blkBalKey === _bd && Array.isArray(_blkBalRows)) ? _blkBalRows : [];
   const yr = document.getElementById('blkFilterYear')?.value || 'ALL';
   const mo = document.getElementById('blkFilterMonth')?.value || 'ALL';
   const dy = document.getElementById('blkFilterDay')?.value || 'ALL';
@@ -19126,9 +19137,10 @@ function getFilteredBlocks() {
 
   return (Array.isArray(blocksWarehouseList) ? blocksWarehouseList : []).filter(b => {
     if (!b) return false;
-    if (yr !== 'ALL' && String(b.year || '') !== yr) return false;
-    if (mo !== 'ALL' && String(b.month || '').padStart(2, '0') !== mo) return false;
-    if (dy !== 'ALL' && String(b.day || '').padStart(2, '0') !== dy) return false;
+    const ymd = blkRowYMD(b);
+    if (yr !== 'ALL' && ymd.y !== yr) return false;
+    if (mo !== 'ALL' && ymd.m !== mo) return false;
+    if (dy !== 'ALL' && ymd.d !== dy) return false;
     if (gr !== 'ALL' && String(b.grade || '') !== gr) return false;
     if (q) {
       const hay = `${b.blockCode} ${b.itemName} ${b.grade} ${b.lengthCm}*${b.widthCm}*${b.heightCm} ${b.lengthCm}x${b.widthCm}x${b.heightCm} ${b.rackLocation} ${b.notes} ${b.entryDate}`.toLowerCase();
@@ -19258,6 +19270,7 @@ window.applyBlocksBackground = applyBlocksBackground;
 
 function renderBlocksWarehouse() {
   try { applyBlocksBackground(); } catch (e) {}
+  try { blkEnsureDayBalance(); } catch (e) {}
   if (!_blkInited && document.getElementById('blkFilterYear')) {
     initBlocksDateSelects();
     _blkInited = true;
@@ -19265,7 +19278,7 @@ function renderBlocksWarehouse() {
     initBlocksDateSelects();
   }
   const rows = getFilteredBlocks();
-  const canW = hasPageWrite('blocks');
+  const canW = hasPageWrite('blocks') && !blkBalMode();
 
   const navBadge = document.getElementById('blkNavBadge');
   const totalAllQty = (blocksWarehouseList || []).reduce((s, r) => s + (Number(r.qty) || 0), 0);
@@ -19282,7 +19295,7 @@ function renderBlocksWarehouse() {
 
   const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   setT('blkKpiQty', totalQty.toLocaleString());
-  setT('blkKpiRowsSub', `${rows.length} سجل مطابق`);
+  setT('blkKpiRowsSub', blkBalMode() ? `أرصدة يوم ${blkFullDate()}` : `${rows.length} سجل مطابق`);
   setT('blkKpiVol', totalVol.toFixed(3));
   setT('blkKpiKg', totalKg.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
   setT('blkKpiGrades', String(activeGrades));
@@ -19736,6 +19749,67 @@ function blkFillPeriodItems() {
   sel.innerHTML = '<option value="ALL">كل الأصناف</option>' + names.map(n => `<option value="${escAttr(n)}">${escapeChatHtml(n)}</option>`).join('');
   sel.value = names.indexOf(prev) >= 0 ? prev : 'ALL';
 }
+// ── Balance mode: when a full day is picked (year + month + day) the page shows that
+// day's closing balance for every block instead of the entry rows.
+var _blkBalKey = '', _blkBalRows = null, _blkBalBusy = false;
+function blkFullDate() {
+  const y = document.getElementById('blkFilterYear')?.value || 'ALL';
+  const m = document.getElementById('blkFilterMonth')?.value || 'ALL';
+  const d = document.getElementById('blkFilterDay')?.value || 'ALL';
+  if (y === 'ALL' || m === 'ALL' || d === 'ALL') return '';
+  return y + '-' + m + '-' + d;
+}
+function blkBalMode() { return !!blkFullDate(); }
+function blkBalMap(rows, date) {
+  return (Array.isArray(rows) ? rows : []).map(r => ({
+    blockId: 'bal_' + (r.blockId || r.blockCode || ''),
+    blockCode: r.blockCode, itemName: r.itemName, grade: r.grade,
+    colorHex: r.colorHex, colorName: r.colorName,
+    lengthCm: r.lengthCm, widthCm: r.widthCm, heightCm: r.heightCm,
+    qty: Number(r.closeQty) || 0,
+    totalVolumeM3: Number(r.totalVolumeM3) || 0, totalWeightKg: Number(r.totalWeightKg) || 0,
+    rackLocation: r.rackLocation, entryDate: date, movementType: 'رصيد آخر اليوم'
+  }));
+}
+async function blkEnsureDayBalance() {
+  const date = blkFullDate();
+  if (!date) { _blkBalKey = ''; _blkBalRows = null; return; }
+  if (_blkBalKey === date || _blkBalBusy) return;
+  _blkBalBusy = true;
+  try {
+    const r = await api('blocksPeriodData', { filter: { period: 'day', refDate: date } });
+    _blkBalKey = date;
+    _blkBalRows = blkBalMap(r.summary, date);
+  } catch (e) {
+    _blkBalKey = date; _blkBalRows = [];
+    showToast('تعذر تحميل رصيد اليوم: ' + e.message, 'error');
+  } finally {
+    _blkBalBusy = false;
+    try { renderBlocksWarehouse(); } catch (e) {}
+  }
+}
+
+// ── Daily closing balances for the whole من/إلى range → PDF + Excel saved in Drive
+async function downloadBlocksRangeBalances(btn, kind) {
+  kind = kind === 'xlsx' ? 'xlsx' : 'pdf';
+  const f = blkSelFilter();
+  if (!f.period || f.period !== 'range') { showToast('اختار "من تاريخ الفترة" و"إلى تاريخ الفترة" الأول.', 'error'); return; }
+  if (btn) btn.disabled = true;
+  try {
+    setSyncStatus('saving', 'Building daily balances ' + kind.toUpperCase() + '…');
+    await blkFlushAllPendingQty();
+    const r = await api('blocksRangeBalanceReport', { kind: kind, filter: f, logoDataUrl: blkCurrentLogoDataUrl() });
+    downloadPdfBase64(r.fileName, r.base64, r.mime);
+    setSyncStatus('ok', 'Daily balances saved to Drive');
+    showToast('تم تجهيز ' + r.fileName + ' — ' + r.days + ' يوم، ' + r.totalQty + ' بلوك — واتحفظ في فولدر على Drive', 'success');
+    if (r.folderUrl && confirm('تم حفظ التقرير في Google Drive.\nهل تريد فتح الفولدر الآن؟')) window.open(r.folderUrl, '_blank', 'noopener');
+  } catch (e) {
+    setSyncStatus('error', 'Daily balances failed: ' + e.message);
+    showToast('تعذر تجهيز تقرير الأرصدة: ' + e.message, 'error');
+  } finally { if (btn) btn.disabled = false; }
+}
+window.downloadBlocksRangeBalances = downloadBlocksRangeBalances;
+
 function blkOnPeriodChange() {
   const fEl = document.getElementById('blkPeriodFrom'), tEl = document.getElementById('blkPeriodTo');
   if (fEl && tEl) {
@@ -19757,6 +19831,10 @@ function blkPeriodHtml(r) {
   const k = (lbl, val, c) => `<div class="blkp-kpi" style="background:${c}"><small>${lbl}</small><b>${val}</b></div>`;
   const chg = v => v > 0 ? `<span class="blkp-pos">+${n(v, 0)}</span>` : v < 0 ? `<span class="blkp-neg">${n(v, 0)}</span>` : '0';
   let h = `<div class="blkp-head"><b><i class="ti ti-calendar-stats"></i> ${escapeChatHtml(rg.label || '')}</b><span>${r.fallbackFromEntries ? 'لا توجد لقطات جرد يومية بعد — القيم من تواريخ الإدخال' : 'أيام مسجّلة بالجرد: ' + (r.snapshotDays || 0)}</span></div>`;
+  h += `<div class="blkp-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px">` +
+    `<button class="btn-outline" type="button" onclick="downloadBlocksRangeBalances(this,'pdf')"><i class="ti ti-file-type-pdf"></i> تقرير أرصدة كل يوم (PDF)</button>` +
+    `<button class="btn-outline" type="button" onclick="downloadBlocksRangeBalances(this,'xlsx')"><i class="ti ti-file-spreadsheet"></i> نفس التقرير Excel</button>` +
+    `</div>`;
   h += '<div class="blkp-kpis">' + k('الأصناف', n(t.items, 0), 'linear-gradient(135deg,#2563eb,#1d4ed8)') + k('رصيد أول الفترة', n(t.openQty, 0), 'linear-gradient(135deg,#0ea5e9,#0284c7)') +
     k('رصيد آخر الفترة', n(t.closeQty, 0), 'linear-gradient(135deg,#f97316,#ea580c)') + k('الفرق', n(t.change, 0), 'linear-gradient(135deg,#ec4899,#db2777)') +
     k('الحجم m³', n(t.vol, 3), 'linear-gradient(135deg,#10b981,#059669)') + k('الوزن كجم', n(t.kg, 1), 'linear-gradient(135deg,#8b5cf6,#7c3aed)') + '</div>';
