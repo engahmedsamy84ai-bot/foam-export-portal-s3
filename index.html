@@ -5371,6 +5371,10 @@ tbody tr{transition:background-color .15s ease}
 #page-blocks .blkp-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:11px;color:#64748b;font-weight:700}
 #page-blocks .blkp-det{margin-top:8px}#page-blocks .blkp-det summary{cursor:pointer;font-weight:800;font-size:12px;color:#1e3a8a}
 
+/* login error shake */
+@keyframes loginShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+#loginErr.shake{animation:loginShake .4s ease}
+
 /* ═══════════ WELCOME SPLASH (glass + animated) ═══════════ */
 #welcomeSplash{
   position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
@@ -5378,7 +5382,7 @@ tbody tr{transition:background-color .15s ease}
   background:radial-gradient(1200px 800px at 20% 10%,#1e3a8a 0%,transparent 60%),
              radial-gradient(1000px 700px at 85% 90%,#0e7490 0%,transparent 60%),
              linear-gradient(135deg,#0b1229,#0f1b3d 55%,#0a1a2f);
-  opacity:0;transition:opacity .6s ease;
+  opacity:1;
 }
 #welcomeSplash.wl-show{opacity:1}
 #welcomeSplash.wl-hide{opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
@@ -5440,6 +5444,23 @@ tbody tr{transition:background-color .15s ease}
   color:#fff;font-weight:700;font-size:14px;letter-spacing:.5px;background:linear-gradient(135deg,rgba(59,130,246,.55),rgba(34,211,238,.4));
   backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(59,130,246,.4);opacity:0;animation:wlFade .6s ease 2.4s forwards;transition:transform .2s,box-shadow .2s}
 .wl-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 34px rgba(34,211,238,.55)}
+.wl-card::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:30px 30px 0 0;
+  background:linear-gradient(90deg,#3b82f6,#22d3ee,#a78bfa)}
+.wl-eyebrow{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.66);
+  font-weight:700;margin-bottom:18px;transform:translateZ(20px);opacity:0;animation:wlFade .7s ease .35s forwards}
+.wl-eyebrow::after{content:"";display:block;width:40px;height:2px;margin:10px auto 0;border-radius:2px;
+  background:linear-gradient(90deg,#60a5fa,#22d3ee)}
+.wl-status{margin-top:9px;font-size:12.5px;color:rgba(255,255,255,.62);font-weight:600;letter-spacing:.2px;
+  transform:translateZ(20px);opacity:0;animation:wlFade .7s ease 2.05s forwards}
+.wl-status.done{color:#86efac}
+.wl-dots{display:inline-flex;gap:3px;margin-left:7px;vertical-align:middle}
+.wl-dots i{width:3px;height:3px;border-radius:50%;background:currentColor;display:block;animation:wlDot 1.2s ease-in-out infinite}
+.wl-dots i:nth-child(2){animation-delay:.15s}.wl-dots i:nth-child(3){animation-delay:.3s}
+@keyframes wlDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+.wl-foot{margin-top:28px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;
+  color:rgba(255,255,255,.45);font-weight:600;letter-spacing:.5px;transform:translateZ(15px);
+  opacity:0;animation:wlFade .7s ease 2.7s forwards}
+.wl-sep{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.35)}
 @media (prefers-reduced-motion:reduce){
   #welcomeSplash *,#welcomeSplash *::before,#welcomeSplash *::after{animation-duration:.01s!important;animation-delay:0s!important}
 }
@@ -9094,6 +9115,28 @@ function togglePass() {
   ic.className = f.type === 'password' ? 'ti ti-eye' : 'ti ti-eye-off';
 }
 
+function showLoginError(res) {
+  const err = document.getElementById('loginErr');
+  if (!err) return;
+  const span = err.querySelector('span');
+  const max = Number(res && res.maxAttempts) || 5;
+  let msg = 'Incorrect username or password.';
+  if (res && res.locked) {
+    msg = 'Too many wrong attempts. Sign-in is blocked for 15 minutes.';
+  } else if (res && typeof res.remaining === 'number') {
+    const left = Math.max(0, Number(res.remaining));
+    if (left === 0) msg = 'Incorrect username or password. Sign-in is now blocked for 15 minutes.';
+    else msg = 'Incorrect username or password. ' + left + (left === 1 ? ' attempt' : ' attempts') + ' left before sign-in is blocked for 15 minutes.';
+  }
+  if (span) span.textContent = msg;
+  err.style.display = 'flex';
+  err.classList.remove('shake');
+  void err.offsetWidth;
+  err.classList.add('shake');
+  const pass = document.getElementById('loginPass');
+  if (pass && !(res && res.locked)) { try { pass.focus(); } catch (e) {} }
+}
+
 async function doLogin() {
   const u = document.getElementById('loginUser').value.trim();
   const p = document.getElementById('loginPass').value.trim();
@@ -9107,11 +9150,12 @@ async function doLogin() {
   try {
     loginRes = await api('login', { username: u, password: p }, false);
   } catch (e) {
-    loginRes = { ok: false, error: e.message };
+    const pl = (e && e.payload) || {};
+    loginRes = { ok: false, error: e.message, remaining: pl.remaining, maxAttempts: pl.maxAttempts, locked: pl.locked };
   }
   if (!loginRes.ok) {
     if (!/Wrong/.test(loginRes.error)) showToast(loginRes.error, 'error');
-    err.style.display = 'flex';
+    showLoginError(loginRes);
     return;
   }
   err.style.display = 'none';
@@ -9341,6 +9385,7 @@ function showWelcomeSplash(username) {
     }
 
     const safeUser = String(username || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const stamp = new Date().toLocaleString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
 
     const el = document.createElement('div');
     el.id = 'welcomeSplash';
@@ -9349,11 +9394,14 @@ function showWelcomeSplash(username) {
       '<span class="wl-orb o1"></span><span class="wl-orb o2"></span><span class="wl-orb o3"></span>' +
       cubes + bubs +
       '<div class="wl-card" id="wlCard">' +
+        '<div class="wl-eyebrow">Secure session &middot; Export Portal</div>' +
         '<div class="wl-logo-wrap"><div class="wl-logo">' + logoHtml + '</div></div>' +
         '<div class="wl-title">' + wordsHtml + '</div>' +
         '<div class="wl-user">Signed in as <b>' + safeUser + '</b></div>' +
+        '<div class="wl-status" id="wlStatus">Preparing your workspace<span class="wl-dots"><i></i><i></i><i></i></span></div>' +
         '<div class="wl-bar"><i></i></div>' +
         '<button class="wl-btn" id="wlEnterBtn" type="button">Enter Portal &rarr;</button>' +
+        '<div class="wl-foot"><span>' + stamp + '</span><span class="wl-sep"></span><span>Press Enter</span></div>' +
       '</div>';
     document.body.appendChild(el);
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('wl-show')));
@@ -9387,6 +9435,8 @@ function showWelcomeSplash(username) {
       el.classList.add('wl-hide');
       setTimeout(() => el.remove(), 800);
     }
+    const stEl = el.querySelector('#wlStatus');
+    setTimeout(() => { if (stEl && !closed) { stEl.classList.add('done'); stEl.textContent = 'Workspace ready'; } }, DURATION - 900);
     timer = setTimeout(close, DURATION);
     el.querySelector('#wlEnterBtn').addEventListener('click', close);
     document.addEventListener('keydown', onKey);
@@ -9418,9 +9468,9 @@ async function enterPortal(loginRes) {
   applyPermissions(loginRes.me);
   if (typeof updateChatVisibilityForRole === 'function') updateChatVisibilityForRole();
 
+  showWelcomeSplash(u);
   document.getElementById('loginPage').style.display = 'none';
   document.getElementById('appShell').style.display = 'flex';
-  showWelcomeSplash(u);
   document.getElementById('topbarUser').textContent = u;
   document.getElementById('avatarInitial').textContent = u[0].toUpperCase();
   updateInternetStatusLED();
@@ -12520,7 +12570,9 @@ async function api(action, payload = {}, needsSession = true) {
       showToast('Session expired. Please log in again.', 'error');
       setTimeout(() => location.reload(), 1500);
     }
-    throw new Error(data.error || 'Server error');
+    const err = new Error(data.error || 'Server error');
+    err.payload = data;
+    throw err;
   }
   return data;
 }
