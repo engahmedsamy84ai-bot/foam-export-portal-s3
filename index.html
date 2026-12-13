@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
 <title>Foam Industries — Global Export Portal (S3)</title>
+<!-- BUILD: 2026-12-13-blocks-v3 -->
+<script>window.APP_BUILD="2026-12-13-blocks-v3";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -5499,6 +5501,16 @@ tbody tr{transition:background-color .15s ease}
   opacity:0;animation:wlFade .7s ease 2.7s forwards}
 .wl-sep{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.35)}
 @media (max-width:820px){
+  .wl-card{width:min(560px,92vw);padding:34px 20px 26px;border-radius:24px}
+  .wl-logo-wrap{width:118px;height:118px;margin-bottom:16px}
+  .wl-logo{width:104px;height:104px}
+  .wl-eyebrow{font-size:9.5px;letter-spacing:.26em;margin-bottom:14px}
+  .wl-title{font-size:clamp(19px,5.4vw,25px)}
+  .wl-user{margin-top:10px;font-size:13.5px}
+  .wl-status{font-size:11.5px}
+  .wl-bar{width:78%;margin-top:20px}
+  .wl-btn{margin-top:18px;padding:11px 26px}
+  .wl-foot{margin-top:20px;font-size:10px}
   .wl-orb{filter:blur(40px);opacity:.4}
   .wl-card{backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
   .wl-cube{backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -7632,6 +7644,15 @@ tbody tr{transition:background-color .15s ease}
             <label for="blkPeriodItem">صنف معيّن / كل الأصناف</label>
             <select class="fi" id="blkPeriodItem" onchange="blkShowPeriod(); blkUpdateSelActions()"><option value="ALL">كل الأصناف</option></select>
           </div>
+          <div class="blk-fld" style="min-width:190px">
+            <label for="blkNumView">الرقم المعروض على كل بلوك</label>
+            <select class="fi" id="blkNumView" onchange="setBlkNumView(this.value)">
+              <option value="current">الوضع الحالي (الرصيد)</option>
+              <option value="added">وارد جديد (من الصبح)</option>
+              <option value="withdrawn">منصرف للتشغيل (من الصبح)</option>
+              <option value="returned">مرتجع للمخزن (من الصبح)</option>
+            </select>
+          </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
             <button class="btn-outline" type="button" onclick="setBlkFilterToday()" title="عرض رصيد اليوم"><i class="ti ti-calendar-event"></i> اليوم</button>
             <button class="btn-outline" type="button" onclick="setBlkFilterAllDates()" title="عرض كل الأيام والشهور"><i class="ti ti-calendar-stats"></i> الكل</button>
@@ -7723,7 +7744,7 @@ tbody tr{transition:background-color .15s ease}
               </div>
               <div>
                 <label>عدد البلوكات (الكمية) *</label>
-                <input class="fi" id="blkQty" type="number" min="0" step="1" value="10" oninput="updateBlkLivePreview()">
+                <input class="fi" id="blkQty" type="number" min="0" step="1" value="10" oninput="updateBlkLivePreview();updateBlkMovePreview()">
               </div>
               <div>
                 <label>الكثافة الفعلية (كجم / م³)</label>
@@ -7731,12 +7752,13 @@ tbody tr{transition:background-color .15s ease}
               </div>
               <div>
                 <label>حالة الحركة</label>
-                <select class="fi" id="blkMovementType">
-                  <option value="In Stock">رصيد بالمخزن (In Stock)</option>
-                  <option value="Added">وارد إنتاج جديد (Added)</option>
-                  <option value="Withdrawn">منصرف للتشغيل (Withdrawn)</option>
-                  <option value="Returned">مرتجع للمخزن (Returned)</option>
+                <select class="fi" id="blkMovementType" onchange="updateBlkMovePreview()">
+                  <option value="In Stock">رصيد المخزن — الرقم النهائي (In Stock)</option>
+                  <option value="Added">وارد إنتاج جديد — يتضاف (Added)</option>
+                  <option value="Withdrawn">منصرف للتشغيل — يتخصم (Withdrawn)</option>
+                  <option value="Returned">مرتجع للمخزن — يتضاف (Returned)</option>
                 </select>
+                <div id="blkMovePreview" style="margin-top:6px;font-size:11.5px;font-weight:800;color:#0e7490;display:none"></div>
               </div>
               <div>
                 <label>مكان التخزين / الرف (Rack)</label>
@@ -8713,6 +8735,40 @@ let recordOrdersOnlineList = [];
 let blocksWarehouseList = [];
 // +1 / -1 clicks that are not yet confirmed by the server (blockId -> {qty,timer,inFlight,dirty,tries,holdUntil})
 const blkQtyPending = new Map();
+let blkNumView = 'current';
+let blkTodayMoves = { date: '', byBlock: {}, totals: { addedQty: 0, withdrawnQty: 0, returnedQty: 0 } };
+
+function setBlkNumView(v) {
+  blkNumView = ['current', 'added', 'withdrawn', 'returned'].indexOf(v) >= 0 ? v : 'current';
+  const sel = document.getElementById('blkNumView');
+  if (sel && sel.value !== blkNumView) sel.value = blkNumView;
+  renderBlocksWarehouse();
+}
+
+async function loadBlkTodayMoves(force) {
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    if (!force && blkTodayMoves.date === today) return;
+    const r = await api('blockMovesToday', { date: today });
+    if (r && r.ok) blkTodayMoves = { date: r.date || today, byBlock: r.byBlock || {}, totals: r.totals || {} };
+  } catch (e) { /* the numbers just fall back to the balance */ }
+}
+
+function blkNumFor(b) {
+  const m = blkTodayMoves.byBlock[String(b.blockId)] || {};
+  if (blkNumView === 'added') return Number(m.addedQty) || 0;
+  if (blkNumView === 'withdrawn') return Number(m.withdrawnQty) || 0;
+  if (blkNumView === 'returned') return Number(m.returnedQty) || 0;
+  return Number(b.qty) || 0;
+}
+
+function blkNumLabel() {
+  if (blkNumView === 'added') return 'وارد جديد';
+  if (blkNumView === 'withdrawn') return 'منصرف للتشغيل';
+  if (blkNumView === 'returned') return 'مرتجع للمخزن';
+  return 'الوضع الحالي';
+}
+window.setBlkNumView = setBlkNumView;
 const BLK_COLORS = [
   { hex: '#f59e0b', hex2: '#fbbf24', name: 'ذهبي (Amber)' },
   { hex: '#0ea5e9', hex2: '#38bdf8', name: 'سماوي (Sky)' },
@@ -9434,12 +9490,12 @@ function showWelcomeSplash(username) {
     ).join('');
 
     let cubes = '', bubs = '';
-    const CUBES = (window.innerWidth < 820) ? 5 : 14;
+    const CUBES = (window.innerWidth < 820) ? 0 : 6;
     for (let i = 0; i < CUBES; i++) {
       const s = 28 + Math.random() * 64;
       cubes += '<span class="wl-cube" style="--s:' + s.toFixed(0) + 'px;--x:' + (Math.random() * 96).toFixed(1) + '%;--d:' + (9 + Math.random() * 10).toFixed(1) + 's;--dl:-' + (Math.random() * 14).toFixed(1) + 's"></span>';
     }
-    const BUBS = (window.innerWidth < 820) ? 7 : 22;
+    const BUBS = (window.innerWidth < 820) ? 5 : 10;
     for (let i = 0; i < BUBS; i++) {
       const b = 6 + Math.random() * 16;
       bubs += '<span class="wl-bub" style="--b:' + b.toFixed(0) + 'px;--x:' + (Math.random() * 100).toFixed(1) + '%;--d:' + (6 + Math.random() * 8).toFixed(1) + 's;--dl:-' + (Math.random() * 10).toFixed(1) + 's"></span>';
@@ -19290,6 +19346,7 @@ function initBlocksWarehouseUI() {
   if (dInp && !dInp.value) dInp.value = new Date().toISOString().slice(0, 10);
   updateBlkLivePreview();
   _blkInited = true;
+  loadBlkTodayMoves(true).then(() => renderBlocksWarehouse());
   renderBlocksWarehouse();
 }
 
@@ -19609,7 +19666,10 @@ function renderBlocksWarehouse() {
           <div class="blk-qty-bar">
             <div class="blk-stepper">
               ${canW ? `<button class="blk-step-btn minus" type="button" onclick="adjustBlkQty('${escAttr(b.blockId)}', -1)" title="سحب 1 بلوك">-1</button>` : ''}
-              <span class="blk-qty-num" id="blkQtyNum_${escAttr(b.blockId)}">${Number(b.qty) || 0} ${isLow ? '⚠️' : ''}</span>
+              <div style="text-align:center">
+                <div class="blk-m-lbl" style="margin-bottom:2px">${blkNumLabel()}</div>
+                <span class="blk-qty-num" id="blkQtyNum_${escAttr(b.blockId)}">${blkNumFor(b)} ${(blkNumView === 'current' && isLow) ? '⚠️' : ''}</span>
+              </div>
               ${canW ? `<button class="blk-step-btn plus" type="button" onclick="adjustBlkQty('${escAttr(b.blockId)}', 1)" title="إضافة 1 بلوك">+1</button>` : ''}
             </div>
             <div style="display:flex;gap:5px;align-items:center">
@@ -19648,6 +19708,38 @@ function renderBlocksWarehouse() {
   }
 }
 
+function blkMoveIsDelta(t) {
+  return t === 'Added' || t === 'Withdrawn' || t === 'Returned';
+}
+
+function blkCurrentBalance() {
+  if (!blkEditingId) return 0;
+  const b = blocksWarehouseList.find(x => String(x.blockId) === String(blkEditingId));
+  return b ? (Number(b.qty) || 0) : 0;
+}
+
+function updateBlkMovePreview() {
+  const box = document.getElementById('blkMovePreview');
+  const sel = document.getElementById('blkMovementType');
+  const qtyEl = document.getElementById('blkQty');
+  if (!box || !sel || !qtyEl) return;
+  const t = String(sel.value || 'In Stock');
+  const entered = Math.max(0, Number(qtyEl.value) || 0);
+  if (!blkMoveIsDelta(t)) {
+    box.style.display = 'block';
+    box.style.color = '#0f172a';
+    box.textContent = 'الرصيد النهائي للمخزن: ' + entered + ' بلوك';
+    return;
+  }
+  const base = blkCurrentBalance();
+  const next = (t === 'Withdrawn') ? Math.max(0, base - entered) : (base + entered);
+  const sign = (t === 'Withdrawn') ? '−' : '+';
+  box.style.display = 'block';
+  box.style.color = next < 0 ? '#dc2626' : '#0e7490';
+  box.textContent = 'الرصيد الحالي ' + base + '  ' + sign + ' ' + entered + '  =  الرصيد بعد الحركة: ' + next + ' بلوك';
+}
+window.updateBlkMovePreview = updateBlkMovePreview;
+
 async function saveBlockWarehouseEntry() {
   const itemName = String(document.getElementById('blkItemName')?.value || '').trim();
   if (!itemName) { showToast('يرجى كتابة اسم الصنف أولاً.', 'error'); return; }
@@ -19671,6 +19763,7 @@ async function saveBlockWarehouseEntry() {
         qty: Number(document.getElementById('blkQty')?.value) || 0,
         density: Number(document.getElementById('blkDensity')?.value) || 0,
         movementType: String(document.getElementById('blkMovementType')?.value || 'In Stock'),
+        moveQty: Number(document.getElementById('blkQty')?.value) || 0,
         rackLocation: String(document.getElementById('blkRack')?.value || '').trim(),
         notes: String(document.getElementById('blkNotes')?.value || '').trim(),
         entryDate,
@@ -19681,11 +19774,12 @@ async function saveBlockWarehouseEntry() {
     };
     const r = await api('saveBlockItem', payload);
     if (r && r.rev) serverDataRev = String(r.rev);
+    await loadBlkTodayMoves(true);
     if (r && r.record) {
       const idx = blocksWarehouseList.findIndex(x => String(x.blockId) === String(r.record.blockId));
       if (idx >= 0) blocksWarehouseList[idx] = r.record;
       else blocksWarehouseList.unshift(r.record);
-      blkQtyPending.set(r.record.blockId, { qty: Number(r.record.qty) || 0, timer: null, inFlight: false, dirty: false, tries: 0, holdUntil: Date.now() + 6000 });
+      blkQtyPending.set(r.record.blockId, { qty: Number(r.record.qty) || 0, lastSaved: Number(r.record.qty) || 0, timer: null, inFlight: false, dirty: false, tries: 0, holdUntil: Date.now() + 6000 });
     }
     const driveBtn = document.getElementById('blkTodayDriveBtn');
     const drvUrl = (r && (r.saveDateFolderUrl || r.folderUrl)) || '';
@@ -19698,7 +19792,8 @@ async function saveBlockWarehouseEntry() {
     renderBlocksWarehouse();
     savePortalCache(currentLoggedUser);
     setSyncStatus('ok', 'Online · Saved Blocks & Daily Inventory to Drive & Sheets');
-    showToast(`تم حفظ البلوك وتسجيل جرد اليوم تلقائياً في Google Sheets و Drive (Blocks_Warehouse/${r.saveDate || ''}).`, 'success');
+    const newQty = (r && r.record) ? (Number(r.record.qty) || 0) : 0;
+    showToast('تم الحفظ — الرصيد الفعلي بقى ' + newQty + ' بلوك. الأرشيف الكامل بيتعمل تقفيل اليوم.', 'success');
   } catch (e) {
     setSyncStatus('error', 'Save failed: ' + e.message);
     showToast('خطأ في حفظ البلوك: ' + e.message, 'error');
@@ -20296,9 +20391,12 @@ async function blkFlushQty(blockId) {
   try {
     setSyncStatus('saving', 'Auto-syncing block count & daily inventory…');
     const rec = Object.assign({}, b, { qty: sentQty });
-    const r = await api('saveBlockItem', { record: rec });
+    const stepDelta = sentQty - (Number.isFinite(p.lastSaved) ? p.lastSaved : (Number(b.qty) || 0));
+    const r = await api('saveBlockItem', { record: rec, light: true, step: true, stepDelta: stepDelta });
     if (r && r.rev) serverDataRev = String(r.rev);
     p.tries = 0;
+    p.lastSaved = sentQty;
+    loadBlkTodayMoves(true);
     if (r && r.record) {
       const idx = blocksWarehouseList.findIndex(x => String(x.blockId) === String(blockId));
       if (idx >= 0) {
@@ -20337,7 +20435,7 @@ async function blkFlushQty(blockId) {
 function adjustBlkQty(blockId, delta) {
   const b = blocksWarehouseList.find(x => String(x.blockId) === String(blockId));
   if (!b) return;
-  const p = blkQtyPending.get(blockId) || { qty: Number(b.qty) || 0, timer: null, inFlight: false, dirty: false, tries: 0, holdUntil: 0 };
+  const p = blkQtyPending.get(blockId) || { qty: Number(b.qty) || 0, lastSaved: Number(b.qty) || 0, timer: null, inFlight: false, dirty: false, tries: 0, holdUntil: 0 };
   const nextQty = Math.max(0, p.qty + Number(delta));
   if (nextQty === p.qty) return;
   p.qty = nextQty;
@@ -20375,6 +20473,7 @@ function editBlockItem(blockId) {
   const hd = document.getElementById('blkFormHeading');
   if (hd) hd.textContent = 'تعديل بيانات البلوك: ' + (b.blockCode || b.itemName);
   toggleBlkFormCard(true);
+  updateBlkMovePreview();
   document.getElementById('blkFormCard')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
