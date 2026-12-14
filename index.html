@@ -3901,6 +3901,27 @@ tbody tr{transition:background-color .15s ease}
 .so-ai-grid{display:grid;grid-template-columns:160px 200px 1fr auto;gap:10px;align-items:end}
 .so-ai-grid label{font-size:11px;font-weight:700;color:var(--ink-3)}
 .so-ai-actions{display:flex;gap:6px}
+.so-ai-top{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:12px;align-items:end;margin-bottom:10px}
+.so-ai-top label,.so-ai-prov label{font-size:11px;font-weight:700;color:var(--ink-3)}
+.so-ai-note{font-size:11.5px;line-height:1.5;color:#475569;background:rgba(238,242,255,.8);border:1px solid #c7d2fe;border-radius:11px;padding:8px 11px}
+.so-ai-note i{color:#4f46e5;margin-right:5px}
+.so-ai-prov-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.so-ai-prov{border-radius:14px;padding:11px;background:var(--pbg);border:1.5px solid rgba(148,163,184,.3);display:flex;flex-direction:column;gap:4px;transition:transform .2s,box-shadow .2s}
+.so-ai-prov:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(15,23,42,.1)}
+.so-ai-prov.on{border-color:var(--pc);box-shadow:0 0 0 2px color-mix(in srgb,var(--pc) 25%,transparent)}
+.so-ai-prov.removing{opacity:.55}
+.so-ai-prov .fi{height:32px;font-size:12px}
+.so-ai-prov-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.so-ai-prov-ico{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;background:var(--pc);flex-shrink:0;animation:navIcoPulse 2.6s ease-in-out infinite}
+.so-ai-prov-name{font-size:12px;font-weight:800;color:#0f172a;line-height:1.25;flex:1;min-width:0}
+.so-ai-badge{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;font-size:9px;font-weight:900;letter-spacing:.04em;vertical-align:middle}
+.so-ai-badge.free{background:#dcfce7;color:#15803d}.so-ai-badge.paid{background:#fee2e2;color:#b91c1c}
+.so-ai-state{font-size:10px;font-weight:800;color:var(--pc);white-space:nowrap}
+.so-ai-prov-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap}
+.so-ai-prov-foot a{font-size:11px;font-weight:800;color:var(--pc);text-decoration:none;display:inline-flex;align-items:center;gap:3px}
+.so-ai-remove{border:0;background:transparent;color:#b91c1c;font-size:10.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:3px;padding:0}
+@media (max-width:1200px){.so-ai-prov-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.so-ai-prov-grid,.so-ai-top{grid-template-columns:1fr}}
 .so-convert{margin-bottom:12px;overflow:hidden;position:relative}
 .so-convert::before{content:"";position:absolute;inset:-40% -10% auto auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.16),transparent 65%);pointer-events:none}
 .so-convert-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;position:relative}
@@ -5679,6 +5700,29 @@ tbody tr{transition:background-color .15s ease}
   .wl-cube{backdrop-filter:none;-webkit-backdrop-filter:none}
   .wl-card::before{animation:none;opacity:.35}
 }
+/* phones / tablets: light, steady version (3D, moving blurred lights and blur filters made Safari shake and reload) */
+@media (max-width:820px),(hover:none) and (pointer:coarse){
+  #welcomeSplash{perspective:none;height:100vh;height:100dvh;inset:0 auto auto 0;width:100%;
+    background:radial-gradient(120% 70% at 15% 5%,#1e40af 0%,transparent 60%),radial-gradient(120% 70% at 90% 95%,#0e7490 0%,transparent 60%),
+               radial-gradient(70% 45% at 70% 45%,rgba(139,92,246,.35) 0%,transparent 70%),linear-gradient(135deg,#0b1229,#0f1b3d 55%,#0a1a2f);
+    contain:layout paint;overscroll-behavior:none;touch-action:none}
+  #welcomeSplash.wl-hide{transform:none}
+  .wl-orb,.wl-cube{display:none !important}
+  .wl-bub{will-change:transform}
+  .wl-card{transform-style:flat;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+    background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.07));transform:translate3d(0,24px,0);
+    box-shadow:0 20px 50px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.45)}
+  #welcomeSplash.wl-show .wl-card{transform:translate3d(0,0,0)}
+  .wl-card::before{display:none}
+  .wl-logo-wrap,.wl-title,.wl-user{transform:none !important}
+  .wl-logo-wrap::before,.wl-logo-wrap::after{will-change:transform}
+  .wl-logo{animation:none;box-shadow:0 0 0 6px rgba(255,255,255,.15),0 0 34px rgba(96,165,250,.65)}
+  .wl-word{filter:none;transform:translate3d(0,12px,0);animation-name:wlWordM}
+  .wl-word.hl{animation:wlWordM .8s cubic-bezier(.2,.9,.3,1) forwards;background-size:100% 100%}
+  .wl-dots i{animation-name:wlDotM}
+}
+@keyframes wlWordM{to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes wlDotM{0%,100%{opacity:.25}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){
   #welcomeSplash *,#welcomeSplash *::before,#welcomeSplash *::after{animation-duration:.01s!important;animation-delay:0s!important}
 }
@@ -6667,15 +6711,22 @@ tbody tr{transition:background-color .15s ease}
 
         <!-- admin only: AI provider + key (the key never comes back to the browser) -->
         <div class="card so-ai-settings" id="soAiSettings" style="display:none">
-          <div class="sec-title"><i class="ti ti-key"></i> AI settings <small style="font-weight:600;color:var(--ink-4)">(admin only · key is stored on the server, never shown again)</small></div>
-          <div class="so-ai-grid">
-            <div><label>Provider</label><select class="fi" id="soAiProvider" onchange="soAiProviderChanged()"><option value="gemini">Google Gemini</option><option value="claude">Anthropic Claude</option></select></div>
-            <div><label>Model</label><input class="fi" id="soAiModel" type="text" placeholder="gemini-3.5-flash-lite"></div>
-            <div><label>API key</label><input class="fi" id="soAiKey" type="password" autocomplete="new-password" placeholder="Paste the API key (leave empty to keep the current one)"></div>
-            <div class="so-ai-actions">
-              <button class="setting-save-btn" type="button" onclick="saveSoAiSettings(false)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
-              <button class="btn-outline" type="button" onclick="saveSoAiSettings(true)" title="Remove the saved key"><i class="ti ti-trash"></i>Remove key</button>
-            </div>
+          <div class="sec-title"><i class="ti ti-key"></i> AI settings <small style="font-weight:600;color:var(--ink-4)">(admin only · keys are stored on the server and never shown again)</small></div>
+          <div class="so-ai-top">
+            <div><label>Which AI to use</label>
+              <select class="fi" id="soAiPreferred">
+                <option value="auto">Auto — free first, switch automatically when busy</option>
+                <option value="gemini">Google Gemini first</option>
+                <option value="openrouter">OpenRouter first</option>
+                <option value="groq">Groq first</option>
+                <option value="openai">ChatGPT (OpenAI) first</option>
+                <option value="claude">Claude first</option>
+              </select></div>
+            <div class="so-ai-note"><i class="ti ti-info-circle"></i>Add one or more keys. If a model is busy or stopped, the next model / company is used automatically. <b>Free:</b> Gemini, OpenRouter, Groq. <b>Paid:</b> ChatGPT, Claude.</div>
+          </div>
+          <div class="so-ai-prov-grid" id="soAiProviders"></div>
+          <div class="so-ai-actions" style="margin-top:10px">
+            <button class="setting-save-btn" type="button" onclick="saveSoAiSettings()"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
           </div>
         </div>
 
@@ -9963,7 +10014,7 @@ async function enterPortal(loginRes) {
     `User "${u}" signed into Foam Industries Global Export Portal at ${currentLoginTimestamp}.`
   );
   if (typeof initPortalChat === 'function') initPortalChat();
-  showWelcomeBanner(u);
+  if (!document.getElementById('welcomeSplash')) showWelcomeBanner(u);   // the Welcome screen already greets the user
 }
 
 // ═══ WELCOME MESSAGE (after login / sign-up) ═══
@@ -11520,44 +11571,73 @@ async function loadSmartPricing(force) {
   return smartPricing;
 }
 
+var SO_AI_LOOK = {
+  gemini:     { ico: 'ti-brand-google', c: '#2563eb', bg: 'linear-gradient(135deg,#eff6ff,#dbeafe)' },
+  openrouter: { ico: 'ti-route',        c: '#7c3aed', bg: 'linear-gradient(135deg,#f5f3ff,#ede9fe)' },
+  groq:       { ico: 'ti-bolt',         c: '#ea580c', bg: 'linear-gradient(135deg,#fff7ed,#ffedd5)' },
+  openai:     { ico: 'ti-brand-openai', c: '#059669', bg: 'linear-gradient(135deg,#ecfdf5,#d1fae5)' },
+  claude:     { ico: 'ti-sparkles',     c: '#b45309', bg: 'linear-gradient(135deg,#fffbeb,#fef3c7)' }
+};
 async function loadSoAiStatus() {
   const chip = document.getElementById('soAiChip'), txt = document.getElementById('soAiChipText');
   try {
     const r = await api('getSmartAiStatus', {}, true);
     SO.aiConfigured = !!r.configured;
+    SO.aiStatus = r;
+    const names = (r.providers || []).filter(p => p.configured).map(p => p.label.replace(/\s*\(.*\)$/, ''));
     if (chip) chip.className = 'so-ai-chip ' + (r.configured ? 'on' : 'off');
-    if (txt) txt.textContent = r.configured ? ('AI ready · ' + (r.provider === 'claude' ? 'Claude' : 'Gemini')) : 'AI not set · built-in reader';
+    if (txt) txt.textContent = r.configured ? ('AI ready · ' + names.slice(0, 2).join(' + ') + (names.length > 2 ? ' +' + (names.length - 2) : '')) : 'AI not set · built-in reader';
     const btn = document.getElementById('soAiSettingsBtn');
     if (btn) btn.style.display = r.canEdit ? '' : 'none';
-    const pv = document.getElementById('soAiProvider'), md = document.getElementById('soAiModel');
-    if (pv) pv.value = r.provider || 'gemini';
-    if (md) md.value = r.model || '';
+    if (r.canEdit) renderSoAiProviders(r);
   } catch (e) {
     if (chip) chip.className = 'so-ai-chip off';
     if (txt) txt.textContent = 'AI offline';
   }
 }
 
+function renderSoAiProviders(r) {
+  const box = document.getElementById('soAiProviders');
+  if (!box) return;
+  const pref = document.getElementById('soAiPreferred');
+  if (pref) pref.value = r.preferred || 'auto';
+  box.innerHTML = (r.providers || []).map(p => {
+    const lk = SO_AI_LOOK[p.id] || SO_AI_LOOK.gemini;
+    const opts = (p.models || []).map(m => `<option value="${soEsc(m)}">`).join('');
+    return `<div class="so-ai-prov ${p.configured ? 'on' : ''}" data-prov="${soEsc(p.id)}" style="--pc:${lk.c};--pbg:${lk.bg}">
+      <div class="so-ai-prov-head">
+        <span class="so-ai-prov-ico"><i class="ti ${lk.ico}"></i></span>
+        <div class="so-ai-prov-name">${soEsc(p.label)}<span class="so-ai-badge ${p.free ? 'free' : 'paid'}">${p.free ? 'FREE' : 'PAID'}</span></div>
+        <span class="so-ai-state">${p.configured ? '✓ ' + soEsc(p.keyHint || 'key saved') : 'no key'}</span>
+      </div>
+      <label>API key</label>
+      <input class="fi" type="password" autocomplete="new-password" data-f="key" placeholder="${p.configured ? 'Saved — paste a new key to replace it' : 'Paste the API key'}">
+      <label>Model</label>
+      <input class="fi" type="text" data-f="model" list="soAiModels_${soEsc(p.id)}" value="${soEsc(p.model || '')}"><datalist id="soAiModels_${soEsc(p.id)}">${opts}</datalist>
+      <div class="so-ai-prov-foot">
+        <a href="${soEsc(p.keyUrl)}" target="_blank" rel="noopener"><i class="ti ti-external-link"></i>Get ${p.free ? 'a free' : 'an'} API key</a>
+        ${p.configured ? `<button type="button" class="so-ai-remove" onclick="this.closest('.so-ai-prov').dataset.clear='1';this.closest('.so-ai-prov').classList.add('removing');this.textContent='Will be removed on Save'"><i class="ti ti-trash"></i>Remove key</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
 function toggleSoAiSettings() {
   const b = document.getElementById('soAiSettings');
   if (b) b.style.display = b.style.display === 'none' ? '' : 'none';
 }
-function soAiProviderChanged() {
-  const pv = document.getElementById('soAiProvider').value;
-  document.getElementById('soAiModel').value = pv === 'claude' ? 'claude-sonnet-5-5' : 'gemini-3.5-flash-lite';
-}
-async function saveSoAiSettings(clearKey) {
-  if (clearKey && !confirm('Remove the saved AI key?')) return;
+
+async function saveSoAiSettings() {
+  const providers = [...document.querySelectorAll('#soAiProviders .so-ai-prov')].map(c => ({
+    id: c.dataset.prov,
+    key: c.querySelector('[data-f="key"]').value.trim(),
+    model: c.querySelector('[data-f="model"]').value.trim(),
+    clearKey: c.dataset.clear === '1'
+  }));
+  if (providers.some(p => p.clearKey) && !confirm('Remove the selected AI key(s)?')) return;
   try {
-    const keyEl = document.getElementById('soAiKey');
-    await api('saveSmartAiConfig', {
-      provider: document.getElementById('soAiProvider').value,
-      model: document.getElementById('soAiModel').value.trim(),
-      key: clearKey ? '' : keyEl.value.trim(),
-      clearKey: !!clearKey
-    }, true);
-    keyEl.value = '';
-    showToast(clearKey ? 'AI key removed.' : 'AI settings saved.', 'success');
+    const r = await api('saveSmartAiConfig', { providers: providers, preferred: document.getElementById('soAiPreferred').value }, true);
+    showToast('AI settings saved · ' + r.count + ' AI provider(s) ready.', 'success');
     loadSoAiStatus();
   } catch (e) { showToast('AI settings: ' + e.message, 'error'); }
 }
@@ -11603,6 +11683,33 @@ function soFileChosen(file) {
   reader.readAsDataURL(file);
 }
 
+// photo → max 1800 px JPEG (a 2.5 MB phone photo becomes ~300-500 KB)
+function soShrinkImage(src) {
+  return new Promise(resolve => {
+    const fallback = () => resolve({ base64: SO.file.base64, mime: SO.file.mime });
+    try {
+      const img = new Image();
+      const url = typeof src === 'string' ? src : URL.createObjectURL(src);
+      img.onload = () => {
+        try {
+          const max = 1800, sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+          const cv = document.createElement('canvas');
+          cv.width = Math.round(img.naturalWidth * sc); cv.height = Math.round(img.naturalHeight * sc);
+          const ctx = cv.getContext('2d');
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+          ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          const d = cv.toDataURL('image/jpeg', 0.85);
+          cv.width = cv.height = 0;
+          if (typeof src !== 'string') URL.revokeObjectURL(url);
+          resolve({ base64: d.split(',')[1], mime: 'image/jpeg' });
+        } catch (e) { fallback(); }
+      };
+      img.onerror = fallback;
+      img.src = url;
+    } catch (e) { fallback(); }
+  });
+}
+
 function soGuessMime(name) {
   const n = String(name || '').toLowerCase();
   if (n.endsWith('.pdf')) return 'application/pdf';
@@ -11619,7 +11726,10 @@ function soShowFile() {
   if (!SO.file) { chip.style.display = 'none'; img.style.display = 'none'; return; }
   chip.style.display = '';
   chip.innerHTML = `<i class="ti ti-paperclip"></i>${soEsc(SO.file.name)} · ${soFmt(SO.file.size / 1024, 0)} KB`;
-  if (/^image\/(png|jpeg|webp|gif)/.test(SO.file.mime)) { img.src = SO.file.dataUrl; img.style.display = ''; }
+  if (/^image\/(png|jpeg|webp|gif|heic|heif)/.test(SO.file.mime)) {
+    try { if (SO._prevUrl) URL.revokeObjectURL(SO._prevUrl); SO._prevUrl = SO.file.raw ? URL.createObjectURL(SO.file.raw) : SO.file.dataUrl; } catch (e) { SO._prevUrl = SO.file.dataUrl; }
+    img.src = SO._prevUrl; img.style.display = '';
+  }
   else img.style.display = 'none';
 }
 
@@ -11743,19 +11853,22 @@ async function soAnalyze() {
         if (n.endsWith('.xls')) { showToast('Old .xls format: open it in Excel and save as .xlsx or .csv, then upload again.', 'error'); return; }
         text = n.endsWith('.xlsx') ? await soXlsxToText(SO.file.raw) : await SO.file.raw.text();
         if (!text.trim()) { showToast('The sheet looks empty.', 'error'); return; }
+      } else if (/^image\//.test(SO.file.mime)) {
+        const small = await soShrinkImage(SO.file.raw || SO.file.dataUrl);
+        b64 = small.base64; mime = small.mime;
       } else { b64 = SO.file.base64; mime = SO.file.mime; }
     }
   } catch (e) { showToast('Could not read the file: ' + e.message, 'error'); return; }
 
   btn.disabled = true; btn.classList.add('busy');
-  btn.querySelector('span').textContent = 'AI is reading the order…';
+  btn.querySelector('span').textContent = 'AI is reading the order… (up to 1 min)';
   try {
     let items = [], via = '';
     try {
       const r = await api('smartOrderAnalyze', { mode: SO.mode, text: text, base64: b64, mime: mime, fileName: SO.file ? SO.file.name : '' }, true);
       items = r.items || [];
-      via = r.provider === 'claude' ? 'Claude' : 'Gemini';
-      SO.aiProvider = via + ' · ' + (r.model || '');
+      via = (r.providerLabel || r.provider || 'AI').replace(/\s*\(.*\)$/, '') + ' · ' + (r.model || '');
+      SO.aiProvider = via;
       if (r.client && !document.getElementById('soClient').value) document.getElementById('soClient').value = r.client;
       if (r.notes) document.getElementById('soNotes').value = r.notes;
     } catch (e) {
@@ -12302,8 +12415,26 @@ async function savePermissions() {
   showToast('Permissions saved.', 'success');
 }
 
+// Smart Order position in the menu: staff → right after Quotation · clients → right before Order Request
+function soPlaceNavItem() {
+  try {
+    ['.nav-item', '.mb-item'].forEach(sel => {
+      const so = document.querySelector(sel + '[data-page="smartorder"]');
+      if (!so) return;
+      if (isClientSelfAccount) {
+        const req = [...document.querySelectorAll(sel + '[data-page="orderrequest"]')].find(x => x.parentNode === so.parentNode) || document.querySelector(sel + '[data-page="orderrequest"]');
+        if (req && req.parentNode) req.parentNode.insertBefore(so, req);
+      } else {
+        const q = document.querySelector(sel + '[data-page="quotation"]');
+        if (q && q.parentNode) q.after(so);
+      }
+    });
+  } catch (e) {}
+}
+
 function computePageVisibility(me) {
   myPerms = me;
+  soPlaceNavItem();
   const pageVisible = {
     dashboard: !isClientSelfAccount && hasPageRead('dashboard'),
     clients: hasPageRead('clients'),
