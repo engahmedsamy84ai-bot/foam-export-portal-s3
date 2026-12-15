@@ -3,9 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#e8eef6">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Foam Industries — Global Export Portal (S3)</title>
 <!-- BUILD: 2026-12-13-blocks-v3 -->
-<script>window.APP_BUILD="2026-12-15-smart-order-ar-v2";</script>
+<script>window.APP_BUILD="2026-12-13-blocks-v3";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -103,7 +109,7 @@ html,body{
   max-width:420px;
   width:100%;
   background:rgba(255,255,255,0.97);
-  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border:1px solid rgba(15,23,42,0.1);
   border-left:4px solid var(--emerald);
   color:var(--ink);
@@ -173,7 +179,7 @@ html,body{
   padding:7px 14px;
   border-radius:999px;
   background:rgba(255,255,255,0.82);
-  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border:1px solid rgba(255,255,255,0.95);
   font-size:11.5px;
   font-weight:700;
@@ -655,7 +661,7 @@ body.net-online .net-pill.online{
 }
 .dev-signature{
   background:rgba(255,255,255,0.84);
-  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border:1px solid rgba(255,255,255,0.95);
   padding:6px 13px;
   border-radius:999px;
@@ -912,7 +918,7 @@ body.net-online .net-pill.online{
   position:fixed;
   inset:0;
   background:rgba(15,23,42,0.45);
-  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
   z-index:45;
 }
 .sidebar-overlay.open{display:block}
@@ -1101,7 +1107,7 @@ body.net-online .net-pill.online{
   transform:translateX(-50%);
   z-index:80;
   background:rgba(255,255,255,0.94);
-  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
   border:1px solid rgba(29,78,216,0.2);
   border-radius:16px;
   padding:8px;
@@ -1554,7 +1560,7 @@ body.net-online .net-pill.online{
 }
 .kpi{
   background:var(--glass-strong);
-  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   border:1px solid var(--glass-border);
   border-radius:14px;
   padding:11px 13px;
@@ -1811,7 +1817,7 @@ body.net-online .net-pill.online{
 }
 .tbl-wrap{
   background:var(--glass-strong);
-  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   border:1px solid var(--glass-border);
   border-radius:14px;
   overflow:hidden;
@@ -2518,7 +2524,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   position:fixed;
   inset:0;
   background:rgba(15,23,42,0.52);
-  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   z-index:1500;
   align-items:center;
   justify-content:center;
@@ -4013,12 +4019,6 @@ tbody tr{transition:background-color .15s ease}
 .so-tbl td.so-calc{font-weight:700;color:#334155;white-space:nowrap;text-align:right}
 .so-tbl td.so-amt{font-weight:800;color:#4338ca;white-space:nowrap;text-align:right}
 .so-tbl tr.so-low td{background:rgba(254,243,199,.55)}
-.so-tbl tr.so-review td{background:rgba(254,226,226,.6)}
-.so-tbl tr.so-review td:first-child{box-shadow:inset 3px 0 0 #ef4444}
-.so-rev-chip{display:inline-block;margin-left:4px;font-size:11px;line-height:1;color:#b91c1c;font-weight:800;vertical-align:middle}
-.so-review-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;padding:8px 10px;border-radius:11px;
-  background:#fef2f2;border:1.5px solid #fecaca;color:#991b1b;font-size:11.5px;font-weight:700;line-height:1.6}
-.so-review-bar .so-rev-item{background:#fff;border:1px solid #fecaca;border-radius:7px;padding:2px 7px;font-weight:600}
 .so-tbl tr.so-empty td{text-align:center;color:var(--ink-4);padding:16px;font-size:12px}
 .so-conf{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:4px;vertical-align:middle}
 .so-ship-title{margin-top:14px;display:flex;align-items:center;gap:6px}
@@ -5289,7 +5289,7 @@ tbody tr{transition:background-color .15s ease}
 #page-blocks .blk-hero-left{position:relative;z-index:2;display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto}
 #page-blocks .blk-hero-cube{
   width:44px;height:44px;border-radius:13px;flex-shrink:0;
-  background:rgba(255,255,255,.15);backdrop-filter:blur(8px);
+  background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border:1px solid rgba(255,255,255,.28);
   display:flex;align-items:center;justify-content:center;
   animation:blkFloat3D 3.4s ease-in-out infinite;
@@ -5304,7 +5304,7 @@ tbody tr{transition:background-color .15s ease}
 #page-blocks .blk-hero-sub{font-family:'Cairo','Inter',sans-serif;font-size:11px;color:rgba(255,255,255,.88);margin-top:1px;font-weight:600;white-space:nowrap}
 #page-blocks .blk-hero-actions{position:relative;z-index:2;display:flex;align-items:center;gap:7px;flex-wrap:wrap;flex:1 1 auto;justify-content:flex-end}
 #page-blocks .blk-btn-glass{
-  border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.16);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   color:#fff;padding:9px 15px;border-radius:11px;font-size:12.5px;font-weight:700;cursor:pointer;
   display:inline-flex;align-items:center;gap:7px;transition:transform .16s ease,background .16s ease;
 }
@@ -5698,7 +5698,7 @@ tbody tr{transition:background-color .15s ease}
 @keyframes wlBar{to{width:100%}}
 .wl-btn{margin-top:22px;padding:12px 34px;border:1px solid rgba(255,255,255,.45);border-radius:99px;cursor:pointer;
   color:#fff;font-weight:700;font-size:14px;letter-spacing:.5px;background:linear-gradient(135deg,rgba(59,130,246,.55),rgba(34,211,238,.4));
-  backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(59,130,246,.4);opacity:0;animation:wlFade .6s ease 2.4s forwards;transition:transform .2s,box-shadow .2s}
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(59,130,246,.4);opacity:0;animation:wlFade .6s ease 2.4s forwards;transition:transform .2s,box-shadow .2s}
 .wl-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 34px rgba(34,211,238,.55)}
 .wl-card::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:30px 30px 0 0;
   background:linear-gradient(90deg,#3b82f6,#22d3ee,#a78bfa)}
@@ -5773,6 +5773,39 @@ html.wl-lock,html.wl-lock body{overflow:hidden !important;height:100%;overscroll
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style id="fi-ios-patch">
+/* ===== iPhone / Safari fixes ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#e8eef6;color-scheme:light}
+body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:none}
+button,a,select,summary,label,[onclick]{touch-action:manipulation}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+/* background behind the login: one stable layer with a colour fallback (no blank / blue frame while the photo loads) */
+.global-backdrop,.login-backdrop{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;
+  background:linear-gradient(135deg,#eaf2fb 0%,#dbe8f6 48%,#f1f5f9 100%);-webkit-transform:translateZ(0);transform:translateZ(0)}
+.global-backdrop img,.login-backdrop img{display:block;position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#loginPage{height:100vh;height:100dvh;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding-top:calc(16px + env(safe-area-inset-top));padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}
+/* Safari autofill paints inputs light blue: keep the glass look */
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,textarea:-webkit-autofill,select:-webkit-autofill{
+  -webkit-box-shadow:0 0 0 1000px #fff inset !important;box-shadow:0 0 0 1000px #fff inset !important;
+  -webkit-text-fill-color:#0f172a !important;caret-color:#0f172a;transition:background-color 9999s ease-out 0s}
+/* iOS zooms the page when a field under 16px gets focus */
+@supports (-webkit-touch-callout:none){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea{font-size:16px !important}
+}
+/* gentle entrance for the login card */
+.login-box{animation:fiLoginIn .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fiLoginIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.login-box{animation:none}}
+/* Smart Order: numbers centred, Arabic text reads right-to-left correctly */
+.so-tbl input.fi[inputmode=decimal]{text-align:center}
+.so-tbl input.fi[dir=auto],#soText,#soNotes{unicode-bidi:plaintext}
+</style>
+<script>
+/* HTML-escape helper used by every table/card that prints user-typed text */
+window.fiEsc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');};
+</script>
 </head>
 <body>
 
@@ -5781,17 +5814,17 @@ html.wl-lock,html.wl-lock body{overflow:hidden !important;height:100%;overscroll
 
 <!-- Global Clean Bright Shipping Backdrop -->
 <div class="global-backdrop">
-  <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=2000&q=85"
-       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=85';"
-       alt="Global Container Shipping Logistics">
+  <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1600&q=72"
+       onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=72';"
+       alt="Global Container Shipping Logistics" decoding="async" referrerpolicy="no-referrer">
 </div>
 
 <!-- ═══════════ 1. TRANSPARENT GLASSMORPHIC LOGIN FRONT PAGE ═══════════ -->
 <div id="loginPage">
   <div class="login-backdrop">
-    <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=2000&q=85"
-         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=85';"
-         alt="Container Ship & International Trade">
+    <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1600&q=72"
+         onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=72';"
+         alt="Container Ship & International Trade" decoding="async" fetchpriority="high" referrerpolicy="no-referrer">
   </div>
 
   <!-- Live Internet Connection LED Status Pill -->
@@ -6844,7 +6877,7 @@ html.wl-lock,html.wl-lock body{overflow:hidden !important;height:100%;overscroll
               <img id="soPreviewImg" class="so-preview" alt="" style="display:none">
             </div>
             <input type="file" id="soFile" style="display:none" onchange="soFileChosen(this.files && this.files[0])">
-            <textarea id="soText" class="fi so-text" style="display:none" placeholder="Paste the customer's WhatsApp message or order text here…&#10;e.g.  200x100x5 cm D25 blue — 40 pcs&#10;       190*90*10  D30 white 25 قطعة"></textarea>
+            <textarea id="soText" dir="auto" class="fi so-text" style="display:none" placeholder="Paste the customer's WhatsApp message or order text here…&#10;e.g.  200x100x5 cm D25 blue — 40 pcs&#10;       190*90*10  D30 white 25 قطعة"></textarea>
             <div class="so-input-actions">
               <button class="so-analyze-btn" type="button" id="soAnalyzeBtn" onclick="soAnalyze()"><i class="ti ti-sparkles"></i><span>Read &amp; standardize with AI</span></button>
               <span class="so-hint" id="soAnalyzeHint">AI reads the order, converts the sizes and matches each line to your price list.</span>
@@ -6886,7 +6919,7 @@ html.wl-lock,html.wl-lock body{overflow:hidden !important;height:100%;overscroll
             <div class="so-sum-card"><span>Shipping</span><b id="soSumShip">0.00</b></div>
             <div class="so-sum-card grand"><span>Instant price</span><b id="soSumTotal">0.00</b></div>
           </div>
-          <div><label class="so-notes-lbl">Notes</label><textarea class="fi" id="soNotes" rows="2" placeholder="Delivery notes, AI remarks…"></textarea></div>
+          <div><label class="so-notes-lbl">Notes</label><textarea class="fi" id="soNotes" dir="auto" rows="2" placeholder="Delivery notes, AI remarks…"></textarea></div>
           <div class="no-actions so-actions">
             <button class="qt-glass-btn so-save" type="button" id="soSaveBtn" data-write="smartorder" onclick="soSave()"><i class="ti ti-device-floppy"></i>Save · Sheets &amp; Drive</button>
             <button class="qt-glass-btn" type="button" onclick="soDownload('xlsx')"><i class="ti ti-file-spreadsheet"></i>Excel</button>
@@ -9598,12 +9631,12 @@ function renderMessagesFeed() {
         <div class="msg-left">
           <div class="msg-ico ${icoClass}"><i class="ti ${icoName}"></i></div>
           <div style="min-width:0;flex:1">
-            <div class="msg-title">${item.title}</div>
-            <div class="msg-desc">${item.details}</div>
+            <div class="msg-title">${fiEsc(item.title)}</div>
+            <div class="msg-desc">${fiEsc(item.details)}</div>
             <div class="msg-meta">
-              <span><i class="ti ti-user"></i> <strong>${item.user}</strong></span>
+              <span><i class="ti ti-user"></i> <strong>${fiEsc(item.user)}</strong></span>
               <span><i class="ti ti-clock"></i> ${item.timestamp}</span>
-              <span class="badge ba"><i class="ti ti-mail"></i> ${item.emailStatus}</span>
+              <span class="badge ba"><i class="ti ti-mail"></i> ${fiEsc(item.emailStatus)}</span>
             </div>
           </div>
         </div>
@@ -10263,7 +10296,7 @@ function renderTracking() {
   if (!sel) return;
   const allOrds = getCombinedOrders();
   const prev = sel.value;
-  sel.innerHTML = allOrds.map(o => `<option value="${o.ordNo}">${o.ordNo}</option>`).join('');
+  sel.innerHTML = allOrds.map(o => `<option value="${fiEsc(o.ordNo)}">${fiEsc(o.ordNo)}</option>`).join('');
   if (prev && allOrds.some(o => o.ordNo === prev)) sel.value = prev;
   const body = document.getElementById('trkBody');
   const o = allOrds.find(x => x.ordNo === sel.value);
@@ -11381,8 +11414,8 @@ function renderProductionTable() {
       : '';
     return `
     <tr>
-      <td class="ord-no">${o.ordNo}</td>
-      <td>${o.client}</td>
+      <td class="ord-no">${fiEsc(o.ordNo)}</td>
+      <td>${fiEsc(o.client)}</td>
       <td>${fmtDate(o.expDate)}</td>
       <td><strong>${netKg.toLocaleString()}</strong></td>
       <td><strong>${Number(o.plasticKg).toLocaleString()}</strong></td>
@@ -11390,7 +11423,7 @@ function renderProductionTable() {
         <button class="btn-outline" type="button" onclick="downloadOrder('${o.ordNo}')" style="padding:4px 10px;font-size:11.5px" ${o.driveLink ? '' : 'disabled'}><i class="ti ti-download"></i>download order</button>
       </td>
       <td>
-        ${o.packingLink ? `<a href="${o.packingLink}" target="_blank" style="font-size:11px;font-weight:700;color:var(--royal)">${o.packingName}</a><br>` : ''}
+        ${o.packingLink ? `<a href="${o.packingLink}" target="_blank" style="font-size:11px;font-weight:700;color:var(--royal)">${fiEsc(o.packingName)}</a><br>` : ''}
         ${o.packingPdfName ? `<span style="font-size:10.5px;color:var(--ink-4)">PDF: ${o.packingPdfName}</span><br>` : ''}
         ${canWriteProd ? `<button class="btn-outline" type="button" onclick="triggerPackingUpload('${o.ordNo}')" style="padding:4px 10px;font-size:11.5px;margin-top:4px"><i class="ti ti-upload"></i>Upload</button>` : ''}
       </td>
@@ -11398,7 +11431,7 @@ function renderProductionTable() {
       <td>
         <select class="fi" style="padding:5px 8px;font-size:11.5px;width:auto" ${canFullProd ? '' : 'disabled'} onchange="updateOrderStatus('${o.ordNo}', this.value)">
           ${extraStage}
-          ${PRODUCTION_STAGES.map(x => `<option value="${x.name}" ${curStage === x.name ? 'selected' : ''}>${x.pct}% ${x.name}</option>`).join('')}
+          ${PRODUCTION_STAGES.map(x => `<option value="${fiEsc(x.name)}" ${curStage === x.name ? 'selected' : ''}>${x.pct}% ${x.name}</option>`).join('')}
         </select>
       </td>
     </tr>
@@ -11641,7 +11674,13 @@ function soDateStr(v) {
 }
 
 function soEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-function soNum(v) { const n = parseFloat(String(v == null ? '' : v).replace(/,/g, '.')); return isFinite(n) ? n : 0; }
+function soNum(v) {
+  let s = soArDigits(String(v == null ? '' : v)).replace(/\s+/g, '');
+  if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');   // 1,500 = fifteen hundred
+  else s = s.replace(/,/g, '.');
+  const n = parseFloat(s);
+  return isFinite(n) ? n : 0;
+}
 function soFmt(n, dp) { return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp }); }
 function soCanWrite() { return typeof hasPageWrite === 'function' ? hasPageWrite('smartorder') : true; }
 
@@ -11921,7 +11960,7 @@ var SO_COLOURS = [['white', /white|ابيض|أبيض|بيضا/i], ['blue', /blue
 
 function soDetectColour(s) { for (const [c, re] of SO_COLOURS) if (re.test(s)) return c.charAt(0).toUpperCase() + c.slice(1); return ''; }
 function soDetectDensity(s) {
-  let m = /\bD\s?-?\s?(\d{2})\b/i.exec(s) || /(?:density|كثافة|كثافه)\s*[:=]?\s*(\d{2})/i.exec(s) || /\b(\d{2})\s*(?:kg\/?m3|kg\/m³|كجم\/م|ك\/م)/i.exec(s);
+  let m = /(?:\bD|(?:^|\s)\u062f)\s?-?\s?(\d{2})\b/i.exec(s) || /(?:density|كثافة|كثافه)\s*[:=]?\s*(\d{2})/i.exec(s) || /\b(\d{2})\s*(?:kg\/?m3|kg\/m³|كجم\/م|ك\/م)/i.exec(s);
   return m ? soNum(m[1]) : 0;
 }
 function soToCmMm(a, b, c, uAll, uThk) {
@@ -11938,8 +11977,44 @@ function soToCmMm(a, b, c, uAll, uThk) {
   if (w > l && l > 0) { const x = w; w = l; l = x; }
   return { widthCm: +w.toFixed(2), lengthCm: +l.toFixed(2), thicknessMm: +t.toFixed(2) };
 }
+// Arabic-Indic / Persian / full-width digits -> 0-9, Arabic decimal & thousand marks -> . and ,
+// and the invisible direction marks that WhatsApp / Word add around Arabic text are removed
 function soArDigits(t) {
-  return String(t || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٫/g, '.').replace(/،/g, ',');
+  return String(t == null ? '' : t)
+    .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u061c\ufeff\u0640]/g, '')
+    .replace(/\u00a0/g, ' ')
+    .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[\u06f0-\u06f9]/g, d => String(d.charCodeAt(0) - 0x06F0))
+    .replace(/[\uff10-\uff19]/g, d => String(d.charCodeAt(0) - 0xFF10))
+    .replace(/\u066b/g, '.')
+    .replace(/[\u066c\u060c]/g, ',')
+    .replace(/[\u2212\u2013\u2014]/g, '-');
+}
+// same word, different spelling (أ إ آ -> ا · ى -> ي · ة -> ه): used only for matching, never for what is saved
+function soArNorm(t) { return String(t == null ? '' : t).replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627').replace(/\u0649/g, '\u064a').replace(/\u0629/g, '\u0647'); }
+function soUnit(u) {
+  u = String(u || '').trim().toLowerCase();
+  if (!u) return '';
+  if (/^(cm|\u0633\u0645|\u0633\u0646\u062a\u064a)$/.test(u)) return 'cm';
+  if (/^(mm|\u0645\u0645|\u0645\u0644\u064a|\u0645\u0644\u0644\u064a|\u0645\u064a\u0644\u064a)$/.test(u)) return 'mm';
+  if (/^(m|\u0645|\u0645\u062a\u0631)$/.test(u)) return 'm';
+  if (/^(in|inch|"|\u0628\u0648\u0635\u0647|\u0627\u0646\u0634|\u0627\u0646\u062c)$/.test(u)) return 'in';
+  return '';
+}
+async function soReadTextSmart(file) {   // CSV from Arabic Excel is often Windows-1256, not UTF-8
+  const u8 = new Uint8Array(await file.arrayBuffer());
+  let enc = 'utf-8';
+  if (u8[0] === 0xFF && u8[1] === 0xFE) enc = 'utf-16le';
+  else if (u8[0] === 0xFE && u8[1] === 0xFF) enc = 'utf-16be';
+  else { try { new TextDecoder('utf-8', { fatal: true }).decode(u8); } catch (e) { enc = 'windows-1256'; } }
+  let t;
+  try { t = new TextDecoder(enc).decode(u8); } catch (e) { t = new TextDecoder('utf-8').decode(u8); }
+  return t.replace(/^\uFEFF/, '');
+}
+function soNormInput(el) {   // Arabic keyboards type ٦٠ : turn it into 60 while typing
+  if (!el || el.getAttribute('inputmode') !== 'decimal') return;
+  const v = el.value, n = soArDigits(v);
+  if (n !== v) { const pos = el.selectionStart; el.value = n; try { el.setSelectionRange(pos, pos); } catch (e) {} }
 }
 function soDetectWeight(s) {
   const t = /(\d+(?:[.,]\d+)?)\s*(?:طن|ton|tons|t\b)/i.exec(s);
@@ -11956,13 +12031,15 @@ function soParseLabeled(s) {
   return { m: { index: 0, 0: '' }, dims: soToCmMm(W, L, T, '', tu || '') };
 }
 function soParseLine(line) {
-  const s = soArDigits(line);
-  const re = /(\d+(?:[.,]\d+)?)\s*(cm|mm|m|in|inch|")?\s*[x×*X\/]\s*(\d+(?:[.,]\d+)?)\s*(cm|mm|m|in|inch|")?\s*[x×*X\/]\s*(\d+(?:[.,]\d+)?)\s*(cm|mm|m|in|inch|سم|مم|")?/i;
+  const s = soArNorm(soArDigits(line));
+  const UN = '(mm|cm|inch|in|"|\u0633\u0646\u062a\u064a|\u0633\u0645|\u0645\u0644\u0644\u064a|\u0645\u064a\u0644\u064a|\u0645\u0644\u064a|\u0645\u0645|\u0645\u062a\u0631|\u0645|\u0628\u0648\u0635\u0647|\u0627\u0646\u0634|\u0627\u0646\u062c|m)(?![\\u0621-\\u064Aa-zA-Z])';
+  const NUM = '(\\d+(?:[.,]\\d+)?)', SEP = '(?:[x\u00d7*X\\/]|\u0641\u064a)';
+  const re = new RegExp(NUM + '\\s*(?:' + UN + ')?\\s*' + SEP + '\\s*' + NUM + '\\s*(?:' + UN + ')?\\s*' + SEP + '\\s*' + NUM + '\\s*(?:' + UN + ')?', 'i');
   const m = re.exec(s);
   let dims, rest;
   if (m) {
-    const uThk = (m[6] || '').replace('سم', 'cm').replace('مم', 'mm');
-    dims = soToCmMm(m[1], m[3], m[5], m[2] || m[4] || (uThk === 'mm' ? '' : uThk), uThk);
+    const u1 = soUnit(m[2]), u2 = soUnit(m[4]), u3 = soUnit(m[6]);
+    dims = soToCmMm(m[1], m[3], m[5], u1 || u2 || (u3 === 'mm' ? '' : u3), u3);
     rest = (s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length));
   } else {
     const lab = soParseLabeled(s);
@@ -11974,8 +12051,8 @@ function soParseLine(line) {
   // "195/120/10  6030" → 60 pcs, density 30
   const glued = /(?:^|\s)(\d{1,3})(1\d|2\d|3\d|40|45|50|55|60)(?=\s|$)/.exec(rest);
   const restNoW = rest.replace(/(\d+(?:[.,]\d+)?)\s*(?:طن|ton|tons|kg|كجم|كج|كيلو)/gi, ' ');
-  let q = /(\d+)\s*(?:pcs?|pieces?|sheets?|nos?|units?|قطعة|قطعه|قطع|لوح|الواح|ألواح|فرخ|مرتبة|مرتبه|حبة|حبه)/i.exec(restNoW)
-    || /(?:qty|quantity|pcs|عدد|العدد|الكمية|الكميه|كمية)\s*[:=\-]?\s*(\d+)/i.exec(restNoW)
+  let q = /(\d{1,3}(?:,\d{3})+|\d+)\s*(?:pcs?|pieces?|sheets?|nos?|units?|قطعة|قطعه|قطع|لوح|الواح|ألواح|فرخ|مرتبة|مرتبه|حبة|حبه)/i.exec(restNoW)
+    || /(?:qty|quantity|pcs|عدد|العدد|الكمية|الكميه|كمية|كميه)\s*[:=\-]?\s*(\d{1,3}(?:,\d{3})+|\d+)/i.exec(restNoW)
     || /(?:^|\s)[x×*]\s*(\d+)\b/i.exec(restNoW);
   let density = soDetectDensity(s);
   if (!q && !density && glued && !/\s\d+\s+\d+/.test(rest.trim())) {
@@ -12040,7 +12117,7 @@ async function soAnalyze() {
       if (SO.mode === 'excel') {
         const n = SO.file.name.toLowerCase();
         if (n.endsWith('.xls')) { showToast('Old .xls format: open it in Excel and save as .xlsx or .csv, then upload again.', 'error'); return; }
-        text = n.endsWith('.xlsx') ? await soXlsxToText(SO.file.raw) : await SO.file.raw.text();
+        text = n.endsWith('.xlsx') ? await soXlsxToText(SO.file.raw) : await soReadTextSmart(SO.file.raw);
         if (!text.trim()) { showToast('The sheet looks empty.', 'error'); return; }
       } else if (/^image\//.test(SO.file.mime)) {
         const small = await soShrinkImage(SO.file.raw || SO.file.dataUrl);
@@ -12054,7 +12131,7 @@ async function soAnalyze() {
   try {
     let items = [], via = '';
     try {
-      const r = await api('smartOrderAnalyze', { mode: SO.mode, text: text, base64: b64, mime: mime, fileName: SO.file ? SO.file.name : '' }, true);
+      const r = await api('smartOrderAnalyze', { mode: SO.mode, text: soArDigits(text), base64: b64, mime: mime, fileName: SO.file ? SO.file.name : '' }, true);
       items = r.items || [];
       via = (r.providerLabel || r.provider || 'AI').replace(/\s*\(.*\)$/, '') + ' · ' + (r.model || '');
       SO.aiProvider = via;
@@ -12136,11 +12213,9 @@ function renderSoRows(items) {
 function soRowHtml(it, i) {
   const conf = it.confidence == null ? 1 : Number(it.confidence);
   const dot = conf >= 0.85 ? '#10b981' : (conf >= 0.6 ? '#f59e0b' : '#ef4444');
-  const rvNote = String(it.reviewNote || '').trim();
-  const rv = !!(it.needsReview || rvNote);
-  const inp = (k, v, type, extra) => `<td><input class="fi" data-k="${k}" type="${type || 'number'}" ${type === 'text' ? '' : 'step="any" min="0"'} value="${soEsc(v == null ? '' : v)}" ${extra || ''} oninput="soRowChanged(this)"></td>`;
-  return `<tr class="${conf < 0.6 ? 'so-low' : ''}${rv ? ' so-review' : ''}" data-manual="${it.manualPrice ? 1 : 0}" data-review="${rv ? 1 : 0}" data-review-note="${soEsc(rvNote)}" title="${soEsc(it.description || '')}${it.note ? ' — ' + soEsc(it.note) : ''}${rvNote ? ' — ' + soEsc(rvNote) : ''}">
-    <td>${i + 1}<span class="so-conf" style="background:${dot}" title="Confidence ${Math.round(conf * 100)}%"></span>${rv ? '<span class="so-rev-chip" title="' + soEsc(rvNote || 'تحتاج مراجعة') + '">⚠</span>' : ''}</td>
+  const inp = (k, v, type, extra) => `<td><input class="fi" data-k="${k}" type="text" ${type === 'text' ? 'dir="auto" autocomplete="off" autocapitalize="off"' : 'inputmode="decimal" autocomplete="off"'} value="${soEsc(v == null ? '' : v)}" ${extra || ''} oninput="soNormInput(this);soRowChanged(this)"></td>`;
+  return `<tr class="${conf < 0.6 ? 'so-low' : ''}" data-manual="${it.manualPrice ? 1 : 0}" title="${soEsc(it.description || '')}${it.note ? ' — ' + soEsc(it.note) : ''}">
+    <td>${i + 1}<span class="so-conf" style="background:${dot}" title="Confidence ${Math.round(conf * 100)}%"></span></td>
     ${inp('widthCm', it.widthCm)}${inp('lengthCm', it.lengthCm)}${inp('thicknessMm', it.thicknessMm)}${inp('qty', it.qty)}
     ${inp('foamCode', it.foamCode, 'text')}${inp('density', it.density)}${inp('colour', it.colour, 'text')}
     <td class="so-calc" data-c="vol">0</td><td class="so-calc" data-c="kg">0</td>
@@ -12163,39 +12238,8 @@ function soDelRow(btn) {
   SO.dirty = true;
   soRecalc();
 }
-function soReviewList() {
-  const out = [];
-  [...document.querySelectorAll('#soRows tr:not(.so-empty)')].forEach((tr, i) => {
-    if (tr.dataset.review === '1') out.push((i + 1) + ' — ' + (tr.dataset.reviewNote || 'تحتاج مراجعة'));
-  });
-  return out;
-}
-// A red bar above the lines listing every line the server flagged, so nothing is saved unnoticed.
-function soUpdateReviewBar() {
-  const tb = document.getElementById('soRows');
-  if (!tb) return;
-  const tbl = tb.closest('table');
-  if (!tbl || !tbl.parentNode) return;
-  const list = soReviewList();
-  let bar = document.getElementById('soReviewBar');
-  if (!list.length) { if (bar) bar.remove(); return; }
-  if (!bar) {
-    bar = document.createElement('div');
-    bar.id = 'soReviewBar';
-    bar.className = 'so-review-bar';
-    tbl.parentNode.insertBefore(bar, tbl);
-  }
-  bar.innerHTML = '<i class="ti ti-alert-triangle"></i><span>فيه <b>' + list.length + '</b> سطر محتاج مراجعة قبل الحفظ:</span>' +
-    list.map(t => '<span class="so-rev-item">' + soEsc(t) + '</span>').join('');
-}
 function soRowChanged(inp) {
   const tr = inp.closest('tr');
-  if (tr && tr.dataset.review === '1') {   // the line has been looked at and corrected by hand
-    tr.dataset.review = '0';
-    tr.classList.remove('so-review');
-    const chip = tr.querySelector('.so-rev-chip');
-    if (chip) chip.remove();
-  }
   SO.dirty = true;
   if (inp.dataset.k === 'unitPrice') tr.dataset.manual = '1';
   else if (tr.dataset.manual !== '1' && ['widthCm', 'lengthCm', 'thicknessMm', 'foamCode', 'density'].includes(inp.dataset.k)) {
@@ -12208,7 +12252,7 @@ function soReadRow(tr) {
   const v = k => { const el = tr.querySelector(`[data-k="${k}"]`); return el ? el.value : ''; };
   return { widthCm: soNum(v('widthCm')), lengthCm: soNum(v('lengthCm')), thicknessMm: soNum(v('thicknessMm')), qty: soNum(v('qty')),
     foamCode: v('foamCode').trim(), density: soNum(v('density')), colour: v('colour').trim(), unitPrice: soNum(v('unitPrice')), manualPrice: tr.dataset.manual === '1',
-    description: tr.title || '', needsReview: tr.dataset.review === '1', reviewNote: tr.dataset.reviewNote || '' };
+    description: tr.title || '' };
 }
 function soItems() {
   return [...document.querySelectorAll('#soRows tr:not(.so-empty)')].map(soReadRow).filter(it => it.widthCm || it.lengthCm || it.thicknessMm);
@@ -12275,7 +12319,6 @@ function soRecalc() {
   set('soSumSub', cur + ' ' + soFmt(sub, 2));
   set('soSumShip', cur + ' ' + soFmt(ship.total, 2));
   set('soSumTotal', cur + ' ' + soFmt(sub + ship.total, 2));
-  if (typeof soUpdateReviewBar === 'function') soUpdateReviewBar();
   return { qty: q, vol: vol, kg: kg, sub: sub, ship: ship, total: sub + ship.total };
 }
 
@@ -12305,12 +12348,6 @@ async function soSave(silent) {
   const rec = soRecord();
   if (!rec.items.length) { showToast('Add at least one line first.', 'error'); return false; }
   if (!rec.client) { showToast('Enter the client name.', 'error'); document.getElementById('soClient').focus(); return false; }
-  const flagged = soReviewList();
-  if (flagged.length && !window.confirm('فيه ' + flagged.length + ' سطر محتاج مراجعة:\n\n' + flagged.join('\n') +
-      '\n\nلو حفظت زي ما هو، السطور دي هتتحفظ بالأرقام اللي فيها دلوقتي. تحب تكمل؟')) {
-    showToast('اتلغى الحفظ — راجع السطور المعلَّمة بالأحمر.', 'info');
-    return false;
-  }
   const btn = document.getElementById('soSaveBtn');
   if (btn) btn.disabled = true;
   setSyncStatus && setSyncStatus('saving', 'Saving Smart Order…');
@@ -12628,7 +12665,7 @@ function permTableHTML(values, prefix) {
     const cells = PERM_LEVELS.map(([v]) =>
       `<td><input type="radio" name="${prefix}${r.letter}" value="${v}" ${cur === v ? 'checked' : ''}></td>`
     ).join('');
-    return `<tr><td><i class="ti ${r.icon}"></i>${r.label}</td>${cells}</tr>`;
+    return `<tr><td><i class="ti ${r.icon}"></i>${fiEsc(r.label)}</td>${cells}</tr>`;
   }).join('');
   return `<table class="perm-table"><thead><tr><th>Page</th>${head}</tr></thead><tbody>${rows}</tbody></table>`;
 }
@@ -12949,6 +12986,7 @@ refreshBioButton();
 
 function doLogout() {
   const departingUser = currentLoggedUser || 'admin';
+  try { localStorage.removeItem('foam_bio_session'); } catch (e) {}   // the saved token dies with the logout
   if (sessionToken) { api('logout', {}, true).catch(() => {}); sessionToken = null; }
   dispatchEmailNotification(
     'logout',
@@ -13338,12 +13376,12 @@ function updateDashboard() {
     const latestOrdDate = (clientOrds[0] && (clientOrds[0].reqDate || clientOrds[0].expDate)) || c.lastOrder || '—';
     return `
       <tr>
-        <td>${c.name}</td>
-        <td>${c.country}</td>
-        <td>${c.contact}</td>
+        <td>${fiEsc(c.name)}</td>
+        <td>${fiEsc(c.country)}</td>
+        <td>${fiEsc(c.contact)}</td>
         <td><strong style="color:var(--royal)">${Number(qty || 0).toLocaleString()} KG</strong></td>
         <td>${latestOrdDate}</td>
-        <td><span class="st-chip" style="--c:${c.status === 'Active' ? '#065f46' : '#92400e'};--bg:${c.status === 'Active' ? '#d1fae5' : '#fef3c7'}" onclick="replayStatusAnim(this)" title="${c.status}"><span class="st-dot"></span>${c.status}</span></td>
+        <td><span class="st-chip" style="--c:${c.status === 'Active' ? '#065f46' : '#92400e'};--bg:${c.status === 'Active' ? '#d1fae5' : '#fef3c7'}" onclick="replayStatusAnim(this)" title="${fiEsc(c.status)}"><span class="st-dot"></span>${fiEsc(c.status)}</span></td>
       </tr>
     `;
   }).join('');
@@ -13480,13 +13518,13 @@ function renderAllTables() {
       const idx = clientsList.indexOf(c);
       return `
       <tr>
-        <td>${c.name}</td>
-        <td>${c.country}</td>
+        <td>${fiEsc(c.name)}</td>
+        <td>${fiEsc(c.country)}</td>
         <td><span class="size-b">${c.firstRegistered || '01 Jan 2024'}</span></td>
-        <td>${c.vat}</td>
-        <td>${c.mobile}</td>
-        <td>${c.contact}</td>
-        <td><span class="st-chip" style="--c:${c.status === 'Active' ? '#065f46' : '#92400e'};--bg:${c.status === 'Active' ? '#d1fae5' : '#fef3c7'}" onclick="replayStatusAnim(this)" title="${c.status}"><span class="st-dot"></span>${c.status}</span></td>
+        <td>${fiEsc(c.vat)}</td>
+        <td>${fiEsc(c.mobile)}</td>
+        <td>${fiEsc(c.contact)}</td>
+        <td><span class="st-chip" style="--c:${c.status === 'Active' ? '#065f46' : '#92400e'};--bg:${c.status === 'Active' ? '#d1fae5' : '#fef3c7'}" onclick="replayStatusAnim(this)" title="${fiEsc(c.status)}"><span class="st-dot"></span>${fiEsc(c.status)}</span></td>
         <td>
           ${canEditClients ? `<button class="icon-btn" type="button" onclick="openEditClient(${idx})" title="Edit Client"><i class="ti ti-edit"></i></button>` : ''}
           ${canDelClients ? `<button class="icon-btn del" type="button" onclick="deleteClient(${idx})" title="Delete Client"><i class="ti ti-trash"></i></button>` : ''}
@@ -13533,9 +13571,9 @@ function renderAllTables() {
       }).filter(Boolean).join('') || '<span style="font-size:10px;color:#94a3b8">None</span>';
       return `
         <tr>
-          <td>${u.username}</td>
-          <td>${u.mobile}</td>
-          <td>${u.title}</td>
+          <td>${fiEsc(u.username)}</td>
+          <td>${fiEsc(u.mobile)}</td>
+          <td>${fiEsc(u.title)}</td>
           <td><span class="badge ${badgeCls(u.clients)}">${roleLabel(u.clients)}</span></td>
           <td><span class="badge ${badgeCls(u.orders)}">${roleLabel(u.orders)}</span></td>
           <td><span class="badge ${badgeCls(u.production)}">${roleLabel(u.production)}</span></td>
@@ -13631,9 +13669,9 @@ function renderOrdersCategoryBlock(cfg) {
       : `${reqBadge}<div style="font-size:11.5px;max-width:250px;white-space:normal;line-height:1.35">${escAttr(specVal || '—')}</div>`;
     return `
       <tr>
-        <td class="ord-no">${o.ordNo}</td>
-        <td>${o.client}</td>
-        <td>${o.dest}</td>
+        <td class="ord-no">${fiEsc(o.ordNo)}</td>
+        <td>${fiEsc(o.client)}</td>
+        <td>${fiEsc(o.dest)}</td>
         <td>${specCell}</td>
         <td>${canFullOrd
           ? `<input class="fi" type="date" value="${isoFromDisplay(o.expDate)}" style="padding:5px 8px;font-size:11.5px;width:150px" onchange="updateExportDate('${o.ordNo}', this.value)">`
@@ -13728,8 +13766,8 @@ function renderPackingTable() {
       : '';
     return `
     <tr>
-      <td class="ord-no">${o.ordNo}</td>
-      <td>${o.client}</td>
+      <td class="ord-no">${fiEsc(o.ordNo)}</td>
+      <td>${fiEsc(o.client)}</td>
       <td>${fmtDate(o.reqDate)}</td>
       <td>${fmtDate(o.expDate)}</td>
       <td><strong>${Number(o.sheets || 0).toLocaleString()}</strong></td>
@@ -13741,7 +13779,7 @@ function renderPackingTable() {
       <td>
         <select class="fi" style="padding:3px 4px;font-size:9px;width:auto" ${canFullPack ? '' : 'disabled'} onchange="updateOrderStatus('${o.ordNo}', this.value)">
           ${extraPackStage}
-          ${PACKING_STAGES.map(x => `<option value="${x.name}" ${curStage === x.name ? 'selected' : ''}>${x.pct}% ${x.name}</option>`).join('')}
+          ${PACKING_STAGES.map(x => `<option value="${fiEsc(x.name)}" ${curStage === x.name ? 'selected' : ''}>${x.pct}% ${x.name}</option>`).join('')}
         </select>
       </td>
       <td>${progressGraphicHtml(curStage, pct)}</td>
@@ -13866,7 +13904,7 @@ let activeReportState = {
 function populateClientReportSuggestions() {
   const dl = document.getElementById('clientReportSuggestions');
   if (!dl) return;
-  dl.innerHTML = getVisibleClients().map(c => `<option value="${c.name}">${c.country} — ${c.contact}</option>`).join('');
+  dl.innerHTML = getVisibleClients().map(c => `<option value="${fiEsc(c.name)}">${c.country} — ${c.contact}</option>`).join('');
 }
 
 function onReportClientInputChange() {
@@ -13959,7 +13997,7 @@ function generateClientReport(logActivity = true) {
       const stg = syncOrderAutoStatus(o);
       return `
         <tr>
-          <td class="doc-order">${o.ordNo}</td>
+          <td class="doc-order">${fiEsc(o.ordNo)}</td>
           <td>${fmtDate(o.reqDate)}</td>
           <td>${fmtDate(o.expDate)}</td>
           <td>${statusAnimHtml(stg)}</td>
@@ -14009,7 +14047,7 @@ function exportSingleClientReportExcel() {
   const orderRowsHtml = st.orders.length > 0
     ? st.orders.map((o, i) => `
         <tr style="background:${i % 2 === 1 ? '#f8fafc' : '#ffffff'}">
-          <td style="padding:9px 12px;border:1px solid #cbd5e1;font-weight:700;color:#1d4ed8">${o.ordNo}</td>
+          <td style="padding:9px 12px;border:1px solid #cbd5e1;font-weight:700;color:#1d4ed8">${fiEsc(o.ordNo)}</td>
           <td style="padding:9px 12px;border:1px solid #cbd5e1;color:#090d16">${fmtDate(o.reqDate)}</td>
           <td style="padding:9px 12px;border:1px solid #cbd5e1;color:#090d16">${fmtDate(o.expDate)}</td>
           <td style="padding:9px 12px;border:1px solid #cbd5e1;color:#0369a1;font-weight:600">${syncOrderAutoStatus(o)}</td>
@@ -14038,19 +14076,19 @@ function exportSingleClientReportExcel() {
         <tr>
           <td colspan="2" style="background:#eff6ff;border:1px solid #bfdbfe;padding:10px 12px;">
             <div style="font-size:10px;color:#475569;font-weight:700;">CLIENT NAME</div>
-            <div style="font-size:13px;color:#090d16;font-weight:800;">${st.clientName}</div>
+            <div style="font-size:13px;color:#090d16;font-weight:800;">${fiEsc(st.clientName)}</div>
           </td>
           <td style="background:#eff6ff;border:1px solid #bfdbfe;padding:10px 12px;">
             <div style="font-size:10px;color:#475569;font-weight:700;">COUNTRY</div>
-            <div style="font-size:12px;color:#090d16;font-weight:700;">${st.country}</div>
+            <div style="font-size:12px;color:#090d16;font-weight:700;">${fiEsc(st.country)}</div>
           </td>
           <td style="background:#eff6ff;border:1px solid #bfdbfe;padding:10px 12px;">
             <div style="font-size:10px;color:#475569;font-weight:700;">VAT NO.</div>
-            <div style="font-size:12px;color:#090d16;font-weight:700;">${st.vat}</div>
+            <div style="font-size:12px;color:#090d16;font-weight:700;">${fiEsc(st.vat)}</div>
           </td>
           <td colspan="2" style="background:#eff6ff;border:1px solid #bfdbfe;padding:10px 12px;">
             <div style="font-size:10px;color:#475569;font-weight:700;">CONTACT PERSON</div>
-            <div style="font-size:12px;color:#090d16;font-weight:700;">${st.contact}</div>
+            <div style="font-size:12px;color:#090d16;font-weight:700;">${fiEsc(st.contact)}</div>
           </td>
         </tr>
         <tr><td colspan="6" style="height:8px"></td></tr>
@@ -15246,14 +15284,14 @@ function exportAllClientsExcel() {
 
   const clientRowsHtml = visClients.map((c, idx) => `
     <tr style="background:${idx % 2 === 1 ? '#f8fafc' : '#ffffff'}">
-      <td style="padding:9px 12px;border:1px solid #cbd5e1;font-weight:700;color:#090d16">${c.name}</td>
-      <td style="padding:9px 12px;border:1px solid #cbd5e1;color:#090d16">${c.country}</td>
+      <td style="padding:9px 12px;border:1px solid #cbd5e1;font-weight:700;color:#090d16">${fiEsc(c.name)}</td>
+      <td style="padding:9px 12px;border:1px solid #cbd5e1;color:#090d16">${fiEsc(c.country)}</td>
       <td style="padding:9px 12px;border:1px solid #cbd5e1;color:#0369a1;font-weight:600">${c.firstRegistered || '01 Jan 2024'}</td>
-      <td style="padding:9px 12px;border:1px solid #cbd5e1;color:#090d16">${c.vat}</td>
-      <td style="padding:9px 12px;border:1px solid #cbd5e1;color:#090d16">${c.mobile}</td>
-      <td style="padding:9px 12px;border:1px solid #cbd5e1;color:#090d16">${c.contact}</td>
+      <td style="padding:9px 12px;border:1px solid #cbd5e1;color:#090d16">${fiEsc(c.vat)}</td>
+      <td style="padding:9px 12px;border:1px solid #cbd5e1;color:#090d16">${fiEsc(c.mobile)}</td>
+      <td style="padding:9px 12px;border:1px solid #cbd5e1;color:#090d16">${fiEsc(c.contact)}</td>
       <td style="padding:9px 12px;border:1px solid #cbd5e1;text-align:right;font-weight:700;color:#1d4ed8">${Number(c.qtyKg2026 || 0).toLocaleString()}</td>
-      <td style="padding:9px 12px;border:1px solid #cbd5e1;font-weight:700;color:${c.status === 'Active' ? '#059669' : '#d97706'}">${c.status}</td>
+      <td style="padding:9px 12px;border:1px solid #cbd5e1;font-weight:700;color:${c.status === 'Active' ? '#059669' : '#d97706'}">${fiEsc(c.status)}</td>
     </tr>
   `).join('');
 
@@ -15330,14 +15368,14 @@ function exportAllClientsPDF() {
 
   document.getElementById('allClientsPrintTbody').innerHTML = visClients.map(c => `
     <tr>
-      <td class="doc-order">${c.name}</td>
-      <td>${c.country}</td>
+      <td class="doc-order">${fiEsc(c.name)}</td>
+      <td>${fiEsc(c.country)}</td>
       <td>${c.firstRegistered || '01 Jan 2024'}</td>
-      <td>${c.vat}</td>
-      <td>${c.mobile}</td>
-      <td>${c.contact}</td>
+      <td>${fiEsc(c.vat)}</td>
+      <td>${fiEsc(c.mobile)}</td>
+      <td>${fiEsc(c.contact)}</td>
       <td><strong>${Number(c.qtyKg2026 || 0).toLocaleString()}</strong></td>
-      <td>${c.status}</td>
+      <td>${fiEsc(c.status)}</td>
     </tr>
   `).join('');
 
@@ -15436,12 +15474,12 @@ function populateCompleteShipmentSelects() {
     const prev = ordSel.value;
     const ords = getVisibleOrders().slice().sort((a, b) => String(b.ordNo).localeCompare(String(a.ordNo), undefined, { numeric: true }));
     ordSel.innerHTML = '<option value="">— Select order to auto-fill —</option>' +
-      ords.map(o => `<option value="${o.ordNo}">${o.ordNo} — ${o.client || ''} (${o.dest || '—'})</option>`).join('');
+      ords.map(o => `<option value="${fiEsc(o.ordNo)}">${o.ordNo} — ${o.client || ''} (${o.dest || '—'})</option>`).join('');
     if ([...ordSel.options].some(x => x.value === prev)) ordSel.value = prev;
   }
   const dl = document.getElementById('csClientSuggestions');
   if (dl) {
-    dl.innerHTML = getVisibleClients().map(c => `<option value="${c.name}">`).join('');
+    dl.innerHTML = getVisibleClients().map(c => `<option value="${fiEsc(c.name)}">`).join('');
   }
   const yrSel = document.getElementById('csYearFilter');
   if (yrSel) {
@@ -15895,7 +15933,7 @@ function renderCompleteShipmentsTable() {
   tb.innerHTML = filtered.length ? filtered.map(cs => {
     const st = normalizeStage(cs.status || 'Order Confirmed');
     return `<tr>
-      <td><strong style="color:var(--royal)">${cs.cordNo}</strong></td>
+      <td><strong style="color:var(--royal)">${fiEsc(cs.cordNo)}</strong></td>
       <td>${cs.year || '—'}</td>
       <td class="ord-no">${cs.ordNo || '—'}</td>
       <td>${cs.client || '—'}</td>
@@ -17774,7 +17812,7 @@ function buildAggregatedPackingPdfHtml(ordNo, meta, agg) {
   const logoSrc = document.getElementById('roCompanyLogo')?.src || '';
   const rowsHtml = rows.map(r => `
     <tr>
-      <td style="background:#FFFF00;font-weight:700;text-align:center">${r.no}</td>
+      <td style="background:#FFFF00;font-weight:700;text-align:center">${fiEsc(r.no)}</td>
       <td style="background:#8FB0D8;font-weight:700;text-align:center">${escRo(r.item)}</td>
       <td style="background:#8FB0D8;font-weight:700;text-align:center">${escRo(r.dim)}</td>
       <td style="background:#8FB0D8;font-weight:700;text-align:center">${Number(r.sheets) || 0}</td>
@@ -18119,7 +18157,7 @@ function renderRoPackingModalPreview() {
   const logoSrc = document.getElementById('roCompanyLogo')?.src || '';
   const rowsHtml = agg.rows.map((r, idx) => `
     <tr>
-      <td style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:4px 6px">${r.no}</td>
+      <td style="border:1px solid #000;background:#FFFF00;font-weight:700;text-align:center;padding:4px 6px">${fiEsc(r.no)}</td>
       <td style="border:1px solid #000;background:#8FB0D8;font-weight:700;text-align:center;padding:4px 6px">${escRo(r.item)}</td>
       <td style="border:1px solid #000;background:#8FB0D8;font-weight:700;text-align:center;padding:4px 6px">${escRo(r.dim)}</td>
       <td style="border:1px solid #000;background:#8FB0D8;font-weight:700;text-align:center;padding:4px 6px">${r.sheets}</td>
@@ -19230,7 +19268,7 @@ try {
           ? `<button class="icon-btn del" type="button" onclick="deleteAdminOrderRequest('${r.reqNo}','${r.ordNo || ''}')" title="Delete order request, linked order, files &amp; number"><i class="ti ti-trash"></i></button>`
           : '—';
         return `<tr>
-          <td><strong style="color:var(--royal)">${r.reqNo}</strong></td>
+          <td><strong style="color:var(--royal)">${fiEsc(r.reqNo)}</strong></td>
           <td class="ord-no">${r.ordNo || '—'}</td>
           <td>${typeBadge}</td>
           <td><strong>${r.client || '—'}</strong><div style="font-size:10.5px;color:var(--ink-3)">${contact}</div></td>
