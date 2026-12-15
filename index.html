@@ -3656,7 +3656,9 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 .admin-settings-head .sec-title i{font-size:16px;color:var(--royal)}
 .settings-sync-note{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--emerald)}
 .settings-sync-note i{font-size:14px}
-.admin-settings-grid{display:grid;grid-template-columns:repeat(9, minmax(0, 1fr));gap:7px}
+.admin-settings-grid{display:grid;grid-template-columns:repeat(11, minmax(0, 1fr));gap:7px}
+.as-ico.sord{background:linear-gradient(135deg,#a21caf,#6366f1)}.as-ico.sord i{animation:soSparkle 2.6s ease-in-out infinite}
+.as-ico.ssord{background:linear-gradient(135deg,#db2777,#f59e0b)}.as-ico.ssord i{animation:asBoxAnim 2.5s ease-in-out infinite}
 .admin-setting-card{
   position:relative;overflow:hidden;
   background:rgba(255,255,255,0.92);
@@ -5806,6 +5808,235 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 /* HTML-escape helper used by every table/card that prints user-typed text */
 window.fiEsc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');};
 </script>
+<style id="so-v3">
+/* ═══════════ SMART ORDER v3 — compact, colourful, interactive ═══════════ */
+/* 4) the four source boxes: same size, compact row, shorter page */
+#page-smartorder .so-src-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+#page-smartorder .so-src{flex-direction:row;align-items:center;gap:11px;height:84px;min-height:84px;padding:10px 12px;border-radius:14px;text-align:left;
+  display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:11px;row-gap:2px}
+#page-smartorder .so-src-art{grid-row:1 / span 2;width:44px;height:44px;margin:0;border-radius:12px;font-size:22px;align-self:center}
+#page-smartorder .so-src-title{grid-column:2;align-self:end;font-size:12.8px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-smartorder .so-src-desc{grid-column:2;align-self:start;font-size:10.8px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#page-smartorder .so-src::before{content:"";position:absolute;right:-22px;top:-22px;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.16);transition:transform .4s ease}
+#page-smartorder .so-src:hover::before{transform:scale(1.6)}
+#page-smartorder .so-src.active{transform:translateY(-2px) scale(1.01)}
+#page-smartorder .so-convert-head{margin-bottom:10px}
+#page-smartorder .so-drop{padding:12px}
+#page-smartorder .so-preview{max-height:150px}
+@media (max-width:1100px){#page-smartorder .so-src-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){#page-smartorder .so-src{height:76px;min-height:76px;padding:9px 10px;grid-template-columns:38px 1fr;column-gap:9px}
+  #page-smartorder .so-src-art{width:38px;height:38px;font-size:19px}#page-smartorder .so-src-title{font-size:11.8px}#page-smartorder .so-src-desc{font-size:10px}}
+
+/* 7) Reset + Read */
+.so-reset-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:800;font-size:13px;
+  color:#be123c;background:linear-gradient(135deg,#fff1f2,#ffe4e6);border:1.5px solid #fda4af;box-shadow:0 6px 14px rgba(244,63,94,.15);transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.so-reset-btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(244,63,94,.25)}
+.so-reset-btn:hover i,.so-reset-btn.spin i{animation:soResetSpin .7s ease}
+@keyframes soResetSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* AI reading box */
+.so-raw{margin-top:10px;border-radius:13px;padding:10px 12px;background:linear-gradient(135deg,rgba(236,254,255,.9),rgba(238,242,255,.9));border:1.5px dashed #67e8f9;animation:soRawIn .4s ease}
+@keyframes soRawIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.so-raw-head{font-size:12px;color:#0e7490;margin-bottom:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.so-raw-head small{color:#64748b;font-weight:600}
+.so-raw textarea{min-height:78px;font-size:13px;line-height:1.55;unicode-bidi:plaintext;background:#fff}
+.so-reread-btn{margin-top:7px;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border:0;border-radius:10px;cursor:pointer;font-family:inherit;font-weight:800;font-size:12px;color:#fff;
+  background:linear-gradient(135deg,#0891b2,#6366f1);box-shadow:0 6px 14px rgba(8,145,178,.25);transition:transform .2s}
+.so-reread-btn:hover{transform:translateY(-2px)}.so-reread-btn:hover i{animation:soResetSpin .7s ease}
+
+/* 3) help language switch */
+.so-help summary{flex-wrap:wrap}
+.so-help-title{flex:0 1 auto}
+.so-lang{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:rgba(241,245,249,.9);border:1px solid #e2e8f0;margin-left:8px}
+.so-lang-btn{border:0;background:transparent;cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:800;color:#64748b;padding:4px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;transition:all .2s}
+.so-lang-btn.active{background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;box-shadow:0 4px 10px rgba(99,102,241,.3)}
+.so-help-grid[dir=ltr] .so-help-box ol{padding-left:18px;padding-right:0}
+.so-help-grid[dir=rtl] .so-help-box ol{padding-right:18px;padding-left:0}
+
+/* 2) AI cards: smaller, coloured, animated */
+#page-smartorder .so-ai-prov-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+#page-smartorder .so-ai-prov{padding:8px 9px;gap:2px;border-radius:12px;position:relative;overflow:hidden}
+#page-smartorder .so-ai-prov::after{content:"";position:absolute;inset:auto -30% -60% auto;width:90px;height:90px;border-radius:50%;background:color-mix(in srgb,var(--pc) 16%,transparent);transition:transform .45s ease}
+#page-smartorder .so-ai-prov:hover::after{transform:scale(1.7)}
+#page-smartorder .so-ai-prov:hover{transform:translateY(-3px) rotate(-.4deg)}
+#page-smartorder .so-ai-prov .fi{height:28px !important;font-size:11.5px !important;padding:0 7px;position:relative;z-index:1}
+#page-smartorder .so-ai-prov label{font-size:10px;position:relative;z-index:1}
+#page-smartorder .so-ai-prov-head{margin-bottom:2px;position:relative;z-index:1}
+#page-smartorder .so-ai-prov-ico{width:28px;height:28px;font-size:15px;border-radius:9px;animation:none;box-shadow:0 4px 10px color-mix(in srgb,var(--pc) 35%,transparent)}
+#page-smartorder .so-ai-prov-name{font-size:11px}
+#page-smartorder .so-ai-badge{font-size:8.5px}
+#page-smartorder .so-ai-state{font-size:9.5px}
+#page-smartorder .so-ai-prov-foot{margin-top:3px;position:relative;z-index:1}
+#page-smartorder .so-ai-prov-foot a{font-size:10.5px}
+#page-smartorder .so-ai-prov.on .so-ai-prov-ico::after{content:"";position:absolute;inset:-4px;border-radius:12px;border:2px solid var(--pc);opacity:.6;animation:soAiRing 1.8s ease-out infinite}
+#page-smartorder .so-ai-prov-ico{position:relative}
+@keyframes soAiRing{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+.ai-gemini .so-ai-prov-ico i{animation:soAiSpin 6s linear infinite}
+.ai-openrouter .so-ai-prov-ico i{animation:soAiRoute 2.2s ease-in-out infinite}
+.ai-groq .so-ai-prov-ico i{animation:soAiBolt 1.6s steps(2,end) infinite}
+.ai-mistral .so-ai-prov-ico i{animation:soAiWind 2s ease-in-out infinite}
+.ai-github .so-ai-prov-ico i{animation:soAiBob 2.4s ease-in-out infinite}
+.ai-openai .so-ai-prov-ico i{animation:soAiSpin 9s linear infinite}
+.ai-claude .so-ai-prov-ico i{animation:soSparkle 2.6s ease-in-out infinite}
+@keyframes soAiSpin{to{transform:rotate(360deg)}}
+@keyframes soAiRoute{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+@keyframes soAiBolt{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes soAiWind{0%,100%{transform:translateX(0) skewX(0)}50%{transform:translateX(2px) skewX(-8deg)}}
+@keyframes soAiBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.so-ai-save-row{margin-top:12px;display:flex;justify-content:flex-start}
+.so-ai-save{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px 0 8px;border:0;border-radius:14px;cursor:pointer;
+  font-family:inherit;font-size:14.5px;font-weight:900;color:#fff;letter-spacing:.01em;min-width:220px;
+  background:linear-gradient(120deg,#4f46e5,#7c3aed,#0ea5e9,#4f46e5);background-size:300% 100%;animation:soGrad 6s ease infinite;
+  box-shadow:0 12px 24px rgba(79,70,229,.32);transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s}
+.so-ai-save:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 30px rgba(79,70,229,.42)}
+.so-ai-save:active{transform:scale(.97)}
+.so-ai-save-ico{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:18px}
+.so-ai-save-go{margin-left:auto;transition:transform .25s}
+.so-ai-save:hover .so-ai-save-go{transform:translateX(5px)}
+.so-ai-save::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:soSaveShine 2.8s ease-in-out infinite}
+@keyframes soSaveShine{0%{left:-60%}60%,100%{left:130%}}
+
+/* 5) table: coloured animated rows, narrow columns, animated delete */
+#page-smartorder .so-tbl table{width:auto !important;min-width:0 !important;border-collapse:separate;border-spacing:0 5px}
+#page-smartorder .so-tbl th,#page-smartorder .so-tbl td{width:1%;white-space:nowrap}
+#page-smartorder .so-tbl thead th{background:linear-gradient(135deg,#312e81,#4f46e5);color:#fff;font-size:10.5px;padding:7px 5px;white-space:nowrap;border:0}
+#page-smartorder .so-tbl thead th:first-child{border-radius:10px 0 0 10px}#page-smartorder .so-tbl thead th:last-child{border-radius:0 10px 10px 0}
+#page-smartorder .so-tbl input.fi{width:64px;min-width:0 !important;height:30px;padding:0 4px;font-size:12px;text-align:center;border-radius:8px;transition:box-shadow .2s,border-color .2s,transform .15s}
+#page-smartorder .so-tbl input[data-k="foamCode"],#page-smartorder .so-tbl input[data-k="colour"]{width:70px;min-width:0 !important}
+#page-smartorder .so-tbl input[data-k="unitPrice"]{width:72px}
+#page-smartorder .so-tbl input.fi:focus{transform:scale(1.06);box-shadow:0 0 0 3px rgba(99,102,241,.25);border-color:#6366f1}
+#page-smartorder .so-row td{padding:4px 4px;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(238,242,255,.85));border-top:1px solid #e0e7ff;border-bottom:1px solid #e0e7ff;transition:background .25s}
+#page-smartorder .so-row td:first-child{border-left:4px solid #6366f1;border-radius:10px 0 0 10px;font-weight:900;color:#4338ca;padding-left:8px}
+#page-smartorder .so-row td:last-child{border-right:1px solid #e0e7ff;border-radius:0 10px 10px 0}
+#page-smartorder .so-row:nth-child(4n+2) td{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(236,254,255,.9))}#page-smartorder .so-row:nth-child(4n+2) td:first-child{border-left-color:#06b6d4;color:#0e7490}
+#page-smartorder .so-row:nth-child(4n+3) td{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(240,253,244,.9))}#page-smartorder .so-row:nth-child(4n+3) td:first-child{border-left-color:#10b981;color:#047857}
+#page-smartorder .so-row:nth-child(4n+4) td{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(253,244,255,.9))}#page-smartorder .so-row:nth-child(4n+4) td:first-child{border-left-color:#d946ef;color:#a21caf}
+#page-smartorder .so-row{animation:soRowIn .45s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0) * 55ms)}
+#page-smartorder .so-row:hover td{background:linear-gradient(135deg,#fff,#fef9c3)}
+#page-smartorder .so-row.so-low td{background:linear-gradient(135deg,#fffbeb,#fef3c7) !important}
+#page-smartorder .so-row.so-row-out{animation:soRowOut .28s ease forwards}
+@keyframes soRowIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes soRowOut{to{opacity:0;transform:translateX(30px) scale(.96)}}
+#page-smartorder .so-tbl td.so-calc{font-size:11.5px;color:#0f766e;font-weight:800}
+#page-smartorder .so-tbl td.so-amt{font-size:12.5px;color:#4338ca;font-weight:900}
+.so-del-btn{width:32px;height:32px;border:0;border-radius:10px;cursor:pointer;color:#fff;font-size:15px;display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#fb7185,#e11d48);box-shadow:0 6px 12px rgba(225,29,72,.28);transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.so-del-btn i{display:inline-block;transform-origin:50% 15%}
+.so-del-btn:hover{transform:translateY(-2px) scale(1.08);box-shadow:0 10px 18px rgba(225,29,72,.38)}
+.so-del-btn:hover i{animation:soBin .55s ease-in-out infinite}
+.so-del-btn:active{transform:scale(.9)}
+@keyframes soBin{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+
+/* 6) shipping cards: bigger, dynamic */
+#page-smartorder .so-ship-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
+#page-smartorder .so-ship{padding:12px 12px 11px;border-radius:16px;transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .25s;transform-style:preserve-3d}
+#page-smartorder .so-ship:hover{transform:translateY(-5px) rotateX(4deg) scale(1.03);box-shadow:0 18px 30px rgba(15,23,42,.18)}
+#page-smartorder .so-ship.active{transform:translateY(-4px) scale(1.04)}
+#page-smartorder .so-ship-scene{height:70px;border-radius:12px;margin-bottom:9px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.4))}
+#page-smartorder .so-ship-scene i.ti{font-size:36px;filter:drop-shadow(0 4px 6px color-mix(in srgb,var(--sh-c) 35%,transparent))}
+#page-smartorder .so-ship-lbl{font-size:12.5px}
+#page-smartorder .so-ship-cost{font-size:15px}
+#page-smartorder .so-ship.active::after{content:"";position:absolute;inset:-2px;border-radius:17px;border:2px solid var(--sh-c);animation:soAiRing 1.6s ease-out infinite;pointer-events:none}
+@media (max-width:1200px){#page-smartorder .so-ship-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){#page-smartorder .so-ship-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-smartorder .so-ship-scene{height:58px}}
+@media (hover:none){#page-smartorder .so-ship:hover,#page-smartorder .so-ai-prov:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){#page-smartorder *{animation:none !important}}
+/* quotation buttons + status */
+.qt-new-btn,.qt-send-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 6px;border:0;border-radius:12px;cursor:pointer;font-family:inherit;font-weight:900;font-size:13px;color:#fff;
+  background-size:250% 100%;animation:soGrad 5s ease infinite;transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s}
+.qt-new-btn{background-image:linear-gradient(120deg,#10b981,#06b6d4,#3b82f6,#10b981);box-shadow:0 10px 20px rgba(16,185,129,.3)}
+.qt-send-btn{background-image:linear-gradient(120deg,#f59e0b,#ef4444,#d946ef,#f59e0b);box-shadow:0 10px 20px rgba(239,68,68,.28)}
+.qt-new-btn:hover,.qt-send-btn:hover{transform:translateY(-3px) scale(1.03)}
+.qt-new-btn:active,.qt-send-btn:active{transform:scale(.96)}
+.qn-ico{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:16px}
+.qt-new-btn:hover .qn-ico i{animation:soResetSpin .6s ease}
+.qt-send-btn:hover .qn-ico i{animation:qtFly .7s ease}
+.qt-new-btn.pop{animation:soBadgePop .5s cubic-bezier(.34,1.56,.64,1),soGrad 5s ease infinite}
+@keyframes qtFly{0%{transform:none}50%{transform:translate(6px,-6px) rotate(10deg);opacity:.2}51%{transform:translate(-6px,6px)}100%{transform:none;opacity:1}}
+.qt-status{display:inline-flex;align-items:center;gap:3px;margin-left:5px;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:800;white-space:nowrap;vertical-align:middle}
+.qt-reply{margin-top:4px;font-size:11px;color:#475569;background:#f8fafc;border-left:3px solid #6366f1;padding:3px 7px;border-radius:6px;max-width:320px;white-space:normal}
+/* smart pricing: narrow columns, colour block, big Save */
+#spCard .sp-table{width:auto !important;min-width:0 !important}#spCard .sp-table th,#spCard .sp-table td{width:1%;white-space:nowrap}
+#spCard .sp-table th{font-size:10.5px;white-space:nowrap;padding:6px 5px}
+#spCard .sp-table td{padding:4px 4px}
+#spCard .sp-table input.fi,#spCard .sp-table select.fi{height:30px;font-size:12px;padding:0 6px}
+#spCard .sp-table input[data-p="code"]{width:70px}#spCard .sp-table input[data-p="name"]{width:170px}
+#spCard .sp-table input[data-p="density"]{width:64px;text-align:center}#spCard .sp-table input[data-p="colour"]{width:78px}
+#spCard .sp-table select[data-p="unit"]{width:64px}#spCard .sp-table input[data-p="price"]{width:76px;text-align:center}
+#spCard .sp-table tbody tr{animation:soRowIn .4s ease both}
+#spCard .sp-table tbody tr:hover td{background:rgba(254,249,195,.6)}
+.sp-col{display:flex;align-items:center;gap:6px}
+.sp-swatch{position:relative;width:30px;height:22px;flex-shrink:0;transform-style:preserve-3d;animation:spBlock 3.2s ease-in-out infinite}
+.sp-swatch i{position:absolute;inset:0;border-radius:4px;background:var(--sw);border:1px solid rgba(15,23,42,.18);
+  box-shadow:inset 0 -5px 0 rgba(0,0,0,.12),inset 0 4px 0 rgba(255,255,255,.45),0 3px 6px rgba(15,23,42,.18);
+  background-image:radial-gradient(circle at 25% 35%,rgba(255,255,255,.35) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(0,0,0,.08) 0 2px,transparent 3px);background-color:var(--sw)}
+.sp-swatch.bump{animation:soBadgePop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes spBlock{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-2px)}}
+.sp-save-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;height:50px;min-width:260px;padding:0 22px 0 8px;border:0;border-radius:15px;cursor:pointer;
+  font-family:inherit;font-size:14.5px;font-weight:900;color:#fff;background:linear-gradient(120deg,#f59e0b,#ef4444,#7c3aed,#f59e0b);background-size:300% 100%;animation:soGrad 6s ease infinite;
+  box-shadow:0 12px 24px rgba(239,68,68,.3);transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s}
+.sp-save-btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 30px rgba(239,68,68,.42)}
+.sp-save-btn:active{transform:scale(.97)}
+.sp-save-ico{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:19px}
+.sp-save-btn:hover .sp-save-ico i{animation:soCoin 1s ease}
+.sp-save-go{margin-left:auto;transition:transform .25s}.sp-save-btn:hover .sp-save-go{transform:translateX(5px)}
+.sp-save-btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:soSaveShine 2.8s ease-in-out infinite}
+/* client reply screen */
+.qr-screen{position:fixed;inset:0;z-index:10100;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:flex-start;justify-content:center;padding:24px 14px;
+  background:radial-gradient(120% 70% at 10% 0%,#1e40af 0%,transparent 60%),radial-gradient(120% 70% at 90% 100%,#0e7490 0%,transparent 60%),linear-gradient(135deg,#0b1229,#0f1b3d)}
+.qr-card{width:min(620px,100%);background:#fff;border-radius:20px;padding:20px;box-shadow:0 30px 60px rgba(0,0,0,.35);animation:soRawIn .45s ease}
+.qr-logo{width:50px;height:50px;border-radius:15px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;background:linear-gradient(135deg,#1d4ed8,#0891b2)}
+.qr-title{text-align:center;font-weight:900;font-size:17px;color:#1e3a8a;margin-bottom:12px}
+.qr-h{font-size:16px}.qr-meta{font-size:12.5px;color:#64748b;margin-top:2px}
+.qr-total{font-size:24px;font-weight:900;color:#4338ca;margin:8px 0}
+.qr-tbl{overflow-x:auto;margin-bottom:10px}.qr-tbl table{width:100%;border-collapse:collapse;font-size:12px}
+.qr-tbl th{background:#eef2ff;padding:6px;text-align:left}.qr-tbl td{padding:6px;border-bottom:1px solid #e2e8f0}
+.qr-prev{font-size:12px;background:#f8fafc;padding:7px 10px;border-radius:9px;margin-bottom:10px}
+.qr-ans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 10px}
+.qr-a{height:46px;border-radius:12px;border:2px solid transparent;cursor:pointer;font-family:inherit;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:5px;transition:transform .2s}
+.qr-a.ok{background:#dcfce7;color:#15803d}.qr-a.ch{background:#fef3c7;color:#b45309}.qr-a.no{background:#fee2e2;color:#b91c1c}
+.qr-a.on{border-color:currentColor;transform:scale(1.04);box-shadow:0 8px 16px rgba(15,23,42,.12)}
+.qr-card .fi{width:100%;margin-bottom:8px}
+.qr-send{width:100%;height:48px;border:0;border-radius:13px;cursor:pointer;font-family:inherit;font-weight:900;font-size:14px;color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;
+  background:linear-gradient(135deg,#4f46e5,#7c3aed)}
+.qr-done{text-align:center;padding:20px 6px;font-size:14px;color:#334155}.qr-done i{font-size:46px;color:#16a34a;display:block;margin-bottom:6px}.qr-done b{display:block;font-size:18px;margin-bottom:6px}
+.qr-err{color:#b91c1c;font-weight:700;text-align:center;padding:16px}
+@media (max-width:480px){.qr-ans{grid-template-columns:1fr}}
+/* edit-user box */
+.eu-box{width:min(560px,100%)}
+.eu-ico{background:linear-gradient(135deg,#0ea5e9,#6366f1) !important}
+.eu-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.eu-f label{display:block;font-size:11px;font-weight:700;color:#475569;margin-bottom:3px}
+.eu-f input[readonly]{background:#f1f5f9;color:#64748b}
+.eu-pass{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:12px;background:#f8fafc;border:1px dashed #cbd5e1;font-size:12px}
+.eu-pass>i{font-size:20px;color:#6366f1}.eu-pass b{display:block}.eu-pass small{color:#64748b}.eu-pass>div{flex:1}
+.eu-reset{border:0;border-radius:10px;height:34px;padding:0 12px;font-family:inherit;font-weight:800;font-size:12px;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#0ea5e9,#6366f1);white-space:nowrap}
+.eu-save{background:linear-gradient(135deg,#4f46e5,#7c3aed) !important;box-shadow:0 8px 16px rgba(79,70,229,.3) !important}
+.icon-btn.eu-btn{color:#4f46e5}
+@media (max-width:520px){.eu-grid{grid-template-columns:1fr}.eu-pass{flex-wrap:wrap}}
+/* delete-user confirm box */
+.du-overlay{position:fixed;inset:0;z-index:10050;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .22s}
+.du-overlay.show{opacity:1}
+.du-box{width:min(460px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:16px;box-shadow:0 30px 60px rgba(15,23,42,.35);transform:translateY(12px) scale(.98);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.du-overlay.show .du-box{transform:none}
+.du-head{display:flex;gap:11px;align-items:center;margin-bottom:10px}
+.du-head b{display:block;font-size:15px;color:#0f172a}.du-head small{color:#64748b;font-weight:600;font-size:12px}
+.du-ico{width:42px;height:42px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:21px;background:linear-gradient(135deg,#fb7185,#e11d48)}
+.du-sub{font-size:12.5px;color:#334155;margin:4px 0 8px;font-weight:600}
+.du-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.du-row{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;cursor:pointer}
+.du-row.zero{opacity:.5;cursor:default}
+.du-row input{accent-color:#e11d48;width:16px;height:16px}
+.du-lbl{flex:1}.du-n{min-width:22px;text-align:center;padding:1px 6px;border-radius:999px;background:#fee2e2;color:#b91c1c;font-size:11px}
+.du-row.zero .du-n{background:#e2e8f0;color:#64748b}
+.du-note,.du-warn{margin-top:9px;font-size:11.5px;padding:8px 10px;border-radius:10px;line-height:1.5}
+.du-note{background:#eff6ff;color:#1e40af}.du-warn{background:#fffbeb;color:#92400e}
+.du-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.du-cancel,.du-ok{height:40px;padding:0 16px;border-radius:11px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.du-cancel{background:#f1f5f9;border:1px solid #e2e8f0;color:#334155}
+.du-ok{border:0;color:#fff;background:linear-gradient(135deg,#fb7185,#e11d48);box-shadow:0 8px 16px rgba(225,29,72,.3)}
+@media (max-width:480px){.du-list{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -6704,6 +6935,7 @@ window.fiEsc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').repla
             <div><label>Order Type</label><select class="fi" id="qtCategory" onchange="onQuoCategoryChange()"><option value="Foam">Foam</option><option value="Mattress">Mattress</option></select></div>
             <div><label>Currency</label><select class="fi" id="qtCur" onchange="recalcQuote()"><option>USD</option><option>EUR</option><option>EGP</option></select></div>
             <div><label>Valid until</label><input class="fi" id="qtValid" type="date"></div>
+            <div><label>Order ref. (SORD / RORD…)</label><input class="fi" id="qtOrderRef" type="text" placeholder="e.g. SORD-2026-001" autocomplete="off"></div>
           </div>
           <div class="tbl-wrap" style="margin-top:12px"><table>
             <thead><tr><th>Description</th><th>Dimensions</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead>
@@ -6717,6 +6949,8 @@ window.fiEsc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').repla
             <button class="qt-glass-btn" type="button" id="qtSaveBtn" onclick="saveQuotation()" title="Save to Google Sheets and Google Drive"><i class="ti ti-device-floppy"></i>Save</button>
             <button class="qt-glass-btn" type="button" onclick="printQuotation()"><i class="ti ti-printer"></i>Print Preview</button>
             <button class="qt-glass-btn" type="button" id="qtPdfBtn" onclick="saveQuotationPdf()" title="Save and download the PDF to this computer"><i class="ti ti-download"></i>Quo PDF</button>
+            <button class="qt-new-btn" type="button" id="qtNewBtn" onclick="newQuoClick()" title="Start a new quotation and clear the form · عرض جديد"><span class="qn-ico"><i class="ti ti-file-plus"></i></span>New Quo</button>
+            <button class="qt-send-btn" type="button" id="qtSendBtn" onclick="sendQuoToClient()" title="E-mail this quotation to the client and get the answer · إرسال للعميل"><span class="qn-ico"><i class="ti ti-send"></i></span>Send to client</button>
           </div>
         </div>
 
@@ -6743,7 +6977,7 @@ window.fiEsc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').repla
             <div class="sec-title so-ship-title"><i class="ti ti-truck-delivery"></i> Shipping cost</div>
             <div class="so-ship-grid sp-ship-grid" id="spShipGrid"></div>
             <div class="no-actions">
-              <button class="qt-glass-btn" type="button" id="spSaveBtn" onclick="saveSmartPricingUI()"><i class="ti ti-device-floppy"></i>Save pricing · Sheets &amp; Drive</button>
+              <button class="sp-save-btn" type="button" id="spSaveBtn" onclick="saveSmartPricingUI()"><span class="sp-save-ico"><i class="ti ti-device-floppy"></i></span><span>Save Price · Sheets &amp; Drive</span><i class="ti ti-arrow-right sp-save-go"></i></button>
             </div>
           </div>
         </div>
@@ -6796,41 +7030,76 @@ window.fiEsc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').repla
                 <option value="gemini">Google Gemini first</option>
                 <option value="openrouter">OpenRouter first</option>
                 <option value="groq">Groq first</option>
+                <option value="mistral">Mistral first</option>
+                <option value="github">GitHub Models first</option>
                 <option value="openai">ChatGPT (OpenAI) first</option>
                 <option value="claude">Claude first</option>
               </select></div>
-            <div class="so-ai-note"><i class="ti ti-info-circle"></i>Add one or more keys. If a model is busy or stopped, the next model / company is used automatically. <b>Free:</b> Gemini, OpenRouter, Groq. <b>Paid:</b> ChatGPT, Claude.</div>
+            <div class="so-ai-note"><i class="ti ti-info-circle"></i>Add one or more keys. If a model is busy or stopped, the next model / company is used automatically. <b>Free:</b> Gemini, OpenRouter, Groq, Mistral, GitHub Models. <b>Paid:</b> ChatGPT, Claude.</div>
           </div>
           <div class="so-ai-prov-grid" id="soAiProviders"></div>
-          <div class="so-ai-actions" style="margin-top:10px">
-            <button class="setting-save-btn" type="button" onclick="saveSoAiSettings()"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
+          <div class="so-ai-actions so-ai-save-row">
+            <button class="so-ai-save" type="button" onclick="saveSoAiSettings()"><span class="so-ai-save-ico"><i class="ti ti-device-floppy"></i></span><span>Save setting</span><i class="ti ti-arrow-right so-ai-save-go"></i></button>
           </div>
         </div>
 
         <details class="card so-help" id="soHelp">
-          <summary><span class="so-help-ico"><i class="ti ti-help"></i></span>How to use Smart Order · طريقة الاستخدام<i class="ti ti-chevron-down"></i></summary>
-          <div class="so-help-grid">
-            <div class="so-help-box" dir="rtl">
+          <summary><span class="so-help-ico"><i class="ti ti-help"></i></span><span class="so-help-title">How to use Smart Order · طريقة الاستخدام</span>
+            <span class="so-lang" onclick="event.preventDefault();event.stopPropagation()">
+              <button type="button" class="so-lang-btn" data-lang="ar" onclick="soHelpLang('ar')"><i class="ti ti-language"></i>عربي</button>
+              <button type="button" class="so-lang-btn" data-lang="en" onclick="soHelpLang('en')">English</button>
+            </span><i class="ti ti-chevron-down"></i></summary>
+          <div class="so-help-grid" data-help-lang="ar" dir="rtl">
+            <div class="so-help-box">
               <h4><i class="ti ti-list-numbers"></i> خطوات عمل الأوردر</h4>
               <ol>
-                <li>اختار مصدر الأوردر من الأربع زراير: صورة خط يد، ملف واتساب PDF، إكسل/CSV، أو الصق رسالة.</li>
+                <li>اختار مصدر الأوردر من الأربع مربعات: صورة خط يد، ملف واتساب PDF، إكسل/CSV، أو الصق رسالة.</li>
                 <li>ارفع الملف أو الصق النص، واضغط <b>Read &amp; standardize with AI</b>.</li>
-                <li>راجع الجدول: العرض والطول بالسنتيمتر والسمك بالمليمتر والعدد والكثافة واللون. السطر الأصفر معناه إن الذكاء الصناعي مش متأكد. اسحب الجدول يمين وشمال على الموبايل.</li>
+                <li>راجع مربع <b>«ما قرأه الذكاء الاصطناعي»</b>: لو فيه رقم غلط صحّحه واضغط <b>إعادة القراءة</b>.</li>
+                <li>راجع الجدول: العرض والطول بالسنتيمتر والسمك بالمليمتر والعدد والكثافة واللون. السطر الأصفر = الذكاء الاصطناعي مش متأكد. اسحب الجدول يمين وشمال على الموبايل.</li>
                 <li>السعر بيتحسب لوحده من قائمة الأسعار، ولو عدلت سعر الوحدة بإيدك بيفضل زي ما كتبته.</li>
                 <li>اختار طريقة الشحن من الكروت الملونة.</li>
-                <li>اضغط <b>Save · Sheets &amp; Drive</b>، فيتعمل رقم SORD وتتحفظ ملفات Excel و PDF ويوصل إيميل بالأوردر.</li>
-                <li class="so-help-staff">من الموظفين: <b>Send to Quotation</b> لتحويله لعرض سعر.</li>
+                <li>اضغط <b>Save · Sheets &amp; Drive</b> فيتعمل رقم الأوردر وتتحفظ ملفات Excel و PDF ويوصل إيميل.</li>
+                <li>زرار <b>Reset</b> يمسح كل حاجة ويبدأ أوردر جديد.</li>
+                <li class="so-help-staff">للموظفين: <b>Send to Quotation</b> لتحويله لعرض سعر.</li>
               </ol>
             </div>
-            <div class="so-help-box so-help-staff" dir="rtl">
+            <div class="so-help-box so-help-staff">
               <h4><i class="ti ti-truck-delivery"></i> إزاي أضيف تكلفة الشحن والأسعار</h4>
               <ol>
                 <li>افتح صفحة <b>Quotation</b> وانزل لخانة <b>Smart Pricing</b> (تحت فورم العرض).</li>
-                <li>في جدول المنتجات: اكتب كود الفوم (D25…) والكثافة والسعر، واختار هل السعر للكيلو <b>kg</b> ولا للمتر المكعب <b>m³</b>.</li>
-                <li>في كروت <b>Shipping cost</b>: اكتب التكلفة تحت كل نوع شحن، واختار الوحدة:
+                <li>في جدول المنتجات: اكتب كود الفوم (D25…) والكثافة واللون والسعر، واختار السعر للكيلو <b>kg</b> ولا للمتر المكعب <b>m³</b>.</li>
+                <li>في كروت <b>Shipping cost</b>: اكتب التكلفة تحت كل نوع شحن واختار الوحدة:
                   <b>/ship.</b> = للشحنة كلها (زي كونتينر 20 قدم) · <b>/kg</b> = لكل كيلو (زي الجوي) · <b>/m³</b> = لكل متر مكعب.</li>
-                <li>اضغط <b>Save pricing</b>. الأسعار بتتحفظ في Google Sheets و Drive وبيوصلك إيميل بيها.</li>
-                <li>في Smart Order اضغط على كارت الشحن. لو كونتينر تقدر تكتب عدد الكونتينرات تحت الكارت، والتكلفة بتتجمع على السعر النهائي.</li>
+                <li>اضغط <b>Save pricing</b>. الأسعار بتتحفظ في Google Sheets و Drive ويوصلك إيميل بيها.</li>
+                <li>في Smart Order اضغط على كارت الشحن. لو كونتينر اكتب عدد الكونتينرات تحت الكارت، والتكلفة بتتجمع على السعر النهائي.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="so-help-grid" data-help-lang="en" dir="ltr" style="display:none">
+            <div class="so-help-box">
+              <h4><i class="ti ti-list-numbers"></i> How to place an order</h4>
+              <ol>
+                <li>Choose where the order comes from: a handwritten photo, a WhatsApp PDF scan, an Excel/CSV file, or a pasted message.</li>
+                <li>Upload the file or paste the text, then press <b>Read &amp; standardize with AI</b>.</li>
+                <li>Check the <b>“What the AI read”</b> box. If a number is wrong, correct it and press <b>Re-read</b>.</li>
+                <li>Check the table: width and length in cm, thickness in mm, quantity, density and colour. A yellow line means the AI is not sure. On a phone, swipe the table left and right.</li>
+                <li>Prices are calculated automatically from the price list. If you change a unit price by hand, your price is kept.</li>
+                <li>Choose the shipping method from the coloured cards.</li>
+                <li>Press <b>Save · Sheets &amp; Drive</b>: the order gets its number, the Excel and PDF files are saved and an email is sent.</li>
+                <li>The <b>Reset</b> button clears everything so you can start a new order.</li>
+                <li class="so-help-staff">Staff only: <b>Send to Quotation</b> turns the order into a quotation.</li>
+              </ol>
+            </div>
+            <div class="so-help-box so-help-staff">
+              <h4><i class="ti ti-truck-delivery"></i> How to add shipping costs and prices</h4>
+              <ol>
+                <li>Open the <b>Quotation</b> page and scroll down to <b>Smart Pricing</b> (under the quotation form).</li>
+                <li>In the products table, enter the foam code (D25…), density, colour and price, and choose whether the price is per <b>kg</b> or per <b>m³</b>.</li>
+                <li>In the <b>Shipping cost</b> cards, type the cost under each shipping type and choose the unit:
+                  <b>/ship.</b> = for the whole shipment (e.g. a 20 ft container) · <b>/kg</b> = per kilo (e.g. air freight) · <b>/m³</b> = per cubic metre.</li>
+                <li>Press <b>Save pricing</b>. Prices are saved in Google Sheets and Drive and you get an email.</li>
+                <li>In Smart Order, tap a shipping card. For a container, type how many containers under the card; the cost is added to the final price.</li>
               </ol>
             </div>
           </div>
@@ -6880,7 +7149,13 @@ window.fiEsc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').repla
             <textarea id="soText" dir="auto" class="fi so-text" style="display:none" placeholder="Paste the customer's WhatsApp message or order text here…&#10;e.g.  200x100x5 cm D25 blue — 40 pcs&#10;       190*90*10  D30 white 25 قطعة"></textarea>
             <div class="so-input-actions">
               <button class="so-analyze-btn" type="button" id="soAnalyzeBtn" onclick="soAnalyze()"><i class="ti ti-sparkles"></i><span>Read &amp; standardize with AI</span></button>
+              <button class="so-reset-btn" type="button" id="soResetBtn" onclick="soResetAll()" title="Clear everything and start a new order · مسح وبدء أوردر جديد"><i class="ti ti-rotate-clockwise-2"></i><span>Reset</span></button>
               <span class="so-hint" id="soAnalyzeHint">AI reads the order, converts the sizes and matches each line to your price list.</span>
+            </div>
+            <div class="so-raw" id="soRawBox" style="display:none">
+              <div class="so-raw-head"><i class="ti ti-eye-check"></i><b>What the AI read</b> · ما قرأه الذكاء الاصطناعي <small>— correct any wrong digit / word, then press Re-read · صحّح أي رقم غلط واضغط إعادة القراءة</small></div>
+              <textarea id="soRawText" class="fi" dir="auto" rows="4"></textarea>
+              <button type="button" class="so-reread-btn" onclick="soReread()"><i class="ti ti-refresh-dot"></i>Re-read this text · إعادة القراءة</button>
             </div>
           </div>
         </div>
@@ -8456,6 +8731,26 @@ window.fiEsc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').repla
               <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextCompleteOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
             </div>
 
+            <div class="admin-setting-card" data-setting="nextSmartOrderNo" style="--sc-accent:linear-gradient(90deg,#a21caf,#6366f1)">
+              <div class="as-top">
+                <span class="as-ico sord"><i class="ti ti-sparkles"></i></span>
+                <label class="as-lbl" for="setNextSmartOrder">SORD · Next Smart Order No.</label>
+              </div>
+              <input class="fi" id="setNextSmartOrder" type="text" placeholder="SORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextSmartOrderNo',null);}">
+              <div class="as-last" id="lastSordHint">Last: None</div>
+              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextSmartOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
+            </div>
+
+            <div class="admin-setting-card" data-setting="nextClientSmartOrderNo" style="--sc-accent:linear-gradient(90deg,#db2777,#f59e0b)">
+              <div class="as-top">
+                <span class="as-ico ssord"><i class="ti ti-user-star"></i></span>
+                <label class="as-lbl" for="setNextClientSmartOrder">SSORD · Next Client Smart Order No.</label>
+              </div>
+              <input class="fi" id="setNextClientSmartOrder" type="text" placeholder="SSORD-2026-001" oninput="markAdminSettingDirty(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveSingleAdminSetting('nextClientSmartOrderNo',null);}">
+              <div class="as-last" id="lastSsordHint">Last: None</div>
+              <button class="setting-save-btn" type="button" onclick="saveSingleAdminSetting('nextClientSmartOrderNo', this)"><i class="ti ti-device-floppy"></i><span>Save setting</span></button>
+            </div>
+
             <div class="admin-setting-card" data-setting="whatsapp" style="--sc-accent:linear-gradient(90deg,#059669,#22c55e)">
               <div class="as-top">
                 <span class="as-ico whatsapp"><i class="ti ti-brand-whatsapp"></i></span>
@@ -9482,8 +9777,33 @@ function buildMonthlyData() {
   return data;
 }
 
+// names that belong to company USERS (not clients) and have no orders → not shown as clients
+function staffNamesNotClients() {
+  const out = new Set();
+  try {
+    const users = Array.isArray(systemUsers) ? systemUsers : [];
+    if (!users.length) return out;
+    const clientKeys = new Set(users.filter(u => /^Self-Registered Client$/i.test(String(u.title || '')) || /Pending approval \(client\)/i.test(String(u.title || '')))
+      .map(u => String(u.clientName || u.username || '').trim().toLowerCase()));
+    const withOrders = new Set();
+    [packingOrders, foamOrdersList, mattressOrdersList, orderRequestsList, completeShipmentsList].forEach(l => (l || []).forEach(o => withOrders.add(String(o.client || '').trim().toLowerCase())));
+    users.forEach(u => {
+      const isClient = clientKeys.has(String(u.clientName || u.username || '').trim().toLowerCase()) && (/client/i.test(String(u.title || '')));
+      if (isClient) return;
+      [u.username, u.clientName].filter(Boolean).forEach(n => {
+        const k = String(n).trim().toLowerCase();
+        if (!clientKeys.has(k) && !withOrders.has(k)) out.add(k);
+      });
+    });
+  } catch (e) {}
+  return out;
+}
+
 function getVisibleClients() {
-  if (!isClientSelfAccount) return clientsList;
+  if (!isClientSelfAccount) {
+    const staff = staffNamesNotClients();
+    return staff.size ? clientsList.filter(c => !staff.has(String(c.name || '').trim().toLowerCase())) : clientsList;
+  }
   const target = (clientSelfName || currentLoggedUser || '').trim().toLowerCase();
   return clientsList.filter(c => String(c.name || '').trim().toLowerCase() === target);
 }
@@ -10567,7 +10887,7 @@ function currentQuoMeta(quoNo) {
     category: v('qtCategory') || 'Foam',
     client: v('qtClient'), contact: v('qtContact'), mobile: v('qtMobile'), email: v('qtEmail'),
     country: v('qtCountry'), region: v('qtRegion'), address: v('qtAddress'),
-    date: v('qtDate'), valid: v('qtValid'), currency: v('qtCur'),
+    date: v('qtDate'), valid: v('qtValid'), currency: v('qtCur'), orderRef: v('qtOrderRef').toUpperCase(),
     items: items, total: total
   };
 }
@@ -10594,8 +10914,8 @@ function setQuoEditing(quoNo) {
 }
 
 function newQuotationForm() {
-  ['qtClient', 'qtContact', 'qtMobile', 'qtEmail', 'qtCountry', 'qtRegion', 'qtAddress', 'qtValid'].forEach(id => {
-    document.getElementById(id).value = '';
+  ['qtClient', 'qtContact', 'qtMobile', 'qtEmail', 'qtCountry', 'qtRegion', 'qtAddress', 'qtValid', 'qtOrderRef'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
   });
   document.getElementById('qtDate').valueAsDate = new Date();
   const catEl = document.getElementById('qtCategory');
@@ -10641,6 +10961,7 @@ function loadQuotationToForm(quoNo) {
   set('qtValid', toIsoDate(q.validUntil));
   set('qtCategory', /^mattress/i.test(cat) ? 'Mattress' : 'Foam');
   set('qtCur', q.currency || 'USD');
+  set('qtOrderRef', q.orderRef || meta.orderRef || '');
 
   document.getElementById('qtRows').innerHTML = '';
   if (items.length) items.forEach(it => addQuoteRow(it.desc, it.dim, it.qty, it.price));
@@ -10662,6 +10983,23 @@ async function submitQuotation(downloadPdf) {
   const meta = currentQuoMeta(window.quoEditing || '');
   if (!meta.client) { showToast('Choose a client first.', 'error'); return; }
   if (!meta.items.length) { showToast('Add at least one item.', 'error'); return; }
+  // not opened for editing, but a quotation for the SAME client and the SAME order already exists → replace it (same number)
+  if (!window.quoEditing) {
+    const cl = meta.client.trim().toLowerCase(), ref = String(meta.orderRef || '').trim().toUpperCase();
+    const same = (window.quoListCache || []).filter(q => String(q.clientName || '').trim().toLowerCase() === cl && (() => {
+      let m = {}; try { m = JSON.parse(q.meta || '{}'); } catch (e) {}
+      const qRef = String(q.orderRef || m.orderRef || '').trim().toUpperCase();
+      return ref ? qRef === ref : (!qRef && toIsoDate(q.quoDate) === meta.date && (q.category || m.category || 'Foam') === meta.category);
+    })());
+    if (same.length) {
+      const old = same[0];
+      if (confirm('A quotation for “' + meta.client + '”' + (ref ? ' / order ' + ref : ' (same date)') + ' already exists: ' + old.quoNo +
+        '.\n\nOK = replace it (same number ' + old.quoNo + ')\nCancel = save as a new quotation')) {
+        setQuoEditing(old.quoNo);
+        return submitQuotation(downloadPdf);
+      }
+    }
+  }
   const btns = [document.getElementById('qtSaveBtn'), document.getElementById('qtPdfBtn')];
   btns.forEach(b => { if (b) b.disabled = true; });
   setSyncStatus('saving', 'Saving quotation…');
@@ -10673,7 +11011,7 @@ async function submitQuotation(downloadPdf) {
       withPdf: !!downloadPdf,
       html: quotationHtml(meta), clientName: meta.client, quoDate: meta.date, validUntil: meta.valid,
       currency: meta.currency, total: meta.total, items: meta.items,
-      meta: { category: meta.category, contact: meta.contact, mobile: meta.mobile, email: meta.email, country: meta.country, region: meta.region, address: meta.address }
+      meta: { category: meta.category, contact: meta.contact, mobile: meta.mobile, email: meta.email, country: meta.country, region: meta.region, address: meta.address, orderRef: meta.orderRef }
     });
     if (downloadPdf && res.base64) downloadPdfBase64(res.quoNo + '.pdf', res.base64, 'application/pdf');
     if (res.record) {
@@ -10703,6 +11041,54 @@ async function submitQuotation(downloadPdf) {
   } finally {
     btns.forEach(b => { if (b) b.disabled = false; });
   }
+}
+
+function newQuoClick() {
+  const hasData = (document.getElementById('qtClient').value.trim() || quoItems().length);
+  if (hasData && !confirm('Start a new quotation? The fields will be cleared (saved quotations are kept).\nبدء عرض سعر جديد؟')) return;
+  newQuotationForm();
+  const b = document.getElementById('qtNewBtn');
+  if (b) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+  try { document.getElementById('qtClient').focus(); } catch (e) {}
+  showToast('✓ New quotation · عرض سعر جديد', 'success');
+}
+
+// ═══ SEND TO CLIENT (e-mail + reply buttons) ═══
+async function sendQuoToClient(quoNo) {
+  let no = quoNo || window.quoEditing || '';
+  if (!quoNo) {
+    // the form must be saved first, so the e-mail has the latest version
+    await submitQuotation(false);
+    no = window.quoEditing || '';
+    if (!no) return;
+  }
+  const q = (window.quoListCache || []).find(x => x.quoNo === no) || {};
+  let m = {}; try { m = JSON.parse(q.meta || '{}'); } catch (e) {}
+  const email = prompt('Send quotation ' + no + ' to this e-mail:\nإرسال عرض السعر إلى الإيميل:', m.email || (document.getElementById('qtEmail') || {}).value || '');
+  if (email === null) return;
+  const msg = prompt('Message to the client (optional):\nرسالة للعميل (اختياري):', 'Dear customer, please find our quotation attached. You can accept it or ask for changes with the buttons in this e-mail.');
+  if (msg === null) return;
+  const btn = document.getElementById('qtSendBtn'); if (btn) btn.disabled = true;
+  try {
+    setSyncStatus('saving', 'Sending ' + no + '…');
+    const r = await api('sendQuotationToClient', { quoNo: no, email: email.trim(), message: msg, portalUrl: location.origin + location.pathname });
+    const cache = window.quoListCache || [];
+    const i = cache.findIndex(x => x.quoNo === no);
+    if (i >= 0 && r.record) cache[i] = r.record;
+    renderQuoList();
+    setSyncStatus('ok', 'Live · sent ' + new Date().toLocaleTimeString('en-GB'));
+    showToast('✓ ' + no + ' sent to ' + r.sentTo + ' — the answer will appear here and by e-mail.', 'success');
+  } catch (e) { setSyncStatus('error', 'Send failed: ' + e.message); showToast('Could not send: ' + e.message, 'error'); }
+  finally { if (btn) btn.disabled = false; }
+}
+
+function quoStatusBadge(q) {
+  const st = String(q.clientStatus || '');
+  if (!st) return '';
+  const c = /Accepted/.test(st) ? ['#dcfce7', '#15803d', 'ti-circle-check'] : (/Rejected/.test(st) ? ['#fee2e2', '#b91c1c', 'ti-circle-x'] :
+    (/Changes/.test(st) ? ['#fef3c7', '#b45309', 'ti-edit-circle'] : (/Updated/.test(st) ? ['#e0e7ff', '#4338ca', 'ti-refresh'] : ['#e0f2fe', '#0369a1', 'ti-send'])));
+  const tip = [q.sentTo ? 'Sent to ' + q.sentTo + ' · ' + (q.sentAt || '') : '', q.repliedAt ? 'Answer: ' + st + ' · ' + q.repliedAt + (q.repliedBy ? ' · ' + q.repliedBy : '') : '', q.clientReply ? '“' + q.clientReply + '”' : ''].filter(Boolean).join('\n');
+  return '<span class="qt-status" title="' + fiEsc(tip) + '" style="background:' + c[0] + ';color:' + c[1] + '"><i class="ti ' + c[2] + '"></i>' + fiEsc(st) + '</span>';
 }
 
 function saveQuotation() { return submitQuotation(false); }
@@ -10796,7 +11182,7 @@ function renderQuoList() {
       '<b style="min-width:112px;color:var(--royal)">' + q.quoNo + '</b>' +
       '<span style="font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:' + (catLbl === 'Mattress Order' ? '#ede9fe;color:#6d28d9' : '#dbeafe;color:#1d4ed8') + '">' + catLbl + '</span>' +
       '<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + q.clientName + '</span>' +
-      '<span style="color:var(--ink-3)">' + (q.quoDate || '') + '</span></div>';
+      quoStatusBadge(q) + '<span style="color:var(--ink-3)">' + (q.quoDate || '') + '</span></div>';
   }).join('') : '<div style="padding:12px;font-size:12px;color:var(--ink-3)">' + (filtered ? 'No quotations match your search.' : 'No saved quotations yet.') + '</div>';
 
   // the row below: only the selected quotation, with its Edit / Download / Delete buttons
@@ -10808,8 +11194,9 @@ function renderQuoList() {
   const selCatLbl = q ? quoCategoryLabel(q.category || selMeta.category, q.quoNo) : '';
   tb.innerHTML = q
     ? '<tr><td><strong style="color:var(--royal)">' + q.quoNo + '</strong></td><td><span style="font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:' + (selCatLbl === 'Mattress Order' ? '#ede9fe;color:#6d28d9' : '#dbeafe;color:#1d4ed8') + '">' + selCatLbl + '</span></td><td>' + (q.quoDate || '') + '</td><td>' + q.clientName + '</td>' +
-      '<td>' + q.currency + ' ' + Number(q.total || 0).toFixed(2) + '</td>' +
+      '<td>' + q.currency + ' ' + Number(q.total || 0).toFixed(2) + ' ' + quoStatusBadge(q) + (q.clientReply ? '<div class="qt-reply"><i class="ti ti-message-2"></i>' + fiEsc(q.clientReply) + '</div>' : '') + '</td>' +
       '<td><button class="btn-outline" type="button" onclick="loadQuotationToForm(\'' + q.quoNo + '\')" title="Edit"><i class="ti ti-edit"></i></button> ' +
+      '<button class="btn-outline" type="button" onclick="sendQuoToClient(\'' + q.quoNo + '\')" title="Send to client"><i class="ti ti-send"></i></button> ' +
       '<button class="btn-outline" type="button" onclick="downloadSavedQuotation(\'' + q.quoNo + '\')" title="Download PDF"><i class="ti ti-download"></i></button> ' +
       '<button class="btn-outline" type="button" onclick="deleteSavedQuotation(\'' + q.quoNo + '\')" title="Delete" style="color:#e11d48"><i class="ti ti-trash"></i></button></td></tr>'
     : '<tr><td colspan="6">Select a quotation from the list above.</td></tr>';
@@ -11699,6 +12086,7 @@ function soApplyClientMode() {
 }
 
 function initSmartOrderPage() {
+  try { soHelpLang(localStorage.getItem('soHelpLang') || 'ar'); } catch (e) { soHelpLang('ar'); }
   const d = document.getElementById('soDate');
   if (d && !d.value) d.value = soTodayStr();
   const tm = document.getElementById('soTime');
@@ -11735,6 +12123,8 @@ var SO_AI_LOOK = {
   gemini:     { ico: 'ti-brand-google', c: '#2563eb', bg: 'linear-gradient(135deg,#eff6ff,#dbeafe)' },
   openrouter: { ico: 'ti-route',        c: '#7c3aed', bg: 'linear-gradient(135deg,#f5f3ff,#ede9fe)' },
   groq:       { ico: 'ti-bolt',         c: '#ea580c', bg: 'linear-gradient(135deg,#fff7ed,#ffedd5)' },
+  mistral:    { ico: 'ti-wind',         c: '#f97316', bg: 'linear-gradient(135deg,#fff7ed,#fde68a)' },
+  github:     { ico: 'ti-brand-github', c: '#334155', bg: 'linear-gradient(135deg,#f8fafc,#e2e8f0)' },
   openai:     { ico: 'ti-brand-openai', c: '#059669', bg: 'linear-gradient(135deg,#ecfdf5,#d1fae5)' },
   claude:     { ico: 'ti-sparkles',     c: '#b45309', bg: 'linear-gradient(135deg,#fffbeb,#fef3c7)' }
 };
@@ -11770,7 +12160,7 @@ function renderSoAiProviders(r) {
   box.innerHTML = (r.providers || []).map(p => {
     const lk = SO_AI_LOOK[p.id] || SO_AI_LOOK.gemini;
     const opts = (p.models || []).map(m => `<option value="${soEsc(m)}">`).join('');
-    return `<div class="so-ai-prov ${p.configured ? 'on' : ''}" data-prov="${soEsc(p.id)}" style="--pc:${lk.c};--pbg:${lk.bg}">
+    return `<div class="so-ai-prov ai-${soEsc(p.id)} ${p.configured ? 'on' : ''}" data-prov="${soEsc(p.id)}" style="--pc:${lk.c};--pbg:${lk.bg}">
       <div class="so-ai-prov-head">
         <span class="so-ai-prov-ico"><i class="ti ${lk.ico}"></i></span>
         <div class="so-ai-prov-name">${soEsc(p.label)}<span class="so-ai-badge ${p.free ? 'free' : 'paid'}">${p.free ? 'FREE' : 'PAID'}</span></div>
@@ -12030,6 +12420,19 @@ function soParseLabeled(s) {
   const tu = /(?:سمك|السمك|تخانة|تخانه|ارتفاع|thickness|thick|th)\s*[:=\-]?\s*\d+(?:[.,]\d+)?\s*(مم|mm|ملي|مللي)/i.test(s) ? 'mm' : '';
   return { m: { index: 0, 0: '' }, dims: soToCmMm(W, L, T, '', tu || '') };
 }
+// "10 سم سمك - 200×160" : two sizes with × plus the thickness written apart
+function soParseTwoPlusThk(s) {
+  const two = /(\d+(?:[.,]\d+)?)\s*(سم|cm|م|m|مم|mm)?\s*(?:[x×*X\/]|في)\s*(\d+(?:[.,]\d+)?)\s*(سم|cm|م|m|مم|mm)?(?!\s*(?:[x×*X\/]|في)\s*\d)/i.exec(s);
+  if (!two) return null;
+  const rest0 = s.slice(0, two.index) + ' ' + s.slice(two.index + two[0].length);
+  const th = /(?:سمك|السمك|تخانة|تخانه|ارتفاع|thickness|thick|th)\s*[:=\-]?\s*(\d+(?:[.,]\d+)?)\s*(سم|مم|cm|mm)?/i.exec(rest0)
+    || /(\d+(?:[.,]\d+)?)\s*(سم|مم|cm|mm)?\s*(?:سمك|السمك|تخانة|تخانه|ارتفاع|thick|thickness)/i.exec(rest0);
+  if (!th) return null;
+  const un = x => { x = String(x || '').toLowerCase(); return x === 'مم' || x === 'mm' ? 'mm' : (x === 'سم' || x === 'cm' ? 'cm' : (x === 'م' || x === 'm' ? 'm' : '')); };
+  const dims = soToCmMm(two[1], two[3], th[1], un(two[2] || two[4]), un(th[2]));
+  return { dims: dims, rest: rest0.slice(0, th.index) + ' ' + rest0.slice(th.index + th[0].length) };
+}
+
 function soParseLine(line) {
   const s = soArNorm(soArDigits(line));
   const UN = '(mm|cm|inch|in|"|\u0633\u0646\u062a\u064a|\u0633\u0645|\u0645\u0644\u0644\u064a|\u0645\u064a\u0644\u064a|\u0645\u0644\u064a|\u0645\u0645|\u0645\u062a\u0631|\u0645|\u0628\u0648\u0635\u0647|\u0627\u0646\u0634|\u0627\u0646\u062c|m)(?![\\u0621-\\u064Aa-zA-Z])';
@@ -12042,10 +12445,11 @@ function soParseLine(line) {
     dims = soToCmMm(m[1], m[3], m[5], u1 || u2 || (u3 === 'mm' ? '' : u3), u3);
     rest = (s.slice(0, m.index) + ' ' + s.slice(m.index + m[0].length));
   } else {
-    const lab = soParseLabeled(s);
+    const lab = soParseLabeled(s) || soParseTwoPlusThk(s);
     if (!lab) return null;
     dims = lab.dims;
-    rest = s.replace(/(?:طول|الطول|عرض|العرض|سمك|السمك|تخانة|تخانه|ارتفاع|length|len|width|thickness|thick|th)\s*[:=\-]?\s*\d+(?:[.,]\d+)?\s*(?:سم|مم|cm|mm)?/gi, ' ');
+    if (lab.rest !== undefined) { rest = lab.rest; }
+    if (lab.rest === undefined) rest = s.replace(/(?:طول|الطول|عرض|العرض|سمك|السمك|تخانة|تخانه|ارتفاع|length|len|width|thickness|thick|th)\s*[:=\-]?\s*\d+(?:[.,]\d+)?\s*(?:سم|مم|cm|mm)?/gi, ' ');
   }
   let note = 'built-in reader', conf = 0.6;
   // "195/120/10  6030" → 60 pcs, density 30
@@ -12055,16 +12459,22 @@ function soParseLine(line) {
     || /(?:qty|quantity|pcs|عدد|العدد|الكمية|الكميه|كمية|كميه)\s*[:=\-]?\s*(\d{1,3}(?:,\d{3})+|\d+)/i.exec(restNoW)
     || /(?:^|\s)[x×*]\s*(\d+)\b/i.exec(restNoW);
   let density = soDetectDensity(s);
+  if (!density) {
+    const dk = /(?:^|[^\d.])(1\d|2\d|3\d|4\d|50|55|60)\s*(?:ك(?![\u0621-\u064A])|كجم|كيلو|kg)(?!\s*\/?\s*(?:m|م))/i.exec(s);
+    if (dk && !/(?:وزن|الوزن|weight)\s*[:=\-]?\s*$/i.test(s.slice(0, dk.index + 1))) density = soNum(dk[1]);
+  }
   if (!q && !density && glued && !/\s\d+\s+\d+/.test(rest.trim())) {
     q = [null, glued[1]]; density = soNum(glued[2]);
     note = 'qty + density read together (' + glued[0].trim() + ')'; conf = 0.55;
   }
   if (!q) {
-    const nums = (restNoW.replace(/\bD\s?\d{2}\b/gi, ' ').replace(/(?:كثافة|كثافه|density)\s*[:=]?\s*\d+/gi, ' ').match(/\b\d{1,5}\b/g) || []);
+    const nums = (restNoW.replace(/\bD\s?\d{2}\b/gi, ' ').replace(/(?:^|\s|[^\u0621-\u064A])د\s?\d{2}\b/g, ' ').replace(/(?:كثافة|كثافه|density)\s*[:=]?\s*\d+/gi, ' ')
+      .replace(/(?:^|[^\d.])(?:1\d|2\d|3\d|4\d|50|55|60)\s*(?:ك(?![\u0621-\u064A])|كجم|كيلو|kg)/gi, ' ').replace(/(?:وزن|الوزن|weight)\s*[:=\-]?\s*\d+(?:[.,]\d+)?/gi, ' ').match(/\b\d{1,5}\b/g) || []);
     if (nums.length >= 2 && !density && soNum(nums[1]) >= 10 && soNum(nums[1]) <= 60) { q = [null, nums[0]]; density = soNum(nums[1]); }   // "60 30" = qty then density
     else if (nums.length) q = [null, nums[0]];
   }
-  const weight = soDetectWeight(s);
+  let weight = soDetectWeight(s);
+  if (weight && weight === density && !/(?:وزن|الوزن|weight|طن|ton)/i.test(s)) weight = 0;
   const code = (/\b(D\s?\d{2}|HR\s?\d{2}|RB\s?\d{2,3}|SS\s?\d{2})\b/i.exec(s) || [])[1] || (density ? 'D' + density : '');
   let qty = q ? soNum(q[1]) : 0;
   if (!qty && weight && density && dims.widthCm && dims.lengthCm && dims.thicknessMm) {
@@ -12105,11 +12515,49 @@ function soLocalParse(text) {
 }
 
 // ---------- analyse ----------
+// ═══ Reset: clear the file, the text, the AI reading and the standardized order → new order ═══
+function soResetAll() {
+  if (soItems().length && SO.dirty && !confirm('Clear this order and start a new one?\nمسح الأوردر الحالي وبدء أوردر جديد؟')) return;
+  SO.dirty = false;
+  soNewOrder();
+  const f = document.getElementById('soFile'); if (f) f.value = '';
+  const raw = document.getElementById('soRawBox'); if (raw) { raw.style.display = 'none'; document.getElementById('soRawText').value = ''; }
+  SO.file = null; SO.fileDirty = false;
+  soShowFile();
+  const btn = document.getElementById('soResetBtn');
+  if (btn) { btn.classList.remove('spin'); void btn.offsetWidth; btn.classList.add('spin'); }
+  showToast('✓ Ready for a new order · جاهز لأوردر جديد', 'success');
+}
+
+// ═══ How-to language (remembered) ═══
+function soHelpLang(l) {
+  l = l === 'en' ? 'en' : 'ar';
+  document.querySelectorAll('#soHelp [data-help-lang]').forEach(g => { g.style.display = g.dataset.helpLang === l ? '' : 'none'; });
+  document.querySelectorAll('#soHelp .so-lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+  try { localStorage.setItem('soHelpLang', l); } catch (e) {}
+  if (typeof soApplyClientMode === 'function') soApplyClientMode();
+}
+
+function soShowRaw(t) {
+  const box = document.getElementById('soRawBox');
+  if (!box) return;
+  if (t) { document.getElementById('soRawText').value = t; box.style.display = ''; }
+}
+function soReread() {
+  const t = document.getElementById('soRawText').value.trim();
+  if (!t) { showToast('The text is empty.', 'error'); return; }
+  SO._overrideText = t;
+  soAnalyze();
+}
+
 async function soAnalyze() {
   const btn = document.getElementById('soAnalyzeBtn');
   let text = '', b64 = '', mime = '';
+  const override = SO._overrideText; SO._overrideText = '';
   try {
-    if (SO.mode === 'text') {
+    if (override) {
+      text = override;
+    } else if (SO.mode === 'text') {
       text = document.getElementById('soText').value.trim();
       if (!text) { showToast('Paste the customer message first.', 'error'); return; }
     } else {
@@ -12131,12 +12579,13 @@ async function soAnalyze() {
   try {
     let items = [], via = '';
     try {
-      const r = await api('smartOrderAnalyze', { mode: SO.mode, text: soArDigits(text), base64: b64, mime: mime, fileName: SO.file ? SO.file.name : '' }, true);
+      const r = await api('smartOrderAnalyze', { mode: override ? 'text' : SO.mode, text: soArDigits(text), base64: b64, mime: mime, fileName: SO.file ? SO.file.name : '' }, true);
       items = r.items || [];
       via = (r.providerLabel || r.provider || 'AI').replace(/\s*\(.*\)$/, '') + ' · ' + (r.model || '');
       SO.aiProvider = via;
       if (r.client && !document.getElementById('soClient').value) document.getElementById('soClient').value = r.client;
       if (r.notes) document.getElementById('soNotes').value = r.notes;
+      soShowRaw(r.rawText || (override ? '' : text));
       SO.lastLang = r.language || '';
     } catch (e) {
       const notSet = /AI_NOT_CONFIGURED/.test(e.message);
@@ -12214,14 +12663,14 @@ function soRowHtml(it, i) {
   const conf = it.confidence == null ? 1 : Number(it.confidence);
   const dot = conf >= 0.85 ? '#10b981' : (conf >= 0.6 ? '#f59e0b' : '#ef4444');
   const inp = (k, v, type, extra) => `<td><input class="fi" data-k="${k}" type="text" ${type === 'text' ? 'dir="auto" autocomplete="off" autocapitalize="off"' : 'inputmode="decimal" autocomplete="off"'} value="${soEsc(v == null ? '' : v)}" ${extra || ''} oninput="soNormInput(this);soRowChanged(this)"></td>`;
-  return `<tr class="${conf < 0.6 ? 'so-low' : ''}" data-manual="${it.manualPrice ? 1 : 0}" title="${soEsc(it.description || '')}${it.note ? ' — ' + soEsc(it.note) : ''}">
+  return `<tr class="so-row ${conf < 0.6 ? 'so-low' : ''}" style="--i:${i}" data-manual="${it.manualPrice ? 1 : 0}" title="${soEsc(it.description || '')}${it.note ? ' — ' + soEsc(it.note) : ''}">
     <td>${i + 1}<span class="so-conf" style="background:${dot}" title="Confidence ${Math.round(conf * 100)}%"></span></td>
     ${inp('widthCm', it.widthCm)}${inp('lengthCm', it.lengthCm)}${inp('thicknessMm', it.thicknessMm)}${inp('qty', it.qty)}
     ${inp('foamCode', it.foamCode, 'text')}${inp('density', it.density)}${inp('colour', it.colour, 'text')}
     <td class="so-calc" data-c="vol">0</td><td class="so-calc" data-c="kg">0</td>
     ${inp('unitPrice', it.unitPrice != null ? +Number(it.unitPrice).toFixed(4) : 0)}
     <td class="so-amt" data-c="amt">0.00</td>
-    <td><button class="icon-btn del" type="button" title="Remove line" onclick="soDelRow(this)"><i class="ti ti-trash"></i></button></td></tr>`;
+    <td><button class="so-del-btn" type="button" title="Remove line · مسح السطر" onclick="soDelRow(this)"><i class="ti ti-trash"></i></button></td></tr>`;
 }
 function soAddRow() {
   const tb = document.getElementById('soRows');
@@ -12231,7 +12680,13 @@ function soAddRow() {
   soRecalc();
 }
 function soDelRow(btn) {
-  btn.closest('tr').remove();
+  const tr = btn.closest('tr');
+  if (tr && !tr.classList.contains('so-row-out')) {   // short exit animation, then remove
+    tr.classList.add('so-row-out');
+    setTimeout(() => soDelRow(btn), 280);
+    return;
+  }
+  tr.remove();
   const tb = document.getElementById('soRows');
   if (!tb.children.length) renderSoRows([]);
   else [...tb.children].forEach((tr, i) => { tr.cells[0].firstChild.textContent = String(i + 1); });
@@ -12390,6 +12845,7 @@ async function soDownload(kind, sordNo) {
 
 function soNewOrder() {
   if (SO.dirty && soItems().length && !confirm('Start a new Smart Order? Unsaved changes will be lost.')) return;
+  SO.dirty = false;
   SO.sordNo = ''; SO.dirty = false; SO.file = null; SO.fileDirty = false; SO.aiProvider = '';
   ['soClient', 'soContact', 'soMobile', 'soEmail', 'soCountry', 'soNotes', 'soText'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
   soApplyClientMode();
@@ -12470,6 +12926,7 @@ function soToQuotation() {
   const g = id => document.getElementById(id).value.trim();
   if (typeof newQuotationForm === 'function') { try { newQuotationForm(); } catch (e) {} }
   const put = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+  put('qtOrderRef', SO.sordNo || '');
   put('qtClient', g('soClient')); put('qtContact', g('soContact')); put('qtMobile', g('soMobile')); put('qtEmail', g('soEmail')); put('qtCountry', g('soCountry'));
   const cur = document.getElementById('qtCur');
   if (cur) { if (![...cur.options].some(o => o.value === g('soCur'))) cur.add(new Option(g('soCur'))); cur.value = g('soCur'); }
@@ -12538,13 +12995,30 @@ function toggleSpCard() {
   card.classList.toggle('collapsed');
   try { localStorage.setItem('spCollapsed', card.classList.contains('collapsed') ? '1' : '0'); } catch (e) {}
 }
+// colour name (English / Arabic) → a colour for the little foam-block picture
+var SP_COLOURS = { white: '#f8fafc', blue: '#3b82f6', yellow: '#facc15', green: '#22c55e', grey: '#94a3b8', gray: '#94a3b8', pink: '#f472b6', black: '#1f2937',
+  red: '#ef4444', orange: '#fb923c', beige: '#e7d3b0', cream: '#f5ecd7', purple: '#a855f7', brown: '#92400e', 'light blue': '#7dd3fc', sky: '#38bdf8', navy: '#1e3a8a' };
+function spColourHex(name) {
+  const n = String(name || '').trim().toLowerCase();
+  if (!n) return '#e2e8f0';
+  if (SP_COLOURS[n]) return SP_COLOURS[n];
+  const en = (typeof soDetectColour === 'function' ? soDetectColour(n) : '').toLowerCase();
+  if (SP_COLOURS[en]) return SP_COLOURS[en];
+  const k = Object.keys(SP_COLOURS).find(c => n.indexOf(c) >= 0);
+  return k ? SP_COLOURS[k] : '#cbd5e1';
+}
+function spSwatch(inp) {
+  const sw = inp.parentElement.querySelector('.sp-swatch');
+  if (sw) { sw.style.setProperty('--sw', spColourHex(inp.value)); sw.title = inp.value; sw.classList.remove('bump'); void sw.offsetWidth; sw.classList.add('bump'); }
+}
+
 function spProductRow(p) {
   const dis = spCanEdit() ? '' : 'disabled';
   return `<tr>
     <td><input class="fi" data-p="code" value="${soEsc(p.code)}" ${dis}></td>
     <td><input class="fi" data-p="name" value="${soEsc(p.name)}" ${dis}></td>
     <td><input class="fi" data-p="density" type="number" min="0" step="any" value="${soNum(p.density)}" ${dis}></td>
-    <td><input class="fi" data-p="colour" value="${soEsc(p.colour)}" ${dis}></td>
+    <td><div class="sp-col"><span class="sp-swatch" style="--sw:${spColourHex(p.colour)}" title="${soEsc(p.colour)}"><i></i></span><input class="fi" data-p="colour" value="${soEsc(p.colour)}" ${dis} oninput="spSwatch(this)"></div></td>
     <td><select class="fi" data-p="unit" ${dis}><option value="kg" ${p.unit !== 'm3' ? 'selected' : ''}>kg</option><option value="m3" ${p.unit === 'm3' ? 'selected' : ''}>m³</option></select></td>
     <td><input class="fi" data-p="price" type="number" min="0" step="any" value="${soNum(p.price)}" ${dis}></td>
     <td>${spCanEdit() ? '<button class="icon-btn del" type="button" onclick="this.closest(\'tr\').remove()"><i class="ti ti-trash"></i></button>' : ''}</td></tr>`;
@@ -13582,6 +14056,7 @@ function renderAllTables() {
           <td><span class="badge ${badgeCls(u.messages)}">${roleLabel(u.messages)}</span></td>
           <td style="max-width:190px;white-space:normal;line-height:1.4">${otherHtml}</td>
           <td>
+            ${canEditUsers && !u.isDefault ? `<button class="icon-btn eu-btn" type="button" onclick="openEditUser(${idx})" title="Edit user data · تعديل البيانات"><i class="ti ti-user-edit"></i></button>` : ''}
             ${canEditUsers ? `<button class="icon-btn" type="button" onclick="openPermModal(${idx})" title="Permissions"><i class="ti ti-key"></i></button>` : ''}
             ${u.isDefault ? '<span style="font-size:11px;color:var(--ink-4);font-weight:700">System</span>' : (canEditUsers ? `
               <button class="icon-btn del" type="button" onclick="deleteUser(${idx})" title="Delete User">
@@ -14513,7 +14988,9 @@ function refreshLastOrderHints() {
     ['lastFoamQuoHint', fqLast],
     ['lastMattressQuoHint', mqLast],
     ['lastRorderHint', rLast],
-    ['lastCompleteOrdHint', cLast]
+    ['lastCompleteOrdHint', cLast],
+    ['lastSordHint', window.serverLastSmartOrderNo || ''],
+    ['lastSsordHint', window.serverLastClientSmartOrderNo || '']
   ];
   hints.forEach(([id, val]) => {
     const el = document.getElementById(id);
@@ -14588,10 +15065,16 @@ function applyAdminSettingsToUI(settings) {
       setNextMattressQuotation: s.nextMattressQuotationNo || window.serverNextMattressQuotationNo || ('MQORD-' + yrNow + '-001'),
       setNextRorder: s.nextRorderNo || window.serverNextRorderNo || '',
       setNextCompleteOrder: s.nextCompleteOrderNo || window.serverNextCompleteOrderNo || nextCompleteOrderNumberClient(),
+      setNextSmartOrder: s.nextSmartOrderNo || window.serverNextSmartOrderNo || ('SORD-' + yrNow + '-001'),
+      setNextClientSmartOrder: s.nextClientSmartOrderNo || window.serverNextClientSmartOrderNo || ('SSORD-' + yrNow + '-001'),
       setWhatsApp: s.whatsapp !== undefined ? String(s.whatsapp || '') : String(window.companyWhatsAppNumber || ''),
       setBlocksReportEmail: s.blocksReportEmail !== undefined ? String(s.blocksReportEmail || '') : String(window.blocksReportEmailSetting || ''),
       setBlocksReportWhatsapp: s.blocksReportWhatsapp !== undefined ? String(s.blocksReportWhatsapp || '') : String(window.blocksReportWhatsappSetting || '')
     };
+    if (s.nextSmartOrderNo) window.serverNextSmartOrderNo = String(s.nextSmartOrderNo);
+    if (s.nextClientSmartOrderNo) window.serverNextClientSmartOrderNo = String(s.nextClientSmartOrderNo);
+    if (s.lastSmartOrderNo !== undefined) window.serverLastSmartOrderNo = String(s.lastSmartOrderNo || '');
+    if (s.lastClientSmartOrderNo !== undefined) window.serverLastClientSmartOrderNo = String(s.lastClientSmartOrderNo || '');
     if (s.blocksReportEmail !== undefined) window.blocksReportEmailSetting = String(s.blocksReportEmail || '');
     if (s.blocksReportWhatsapp !== undefined) window.blocksReportWhatsappSetting = String(s.blocksReportWhatsapp || '');
     Object.entries(map).forEach(([id, val]) => {
@@ -14617,6 +15100,8 @@ async function saveSingleAdminSetting(settingKey, btnEl) {
     nextMattressQuotationNo: { id: 'setNextMattressQuotation', label: 'Next Quotation Mattress Number' },
     nextRorderNo: { id: 'setNextRorder', label: 'Next Request Order Number' },
     nextCompleteOrderNo: { id: 'setNextCompleteOrder', label: 'Next Complete Order No.' },
+    nextSmartOrderNo: { id: 'setNextSmartOrder', label: 'Next Smart Order No. (SORD)' },
+    nextClientSmartOrderNo: { id: 'setNextClientSmartOrder', label: 'Next Client Smart Order No. (SSORD)' },
     whatsapp: { id: 'setWhatsApp', label: 'WhatsApp number' },
     blocksReportEmail: { id: 'setBlocksReportEmail', label: 'Report e-mail' },
     blocksReportWhatsapp: { id: 'setBlocksReportWhatsapp', label: 'Report WhatsApp' }
@@ -14819,6 +15304,8 @@ async function saveAdminSettings() {
     nextMattressQuotationNo: document.getElementById('setNextMattressQuotation')?.value.trim() || '',
     nextRorderNo: document.getElementById('setNextRorder')?.value.trim() || '',
     nextCompleteOrderNo: document.getElementById('setNextCompleteOrder')?.value.trim() || '',
+    nextSmartOrderNo: document.getElementById('setNextSmartOrder')?.value.trim() || undefined,
+    nextClientSmartOrderNo: document.getElementById('setNextClientSmartOrder')?.value.trim() || undefined,
     whatsapp: document.getElementById('setWhatsApp')?.value.trim() || '',
     blocksReportEmail: document.getElementById('setBlocksReportEmail')?.value.trim() || '',
     blocksReportWhatsapp: document.getElementById('setBlocksReportWhatsapp')?.value.trim() || ''
@@ -15257,24 +15744,177 @@ async function saveNewUser() {
   showToast(`User "${username}" added`);
 }
 
+// ═══ CLIENT REPLY TO A QUOTATION (opened from the e-mail link ?qr=…&a=…) ═══
+(function quoteReplyFromLink() {
+  let t = '', a = '';
+  try { const u = new URL(location.href); t = u.searchParams.get('qr') || ''; a = u.searchParams.get('a') || ''; } catch (e) { return; }
+  if (!t) return;
+  const run = async () => {
+    const el = document.createElement('div');
+    el.id = 'qrScreen';
+    el.className = 'qr-screen';
+    el.innerHTML = '<div class="qr-card"><div class="qr-logo"><i class="ti ti-file-invoice"></i></div><div class="qr-title">Foam Industries Co.</div><div class="qr-body" id="qrBody">Loading the quotation… · جاري التحميل…</div></div>';
+    document.body.appendChild(el);
+    const body = document.getElementById('qrBody');
+    let q;
+    try { q = (await api('quoteReplyInfo', { t: t }, false)).quotation; }
+    catch (e) { body.innerHTML = '<div class="qr-err"><i class="ti ti-alert-triangle"></i> ' + fiEsc(e.message) + '</div>'; return; }
+    const rows = (q.items || []).map((x, i) => '<tr><td>' + (i + 1) + '</td><td>' + fiEsc(x.desc) + '</td><td>' + fiEsc(x.dim) + '</td><td>' + fiEsc(x.qty) + '</td><td>' + Number(x.amount || (x.qty * x.price) || 0).toFixed(2) + '</td></tr>').join('');
+    const pre = { accept: 'accept', change: 'change', reject: 'reject' }[a] || '';
+    body.innerHTML = '<div class="qr-h">Quotation <b>' + fiEsc(q.quoNo) + '</b></div>' +
+      '<div class="qr-meta">' + fiEsc(q.clientName) + ' · ' + fiEsc(q.quoDate || '') + (q.validUntil ? ' · valid until ' + fiEsc(q.validUntil) : '') + '</div>' +
+      '<div class="qr-total">' + fiEsc(q.currency) + ' ' + Number(q.total || 0).toFixed(2) + '</div>' +
+      (rows ? '<div class="qr-tbl"><table><thead><tr><th>#</th><th>Item</th><th>Size</th><th>Qty</th><th>Amount</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '') +
+      (q.repliedAt ? '<div class="qr-prev">Your last answer: <b>' + fiEsc(q.clientStatus) + '</b> · ' + fiEsc(q.repliedAt) + '</div>' : '') +
+      '<div class="qr-ans">' +
+        '<button type="button" class="qr-a ok" data-a="accept"><i class="ti ti-circle-check"></i>Accept · موافقة</button>' +
+        '<button type="button" class="qr-a ch" data-a="change"><i class="ti ti-edit-circle"></i>Request changes · تعديل</button>' +
+        '<button type="button" class="qr-a no" data-a="reject"><i class="ti ti-circle-x"></i>Reject · رفض</button></div>' +
+      '<input class="fi" id="qrName" type="text" placeholder="Your name · الاسم" autocomplete="name">' +
+      '<textarea class="fi" id="qrComment" rows="3" dir="auto" placeholder="Comment (optional) — e.g. the changes you need · ملاحظاتك"></textarea>' +
+      '<button type="button" class="qr-send" id="qrSend"><i class="ti ti-send"></i>Send my answer · إرسال الرد</button>';
+    let pick = pre;
+    const mark = () => body.querySelectorAll('.qr-a').forEach(b => b.classList.toggle('on', b.dataset.a === pick));
+    body.querySelectorAll('.qr-a').forEach(b => b.onclick = () => { pick = b.dataset.a; mark(); });
+    mark();
+    document.getElementById('qrSend').onclick = async () => {
+      if (!pick) { showToast('Choose Accept, Request changes or Reject.', 'error'); return; }
+      const btn = document.getElementById('qrSend'); btn.disabled = true;
+      try {
+        const r = await api('quoteReply', { t: t, answer: pick, comment: document.getElementById('qrComment').value, name: document.getElementById('qrName').value }, false);
+        body.innerHTML = '<div class="qr-done"><i class="ti ti-circle-check"></i><b>Thank you! · شكراً</b><div>Your answer “' + fiEsc(r.status) + '” for ' + fiEsc(q.quoNo) + ' was sent to Foam Industries.</div></div>';
+      } catch (e) { showToast(e.message, 'error'); btn.disabled = false; }
+    };
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else setTimeout(run, 0);
+})();
+
+// ═══ EDIT USER DATA — only here, in User management. The password is changed only by e-mail (reset code). ═══
+function openEditUser(idx) {
+  const u = systemUsers[idx];
+  if (!u) return;
+  const old = document.getElementById('euModal'); if (old) old.remove();
+  const isClient = /client/i.test(String(u.title || ''));
+  const el = document.createElement('div');
+  el.id = 'euModal';
+  el.className = 'du-overlay';
+  const f = (id, label, val, type, extra) => `<div class="eu-f"><label for="${id}">${label}</label><input class="fi" id="${id}" type="${type || 'text'}" value="${fiEsc(val || '')}" ${extra || ''}></div>`;
+  el.innerHTML = `<div class="du-box eu-box" role="dialog" aria-modal="true">
+    <div class="du-head"><span class="du-ico eu-ico"><i class="ti ti-user-edit"></i></span>
+      <div><b>Edit ${isClient ? 'client' : 'user'} “${fiEsc(u.username)}”</b><small>تعديل بيانات ${isClient ? 'العميل' : 'المستخدم'}</small></div></div>
+    <div class="eu-grid">
+      ${f('euUsername', 'Username', u.username, 'text', 'readonly')}
+      ${f('euMobile', 'Mobile', u.mobile, 'tel')}
+      ${f('euTitle', 'Job title', u.title)}
+      ${f('euEmail', 'Email (password reset goes here)', u.email, 'email')}
+      ${isClient ? f('euClientName', 'Client name (company)', u.clientName || '') : ''}
+      ${f('euReportEmail', 'Report e-mail', u.reportEmail, 'email')}
+      ${f('euWhatsapp', 'WhatsApp', u.whatsapp, 'tel')}
+    </div>
+    <div class="eu-pass"><i class="ti ti-lock"></i><div><b>Password · كلمة السر</b><small>Changed only by e-mail: a reset code goes to the e-mail saved above. · تتغير عن طريق الإيميل فقط.</small></div>
+      <button type="button" class="eu-reset" onclick="sendUserResetEmail('${fiEsc(u.username)}', this)"><i class="ti ti-mail-forward"></i>Send reset e-mail</button></div>
+    <div class="du-actions"><button type="button" class="du-cancel" onclick="closeEditUser()">Cancel · إلغاء</button>
+      <button type="button" class="du-ok eu-save" onclick="saveEditUser(${idx})"><i class="ti ti-device-floppy"></i>Save · حفظ</button></div></div>`;
+  document.body.appendChild(el);
+  el.addEventListener('click', e => { if (e.target === el) closeEditUser(); });
+  requestAnimationFrame(() => el.classList.add('show'));
+}
+function closeEditUser() { const el = document.getElementById('euModal'); if (el) { el.classList.remove('show'); setTimeout(() => el.remove(), 250); } }
+async function saveEditUser(idx) {
+  const u = systemUsers[idx];
+  if (!u) return;
+  const g = id => { const e = document.getElementById(id); return e ? e.value.trim() : undefined; };
+  const email = g('euEmail');
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showToast('Enter a valid e-mail.', 'error'); return; }
+  const rec = Object.assign({}, u, { mobile: g('euMobile'), title: g('euTitle') || u.title, email: email, reportEmail: g('euReportEmail'), whatsapp: g('euWhatsapp') });
+  if (document.getElementById('euClientName')) rec.clientName = g('euClientName');
+  delete rec.passHash; delete rec.salt;
+  try {
+    setSyncStatus('saving', 'Saving ' + u.username + '…');
+    await api('saveUser', { record: rec, password: '' });
+    systemUsers[idx] = Object.assign(u, rec);
+    renderAllTables();
+    closeEditUser();
+    setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+    showToast('✓ ' + u.username + ' updated · تم حفظ البيانات', 'success');
+  } catch (e) { showToast('Could not save: ' + e.message, 'error'); }
+}
+async function sendUserResetEmail(username, btn) {
+  if (!confirm('Send a password reset code to the e-mail of “' + username + '”?')) return;
+  if (btn) btn.disabled = true;
+  try {
+    await api('requestReset', { username: username }, false);
+    showToast('✓ Reset code sent to the registered e-mail of ' + username + '.', 'success');
+  } catch (e) { showToast('Could not send: ' + e.message, 'error'); }
+  finally { if (btn) btn.disabled = false; }
+}
+
+// confirm box: for a CLIENT account the admin chooses which of its data is deleted too (all pages)
+function askDeleteUser(target, sum) {
+  return new Promise(resolve => {
+    const old = document.getElementById('duModal'); if (old) old.remove();
+    const isClient = sum && sum.isClient;
+    const rows = isClient ? (sum.counts || []).map(c => `<label class="du-row ${c.count ? '' : 'zero'}">
+        <input type="checkbox" value="${fiEsc(c.table)}" ${c.count ? 'checked' : ''} ${c.count ? '' : 'disabled'}>
+        <span class="du-lbl">${fiEsc(c.label)}</span><b class="du-n">${c.count}</b></label>`).join('') : '';
+    const shared = isClient && sum.sharedWith && sum.sharedWith.length;
+    const el = document.createElement('div');
+    el.id = 'duModal';
+    el.className = 'du-overlay';
+    el.innerHTML = `<div class="du-box" role="dialog" aria-modal="true">
+      <div class="du-head"><span class="du-ico"><i class="ti ti-user-x"></i></span>
+        <div><b>Delete ${isClient ? 'client' : 'user'} “${fiEsc(target.username)}”?</b><small>${isClient ? 'حذف العميل وبياناته من كل الصفحات' : 'حذف المستخدم'}</small></div></div>
+      ${isClient ? (shared ? `<div class="du-warn"><i class="ti ti-alert-triangle"></i> Another account (${fiEsc(sum.sharedWith.join(', '))}) uses the same client “${fiEsc(sum.clientKey)}”, so only this login will be deleted — the client's data stays.</div>`
+        : `<div class="du-sub">Also delete this client's data (“${fiEsc(sum.clientKey)}”) from · احذف كمان بيانات العميل من:</div><div class="du-list">${rows}</div>
+           <div class="du-note"><i class="ti ti-info-circle"></i> Deleted rows are removed from Google Sheets; Smart Order files go to the Drive trash (30 days).</div>`)
+        : '<div class="du-sub">The account will be removed. Its past work stays in the other pages.</div>'}
+      <div class="du-actions"><button type="button" class="du-cancel">Cancel · إلغاء</button>
+        <button type="button" class="du-ok"><i class="ti ti-trash"></i>Delete · حذف</button></div></div>`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('show'));
+    const close = v => { el.classList.remove('show'); setTimeout(() => el.remove(), 250); resolve(v); };
+    el.querySelector('.du-cancel').onclick = () => close(null);
+    el.addEventListener('click', e => { if (e.target === el) close(null); });
+    el.querySelector('.du-ok').onclick = () => close(isClient && !shared ? [...el.querySelectorAll('.du-list input:checked')].map(i => i.value) : []);
+  });
+}
+
 async function deleteUser(idx) {
   const target = systemUsers[idx];
   if (!target) return;
+  let sum = null;
+  try { sum = await api('clientDataSummary', { username: target.username }); } catch (e) { sum = null; }
+  const cascade = await askDeleteUser(target, sum);
+  if (cascade === null) return;
+  let res = null;
   try {
-    await api('remove', { table: 'Users', key: target.username });
+    setSyncStatus('saving', 'Deleting ' + target.username + '…');
+    res = await api('remove', { table: 'Users', key: target.username, cascade: cascade });
   } catch (e) {
     showToast('Could not delete user: ' + e.message, 'error');
     return;
   }
   const removed = systemUsers.splice(idx, 1)[0];
+  // remove the client's rows from what this page already shows
+  const del = (res && res.deleted) || {};
+  if (sum && sum.isClient && Object.keys(del).length) {
+    const k = String(sum.clientKey || '').trim().toLowerCase();
+    const same = v => String(v == null ? '' : v).trim().toLowerCase() === k;
+    try { if (del.Clients) clientsList = clientsList.filter(c => !same(c.name)); } catch (e) {}
+    try { if (del.SmartOrders && typeof SO !== 'undefined') { SO.list = SO.list.filter(r => !same(r.client)); renderSmartOrders(); } } catch (e) {}
+    try { if (del.OrderRequests) orderRequestsList = orderRequestsList.filter(r => !same(r.client)); } catch (e) {}
+    try { if (del.Foam) foamOrdersList = foamOrdersList.filter(r => !same(r.client)); } catch (e) {}
+    try { if (del.Mattress) mattressOrdersList = mattressOrdersList.filter(r => !same(r.client)); } catch (e) {}
+    try { if (del.Orders) packingOrders = packingOrders.filter(r => !same(r.client)); } catch (e) {}
+    try { if (del.CompleteShipments) completeShipmentsList = completeShipmentsList.filter(r => !same(r.client)); } catch (e) {}
+  }
   renderAllTables();
-  dispatchEmailNotification(
-    'action',
-    currentLoggedUser,
-    `Deleted Portal User: ${removed.username}`,
-    `Admin "${currentLoggedUser}" removed user "${removed.username}".`
-  );
-  showToast(`User "${removed.username}" removed`, 'info');
+  try { if (typeof checkServerRevisionAndSync === 'function') setTimeout(() => checkServerRevisionAndSync(true), 600); } catch (e) {}
+  setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+  const det = Object.keys(del).map(t => t + ' ' + del[t]).join(' · ');
+  dispatchEmailNotification('action', currentLoggedUser, `Deleted Portal User: ${removed.username}`,
+    `Admin "${currentLoggedUser}" removed user "${removed.username}".` + (det ? ` Also deleted: ${det}.` : ''));
+  showToast(`User "${removed.username}" removed` + (det ? ' — also deleted: ' + det : ''), 'info');
 }
 
 // Export All Clients Excel & PDF
