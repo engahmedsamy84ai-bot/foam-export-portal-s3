@@ -6036,6 +6036,50 @@ window.fiEsc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').repla
 .du-cancel{background:#f1f5f9;border:1px solid #e2e8f0;color:#334155}
 .du-ok{border:0;color:#fff;background:linear-gradient(135deg,#fb7185,#e11d48);box-shadow:0 8px 16px rgba(225,29,72,.3)}
 @media (max-width:480px){.du-list{grid-template-columns:1fr}}
+/* ═══ v2 UPDATE: order-setting numbers, edit-user icons, quotation buttons, send modal, performance ═══ */
+.admin-setting-card .fi{font-size:10px !important;padding:6px 3px !important;letter-spacing:-.25px;text-align:center;white-space:nowrap;text-overflow:clip;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+/* edit-user modal: coloured animated icons */
+.eu-f label{display:flex;align-items:center;gap:8px}
+.eu-ic{width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex:0 0 auto;box-shadow:0 5px 12px rgba(15,23,42,.18)}
+.eu-ic i{display:inline-block}
+.eu-ic.u{background:linear-gradient(135deg,#2563eb,#06b6d4)}.eu-ic.u i{animation:euBob 2.2s ease-in-out infinite}
+.eu-ic.m{background:linear-gradient(135deg,#059669,#34d399)}.eu-ic.m i{animation:euRing 1.8s ease-in-out infinite}
+.eu-ic.j{background:linear-gradient(135deg,#7c3aed,#ec4899)}.eu-ic.j i{animation:euSwing 2.4s ease-in-out infinite}
+.eu-ic.e{background:linear-gradient(135deg,#f59e0b,#ef4444)}.eu-ic.e i{animation:euPulse 1.9s ease-in-out infinite}
+.eu-ic.c{background:linear-gradient(135deg,#0ea5e9,#6366f1)}.eu-ic.c i{animation:euBob 2.6s ease-in-out infinite}
+.eu-ic.r{background:linear-gradient(135deg,#d946ef,#f43f5e)}.eu-ic.r i{animation:euPulse 2.1s ease-in-out infinite}
+.eu-ic.w{background:linear-gradient(135deg,#16a34a,#25d366)}.eu-ic.w i{animation:euRing 2s ease-in-out infinite .2s}
+.eu-ic.k{background:linear-gradient(135deg,#475569,#0f172a)}.eu-ic.k i{animation:euSwing 2.4s ease-in-out infinite}
+.eu-ico{background:linear-gradient(135deg,#6366f1,#ec4899) !important;color:#fff !important}.eu-ico i{animation:euBob 2s ease-in-out infinite}
+.eu-save i{animation:euPulse 1.6s ease-in-out infinite}.eu-reset i{animation:euRing 1.8s ease-in-out infinite}
+@keyframes euBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px) scale(1.12)}}
+@keyframes euRing{0%,100%{transform:rotate(0)}15%{transform:rotate(-16deg)}30%{transform:rotate(14deg)}45%{transform:rotate(-10deg)}60%{transform:rotate(0)}}
+@keyframes euSwing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.08)}}
+@keyframes euPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+/* quotation + pricing toolbar buttons: same shape, coloured, animated icon */
+.qt-ico-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 6px;border:0;border-radius:13px;color:#fff;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;background-size:220% 220%;animation:soGrad 6s ease infinite;transition:transform .2s,box-shadow .2s}
+.qt-ico-btn .qn-ico{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;font-size:17px}
+.qt-ico-btn .qn-ico i{display:inline-block;animation:euPulse 2s ease-in-out infinite}
+.qt-ico-btn:hover{transform:translateY(-3px) scale(1.03)}.qt-ico-btn:active{transform:scale(.96)}
+.qt-ico-btn:disabled{opacity:.6;pointer-events:none}
+.qb-save{background-image:linear-gradient(120deg,#16a34a,#10b981,#06b6d4,#16a34a);box-shadow:0 10px 20px rgba(22,163,74,.3)}.qb-save .qn-ico i{animation:euBob 1.8s ease-in-out infinite}
+.qb-print{background-image:linear-gradient(120deg,#7c3aed,#a855f7,#ec4899,#7c3aed);box-shadow:0 10px 20px rgba(124,58,237,.3)}.qb-print .qn-ico i{animation:euSwing 2.2s ease-in-out infinite}
+.qb-pdf{background-image:linear-gradient(120deg,#2563eb,#0ea5e9,#22d3ee,#2563eb);box-shadow:0 10px 20px rgba(37,99,235,.3)}.qb-pdf .qn-ico i{animation:euBob 1.6s ease-in-out infinite}
+.qb-additem{background-image:linear-gradient(120deg,#f97316,#f59e0b,#eab308,#f97316);box-shadow:0 10px 20px rgba(249,115,22,.3)}.qb-additem .qn-ico i{animation:soCoin 2.4s ease-in-out infinite}
+.qb-addprod{background-image:linear-gradient(120deg,#0d9488,#14b8a6,#3b82f6,#0d9488);box-shadow:0 10px 20px rgba(13,148,136,.3)}.qb-addprod .qn-ico i{animation:euPulse 1.8s ease-in-out infinite}
+@media (max-width:600px){#page-quotation .no-actions .qt-ico-btn,#page-quotation .no-actions .qt-new-btn,#page-quotation .no-actions .qt-send-btn{flex:1 1 calc(50% - 6px);justify-content:flex-start}}
+/* send-to-client chooser */
+.sq-box{width:min(480px,94vw)}
+.sq-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}
+.sq-tab{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;border:2px solid #e2e8f0;background:#fff;cursor:pointer;font-weight:800;font-family:inherit;font-size:13px;transition:all .2s}
+.sq-tab .eu-ic{width:34px;height:34px;font-size:19px}
+.sq-tab.on{border-color:#2563eb;box-shadow:0 8px 18px rgba(37,99,235,.18);background:#eff6ff}
+.sq-tab[data-ch=wa].on{border-color:#16a34a;background:#f0fdf4;box-shadow:0 8px 18px rgba(22,163,74,.18)}
+.sq-f{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}.sq-f label{font-size:12px;font-weight:700;color:#475569}
+.sq-tip{font-size:11.5px;color:#64748b;line-height:1.5;margin:0 0 10px}
+/* performance */
+html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-play-state:paused !important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
 </style>
 </head>
 <body>
@@ -6942,15 +6986,15 @@ window.fiEsc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').repla
             <tbody id="qtRows"></tbody>
           </table></div>
           <div class="no-actions">
-            <button class="btn-outline" type="button" onclick="addQuoteRow()"><i class="ti ti-plus"></i>Add item</button>
+            <button class="qt-ico-btn qb-additem" type="button" onclick="addQuoteRow()"><span class="qn-ico"><i class="ti ti-circle-plus"></i></span>Add item</button>
             <strong id="qtTotal" style="margin-left:auto">0.00</strong>
           </div>
           <div class="no-actions">
-            <button class="qt-glass-btn" type="button" id="qtSaveBtn" onclick="saveQuotation()" title="Save to Google Sheets and Google Drive"><i class="ti ti-device-floppy"></i>Save</button>
-            <button class="qt-glass-btn" type="button" onclick="printQuotation()"><i class="ti ti-printer"></i>Print Preview</button>
-            <button class="qt-glass-btn" type="button" id="qtPdfBtn" onclick="saveQuotationPdf()" title="Save and download the PDF to this computer"><i class="ti ti-download"></i>Quo PDF</button>
+            <button class="qt-ico-btn qb-save" type="button" id="qtSaveBtn" onclick="saveQuotation()" title="Save to Google Sheets and Google Drive"><span class="qn-ico"><i class="ti ti-device-floppy"></i></span>Save</button>
+            <button class="qt-ico-btn qb-print" type="button" onclick="printQuotation()"><span class="qn-ico"><i class="ti ti-printer"></i></span>Print Preview</button>
+            <button class="qt-ico-btn qb-pdf" type="button" id="qtPdfBtn" onclick="saveQuotationPdf()" title="Save and download the PDF to this computer"><span class="qn-ico"><i class="ti ti-file-download"></i></span>Quo PDF</button>
             <button class="qt-new-btn" type="button" id="qtNewBtn" onclick="newQuoClick()" title="Start a new quotation and clear the form · عرض جديد"><span class="qn-ico"><i class="ti ti-file-plus"></i></span>New Quo</button>
-            <button class="qt-send-btn" type="button" id="qtSendBtn" onclick="sendQuoToClient()" title="E-mail this quotation to the client and get the answer · إرسال للعميل"><span class="qn-ico"><i class="ti ti-send"></i></span>Send to client</button>
+            <button class="qt-send-btn" type="button" id="qtSendBtn" onclick="sendQuoToClient()" title="Send this quotation to the client by e-mail or WhatsApp · إرسال للعميل"><span class="qn-ico"><i class="ti ti-send"></i></span>Send to client</button>
           </div>
         </div>
 
@@ -6968,7 +7012,7 @@ window.fiEsc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').repla
           <div class="sp-body" id="spBody">
             <div class="sp-row-top">
               <div><label>Price-list currency</label><select class="fi" id="spCurrency"><option>USD</option><option>EUR</option><option>EGP</option></select></div>
-              <button class="btn-outline" type="button" onclick="spAddProduct()"><i class="ti ti-plus"></i>Add product</button>
+              <button class="qt-ico-btn qb-addprod" type="button" onclick="spAddProduct()"><span class="qn-ico"><i class="ti ti-package-import"></i></span>Add product</button>
             </div>
             <div class="tbl-wrap"><table class="sp-table">
               <thead><tr><th>Foam code</th><th>Product name</th><th>Density kg/m³</th><th>Colour</th><th>Price per</th><th>Price</th><th></th></tr></thead>
@@ -22802,6 +22846,222 @@ window.toggleBlkViewMode = toggleBlkViewMode;
 window.blkForceRefresh = blkForceRefresh;
 window.exportBlocksExcel = exportBlocksExcel;
 window.generateBlocksReport = generateBlocksReport;
+
+// ═══════════ v2 UPDATE (overrides of earlier functions) ═══════════
+
+// ── performance: pause animations while the tab is hidden; flush pending data when leaving ──
+document.addEventListener('visibilitychange', () => {
+  document.documentElement.classList.toggle('tab-hidden', document.hidden);
+  if (document.hidden) { try { if (typeof persistData === 'function' && sessionToken) persistData(); } catch (e) {} }
+});
+window.addEventListener('pagehide', () => { try { if (typeof persistData === 'function' && sessionToken) persistData(); } catch (e) {} });
+
+// ── order-setting boxes in User management: shrink the font until the whole number is on one line ──
+function fitOrderSettingInputs() {
+  document.querySelectorAll('.admin-setting-card input.fi').forEach(inp => {
+    let fs = 10; inp.style.fontSize = fs + 'px';
+    while (inp.scrollWidth > inp.clientWidth + 1 && fs > 6.5) { fs -= 0.5; inp.style.fontSize = fs + 'px'; }
+  });
+}
+document.addEventListener('input', e => { if (e.target && e.target.closest && e.target.closest('.admin-setting-card')) fitOrderSettingInputs(); });
+window.addEventListener('resize', () => setTimeout(fitOrderSettingInputs, 120));
+setInterval(() => { const p = document.getElementById('page-users'); if (p && p.classList.contains('active') && !document.hidden) fitOrderSettingInputs(); }, 1500);
+
+// ── refresh everything the page shows after a client / user was removed on the server ──
+function purgeClientLocal(key) {
+  const k = String(key || '').trim().toLowerCase();
+  if (!k) return;
+  const same = v => String(v == null ? '' : v).replace(/^'+/, '').trim().toLowerCase() === k;
+  try { clientsList = clientsList.filter(c => !same(c.name)); } catch (e) {}
+  try { orderRequestsList = orderRequestsList.filter(r => !same(r.client)); } catch (e) {}
+  try { foamOrdersList = foamOrdersList.filter(r => !same(r.client)); } catch (e) {}
+  try { mattressOrdersList = mattressOrdersList.filter(r => !same(r.client)); } catch (e) {}
+  try { packingOrders = packingOrders.filter(r => !same(r.client)); } catch (e) {}
+  try { completeShipmentsList = completeShipmentsList.filter(r => !same(r.client)); } catch (e) {}
+  try { recordOrdersOnlineList = recordOrdersOnlineList.filter(r => !same(r.client)); } catch (e) {}
+  try { if (typeof SO !== 'undefined' && SO.list) { SO.list = SO.list.filter(r => !same(r.client)); renderSmartOrders(); } } catch (e) {}
+  try { window.quoListCache = (window.quoListCache || []).filter(q => !same(q.clientName)); renderQuoList(); } catch (e) {}
+  try { DIFF_TABLES && Object.keys(DIFF_TABLES).forEach(t => { if (serverBaseline[t]) { const kf = DIFF_TABLES[t].key; [...serverBaseline[t].keys()].forEach(id => { try { const o = JSON.parse(serverBaseline[t].get(id)); if (same(o.client) || (t === 'Clients' && same(o.name))) serverBaseline[t].delete(id); } catch (e) {} }); } }); } catch (e) {}
+}
+async function refreshAfterPurge() {
+  try { if (typeof checkServerRevisionAndSync === 'function') await checkServerRevisionAndSync(true); } catch (e) {}
+  try { updateDashboard(); } catch (e) {}
+  try { renderAllTables(); } catch (e) {}
+  try { savePortalCache(currentLoggedUser); } catch (e) {}
+}
+
+// deleting a user also removes the client's data from every page (the wrapper just re-syncs the screen afterwards)
+(function () {
+  const orig = window.deleteUser || deleteUser;
+  window.deleteUser = deleteUser = async function (idx) {
+    const t = systemUsers[idx];
+    const key = t ? (t.clientName || t.username) : '';
+    const before = systemUsers.length;
+    await orig(idx);
+    if (systemUsers.length < before && key) { purgeClientLocal(key); await refreshAfterPurge(); }
+  };
+})();
+
+// ── Clients page: delete a client with ALL its data (Sheets + Drive + every page) ──
+function askDeleteClient(name, sum) {
+  return new Promise(resolve => {
+    const old = document.getElementById('dcModal'); if (old) old.remove();
+    const rows = (sum.counts || []).map(c => `<label class="du-row ${c.count ? '' : 'zero'}"><input type="checkbox" value="${fiEsc(c.table)}" ${c.count ? 'checked' : ''} ${c.count ? '' : 'disabled'}><span class="du-lbl">${fiEsc(c.label)}</span><b class="du-n">${c.count}</b></label>`).join('');
+    const logins = (sum.logins || []);
+    const el = document.createElement('div');
+    el.id = 'dcModal'; el.className = 'du-overlay';
+    el.innerHTML = `<div class="du-box" role="dialog" aria-modal="true">
+      <div class="du-head"><span class="du-ico"><i class="ti ti-user-x"></i></span><div><b>Delete client “${fiEsc(name)}” with all data?</b><small>حذف العميل وكل بياناته من الشيت والدرايف والموقع</small></div></div>
+      <div class="du-list">${rows}</div>
+      ${logins.length ? `<label class="du-row"><input type="checkbox" id="dcLogins" checked><span class="du-lbl">Also delete login account(s): ${fiEsc(logins.join(', '))}</span></label>` : ''}
+      <div class="du-note"><i class="ti ti-info-circle"></i> Rows are removed from Google Sheets; files and folders go to the Drive trash (30 days). · الحذف يشمل كل الصفحات.</div>
+      <div class="du-actions"><button type="button" class="du-cancel">Cancel · إلغاء</button><button type="button" class="du-ok"><i class="ti ti-trash"></i>Delete · حذف</button></div></div>`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('show'));
+    const close = v => { el.classList.remove('show'); setTimeout(() => el.remove(), 250); resolve(v); };
+    el.querySelector('.du-cancel').onclick = () => close(null);
+    el.addEventListener('click', e => { if (e.target === el) close(null); });
+    el.querySelector('.du-ok').onclick = () => close({ tables: [...el.querySelectorAll('.du-list input:checked')].map(i => i.value), logins: !!(el.querySelector('#dcLogins') || {}).checked });
+  });
+}
+window.deleteClient = deleteClient = async function (idx) {
+  const c = getVisibleClients()[idx];
+  if (!c) return;
+  let sum;
+  try { sum = await api('clientPurgeSummary', { name: c.name }); } catch (e) { showToast('Could not read the client data: ' + e.message, 'error'); return; }
+  const pick = await askDeleteClient(c.name, sum);
+  if (!pick) return;
+  try {
+    setSyncStatus('saving', 'Deleting ' + c.name + '…');
+    const res = await api('deleteClientData', { name: c.name, tables: pick.tables.length ? pick.tables : ['Clients'], deleteLogins: pick.logins });
+    purgeClientLocal(c.name);
+    if (pick.logins) { const k = c.name.trim().toLowerCase(); systemUsers = systemUsers.filter(u => String(u.clientName || u.username).trim().toLowerCase() !== k); }
+    renderAllTables();
+    await refreshAfterPurge();
+    setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+    const det = Object.keys(res.deleted || {}).map(t => t + ' ' + res.deleted[t]).join(' · ');
+    dispatchEmailNotification('action', currentLoggedUser, `Deleted Client: ${c.name}`, `User "${currentLoggedUser}" deleted client "${c.name}" with all data. ${det}`);
+    showToast('✓ ' + c.name + ' deleted from Sheets, Drive and the site' + (det ? ' — ' + det : ''), 'success');
+  } catch (e) { setSyncStatus('error', e.message); showToast('Could not delete: ' + e.message, 'error'); }
+};
+
+// ── Edit user: coloured animated icons ──
+window.openEditUser = openEditUser = function (idx) {
+  const u = systemUsers[idx];
+  if (!u) return;
+  const old = document.getElementById('euModal'); if (old) old.remove();
+  const isClient = /client/i.test(String(u.title || ''));
+  const el = document.createElement('div');
+  el.id = 'euModal'; el.className = 'du-overlay';
+  const f = (id, ic, cls, label, val, type, extra) => `<div class="eu-f"><label for="${id}"><span class="eu-ic ${cls}"><i class="ti ${ic}"></i></span>${label}</label><input class="fi" id="${id}" type="${type || 'text'}" value="${fiEsc(val || '')}" ${extra || ''}></div>`;
+  el.innerHTML = `<div class="du-box eu-box" role="dialog" aria-modal="true">
+    <div class="du-head"><span class="du-ico eu-ico"><i class="ti ti-user-edit"></i></span>
+      <div><b>Edit ${isClient ? 'client' : 'user'} “${fiEsc(u.username)}”</b><small>تعديل بيانات ${isClient ? 'العميل' : 'المستخدم'}</small></div></div>
+    <div class="eu-grid">
+      ${f('euUsername', 'ti-user-circle', 'u', 'Username', u.username, 'text', 'readonly')}
+      ${f('euMobile', 'ti-phone-call', 'm', 'Mobile', u.mobile, 'tel')}
+      ${f('euTitle', 'ti-briefcase', 'j', 'Job title', u.title)}
+      ${f('euEmail', 'ti-mail', 'e', 'Email (password reset goes here)', u.email, 'email')}
+      ${isClient ? f('euClientName', 'ti-building-factory-2', 'c', 'Client name (company)', u.clientName || '') : ''}
+      ${f('euReportEmail', 'ti-report', 'r', 'Report e-mail', u.reportEmail, 'email')}
+      ${f('euWhatsapp', 'ti-brand-whatsapp', 'w', 'WhatsApp', u.whatsapp, 'tel')}
+    </div>
+    <div class="eu-pass"><span class="eu-ic k"><i class="ti ti-lock-access"></i></span><div><b>Password · كلمة السر</b><small>Changed only by e-mail: a reset code goes to the e-mail saved above. · تتغير عن طريق الإيميل فقط.</small></div>
+      <button type="button" class="eu-reset" onclick="sendUserResetEmail('${fiEsc(u.username)}', this)"><i class="ti ti-mail-forward"></i>Send reset e-mail</button></div>
+    <div class="du-actions"><button type="button" class="du-cancel" onclick="closeEditUser()"><i class="ti ti-circle-x" style="color:#e11d48;margin-right:4px"></i>Cancel · إلغاء</button>
+      <button type="button" class="du-ok eu-save" onclick="saveEditUser(${idx})"><i class="ti ti-device-floppy"></i>Save · حفظ</button></div></div>`;
+  document.body.appendChild(el);
+  el.addEventListener('click', e => { if (e.target === el) closeEditUser(); });
+  requestAnimationFrame(() => el.classList.add('show'));
+};
+
+// ── Quotation: send to client by e-mail OR WhatsApp ──
+window.sendQuoToClient = sendQuoToClient = async function (quoNo) {
+  let no = quoNo || window.quoEditing || '';
+  if (!quoNo) { await submitQuotation(false); no = window.quoEditing || ''; if (!no) return; }
+  const q = (window.quoListCache || []).find(x => x.quoNo === no) || {};
+  let m = {}; try { m = JSON.parse(q.meta || '{}'); } catch (e) {}
+  const val = id => (document.getElementById(id) || {}).value || '';
+  const email0 = m.email || val('qtEmail'), mob0 = m.mobile || val('qtMobile');
+  const old = document.getElementById('sqModal'); if (old) old.remove();
+  const el = document.createElement('div');
+  el.id = 'sqModal'; el.className = 'du-overlay';
+  el.innerHTML = `<div class="du-box sq-box" role="dialog" aria-modal="true">
+    <div class="du-head"><span class="du-ico eu-ico"><i class="ti ti-send"></i></span><div><b>Send ${fiEsc(no)} to client</b><small>إرسال عرض السعر للعميل</small></div></div>
+    <div class="sq-tabs">
+      <button type="button" class="sq-tab on" data-ch="mail"><span class="eu-ic e"><i class="ti ti-mail-fast"></i></span>E-mail · إيميل</button>
+      <button type="button" class="sq-tab" data-ch="wa"><span class="eu-ic w"><i class="ti ti-brand-whatsapp"></i></span>WhatsApp · واتساب</button></div>
+    <div class="sq-f" id="sqMailF"><label>Client e-mail</label><input class="fi" id="sqEmail" type="email" value="${fiEsc(email0)}" placeholder="client@company.com"></div>
+    <div class="sq-f" id="sqWaF" style="display:none"><label>Client WhatsApp (with country code)</label><input class="fi" id="sqMobile" type="tel" value="${fiEsc(mob0)}" placeholder="+20 1xx xxx xxxx"></div>
+    <div class="sq-f"><label>Message (optional) · رسالة</label><textarea class="fi" id="sqMsg" rows="3">Dear customer, please find our quotation. You can accept it or ask for changes with the buttons.</textarea></div>
+    <p class="sq-tip" id="sqTip">The e-mail has the company logo, the PDF attached and Accept / Change / Reject buttons. If it lands in spam, ask the client to press “Not spam” once.</p>
+    <div class="du-actions"><button type="button" class="du-cancel">Cancel · إلغاء</button><button type="button" class="du-ok eu-save" id="sqGo" style="background:linear-gradient(135deg,#2563eb,#06b6d4)"><i class="ti ti-send"></i>Send · إرسال</button></div></div>`;
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  let ch = 'mail';
+  const close = () => { el.classList.remove('show'); setTimeout(() => el.remove(), 250); };
+  el.querySelectorAll('.sq-tab').forEach(b => b.onclick = () => {
+    ch = b.dataset.ch === 'wa' ? 'whatsapp' : 'email';
+    el.querySelectorAll('.sq-tab').forEach(x => x.classList.toggle('on', x === b));
+    el.querySelector('#sqMailF').style.display = ch === 'email' ? '' : 'none';
+    el.querySelector('#sqWaF').style.display = ch === 'whatsapp' ? '' : 'none';
+    el.querySelector('#sqTip').textContent = ch === 'email' ? 'The e-mail has the company logo, the PDF attached and Accept / Change / Reject buttons. If it lands in spam, ask the client to press “Not spam” once.' : 'WhatsApp opens with the message and a secure link where the client can view the quotation and reply.';
+  });
+  ch = 'email';
+  el.querySelector('.du-cancel').onclick = close;
+  el.addEventListener('click', e => { if (e.target === el) close(); });
+  el.querySelector('#sqGo').onclick = async () => {
+    const go = el.querySelector('#sqGo'); go.disabled = true;
+    // WhatsApp must open inside the click, so the phone / browser does not block it
+    const win = ch === 'whatsapp' ? window.open('', '_blank') : null;
+    try {
+      setSyncStatus('saving', 'Sending ' + no + '…');
+      const r = await api('sendQuotationToClient', { quoNo: no, channel: ch, email: el.querySelector('#sqEmail').value.trim(), mobile: el.querySelector('#sqMobile').value.trim(), message: el.querySelector('#sqMsg').value, portalUrl: location.origin + location.pathname });
+      const cache = window.quoListCache || []; const i = cache.findIndex(x => x.quoNo === no);
+      if (i >= 0 && r.record) cache[i] = r.record;
+      renderQuoList();
+      close();
+      if (ch === 'whatsapp' && r.waUrl) { if (win) win.location.href = r.waUrl; else window.open(r.waUrl, '_blank'); }
+      setSyncStatus('ok', 'Live · sent ' + new Date().toLocaleTimeString('en-GB'));
+      showToast('✓ ' + no + (ch === 'whatsapp' ? ' ready on WhatsApp' : ' sent to ' + r.sentTo) + ' — the answer will appear here.', 'success');
+    } catch (e) { if (win) win.close(); setSyncStatus('error', 'Send failed: ' + e.message); showToast('Could not send: ' + e.message, 'error'); go.disabled = false; }
+  };
+};
+
+// ── AI reading: sharper picture for Arabic handwriting (bigger, auto-contrast, gentle sharpen) ──
+window.soShrinkImage = soShrinkImage = function (src) {
+  return new Promise(resolve => {
+    const fallback = () => resolve({ base64: SO.file.base64, mime: SO.file.mime });
+    try {
+      const img = new Image();
+      const url = typeof src === 'string' ? src : URL.createObjectURL(src);
+      img.onload = () => {
+        try {
+          const max = 2600, sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+          const cv = document.createElement('canvas');
+          cv.width = Math.round(img.naturalWidth * sc); cv.height = Math.round(img.naturalHeight * sc);
+          const ctx = cv.getContext('2d', { willReadFrequently: true });
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+          ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          try {   // auto-levels: stretch the dark/light range so pencil / pen strokes stand out
+            const id = ctx.getImageData(0, 0, cv.width, cv.height), d = id.data, hist = new Uint32Array(256);
+            for (let i = 0; i < d.length; i += 4) hist[(d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0]++;
+            const tot = d.length / 4; let acc = 0, lo = 0, hi = 255;
+            for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc > tot * 0.01) { lo = v; break; } }
+            acc = 0; for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc > tot * 0.01) { hi = v; break; } }
+            if (hi - lo > 40) { const k = 255 / (hi - lo); for (let i = 0; i < d.length; i += 4) { d[i] = Math.max(0, Math.min(255, (d[i] - lo) * k)); d[i + 1] = Math.max(0, Math.min(255, (d[i + 1] - lo) * k)); d[i + 2] = Math.max(0, Math.min(255, (d[i + 2] - lo) * k)); } ctx.putImageData(id, 0, 0); }
+          } catch (e) {}
+          const dataUrl = cv.toDataURL('image/jpeg', 0.92);
+          cv.width = cv.height = 0;
+          if (typeof src !== 'string') URL.revokeObjectURL(url);
+          resolve({ base64: dataUrl.split(',')[1], mime: 'image/jpeg' });
+        } catch (e) { fallback(); }
+      };
+      img.onerror = fallback;
+      img.src = url;
+    } catch (e) { fallback(); }
+  });
+};
 </script>
 </body>
 </html>
