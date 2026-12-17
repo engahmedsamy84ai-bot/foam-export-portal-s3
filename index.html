@@ -7826,11 +7826,19 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
                     <span id="roScaleStatus">Scale not connected · الميزان غير متصل</span>
                   </div>
                   <span class="ro-scale-count" id="roScaleCount" style="display:none">5</span>
-                  <button type="button" class="ro-scale-mini" id="roScaleConnBtn" onclick="roScaleConnect(true)" title="Connect the scale (USB-RS232)"><i class="ti ti-plug-connected"></i></button>
+                  <button type="button" class="ro-scale-mini" id="roScaleConnBtn" onclick="event.shiftKey ? roScaleChoosePort() : (RoScale.port ? roScaleChoosePort() : roScaleConnect(true))" title="Connect the scale · click again to choose another COM port"><i class="ti ti-plug-connected"></i></button>
                   <button type="button" class="ro-scale-mini" onclick="roScaleToggleSettings()" title="Scale settings"><i class="ti ti-settings"></i></button>
                 </div>
                 <div class="ro-scale-settings" id="roScaleSettings" style="display:none">
-                  <label>Baud <select id="roScaleBaud" onchange="roScaleSaveCfg()"><option>1200</option><option>2400</option><option>4800</option><option selected>9600</option><option>19200</option></select></label>
+                  <label>Connection <select id="roScaleSrc" onchange="roScaleSaveCfg()" style="width:190px"><option value="serial">Direct (Chrome Web Serial)</option><option value="bridge">PC bridge (scale_bridge.py)</option></select></label>
+                  <label>Baud <select id="roScaleBaud" onchange="roScaleSaveCfg()"><option>1200</option><option>2400</option><option>4800</option><option selected>9600</option><option>19200</option><option>38400</option></select></label>
+                  <label>Data bits <select id="roScaleBits" onchange="roScaleSaveCfg()"><option>8</option><option>7</option></select></label>
+                  <label>Parity <select id="roScaleParity" onchange="roScaleSaveCfg()"><option value="none">None</option><option value="even">Even</option><option value="odd">Odd</option></select></label>
+                  <label>Stop bits <select id="roScaleStop" onchange="roScaleSaveCfg()"><option>1</option><option>2</option></select></label>
+                  <label>Flow <select id="roScaleFlow" onchange="roScaleSaveCfg()"><option value="none">None</option><option value="hardware">Hardware (RTS/CTS)</option></select></label>
+                  <label>Mode <select id="roScaleMode" onchange="roScaleSaveCfg()" style="width:150px"><option value="continuous">Continuous (stream)</option><option value="poll">Command / polling</option></select></label>
+                  <label>Command <input type="text" id="roScaleCmd" value="W" onchange="roScaleSaveCfg()" style="width:54px;height:28px;border:1px solid #cbd5e1;border-radius:7px;text-align:center;font-weight:800"> + CR · every <input type="number" id="roScalePollMs" step="50" min="100" value="300" onchange="roScaleSaveCfg()"> ms</label>
+                  <label>Bridge URL <input type="text" id="roScaleBridge" value="http://127.0.0.1:8899" onchange="roScaleSaveCfg()" style="width:170px;height:28px;border:1px solid #cbd5e1;border-radius:7px;padding:0 6px;font-weight:700"></label>
                   <label>Min. load KG <input type="number" id="roScaleMin" step="0.1" min="0" value="1" onchange="roScaleSaveCfg()"></label>
                   <label>Stable ± KG <input type="number" id="roScaleTol" step="0.01" min="0" value="0.05" onchange="roScaleSaveCfg()"></label>
                   <label>Print delay s <input type="number" id="roScaleDelay" step="1" min="1" value="5" onchange="roScaleSaveCfg()"></label>
@@ -23558,14 +23566,26 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
   const $ = id => document.getElementById(id);
   function cfg() {
     let c = {}; try { c = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) {}
-    return { baud: Number(c.baud) || 9600, min: c.min != null ? Number(c.min) : 1, tol: c.tol != null ? Number(c.tol) : 0.05,
+    return { src: c.src === 'bridge' ? 'bridge' : 'serial', baud: Number(c.baud) || 9600, bits: Number(c.bits) === 7 ? 7 : 8,
+             parity: ['even', 'odd'].includes(c.parity) ? c.parity : 'none', stop: Number(c.stop) === 2 ? 2 : 1,
+             flow: c.flow === 'hardware' ? 'hardware' : 'none', mode: c.mode === 'poll' ? 'poll' : 'continuous',
+             cmd: c.cmd != null ? String(c.cmd) : 'W', pollMs: Math.max(100, Number(c.pollMs) || 300),
+             bridge: String(c.bridge || 'http://127.0.0.1:8899').replace(/\/+$/, ''),
+             min: c.min != null ? Number(c.min) : 1, tol: c.tol != null ? Number(c.tol) : 0.05,
              delay: Number(c.delay) || 5, copy: c.copy !== false };
   }
   window.roScaleSaveCfg = function () {
-    const c = { baud: Number($('roScaleBaud').value) || 9600, min: Number($('roScaleMin').value) || 0, tol: Number($('roScaleTol').value) || 0.05,
-                delay: Math.max(1, Number($('roScaleDelay').value) || 5), copy: !!$('roScaleCopy').checked };
+    const v = id => ($(id) || {}).value;
+    const old = cfg();
+    const c = { src: v('roScaleSrc'), baud: Number(v('roScaleBaud')) || 9600, bits: Number(v('roScaleBits')) || 8, parity: v('roScaleParity'),
+                stop: Number(v('roScaleStop')) || 1, flow: v('roScaleFlow'), mode: v('roScaleMode'), cmd: v('roScaleCmd'),
+                pollMs: Number(v('roScalePollMs')) || 300, bridge: v('roScaleBridge'),
+                min: Number(v('roScaleMin')) || 0, tol: Number(v('roScaleTol')) || 0.05,
+                delay: Math.max(1, Number(v('roScaleDelay')) || 5), copy: !!($('roScaleCopy') || {}).checked };
     try { localStorage.setItem(LS, JSON.stringify(c)); } catch (e) {}
-    if (S.port && S.port._baud !== c.baud) { roScaleDisconnect().then(() => roScaleConnect(false)); }
+    const n = cfg();
+    const needReconnect = ['src', 'baud', 'bits', 'parity', 'stop', 'flow', 'mode', 'cmd', 'pollMs', 'bridge'].some(k => old[k] !== n[k]);
+    if (S.port && needReconnect) roScaleDisconnect().then(() => roScaleConnect(false));
   };
   window.roScaleSavePlastic = function (v) { try { localStorage.setItem(LSP, String(v || '')); } catch (e) {} };
   window.roScaleToggleSettings = function () { const b = $('roScaleSettings'); if (b) b.style.display = b.style.display === 'none' ? '' : 'none'; };
@@ -23612,12 +23632,14 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     const lines = S.buf.split(/[\r\n]+/);
     S.buf = lines.pop();
     lines.forEach(l => {
+      if (/\bUS\b|\bMOTION\b/i.test(l)) S.flag = 'US'; else if (/\bST\b/i.test(l)) S.flag = 'ST'; else S.flag = '';
       const mm = /([+\-]?)\s*(\d+(?:\.\d+)?)/.exec(l.replace(/^[^\d+\-]*/, ''));
       if (mm) { const v = parseFloat(mm[2]) * (mm[1] === '-' ? -1 : 1); if (isFinite(v)) { out.push(v); S.lastFrame = l.trim(); } }
     });
     return out;
   }
   function isStable() {
+    if (S.flag === 'US') return false;                         // the indicator itself says "unstable"
     const c = cfg(), now = Date.now();
     const h = S.hist.filter(x => now - x.t <= 1500);
     if (h.length < 3 || now - S.lastAt > 800) return false;
@@ -23700,37 +23722,88 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
       } finally { try { S.reader && S.reader.releaseLock(); } catch (e) {} S.reader = null; }
     }
   }
+  // Command / polling mode: the PC asks the indicator for the weight (e.g. "W" + CR) every N ms
+  function startPolling(c) {
+    clearInterval(S.pollTimer);
+    if (c.mode !== 'poll' || !S.port || !S.port.writable) return;
+    const bytes = new TextEncoder().encode(String(c.cmd || 'W') + '\r');
+    S.pollTimer = setInterval(async () => {
+      if (!S.port || !S.port.writable) return;
+      let w = null;
+      try { w = S.port.writable.getWriter(); await w.write(bytes); } catch (e) {} finally { try { w && w.releaseLock(); } catch (e) {} }
+    }, c.pollMs);
+  }
+  // PC bridge: scale_bridge.py reads the COM port and serves the last weight at http://127.0.0.1:8899/weight
+  function startBridge(c) {
+    clearInterval(S.bridgeTimer);
+    let fails = 0;
+    const tick = async () => {
+      try {
+        const r = await fetch(c.bridge + '/weight', { cache: 'no-store' });
+        const d = await r.json();
+        fails = 0;
+        if (!S.bridgeOk) { S.bridgeOk = true; const b = $('roScaleConnBtn'); if (b) b.classList.add('ok'); status('✓ PC bridge connected · ' + (d.port || '')); }
+        S.lastFrame = String(d.raw || '');
+        S.flag = d.stable === false ? 'US' : (d.stable === true ? 'ST' : '');
+        if (d.weight != null && isFinite(Number(d.weight)) && Date.now() - Number(d.at || Date.now()) < 3000) onWeight(Number(d.weight));
+      } catch (e) {
+        if (++fails === 3) { S.bridgeOk = false; const b = $('roScaleConnBtn'); if (b) b.classList.remove('ok'); status('⚠ PC bridge not running — start scale_bridge.py'); }
+      }
+    };
+    S.bridgeTimer = setInterval(tick, Math.max(150, Math.min(c.pollMs, 500)));
+    tick();
+  }
   window.roScaleConnect = async function (ask) {
+    if (S.port) return true;
+    const c = cfg();
+    if (c.src === 'bridge') {
+      S.port = { bridge: true }; S.bridgeOk = false;
+      status('Connecting to the PC bridge ' + c.bridge + ' …');
+      startBridge(c); showWeight();
+      return true;
+    }
     if (!('serial' in navigator)) {
-      status('⚠ Use Google Chrome or Microsoft Edge on a computer (Web Serial)');
-      showToast('The scale needs Google Chrome / Microsoft Edge on a computer (Web Serial). · يعمل الميزان على كروم أو إيدج من الكمبيوتر', 'error');
+      status('⚠ Use Google Chrome or Microsoft Edge on a computer, or the PC bridge');
+      showToast('The scale needs Google Chrome / Microsoft Edge on a computer (Web Serial) — or choose “PC bridge” in ⚙. · يعمل الميزان على كروم أو إيدج من الكمبيوتر', 'error');
       return false;
     }
-    if (S.port) return true;
     try {
-      let ports = await navigator.serial.getPorts();
+      const ports = await navigator.serial.getPorts();
       let port = ports[0];
-      if (!port || ask === true && !ports.length) port = await navigator.serial.requestPort();
+      if (!port) { if (ask !== true) return false; port = await navigator.serial.requestPort(); }
       if (!port) return false;
-      const c = cfg();
-      await port.open({ baudRate: c.baud, dataBits: 8, stopBits: 1, parity: 'none', bufferSize: 1024 });
+      await port.open({ baudRate: c.baud, dataBits: c.bits, stopBits: c.stop, parity: c.parity, flowControl: c.flow, bufferSize: 1024 });
       port._baud = c.baud; S.port = port;
       const b = $('roScaleConnBtn'); if (b) b.classList.add('ok');
-      status('✓ Scale connected · ' + c.baud + ' baud');
-      showWeight(); readLoop();
+      status('✓ Scale connected · ' + c.baud + ' ' + c.bits + (c.parity[0] || 'n').toUpperCase() + c.stop + (c.mode === 'poll' ? ' · polling "' + c.cmd + '"' : ' · continuous'));
+      showWeight(); readLoop(); startPolling(c);
       port.addEventListener && port.addEventListener('disconnect', () => { roScaleDisconnect(); status('⚠ Scale cable disconnected · الكابل اتفصل'); });
       return true;
     } catch (e) {
       if (e && e.name === 'NotFoundError') status('No port chosen · لم يتم اختيار المنفذ');
+      else if (e && e.name === 'InvalidStateError') status('⚠ The COM port is already open in another program/tab — close it');
       else { status('⚠ ' + (e.message || e)); showToast('Scale: ' + (e.message || e), 'error'); }
       return false;
     }
   };
+  // choose another COM port (Shift-click on the plug, or when the remembered port is wrong)
+  window.roScaleChoosePort = async function () {
+    await roScaleDisconnect();
+    if (cfg().src === 'bridge') return roScaleConnect(false);
+    if (!('serial' in navigator)) return roScaleConnect(true);
+    try {
+      const p = await navigator.serial.requestPort();
+      const old = await navigator.serial.getPorts();
+      for (const o of old) { if (o !== p && o.forget) { try { await o.forget(); } catch (e) {} } }
+    } catch (e) { return false; }
+    return roScaleConnect(true);
+  };
   window.roScaleDisconnect = async function () {
     S.reading = false;
+    clearInterval(S.pollTimer); clearInterval(S.bridgeTimer); S.bridgeOk = false;
     try { if (S.reader) await S.reader.cancel(); } catch (e) {}
-    try { if (S.port) await S.port.close(); } catch (e) {}
-    S.port = null; S.w = null; S.hist = [];
+    try { if (S.port && S.port.close) await S.port.close(); } catch (e) {}
+    S.port = null; S.w = null; S.hist = []; S.flag = '';
     const b = $('roScaleConnBtn'); if (b) b.classList.remove('ok');
     showWeight();
   };
@@ -23768,11 +23841,15 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
 
   function init() {
     const c = cfg();
-    if ($('roScaleBaud')) { $('roScaleBaud').value = String(c.baud); $('roScaleMin').value = c.min; $('roScaleTol').value = c.tol; $('roScaleDelay').value = c.delay; $('roScaleCopy').checked = c.copy; }
+    const set = (id, v) => { const e = $(id); if (e) e.value = String(v); };
+    set('roScaleSrc', c.src); set('roScaleBaud', c.baud); set('roScaleBits', c.bits); set('roScaleParity', c.parity); set('roScaleStop', c.stop);
+    set('roScaleFlow', c.flow); set('roScaleMode', c.mode); set('roScaleCmd', c.cmd); set('roScalePollMs', c.pollMs); set('roScaleBridge', c.bridge);
+    set('roScaleMin', c.min); set('roScaleTol', c.tol); set('roScaleDelay', c.delay); if ($('roScaleCopy')) $('roScaleCopy').checked = c.copy;
     try { const pk = localStorage.getItem(LSP); if (pk && $('roPlasticKg')) $('roPlasticKg').value = pk; } catch (e) {}
     paintMode();
     // reconnect silently to a scale that was allowed before (no prompt)
-    if ('serial' in navigator) navigator.serial.getPorts().then(p => { if (p.length) roScaleConnect(false); }).catch(() => {});
+    if (c.src === 'bridge') roScaleConnect(false);
+    else if ('serial' in navigator) navigator.serial.getPorts().then(p => { if (p.length) roScaleConnect(false); }).catch(() => {});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.__roScaleParse = parseFrames;   // used by tests
