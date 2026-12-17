@@ -5852,6 +5852,49 @@ html.wl-lock,html.wl-lock body{overflow:hidden !important;height:100%;overscroll
 @keyframes soFxSwing{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}
 @keyframes soFxRing{0%,50%,100%{transform:rotate(0)}10%,30%{transform:rotate(18deg)}20%,40%{transform:rotate(-18deg)}}
 @media (max-width:640px){.qt-big{font-size:17px}}
+
+/* ═══ Record Order Online: uniform right controls + weighing scale (r16) ═══ */
+#page-recordorder .ro-right-control-grid{gap:9px;position:relative;z-index:2}
+#page-recordorder .ro-left-header-panel,#page-recordorder .ro-parties-grid,#page-recordorder .ro-party-col{min-width:0}
+@media screen{#page-recordorder .ro-party-col{overflow:hidden}}
+#page-recordorder .ro-btn-copy span{font-size:12px!important;line-height:1.15}
+#page-recordorder .ro-right-control-grid > *{height:46px;min-height:46px}
+#page-recordorder .ro-right-control-grid .ro-btn,#page-recordorder .ro-right-control-grid .ro-control-box label,
+#page-recordorder .ro-qty-mode-box label,#page-recordorder .ro-order-badge-box,#page-recordorder .ro-badge-text strong{font-size:13px!important;font-weight:800}
+#page-recordorder .ro-btn span{font-size:13px}
+#page-recordorder .ro-btn i,#page-recordorder .ro-control-box label i{font-size:17px}
+#page-recordorder .ro-control-box input,#page-recordorder .ro-order-input-wrap input{height:32px;font-size:15px}
+#page-recordorder .ro-order-badge-box,#page-recordorder .ro-order-input-wrap{height:32px}
+#page-recordorder .ro-qty-mode-box select{height:32px}
+#page-recordorder .ro-save-row{display:flex}
+#page-recordorder .ro-right-control-grid > .ro-scale-settings{height:auto;min-height:0}
+#page-recordorder .ro-btn-scale-mode{background:linear-gradient(135deg,#475569 0%,#64748b 100%)}
+#page-recordorder .ro-btn-scale-mode.auto{background:linear-gradient(270deg,#16a34a,#059669,#0ea5e9,#16a34a);background-size:300% 300%;animation:roRainbowShift 4s ease infinite,roScaleGlow 1.8s ease-in-out infinite}
+#page-recordorder .ro-btn-scale-mode.auto i{animation:roScaleBob 1.4s ease-in-out infinite}
+#page-recordorder .ro-plastic-box input{width:84px}
+#page-recordorder .ro-plastic-box label{font-size:12px!important}
+#page-recordorder .ro-scale-live{grid-column:span 2;display:flex;align-items:center;gap:9px;padding:0 10px;border-radius:12px;
+  background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);border:1px solid #334155;color:#e2e8f0}
+#page-recordorder .ro-scale-ico{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:#1e3a8a;color:#93c5fd;font-size:19px;flex-shrink:0}
+#page-recordorder .ro-scale-live.on .ro-scale-ico{background:#065f46;color:#6ee7b7}
+#page-recordorder .ro-scale-live.on .ro-scale-ico i{animation:roScaleBob 1.6s ease-in-out infinite}
+#page-recordorder .ro-scale-read{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.15}
+#page-recordorder .ro-scale-read strong{font-size:19px;font-weight:900;color:#38bdf8;font-variant-numeric:tabular-nums;letter-spacing:.5px;font-family:ui-monospace,Menlo,Consolas,monospace}
+#page-recordorder .ro-scale-live.stable .ro-scale-read strong{color:#4ade80}
+#page-recordorder .ro-scale-read span{font-size:10.5px;font-weight:700;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-recordorder .ro-scale-count{min-width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#f59e0b;color:#111827;font-weight:900;font-size:15px;animation:roScaleGlow 1s ease-in-out infinite;flex-shrink:0}
+#page-recordorder .ro-scale-mini{width:30px;height:30px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+#page-recordorder .ro-scale-mini:hover{background:#2563eb;color:#fff}
+#page-recordorder .ro-scale-mini.ok{color:#4ade80;border-color:#16a34a}
+#page-recordorder .ro-scale-settings{grid-column:span 2;display:flex;flex-wrap:wrap;gap:8px 12px;padding:9px 11px;border-radius:12px;background:#f8fafc;border:1px dashed #94a3b8;font-size:12px;font-weight:700;color:#334155}
+#page-recordorder .ro-scale-settings label{display:inline-flex;align-items:center;gap:5px}
+#page-recordorder .ro-scale-settings input[type=number],#page-recordorder .ro-scale-settings select{width:74px;height:28px;border:1px solid #cbd5e1;border-radius:7px;text-align:center;font-weight:800}
+#page-recordorder .ro-scale-settings small{width:100%;font-size:10.5px;color:#64748b;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+#page-recordorder tr.ro-pkg-row.ro-scale-target td{background:#ecfdf5!important;box-shadow:inset 0 0 0 2px #10b981}
+#page-recordorder tr.ro-pkg-row input.ro-scale-filled{animation:roFieldFillFlash .65s ease forwards;color:#065f46}
+@keyframes roScaleGlow{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.45)}50%{box-shadow:0 0 0 7px rgba(16,185,129,0)}}
+@keyframes roScaleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (max-width:760px){#page-recordorder .ro-scale-live,#page-recordorder .ro-scale-settings{grid-column:auto}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -7465,7 +7508,6 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
                   <th>Order No.</th>
                   <th>Client</th>
                   <th>Destination</th>
-                  <th>Order Details / بيان الأوردر</th>
                   <th>Export date</th>
                   <th>Status</th>
                   <th>ORDER</th>
@@ -7542,7 +7584,6 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
                   <th>Order No.</th>
                   <th>Client</th>
                   <th>Destination</th>
-                  <th>Order Details / بيان الأوردر</th>
                   <th>Export date</th>
                   <th>Status</th>
                   <th>ORDER</th>
@@ -7767,6 +7808,34 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
                   <div class="ro-badge-text">
                     <span id="roLiveStatsSub">Sheets: 0 | Net: 0.00 KG | Gross: 0.00 KG</span>
                   </div>
+                </div>
+
+                <!-- Row 5: Weighing scale XK3190-T9 (RS232) — Manual / Automatic + Plastic weight -->
+                <button type="button" class="ro-btn ro-btn-scale-mode" id="roScaleModeBtn" onclick="roScaleToggleMode()" title="Manual ↔ Automatic weighing from the scale XK3190-T9">
+                  <i class="ti ti-hand-finger" id="roScaleModeIco"></i>
+                  <span id="roScaleModeLbl">Manual</span>
+                </button>
+                <div class="ro-control-box ro-plastic-box">
+                  <label for="roPlasticKg"><i class="ti ti-box-seam"></i> Plastic Weight (KG)</label>
+                  <input type="number" id="roPlasticKg" min="0" step="0.01" placeholder="0.00" oninput="roScaleSavePlastic(this.value)">
+                </div>
+                <div class="ro-scale-live" id="roScaleLive">
+                  <div class="ro-scale-ico" id="roScaleIco"><i class="ti ti-scale"></i></div>
+                  <div class="ro-scale-read">
+                    <strong id="roScaleWeight">-- KG</strong>
+                    <span id="roScaleStatus">Scale not connected · الميزان غير متصل</span>
+                  </div>
+                  <span class="ro-scale-count" id="roScaleCount" style="display:none">5</span>
+                  <button type="button" class="ro-scale-mini" id="roScaleConnBtn" onclick="roScaleConnect(true)" title="Connect the scale (USB-RS232)"><i class="ti ti-plug-connected"></i></button>
+                  <button type="button" class="ro-scale-mini" onclick="roScaleToggleSettings()" title="Scale settings"><i class="ti ti-settings"></i></button>
+                </div>
+                <div class="ro-scale-settings" id="roScaleSettings" style="display:none">
+                  <label>Baud <select id="roScaleBaud" onchange="roScaleSaveCfg()"><option>1200</option><option>2400</option><option>4800</option><option selected>9600</option><option>19200</option></select></label>
+                  <label>Min. load KG <input type="number" id="roScaleMin" step="0.1" min="0" value="1" onchange="roScaleSaveCfg()"></label>
+                  <label>Stable ± KG <input type="number" id="roScaleTol" step="0.01" min="0" value="0.05" onchange="roScaleSaveCfg()"></label>
+                  <label>Print delay s <input type="number" id="roScaleDelay" step="1" min="1" value="5" onchange="roScaleSaveCfg()"></label>
+                  <label class="ro-scale-chk"><input type="checkbox" id="roScaleCopy" checked onchange="roScaleSaveCfg()"> Copy Item / Dimension / Qty to the next package</label>
+                  <small id="roScaleRaw">Last frame: —</small>
                 </div>
 
               </div>
@@ -14374,7 +14443,6 @@ function renderOrdersCategoryBlock(cfg) {
         <td class="ord-no">${fiEsc(o.ordNo)}</td>
         <td>${fiEsc(o.client)}</td>
         <td>${fiEsc(o.dest)}</td>
-        <td>${specCell}</td>
         <td>${canFullOrd
           ? `<input class="fi" type="date" value="${isoFromDisplay(o.expDate)}" style="padding:5px 8px;font-size:11.5px;width:150px" onchange="updateExportDate('${o.ordNo}', this.value)">`
           : o.expDate}</td>
@@ -14384,7 +14452,7 @@ function renderOrdersCategoryBlock(cfg) {
         <td>${canFullOrd ? `<button class="btn-outline" type="button" onclick="deleteOrder('${o.ordNo}')" style="padding:5px 12px;font-size:11.5px;color:#e11d48;border-color:#fecdd3"><i class="ti ti-trash"></i>Delete</button>` : ''}</td>
       </tr>
     `;
-  }).join('') : `<tr><td colspan="9">No ${cfg.category.toLowerCase()} orders yet.</td></tr>`;
+  }).join('') : `<tr><td colspan="8">No ${cfg.category.toLowerCase()} orders yet.</td></tr>`;
   runStatusCounters(tbody);
 }
 
@@ -15010,7 +15078,7 @@ async function flushChanges() {
     }
     for (const o of list) {
       const k = String(o[cfg.key]);
-      if (base.get(k) !== now.get(k)) ops.push({ op: 'upsert', table: table, record: o });
+      if (base.get(k) !== now.get(k)) ops.push(Object.assign({ op: 'upsert', table: table, record: o }, base.has(k) ? {} : { newOrder: true }));
     }
     for (const k of base.keys()) {
       if (!now.has(k)) ops.push({ op: 'remove', table: table, key: k });
@@ -15884,7 +15952,7 @@ async function saveNewOrder() {
 
   setSyncStatus('saving', `Saving ${targetTable} order…`);
   try {
-    const payload = { table: targetTable, record: newOrd };
+    const payload = { table: targetTable, record: newOrd, newOrder: true };
     if (fileObj) {
       payload.fileName = fileName;
       payload.fileBase64 = await blobToBase64(fileObj);
@@ -23474,6 +23542,240 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     } finally { if (lp) lp.style.visibility = ''; }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(go, 0)); else setTimeout(go, 0);
+})();
+
+
+// ═══ WEIGHING SCALE XK3190-T9 (RS232) for Record Order Online ═══
+// Manual  = everything works exactly as before.
+// Automatic = reads the scale through Web Serial (Chrome / Edge on a computer, USB-RS232 cable):
+//   stable weight → Gross weight → Net = Gross − Plastic weight → wait 5 s → print the package →
+//   go to the next package → wait until the package is taken off the scale → next one …
+(function () {
+  const LS = 'foam_ro_scale_cfg', LSP = 'foam_ro_plastic_kg';
+  const S = { mode: 'manual', port: null, reader: null, reading: false, buf: '', w: null, hist: [], state: 'idle',
+              timer: null, countLeft: 0, lastFrame: '', lastAt: 0 };
+  window.RoScale = S;
+  const $ = id => document.getElementById(id);
+  function cfg() {
+    let c = {}; try { c = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) {}
+    return { baud: Number(c.baud) || 9600, min: c.min != null ? Number(c.min) : 1, tol: c.tol != null ? Number(c.tol) : 0.05,
+             delay: Number(c.delay) || 5, copy: c.copy !== false };
+  }
+  window.roScaleSaveCfg = function () {
+    const c = { baud: Number($('roScaleBaud').value) || 9600, min: Number($('roScaleMin').value) || 0, tol: Number($('roScaleTol').value) || 0.05,
+                delay: Math.max(1, Number($('roScaleDelay').value) || 5), copy: !!$('roScaleCopy').checked };
+    try { localStorage.setItem(LS, JSON.stringify(c)); } catch (e) {}
+    if (S.port && S.port._baud !== c.baud) { roScaleDisconnect().then(() => roScaleConnect(false)); }
+  };
+  window.roScaleSavePlastic = function (v) { try { localStorage.setItem(LSP, String(v || '')); } catch (e) {} };
+  window.roScaleToggleSettings = function () { const b = $('roScaleSettings'); if (b) b.style.display = b.style.display === 'none' ? '' : 'none'; };
+  function plasticKg() { return Math.max(0, Number(($('roPlasticKg') || {}).value) || 0); }
+  function status(txt) { const e = $('roScaleStatus'); if (e) e.textContent = txt; }
+  function showWeight() {
+    const e = $('roScaleWeight'); if (!e) return;
+    e.textContent = S.w == null ? '-- KG' : S.w.toFixed(2) + ' KG';
+    const live = $('roScaleLive'); if (live) { live.classList.toggle('on', !!S.port); live.classList.toggle('stable', isStable()); }
+  }
+  function curPkg() { return Math.max(1, parseInt(($('roPkgNoInput') || {}).value, 10) || 1); }
+  function row(n) { return document.querySelector(`#page-recordorder tr.ro-pkg-row[data-pkg="${n}"]`); }
+  function markTarget() {
+    document.querySelectorAll('#page-recordorder tr.ro-pkg-row.ro-scale-target').forEach(r => r.classList.remove('ro-scale-target'));
+    if (S.mode === 'auto') { const r = row(curPkg()); if (r) r.classList.add('ro-scale-target'); }
+  }
+
+  // ---- frame parser: STX frame (02 sign 6-digits decimals XOR XOR 03), "=" reversed frame, or plain ASCII ----
+  function parseFrames(chunk) {
+    S.buf += chunk;
+    if (S.buf.length > 600) S.buf = S.buf.slice(-300);
+    const out = [];
+    let m;
+    // 1) STX frame: \x02 [+|-] dddddd p .. \x03   (XK3190 "continuous" mode)
+    const stx = /\x02([+\-\s])\s*(\d{6})(\d)[\s\S]{0,2}?\x03/g;
+    let cut = 0;
+    while ((m = stx.exec(S.buf))) {
+      const dec = Number(m[3]);
+      let v = Number(m[2]) / Math.pow(10, dec <= 4 ? dec : 0);
+      if (m[1] === '-') v = -v;
+      out.push(v); S.lastFrame = JSON.stringify(m[0]); cut = stx.lastIndex;
+    }
+    if (out.length) { S.buf = S.buf.slice(cut); return out; }
+    // 2) "=" frame, digits sent in reverse order: "=05.2100" → 0012.50
+    const eq = /=([0-9.\-]{6,8})/g;
+    while ((m = eq.exec(S.buf))) {
+      const s2 = m[1].split('').reverse().join('');
+      const neg = s2.indexOf('-') >= 0;
+      let v = parseFloat(s2.replace('-', ''));
+      if (isFinite(v)) { out.push(neg ? -v : v); S.lastFrame = m[0]; cut = eq.lastIndex; }
+    }
+    if (out.length) { S.buf = S.buf.slice(cut); return out; }
+    // 3) plain text line: "ST,GS,+  12.50kg" / "wn0012.50kg" / "12.50"
+    const lines = S.buf.split(/[\r\n]+/);
+    S.buf = lines.pop();
+    lines.forEach(l => {
+      const mm = /([+\-]?)\s*(\d+(?:\.\d+)?)/.exec(l.replace(/^[^\d+\-]*/, ''));
+      if (mm) { const v = parseFloat(mm[2]) * (mm[1] === '-' ? -1 : 1); if (isFinite(v)) { out.push(v); S.lastFrame = l.trim(); } }
+    });
+    return out;
+  }
+  function isStable() {
+    const c = cfg(), now = Date.now();
+    const h = S.hist.filter(x => now - x.t <= 1500);
+    if (h.length < 3 || now - S.lastAt > 800) return false;
+    const vals = h.map(x => x.v);
+    return Math.max.apply(null, vals) - Math.min.apply(null, vals) <= c.tol;
+  }
+  function onWeight(v) {
+    S.w = Math.round(v * 100) / 100; S.lastAt = Date.now();
+    S.hist.push({ v: S.w, t: S.lastAt }); if (S.hist.length > 60) S.hist.shift();
+    const raw = $('roScaleRaw'); if (raw) raw.textContent = 'Last frame: ' + S.lastFrame;
+    showWeight();
+    if (S.mode === 'auto') step();
+  }
+
+  // ---- automatic state machine ----
+  function step() {
+    const c = cfg();
+    if (S.state === 'waitLoad') {
+      if (S.w != null && S.w >= c.min && isStable()) capture();
+      else status(S.w != null && S.w >= c.min ? '⚖ Stabilising… · ثبات الوزن' : '📦 Package ' + curPkg() + ': put it on the scale · ضع الطرد على الميزان');
+    } else if (S.state === 'waitUnload') {
+      if (S.w != null && S.w < c.min) { S.state = 'waitLoad'; markTarget(); step(); }
+      else status('⬆ Remove the package from the scale · ارفع الطرد');
+    }
+  }
+  function setVal(r, f, v) { const i = r && r.querySelector(`[data-field="${f}"]`); if (i) { i.value = v; i.classList.remove('ro-scale-filled'); void i.offsetWidth; i.classList.add('ro-scale-filled'); } }
+  function capture() {
+    const c = cfg(), n = curPkg();
+    if (typeof roTotalPackages !== 'undefined' && n > roTotalPackages && typeof addRoMorePackages === 'function') addRoMorePackages(n - roTotalPackages + 10);
+    const r = row(n); if (!r) return;
+    const gross = S.w, net = Math.max(0, Math.round((gross - plasticKg()) * 100) / 100);
+    if (c.copy && n > 1) {                                    // same product as the package before → copy its text fields
+      const prev = row(n - 1);
+      ['item', 'dim', 'sheets'].forEach(f => { const pi = prev && prev.querySelector(`[data-field="${f}"]`), ci = r.querySelector(`[data-field="${f}"]`); if (pi && ci && !String(ci.value).trim() && String(pi.value).trim()) ci.value = pi.value; });
+    }
+    setVal(r, 'gross', gross.toFixed(2));
+    setVal(r, 'net', net.toFixed(2));
+    try { onRoCellEdit(n); } catch (e) {}
+    try { saveRoLocalDraft(true); } catch (e) {}
+    S.state = 'countdown'; S.countLeft = c.delay;
+    const cnt = $('roScaleCount'); if (cnt) { cnt.style.display = ''; cnt.textContent = S.countLeft; }
+    status('✓ Pkg ' + n + ': Gross ' + gross.toFixed(2) + ' · Net ' + net.toFixed(2) + ' KG — printing in ' + S.countLeft + ' s');
+    clearInterval(S.timer);
+    S.timer = setInterval(() => {
+      if (S.mode !== 'auto') { clearInterval(S.timer); return; }
+      S.countLeft--; if (cnt) cnt.textContent = Math.max(0, S.countLeft);
+      status('✓ Pkg ' + n + ': Gross ' + gross.toFixed(2) + ' · Net ' + net.toFixed(2) + ' KG — printing in ' + Math.max(0, S.countLeft) + ' s');
+      if (S.countLeft <= 0) { clearInterval(S.timer); if (cnt) cnt.style.display = 'none'; printAndNext(n); }
+    }, 1000);
+  }
+  function printAndNext(n) {
+    const pi = $('roPrintPkgInput'); if (pi) pi.value = String(n);
+    try { printRoSelectedPackage(); } catch (e) { showToast('Print failed: ' + e.message, 'error'); }
+    if (S.mode !== 'auto') return;
+    const next = n + 1;
+    if (typeof roTotalPackages !== 'undefined' && next > roTotalPackages && typeof addRoMorePackages === 'function') addRoMorePackages(next - roTotalPackages + 10);
+    const ni = $('roPkgNoInput'); if (ni) ni.value = String(next);
+    try { highlightRoSelectedPackage(); } catch (e) {}
+    const nr = row(next); if (nr) nr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    try { scheduleRoAutoSave(); } catch (e) {}
+    S.state = 'waitUnload'; markTarget();
+    status('🖨 Package ' + n + ' printed → next: ' + next + ' · remove the package');
+  }
+
+  // ---- Web Serial connection ----
+  async function readLoop() {
+    S.reading = true;
+    const dec = new TextDecoder('latin1');
+    while (S.port && S.port.readable && S.reading) {
+      try {
+        S.reader = S.port.readable.getReader();
+        for (;;) {
+          const { value, done } = await S.reader.read();
+          if (done) break;
+          if (value) parseFrames(dec.decode(value)).forEach(onWeight);
+        }
+      } catch (e) {
+        status('⚠ Scale read error: ' + e.message); if (!S.reading) break;
+        await new Promise(r => setTimeout(r, 800));
+      } finally { try { S.reader && S.reader.releaseLock(); } catch (e) {} S.reader = null; }
+    }
+  }
+  window.roScaleConnect = async function (ask) {
+    if (!('serial' in navigator)) {
+      status('⚠ Use Google Chrome or Microsoft Edge on a computer (Web Serial)');
+      showToast('The scale needs Google Chrome / Microsoft Edge on a computer (Web Serial). · يعمل الميزان على كروم أو إيدج من الكمبيوتر', 'error');
+      return false;
+    }
+    if (S.port) return true;
+    try {
+      let ports = await navigator.serial.getPorts();
+      let port = ports[0];
+      if (!port || ask === true && !ports.length) port = await navigator.serial.requestPort();
+      if (!port) return false;
+      const c = cfg();
+      await port.open({ baudRate: c.baud, dataBits: 8, stopBits: 1, parity: 'none', bufferSize: 1024 });
+      port._baud = c.baud; S.port = port;
+      const b = $('roScaleConnBtn'); if (b) b.classList.add('ok');
+      status('✓ Scale connected · ' + c.baud + ' baud');
+      showWeight(); readLoop();
+      port.addEventListener && port.addEventListener('disconnect', () => { roScaleDisconnect(); status('⚠ Scale cable disconnected · الكابل اتفصل'); });
+      return true;
+    } catch (e) {
+      if (e && e.name === 'NotFoundError') status('No port chosen · لم يتم اختيار المنفذ');
+      else { status('⚠ ' + (e.message || e)); showToast('Scale: ' + (e.message || e), 'error'); }
+      return false;
+    }
+  };
+  window.roScaleDisconnect = async function () {
+    S.reading = false;
+    try { if (S.reader) await S.reader.cancel(); } catch (e) {}
+    try { if (S.port) await S.port.close(); } catch (e) {}
+    S.port = null; S.w = null; S.hist = [];
+    const b = $('roScaleConnBtn'); if (b) b.classList.remove('ok');
+    showWeight();
+  };
+
+  // ---- Manual ↔ Automatic ----
+  function paintMode() {
+    const auto = S.mode === 'auto';
+    const btn = $('roScaleModeBtn'), lbl = $('roScaleModeLbl'), ico = $('roScaleModeIco');
+    if (btn) btn.classList.toggle('auto', auto);
+    if (lbl) lbl.textContent = auto ? 'Automatic' : 'Manual';
+    if (ico) ico.className = 'ti ' + (auto ? 'ti-scale' : 'ti-hand-finger');
+    markTarget();
+  }
+  window.roScaleToggleMode = async function () {
+    if (S.mode === 'auto') {
+      S.mode = 'manual'; S.state = 'idle'; clearInterval(S.timer);
+      const cnt = $('roScaleCount'); if (cnt) cnt.style.display = 'none';
+      paintMode(); status(S.port ? 'Manual · the scale is only shown, nothing is written' : 'Scale not connected · الميزان غير متصل');
+      showToast('Manual mode · الوضع اليدوي', 'info');
+      return;
+    }
+    const ok = await roScaleConnect(true);
+    if (!ok) return;
+    S.mode = 'auto';
+    const ni = $('roPkgNoInput'); if (ni) ni.value = '1';                  // automatic starts from package no. 1
+    try { highlightRoSelectedPackage(); } catch (e) {}
+    const r1 = row(1); if (r1) r1.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    S.hist = []; S.state = (S.w != null && S.w >= cfg().min) ? 'waitUnload' : 'waitLoad';
+    if (S.state === 'waitUnload') {                                        // something is already on the scale → weigh it as package 1
+      S.state = 'waitLoad';
+    }
+    paintMode(); step();
+    showToast('Automatic weighing started from package 1 · بدأ الوزن الأوتوماتيك', 'success');
+  };
+
+  function init() {
+    const c = cfg();
+    if ($('roScaleBaud')) { $('roScaleBaud').value = String(c.baud); $('roScaleMin').value = c.min; $('roScaleTol').value = c.tol; $('roScaleDelay').value = c.delay; $('roScaleCopy').checked = c.copy; }
+    try { const pk = localStorage.getItem(LSP); if (pk && $('roPlasticKg')) $('roPlasticKg').value = pk; } catch (e) {}
+    paintMode();
+    // reconnect silently to a scale that was allowed before (no prompt)
+    if ('serial' in navigator) navigator.serial.getPorts().then(p => { if (p.length) roScaleConnect(false); }).catch(() => {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.__roScaleParse = parseFrames;   // used by tests
 })();
 
 // ═══ AI ORDER SHEET: Request Order → AI → Excel preview → Save (SSORD) → Quotation → client approves → Submit ═══
