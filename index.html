@@ -6080,6 +6080,56 @@ window.fiEsc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').repla
 /* performance */
 html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-play-state:paused !important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+
+/* ═══ v3 UPDATE: coloured animated buttons (users, messages, AI sheet, quotation requests) ═══ */
+@keyframes euShake{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
+@keyframes euFly{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(3px,-3px) rotate(-12deg)}}
+@keyframes euSpinS{to{transform:rotate(360deg)}}
+@keyframes euGlow{0%,100%{box-shadow:0 0 0 0 rgba(236,72,153,.45)}50%{box-shadow:0 0 0 9px rgba(236,72,153,0)}}
+.qb-cancel{background-image:linear-gradient(120deg,#e11d48,#f43f5e,#fb923c,#e11d48);box-shadow:0 10px 20px rgba(225,29,72,.28)}.qb-cancel .qn-ico i{animation:euShake 2.2s ease-in-out infinite}
+.qb-adduser{background-image:linear-gradient(120deg,#4f46e5,#7c3aed,#ec4899,#4f46e5);box-shadow:0 10px 20px rgba(79,70,229,.3)}.qb-adduser .qn-ico i{animation:euBob 1.8s ease-in-out infinite}
+.qb-showcase{background-image:linear-gradient(120deg,#f59e0b,#f97316,#ef4444,#f59e0b);box-shadow:0 10px 20px rgba(245,158,11,.32)}.qb-showcase .qn-ico i{animation:euPulse 1.7s ease-in-out infinite}
+.qb-del{background-image:linear-gradient(120deg,#dc2626,#e11d48,#be123c,#dc2626);box-shadow:0 10px 20px rgba(220,38,38,.3)}.qb-del .qn-ico i{animation:euShake 1.8s ease-in-out infinite}
+.qb-test{background-image:linear-gradient(120deg,#0284c7,#06b6d4,#22d3ee,#0284c7);box-shadow:0 10px 20px rgba(2,132,199,.3)}.qb-test .qn-ico i{animation:euFly 1.8s ease-in-out infinite}
+.qb-log{background-image:linear-gradient(120deg,#7c3aed,#8b5cf6,#d946ef,#7c3aed);box-shadow:0 10px 20px rgba(124,58,237,.3)}.qb-log .qn-ico i{animation:euFly 2.2s ease-in-out infinite}
+.qb-selall{background-image:linear-gradient(120deg,#0d9488,#14b8a6,#22c55e,#0d9488);box-shadow:0 10px 20px rgba(13,148,136,.3)}.qb-selall .qn-ico i{animation:euPulse 1.6s ease-in-out infinite}
+.qb-refresh .qn-ico i{animation:euSpinS 3s linear infinite}.qb-refresh{background-image:linear-gradient(120deg,#0ea5e9,#6366f1,#8b5cf6,#0ea5e9)}
+.qb-ai{background-image:linear-gradient(120deg,#6366f1,#a855f7,#ec4899,#f59e0b,#6366f1);box-shadow:0 10px 22px rgba(168,85,247,.35);animation:soGrad 5s ease infinite,euGlow 2.4s ease-in-out infinite}.qb-ai .qn-ico i{animation:euSpinS 4s linear infinite}
+.qb-reqquo{background-image:linear-gradient(120deg,#f97316,#ef4444,#ec4899,#f97316);box-shadow:0 10px 20px rgba(239,68,68,.3)}.qb-reqquo .qn-ico i{animation:euBob 1.6s ease-in-out infinite}
+.qb-submit{background-image:linear-gradient(120deg,#16a34a,#22c55e,#06b6d4,#16a34a);box-shadow:0 10px 20px rgba(22,163,74,.32)}.qb-submit .qn-ico i{animation:euFly 1.6s ease-in-out infinite}
+#page-messages .msg-mode-tab > i{width:30px;height:30px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:17px;box-shadow:0 6px 14px rgba(15,23,42,.18)}
+#tabBtnStaffChat > i{background:linear-gradient(135deg,#16a34a,#06b6d4);animation:euBob 2s ease-in-out infinite}
+#tabBtnEmailAudit > i{background:linear-gradient(135deg,#f59e0b,#ef4444);animation:euRing 2s ease-in-out infinite}
+.msg-sel{width:18px;height:18px;accent-color:#e11d48;cursor:pointer;flex:0 0 auto}
+.msg-selected{outline:2px solid #fb7185;background:#fff1f2 !important}
+.msg-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.msg-toolbar .sel-count{font-size:12px;font-weight:800;color:#e11d48}
+/* confirm dialog */
+.cf-ov{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:10050;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.cf-ov.show{opacity:1}
+.cf-box{width:min(420px,92vw);background:#fff;border-radius:20px;padding:22px;text-align:center;box-shadow:0 30px 70px rgba(15,23,42,.35);transform:scale(.9);transition:transform .22s cubic-bezier(.2,1.4,.4,1)}
+.cf-ov.show .cf-box{transform:scale(1)}
+.cf-ico{width:64px;height:64px;border-radius:20px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff;background:linear-gradient(135deg,#f43f5e,#f97316);box-shadow:0 12px 26px rgba(244,63,94,.4)}
+.cf-ico i{animation:euShake 1.6s ease-in-out infinite}
+.cf-box b{display:block;font-size:16px;color:#0f172a;margin-bottom:6px}.cf-box p{margin:0 0 16px;font-size:13px;color:#475569;line-height:1.6;white-space:pre-line}
+.cf-act{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* AI order sheet card (Request Order) */
+.ai-sheet{margin-top:12px;border-radius:18px;padding:14px;background:linear-gradient(135deg,#eef2ff,#fdf2f8 55%,#fffbeb);border:1.5px solid #c7d2fe;position:relative;overflow:hidden}
+.ai-sheet::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(168,85,247,.12),transparent 30%);animation:euSpinS 9s linear infinite;pointer-events:none}
+.ai-sheet > *{position:relative;z-index:1}
+.ai-sheet h4{margin:0 0 4px;font-size:14px;color:#3730a3;display:flex;align-items:center;gap:8px}
+.ai-sheet p{margin:0 0 10px;font-size:12px;color:#475569;line-height:1.55}
+.ai-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ai-status{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:12px;font-weight:700}
+.ai-chip{padding:4px 10px;border-radius:99px;color:#fff;font-weight:800;font-size:11px;background:#64748b}
+.ai-chip.Saved{background:#2563eb}.ai-chip.Requested{background:#f59e0b}.ai-chip.Sent{background:#8b5cf6}.ai-chip.Approved{background:#16a34a}.ai-chip.Changes{background:#ea580c}.ai-chip.Rejected{background:#dc2626}.ai-chip.Submitted{background:#0f766e}
+/* quotation requests bar */
+.qr-bar{margin-top:14px;border:2px solid #fed7aa;background:linear-gradient(135deg,#fff7ed,#fef2f2)}
+.qr-item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #fde1c8;margin-top:8px;animation:soPop .4s ease}
+.qr-item b{color:#9a3412}.qr-item .qr-meta{flex:1;min-width:160px;font-size:12px;color:#475569}
+.qr-pill{display:inline-block;min-width:20px;padding:1px 7px;border-radius:99px;background:#ef4444;color:#fff;font-size:11px;font-weight:900;margin-left:6px;animation:euPulse 1.6s ease-in-out infinite}
+.qr-nav-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#ef4444;color:#fff;font-size:10.5px;font-weight:900;display:none;align-items:center;justify-content:center;animation:euPulse 1.6s ease-in-out infinite}
+.nav-item,.mb-item{position:relative}
 </style>
 </head>
 <body>
@@ -7026,6 +7076,12 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
           </div>
         </div>
 
+        <div class="card qr-bar" id="qrBar" style="display:none">
+          <div class="sec-title"><i class="ti ti-bell-ringing" style="color:#f97316"></i>Quotation requests · طلبات عروض الأسعار <span class="qr-pill" id="qrCount">0</span>
+            <button class="qt-ico-btn qb-refresh" type="button" style="margin-left:auto;height:34px" onclick="qrPoll(true)"><span class="qn-ico" style="width:26px;height:26px"><i class="ti ti-refresh"></i></span>Refresh</button></div>
+          <div id="qrList"></div>
+        </div>
+
         <div class="card" style="margin-top:14px">
           <div class="sec-title">Saved Quotations <small id="qtSavedCount" style="font-weight:600;color:var(--ink-4)"></small></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
@@ -7240,10 +7296,11 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
           </div>
           <div><label class="so-notes-lbl">Notes</label><textarea class="fi" id="soNotes" dir="auto" rows="2" placeholder="Delivery notes, AI remarks…"></textarea></div>
           <div class="no-actions so-actions">
-            <button class="qt-glass-btn so-save" type="button" id="soSaveBtn" data-write="smartorder" onclick="soSave()"><i class="ti ti-device-floppy"></i>Save · Sheets &amp; Drive</button>
-            <button class="qt-glass-btn" type="button" onclick="soDownload('xlsx')"><i class="ti ti-file-spreadsheet"></i>Excel</button>
-            <button class="qt-glass-btn" type="button" onclick="soDownload('pdf')"><i class="ti ti-file-type-pdf"></i>PDF</button>
-            <button class="qt-glass-btn" type="button" onclick="soToQuotation()"><i class="ti ti-file-invoice"></i>Send to Quotation</button>
+            <button class="qt-ico-btn qb-save so-save" type="button" id="soSaveBtn" data-write="smartorder" onclick="soSave()"><span class="qn-ico"><i class="ti ti-device-floppy"></i></span>Save · Sheets &amp; Drive</button>
+            <button class="qt-ico-btn qb-pdf" type="button" onclick="soDownload('xlsx')"><span class="qn-ico"><i class="ti ti-file-spreadsheet"></i></span>Excel</button>
+            <button class="qt-ico-btn qb-print" type="button" onclick="soDownload('pdf')"><span class="qn-ico"><i class="ti ti-file-type-pdf"></i></span>PDF</button>
+            <button class="qt-ico-btn qb-additem" type="button" onclick="soToQuotation()"><span class="qn-ico"><i class="ti ti-file-invoice"></i></span>Send to Quotation</button>
+            <button class="qt-ico-btn qb-reqquo" type="button" onclick="soRequestQuotation()"><span class="qn-ico"><i class="ti ti-receipt-2"></i></span>Request Quotation · اطلب عرض سعر</button>
           </div>
         </div>
 
@@ -8059,9 +8116,10 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
             <div class="page-sub">Chat live with clients in real time and monitor email alerts.</div>
           </div>
           <div class="header-btn-group" data-write="messages">
-            <button class="btn-outline" onclick="sendSummaryEmailNow()"><i class="ti ti-mail-forward"></i>Send Full Log via Email</button>
-            <button class="btn-blue" onclick="triggerTestEmailAlert()"><i class="ti ti-send"></i>Test Email Alert</button>
-            <button class="btn-outline" id="btnDeleteAllMessages" type="button" onclick="deleteAllMessages()" style="color:#e11d48;border-color:#fecdd3"><i class="ti ti-trash-x"></i>Delete All Audit</button>
+            <button class="qt-ico-btn qb-log" onclick="sendSummaryEmailNow()"><span class="qn-ico"><i class="ti ti-mail-forward"></i></span>Send Full Log via Email</button>
+            <button class="qt-ico-btn qb-test" onclick="triggerTestEmailAlert()"><span class="qn-ico"><i class="ti ti-send"></i></span>Test Email Alert</button>
+            <button class="qt-ico-btn qb-selall" id="btnSelectAllMessages" type="button" onclick="toggleSelectAllMessages()"><span class="qn-ico"><i class="ti ti-checks"></i></span><span id="selAllLbl">Select all</span></button>
+            <button class="qt-ico-btn qb-del" id="btnDeleteAllMessages" type="button" onclick="deleteAllMessages()"><span class="qn-ico"><i class="ti ti-trash-x"></i></span><span id="delAllLbl">Delete All Audit</span></button>
           </div>
         </div>
 
@@ -8095,7 +8153,7 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
                 <div style="font-size:11px;color:var(--ink-3);font-weight:500">Direct real-time client messaging &amp; file sharing.</div>
               </div>
             </div>
-            <button type="button" class="btn-outline" onclick="refreshChatData(true)"><i class="ti ti-refresh"></i>Refresh Chat</button>
+            <button type="button" class="qt-ico-btn qb-refresh" onclick="refreshChatData(true)"><span class="qn-ico"><i class="ti ti-refresh"></i></span>Refresh Chat</button>
           </div>
 
           <div class="staff-chat-shell">
@@ -8690,7 +8748,7 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
             <div class="page-sub">Control team access roles and page-level permissions across the export portal.</div>
           </div>
           <div class="header-btn-group">
-            <button class="btn-blue" data-write="users" onclick="resetNewUserPerms();document.getElementById('addUserModal').classList.add('open')"><i class="ti ti-user-plus"></i>Add user</button>
+            <button class="qt-ico-btn qb-adduser" data-write="users" onclick="resetNewUserPerms();document.getElementById('addUserModal').classList.add('open')"><span class="qn-ico"><i class="ti ti-user-plus"></i></span>Add user</button>
           </div>
         </div>
 
@@ -8889,7 +8947,7 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
 
           <div class="um-showcase-foot">
             <span style="font-size:11px;color:var(--ink-3);font-weight:600">Changes appear live in Order Request (images &amp; moving conveyor bar) and save to Google Sheets &amp; Drive.</span>
-            <button class="btn-blue" type="button" id="umSaveShowcaseBtn" onclick="saveShowcaseTexts(this)"><i class="ti ti-device-floppy"></i><span>Save Showcase &amp; Bar Texts</span></button>
+            <button class="qt-ico-btn qb-showcase" type="button" id="umSaveShowcaseBtn" onclick="saveShowcaseTexts(this)"><span class="qn-ico"><i class="ti ti-device-floppy"></i></span><span>Save Showcase &amp; Bar Texts</span></button>
           </div>
         </div>
         <div class="tbl-wrap">
@@ -9294,8 +9352,8 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
       <div id="nuPermBox"></div>
     </div>
     <div style="display:flex;justify-content:flex-end;gap:8px">
-      <button class="btn-outline" onclick="document.getElementById('addUserModal').classList.remove('open')">Cancel</button>
-      <button class="btn-blue" onclick="saveNewUser()"><i class="ti ti-check"></i>Save user</button>
+      <button class="qt-ico-btn qb-cancel" type="button" onclick="document.getElementById('addUserModal').classList.remove('open')"><span class="qn-ico"><i class="ti ti-circle-x"></i></span>Cancel</button>
+      <button class="qt-ico-btn qb-save" type="button" onclick="saveNewUser()"><span class="qn-ico"><i class="ti ti-user-check"></i></span>Save user</button>
     </div>
   </div>
 </div>
@@ -14758,6 +14816,12 @@ async function api(action, payload = {}, needsSession = true) {
   if (_timer) clearTimeout(_timer);
   const data = await res.json().catch(() => ({ ok: false, error: 'Invalid server response.' }));
   if (!data.ok) {
+    if (data.error === 'ACCOUNT_IN_USE') {
+      try { localStorage.removeItem('foam_bio_session'); } catch (e) {}
+      sessionToken = null;
+      showToast('This account is already online on another device — only one session per account is allowed. · الحساب مفتوح في مكان آخر', 'error');
+      setTimeout(() => location.reload(), 2500);
+    }
     if (data.error === 'SESSION_EXPIRED') {
       localStorage.removeItem('foam_bio_session');
       showToast('Session expired. Please log in again.', 'error');
@@ -23062,6 +23126,316 @@ window.soShrinkImage = soShrinkImage = function (src) {
     } catch (e) { fallback(); }
   });
 };
+
+// ═══════════ v3 UPDATE ═══════════
+
+// ── nice confirmation dialog (used before every delete) ──
+function confirmDialog(o) {
+  o = o || {};
+  return new Promise(resolve => {
+    const el = document.createElement('div');
+    el.className = 'cf-ov';
+    el.innerHTML = `<div class="cf-box" role="alertdialog" aria-modal="true">
+      <div class="cf-ico"><i class="ti ${o.icon || 'ti-trash-x'}"></i></div>
+      <b>${fiEsc(o.title || 'Are you sure?')}</b><p>${fiEsc(o.text || '')}</p>
+      <div class="cf-act"><button type="button" class="qt-ico-btn qb-cancel" data-v="0"><span class="qn-ico"><i class="ti ti-circle-x"></i></span>${fiEsc(o.cancel || 'Cancel · إلغاء')}</button>
+      <button type="button" class="qt-ico-btn qb-del" data-v="1"><span class="qn-ico"><i class="ti ti-trash"></i></span>${fiEsc(o.ok || 'Yes, delete · نعم، احذف')}</button></div></div>`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('show'));
+    const done = v => { document.removeEventListener('keydown', onKey); el.classList.remove('show'); setTimeout(() => el.remove(), 220); resolve(v); };
+    const onKey = e => { if (e.key === 'Escape') done(false); };
+    document.addEventListener('keydown', onKey);
+    el.querySelectorAll('button').forEach(b => b.onclick = () => done(b.dataset.v === '1'));
+    el.addEventListener('click', e => { if (e.target === el) done(false); });
+  });
+}
+
+// ── Messages: select / delete with confirmation, badge always = number of messages left ──
+window.msgSel = new Set();
+function realMsgCount() { return emailAuditLogs.filter(x => Number(x && x.id) !== 1).length; }
+(function () {
+  const baseRender = renderMessagesFeed;
+  window.renderMessagesFeed = renderMessagesFeed = function () {
+    // forget selected ids that no longer exist
+    const ids = new Set(emailAuditLogs.map(x => String(x.id)));
+    [...msgSel].forEach(i => { if (!ids.has(i)) msgSel.delete(i); });
+    baseRender();
+    try {
+      const n = realMsgCount();
+      const tb = document.getElementById('auditTabBadge'); if (tb) tb.textContent = String(n);
+      document.querySelectorAll('#messagesFeedContainer [onclick^="deleteMessageItem("]').forEach(btn => {
+        const m = /deleteMessageItem\(\s*'?([^')]+)'?\s*\)/.exec(btn.getAttribute('onclick') || '');
+        if (!m) return;
+        const id = m[1], card = btn.closest('.msg-card, .card, .msg-item, div');
+        if (btn.parentNode.querySelector('.msg-sel[data-id="' + id + '"]')) return;
+        const cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.className = 'msg-sel'; cb.dataset.id = id; cb.title = 'Select · تحديد'; cb.checked = msgSel.has(id);
+        cb.onchange = () => { cb.checked ? msgSel.add(id) : msgSel.delete(id); updateMsgSelUI(); };
+        btn.parentNode.insertBefore(cb, btn);
+        if (card && cb.checked) card.classList.add('msg-selected');
+        cb._card = card;
+      });
+      updateMsgSelUI();
+    } catch (e) {}
+  };
+})();
+function updateMsgSelUI() {
+  const n = msgSel.size, total = emailAuditLogs.length;
+  document.querySelectorAll('#messagesFeedContainer .msg-sel').forEach(cb => { const c = cb._card || cb.closest('.msg-card, .card'); if (c) c.classList.toggle('msg-selected', cb.checked); });
+  const sa = document.getElementById('selAllLbl'); if (sa) sa.textContent = (n && n === total) ? 'Unselect all' : (n ? 'Select all (' + n + ')' : 'Select all');
+  const da = document.getElementById('delAllLbl'); if (da) da.textContent = n ? 'Delete selected (' + n + ')' : 'Delete All Audit';
+}
+function toggleSelectAllMessages() {
+  const all = emailAuditLogs.length && msgSel.size === emailAuditLogs.length;
+  msgSel.clear();
+  if (!all) emailAuditLogs.forEach(x => msgSel.add(String(x.id)));
+  document.querySelectorAll('#messagesFeedContainer .msg-sel').forEach(cb => { cb.checked = msgSel.has(cb.dataset.id); });
+  updateMsgSelUI();
+}
+async function _deleteMsgs(ids, all) {
+  const prev = emailAuditLogs.slice();
+  const set = new Set(ids.map(String));
+  emailAuditLogs = all ? [] : emailAuditLogs.filter(x => !set.has(String(x.id)));
+  if (serverBaseline.Audit) { if (all) serverBaseline.Audit.clear(); else set.forEach(i => serverBaseline.Audit.delete(i)); }
+  msgSel.clear();
+  renderMessagesFeed();           // badge drops right away
+  try {
+    if (sessionToken) {
+      setSyncStatus('saving', 'Deleting…');
+      if (all) await api('clearAuditMessages', {});
+      else { const rs = await Promise.allSettled(ids.map(id => api('deleteAuditMessage', { id: id }))); const bad = rs.filter(r => r.status === 'rejected'); if (bad.length) throw new Error(bad.length + ' message(s) could not be deleted.'); }
+      setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+    }
+    showToast(all ? 'All messages deleted.' : ids.length + ' message(s) deleted.', 'info');
+  } catch (e) {
+    emailAuditLogs = prev; renderMessagesFeed();
+    setSyncStatus('error', 'Delete failed: ' + e.message); showToast('Delete failed: ' + e.message, 'error');
+  }
+}
+window.deleteMessageItem = deleteMessageItem = async function (id) {
+  if (!await confirmDialog({ title: 'Delete this message?', text: 'It will be removed from the portal and from Google Sheets.\nسيتم حذف الرسالة نهائيًا من الموقع وجوجل شيت.' })) return;
+  await _deleteMsgs([id], false);
+};
+window.deleteAllMessages = deleteAllMessages = async function () {
+  if (!emailAuditLogs.length) return;
+  if (msgSel.size) {
+    const ids = [...msgSel];
+    const isAll = ids.length === emailAuditLogs.length;
+    if (!await confirmDialog({ title: 'Delete ' + ids.length + ' selected message(s)?', text: 'This cannot be undone.\nلا يمكن التراجع عن الحذف.' })) return;
+    return _deleteMsgs(ids, isAll);
+  }
+  if (!await confirmDialog({ title: 'Delete ALL ' + emailAuditLogs.length + ' messages?', text: 'All messages will be cleared from the portal and Google Sheets.\nسيتم مسح كل الرسائل من الموقع وجوجل شيت.', ok: 'Yes, delete all · نعم، احذف الكل' })) return;
+  await _deleteMsgs([], true);
+};
+
+// ── edit-user / send-to-client dialogs: same coloured animated buttons ──
+// (these dialogs are built by the functions above; the wrapper restyles their buttons right after they open)
+function restyleDialogButtons(root) {
+  if (!root) return;
+  const map = [
+    ['.du-cancel', 'qb-cancel', 'ti-circle-x'],
+    ['.du-ok.eu-save', 'qb-save', null]
+  ];
+  root.querySelectorAll('.du-cancel').forEach(b => {
+    if (b.classList.contains('qt-ico-btn')) return;
+    b.className = 'qt-ico-btn qb-cancel';
+    b.innerHTML = '<span class="qn-ico"><i class="ti ti-circle-x"></i></span>' + b.textContent.trim();
+  });
+  root.querySelectorAll('.du-ok').forEach(b => {
+    if (b.classList.contains('qt-ico-btn')) return;
+    const del = b.querySelector('.ti-trash') || /delete|حذف/i.test(b.textContent);
+    const ic = (b.querySelector('i') || {}).className || 'ti ti-check';
+    const txt = b.textContent.trim();
+    b.removeAttribute('style');
+    b.className = 'qt-ico-btn ' + (del ? 'qb-del' : (b.id === 'sqGo' ? 'qb-test' : 'qb-save'));
+    b.innerHTML = '<span class="qn-ico"><i class="' + ic + '"></i></span>' + txt;
+  });
+  root.querySelectorAll('.eu-reset').forEach(b => {
+    if (b.classList.contains('qt-ico-btn')) return;
+    const txt = b.textContent.trim();
+    b.className = 'qt-ico-btn qb-test eu-reset';
+    b.innerHTML = '<span class="qn-ico"><i class="ti ti-mail-forward"></i></span>' + txt;
+  });
+}
+new MutationObserver(muts => {
+  muts.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 && /^(euModal|sqModal|dcModal|duModal)$/.test(n.id || '')) restyleDialogButtons(n); else if (n.nodeType === 1 && n.classList && n.classList.contains('du-overlay')) restyleDialogButtons(n); }));
+}).observe(document.body, { childList: true });
+
+// Add-user dialog + showcase button keep their look when their text changes
+(function () {
+  const sc = saveShowcaseTexts;
+  window.saveShowcaseTexts = saveShowcaseTexts = async function (btn) {
+    await sc(btn);
+    if (btn) { btn.innerHTML = '<span class="qn-ico"><i class="ti ti-device-floppy"></i></span><span>Save Showcase &amp; Bar Texts</span>'; }
+  };
+})();
+
+// ── ONE ONLINE SESSION PER ACCOUNT ──
+setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 45000);     // tells the server this browser is still here
+(function () {
+  const TAB_ID = Math.random().toString(36).slice(2), KEY = 'foam_tab_lock';
+  const other = u => { try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); return !!o && o.id !== TAB_ID && String(o.u).toLowerCase() === String(u).toLowerCase() && Date.now() - o.ts < 12000; } catch (e) { return false; } };
+  const beat = u => { try { localStorage.setItem(KEY, JSON.stringify({ id: TAB_ID, u: u, ts: Date.now() })); } catch (e) {} };
+  const orig = enterPortal;
+  window.enterPortal = enterPortal = async function (res) {
+    const u = res && res.me && res.me.username;
+    if (u && other(u)) {
+      sessionToken = null;
+      showToast('This account is already open in another tab / window. Only one is allowed. · هذا الحساب مفتوح بالفعل في نافذة أخرى', 'error');
+      return;
+    }
+    if (u) { beat(u); clearInterval(window._tabBeat); window._tabBeat = setInterval(() => beat(u), 4000); }
+    return orig(res);
+  };
+  window.addEventListener('pagehide', () => { try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.id === TAB_ID) localStorage.removeItem(KEY); } catch (e) {} });
+  window.addEventListener('pagehide', () => { try { if (sessionToken && navigator.sendBeacon) navigator.sendBeacon(API_URL, JSON.stringify({ action: 'release', token: sessionToken })); } catch (e) {} });
+})();
+
+// ═══ AI ORDER SHEET: Request Order → AI → Excel preview → Save (SSORD) → Quotation → client approves → Submit ═══
+const AI_STATUS_CLASS = { 'Saved': 'Saved', 'Quotation Requested': 'Requested', 'Quotation Sent': 'Sent', 'Approved': 'Approved', 'Changes requested': 'Changes', 'Rejected': 'Rejected', 'Submitted': 'Submitted' };
+const AI_STATUS_TXT = {
+  'Saved': 'Saved · محفوظ', 'Quotation Requested': 'Quotation requested · بانتظار عرض السعر', 'Quotation Sent': 'Quotation sent to you · وصلك عرض السعر',
+  'Approved': 'Approved ✓ · تمت الموافقة', 'Changes requested': 'Changes requested · طلب تعديل', 'Rejected': 'Rejected · مرفوض', 'Submitted': 'Order submitted · تم تقديم الطلب'
+};
+function ensureAiCard() {
+  const zone = document.getElementById('uploadZone');
+  if (!zone || document.getElementById('aiSheetCard')) return;
+  const card = document.createElement('div');
+  card.id = 'aiSheetCard'; card.className = 'ai-sheet';
+  card.innerHTML = `<h4><span class="eu-ic j"><i class="ti ti-sparkles"></i></span>AI Order Sheet · ورقة الأوردر الذكية</h4>
+    <p>Upload any file (Excel, PDF, photo of a handwritten order, WhatsApp text) — the AI turns it into an Excel sheet you can preview and edit, then save it (SSORD number) and ask for a quotation.<br>ارفع أي ملف أو صورة وسيحوّله الذكاء الاصطناعي لشيت إكسيل للمعاينة والتعديل ثم الحفظ وطلب عرض السعر.</p>
+    <div class="ai-row">
+      <button type="button" class="qt-ico-btn qb-ai" onclick="aiSheetFromRequest()"><span class="qn-ico"><i class="ti ti-wand"></i></span>Convert to Excel with AI · تحويل بالذكاء الاصطناعي</button>
+      <button type="button" class="qt-ico-btn qb-refresh" onclick="goPage('smartorder')"><span class="qn-ico"><i class="ti ti-table-options"></i></span>My AI sheets · شيتاتي</button>
+    </div>
+    <div class="ai-status" id="aiSheetStatus"></div>`;
+  zone.closest('.form-group').insertAdjacentElement('afterend', card);
+}
+function aiPickFile() { return window.orPendingFile || (document.getElementById('orderFileInput').files || [])[0] || (document.getElementById('cameraFileInput').files || [])[0] || null; }
+async function aiSheetFromRequest() {
+  const f = aiPickFile();
+  if (!f) { showToast('Choose a file or take a photo first · اختر ملفًا أو صورة أولًا', 'info'); document.getElementById('orderFileInput').click(); return; }
+  if (typeof hasPageRead === 'function' && !hasPageRead('smartorder') && !isClientSelfAccount) { showToast('You do not have access to Smart Order.', 'error'); return; }
+  const n = (f.name || '').toLowerCase();
+  const mode = /\.(xlsx|csv|tsv|txt)$/.test(n) ? 'excel' : (/\.pdf$/.test(n) ? 'scan' : 'photo');
+  if (/\.(xls|doc|docx)$/.test(n)) { showToast('Old .xls / Word files: please save as .xlsx or PDF first, or take a photo. · احفظ الملف كـ xlsx أو PDF', 'error'); return; }
+  goPage('smartorder');
+  try { soSelectMode(mode); } catch (e) {}
+  soFileChosen(f);
+  for (let i = 0; i < 40 && !(SO.file && SO.file.base64); i++) await new Promise(r => setTimeout(r, 100));
+  if (SO.file) { window.aiFromRequest = true; try { await soAnalyze(); } catch (e) {} }
+}
+function aiLatestSheet() {
+  const list = (SO.list || []).filter(r => r.sordNo).slice();
+  return list.length ? list[0] : null;
+}
+async function aiSheetRefresh() {
+  ensureAiCard();
+  const box = document.getElementById('aiSheetStatus'); if (!box) return;
+  try { const r = await api('listSmartOrders', {}, true); SO.list = r.list || []; } catch (e) {}
+  const r = aiLatestSheet();
+  if (!r) { box.innerHTML = ''; return; }
+  const st = r.status || 'Saved';
+  box.innerHTML = `<span>Last sheet: <b>${soEsc(r.sordNo)}</b></span><span class="ai-chip ${AI_STATUS_CLASS[st] || ''}">${soEsc(AI_STATUS_TXT[st] || st)}</span>
+    <button type="button" class="qt-ico-btn qb-pdf" style="height:34px" onclick="soOpenSaved('${soEsc(r.sordNo)}');goPage('smartorder')"><span class="qn-ico" style="width:26px;height:26px"><i class="ti ti-edit"></i></span>Open · فتح</button>
+    ${st === 'Approved' ? `<button type="button" class="qt-ico-btn qb-submit" style="height:34px" onclick="aiUseApproved('${soEsc(r.sordNo)}')"><span class="qn-ico" style="width:26px;height:26px"><i class="ti ti-send"></i></span>Submit order request · تقديم الطلب</button>` : ''}`;
+}
+// approved quotation → fill the Request Order form from the sheet and let the client press Submit Order Request
+async function aiUseApproved(sordNo) {
+  const r = (SO.list || []).find(x => x.sordNo === sordNo); if (!r) return;
+  let d = {}; try { d = JSON.parse(r.itemsJson || '{}'); } catch (e) {}
+  const items = d.items || [];
+  const spec = document.getElementById('orOrderSpec'), notes = document.getElementById('orderNotes');
+  if (spec) spec.value = (r.sordNo + ' · ' + items.length + ' lines · ' + (r.totalQty || 0) + ' pcs · ' + (r.currency || '') + ' ' + (r.total || 0)).substring(0, 150);
+  if (notes) notes.value = items.map((it, i) => `${i + 1}) ${it.widthCm}x${it.lengthCm} cm × ${it.thicknessMm} mm${it.density ? ' · D' + it.density : ''}${it.colour ? ' · ' + it.colour : ''} · ${it.qty} pcs`).join('\n') + (r.notes ? '\n' + r.notes : '');
+  window.aiUsedSord = r.sordNo;
+  try {   // attach the Excel of the sheet as the order file
+    const x = await api('downloadSmartOrderFile', { sordNo: r.sordNo, kind: 'xlsx' }, true);
+    if (x && x.base64) {
+      const bin = atob(x.base64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const file = new File([u8], x.name || (r.sordNo + '.xlsx'), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const dt = new DataTransfer(); dt.items.add(file); document.getElementById('orderFileInput').files = dt.files;
+      document.getElementById('orderFileInput').dispatchEvent(new Event('change'));
+    }
+  } catch (e) { /* the sheet text is already in the form */ }
+  showToast('✓ ' + r.sordNo + ' is ready — press “Submit Order Request” below. · اضغط Submit Order Request', 'success');
+  const btn = document.querySelector('#orOrderSpec') && document.querySelector('#orOrderSpec').form && document.querySelector('#orOrderSpec').form.querySelector('button[type=submit]');
+  if (btn) { btn.scrollIntoView({ behavior: 'smooth', block: 'center' }); btn.classList.add('qt-ico-btn', 'qb-submit'); }
+}
+document.addEventListener('submit', e => {
+  if (e.target && e.target.querySelector && e.target.querySelector('#orOrderSpec') && window.aiUsedSord) {
+    const no = window.aiUsedSord; window.aiUsedSord = '';
+    setTimeout(() => api('smartMarkSubmitted', { sordNo: no }, true).then(aiSheetRefresh).catch(() => {}), 1500);
+  }
+}, true);
+
+// Smart Order page: ask for a quotation (clients and staff)
+async function soRequestQuotation() {
+  try {
+    await soSave(true);
+    if (!SO.sordNo) return;
+    const r = await api('smartRequestQuotation', { sordNo: SO.sordNo }, true);
+    const i = SO.list.findIndex(x => x.sordNo === SO.sordNo); if (i >= 0) SO.list[i] = r.record; else SO.list.unshift(r.record);
+    renderSmartOrders();
+    showToast('✓ ' + SO.sordNo + ' — quotation requested. We will send you the quotation. · تم طلب عرض السعر', 'success');
+  } catch (e) { showToast('Could not request: ' + e.message, 'error'); }
+}
+
+// Quotation page: bar of waiting requests + number on the Quotation button
+function qrBadge(n) {
+  document.querySelectorAll('.nav-item[data-page="quotation"], .mb-item[data-page="quotation"]').forEach(it => {
+    let b = it.querySelector('.qr-nav-badge');
+    if (!b) { b = document.createElement('span'); b.className = 'qr-nav-badge'; it.appendChild(b); }
+    b.textContent = n > 99 ? '99+' : String(n); b.style.display = n > 0 ? 'flex' : 'none';
+  });
+}
+function qrRender() {
+  const bar = document.getElementById('qrBar'), list = document.getElementById('qrList'); if (!bar || !list) return;
+  const w = (SO.list || []).filter(r => r.status === 'Quotation Requested');
+  qrBadge(w.length);
+  bar.style.display = (isClientSelfAccount || !w.length) ? 'none' : '';
+  const c = document.getElementById('qrCount'); if (c) c.textContent = String(w.length);
+  list.innerHTML = w.map(r => `<div class="qr-item"><b>${soEsc(r.sordNo)}</b>
+    <div class="qr-meta"><b>${soEsc(r.client)}</b> · ${soEsc(r.itemsCount)} lines · ${soFmt(r.totalQty, 0)} pcs · ${soEsc(r.currency)} ${soFmt(r.total, 2)}<br>${soEsc(soDateStr(r.orderDate))} ${soEsc(r.orderTime || '')}</div>
+    <button type="button" class="qt-ico-btn qb-additem" onclick="qrOpen('${soEsc(r.sordNo)}')"><span class="qn-ico"><i class="ti ti-file-invoice"></i></span>Make quotation · عمل كوتيشن</button>
+    <button type="button" class="qt-ico-btn qb-pdf" onclick="soOpenSaved('${soEsc(r.sordNo)}');goPage('smartorder')"><span class="qn-ico"><i class="ti ti-eye"></i></span>View sheet</button></div>`).join('');
+}
+function qrOpen(no) { soOpenSaved(no); soToQuotation(); }
+let _qrLast = -1;
+async function qrPoll(force) {
+  if (!sessionToken || document.hidden || isClientSelfAccount) return;
+  if (typeof hasPageRead === 'function' && !hasPageRead('quotation')) return;
+  try {
+    const r = await api('smartOrderBadge', { since: 0 }, true);
+    const n = Number(r.reqCount || 0);
+    if (force || n !== _qrLast) {
+      if (_qrLast >= 0 && n > _qrLast) showToast('🆕 New quotation request: ' + (r.reqLatest || []).join(', '), 'info');
+      _qrLast = n;
+      const lr = await api('listSmartOrders', {}, true); SO.list = lr.list || [];
+      qrRender();
+    }
+    qrBadge(n);
+  } catch (e) {}
+}
+setInterval(qrPoll, 30000);
+setTimeout(() => qrPoll(true), 6000);
+(function () {
+  const g = goPage;
+  window.goPage = goPage = function (id) {
+    const r = g.apply(this, arguments);
+    if (id === 'quotation') qrPoll(true);
+    if (id === 'orderrequest') { ensureAiCard(); aiSheetRefresh(); }
+    return r;
+  };
+  const sa = soApplyClientMode;
+  window.soApplyClientMode = soApplyClientMode = function () {
+    sa();
+    const isClient = !!isClientSelfAccount && !(myPerms && myPerms.admin);
+    document.querySelectorAll('#page-smartorder [onclick="soRequestQuotation()"]').forEach(b => { b.style.display = ''; });
+  };
+  document.addEventListener('DOMContentLoaded', ensureAiCard);
+  setTimeout(ensureAiCard, 1500);
+})();
 </script>
 </body>
 </html>
