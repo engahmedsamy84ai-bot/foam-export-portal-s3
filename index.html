@@ -5772,6 +5772,86 @@ html.wl-lock,html.wl-lock body{overflow:hidden !important;height:100%;overscroll
   #welcomeSplash *,#welcomeSplash *::before,#welcomeSplash *::after{animation-duration:.01s!important;animation-delay:0s!important}
 }
 @media (max-width:520px){.wl-card{padding:34px 20px 28px}.wl-logo-wrap{width:130px;height:130px}.wl-logo{width:116px;height:116px}}
+
+/* ═══ Smart Order: coloured animated buttons / titles / labels (r15) ═══ */
+.so-fx-btn{position:relative;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px 0 6px;border:none;border-radius:12px;cursor:pointer;
+  font:800 12.5px/1 inherit;color:#fff;background-size:220% 220%;animation:soFxFlow 5s ease infinite;box-shadow:0 8px 18px rgba(15,23,42,.18);
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;overflow:hidden;white-space:nowrap}
+.so-fx-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:soFxShine 3.4s ease-in-out infinite}
+.so-fx-btn:hover{transform:translateY(-2px) scale(1.03);filter:saturate(1.15);box-shadow:0 12px 24px rgba(15,23,42,.26)}
+.so-fx-btn:active{transform:scale(.96)}
+.so-fx-ico{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.24);font-size:15px;flex:0 0 auto}
+.so-fx-ico.spin i{animation:soFxSpin 3.2s linear infinite;display:inline-block}
+.so-fx-ico.pop i{animation:soFxPop 1.8s ease-in-out infinite;display:inline-block}
+.fx-blue{background-image:linear-gradient(120deg,#2563eb,#06b6d4,#6366f1,#2563eb)}
+.fx-amber{background-image:linear-gradient(120deg,#f59e0b,#ef4444,#f97316,#f59e0b)}
+.fx-violet{background-image:linear-gradient(120deg,#7c3aed,#db2777,#6366f1,#7c3aed)}
+.fx-green{background-image:linear-gradient(120deg,#16a34a,#10b981,#84cc16,#16a34a)}
+.fx-teal{background-image:linear-gradient(120deg,#0d9488,#0ea5e9,#14b8a6,#0d9488)}
+.so-fx-chip.off{background-image:linear-gradient(120deg,#f97316,#ef4444,#f59e0b,#f97316)!important}
+.so-fx-chip.on,.so-fx-chip.off{color:#fff!important}
+.so-fx-chip{display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 4px!important;border-radius:999px!important;font-weight:800!important;color:#fff!important;
+  background:linear-gradient(120deg,#0ea5e9,#8b5cf6,#ec4899,#0ea5e9)!important;background-size:240% 240%!important;animation:soFxFlow 4s ease infinite,soFxGlow 2.4s ease-in-out infinite;border:none!important}
+.so-fx-chip .so-fx-ico i{animation:soFxBeat 1.4s ease-in-out infinite;display:inline-block}
+.so-big-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:21px;font-weight:900;letter-spacing:.2px}
+.so-big-ico{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:13px;color:#fff;font-size:21px;
+  background:linear-gradient(135deg,#6366f1,#ec4899);box-shadow:0 8px 18px rgba(99,102,241,.35);animation:soFxFloat 3s ease-in-out infinite}
+.so-big-ico.saved{background:linear-gradient(135deg,#0d9488,#0ea5e9);box-shadow:0 8px 18px rgba(13,148,136,.35)}
+.so-big-ico i{animation:soFxBeat 2.2s ease-in-out infinite;display:inline-block}
+.so-grad-txt{background:linear-gradient(90deg,#4f46e5,#db2777,#f59e0b,#4f46e5);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:soFxText 6s linear infinite}
+.so-grad-txt.saved{background-image:linear-gradient(90deg,#0d9488,#2563eb,#7c3aed,#0d9488)}
+.so-big-title:hover .so-big-ico{transform:rotate(-8deg) scale(1.08)}
+.so-saved-count{font-size:14px;font-weight:900;color:#fff;background:linear-gradient(135deg,#0ea5e9,#7c3aed);border-radius:999px;padding:3px 11px;animation:soFxGlow 2.6s ease-in-out infinite}
+.so-saved-count:empty{display:none}
+.so-lbl{display:inline-flex!important;align-items:center;gap:5px;font-weight:800!important}
+.so-lbl i{font-size:15px;display:inline-block;animation:soFxBob 2.6s ease-in-out infinite}
+.so-lbl.c1{color:#4f46e5}.so-lbl.c2{color:#0891b2}.so-lbl.c3{color:#16a34a}.so-lbl.c4{color:#db2777}.so-lbl.c5{color:#ea580c}.so-lbl.c6{color:#7c3aed}.so-lbl.c7{color:#ca8a04}
+.so-lbl.c2 i{animation-delay:.2s}.so-lbl.c3 i{animation-delay:.4s}.so-lbl.c4 i{animation-delay:.6s}.so-lbl.c5 i{animation-delay:.8s;animation-name:soFxSpinSlow}.so-lbl.c6 i{animation-delay:1s}.so-lbl.c7 i{animation-delay:1.2s}
+.so-type-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px;padding:8px 10px;border-radius:14px;background:linear-gradient(120deg,rgba(99,102,241,.08),rgba(236,72,153,.08))}
+.so-type-lbl{font-weight:800;font-size:12.5px;color:#4338ca}
+.so-type-btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px 0 5px;border-radius:12px;border:2px solid transparent;cursor:pointer;font:800 12.5px inherit;background:#fff;color:#334155;transition:all .2s ease}
+.so-type-btn.foam .so-fx-ico{background:#dbeafe;color:#1d4ed8}.so-type-btn.mat .so-fx-ico{background:#ede9fe;color:#6d28d9}
+.so-type-btn:hover{transform:translateY(-2px)}
+.so-type-btn.on.foam{background:linear-gradient(120deg,#1d4ed8,#06b6d4);color:#fff;border-color:#93c5fd;box-shadow:0 8px 18px rgba(29,78,216,.3)}
+.so-type-btn.on.mat{background:linear-gradient(120deg,#6d28d9,#db2777);color:#fff;border-color:#c4b5fd;box-shadow:0 8px 18px rgba(109,40,217,.3)}
+.so-type-btn.on .so-fx-ico{background:rgba(255,255,255,.25);color:#fff}.so-type-btn.on .so-fx-ico i{animation:soFxPop 1.6s ease-in-out infinite;display:inline-block}
+.so-type-info{font-size:12px;font-weight:700;color:#475569}.so-type-info b{color:#0f172a}
+.so-type-tag{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;color:#fff;background:#2563eb}
+.so-type-tag.mat{background:#7c3aed}
+.so-upd{display:block;font-size:10.5px;font-weight:700;color:#0d9488}
+.so-upd.flash{animation:soFxFlash 1.6s ease 2}
+#page-smartorder .so-tbl input[data-k="unitPrice"][readonly]{background:#f1f5f9;color:#334155;font-weight:800;cursor:not-allowed;border-style:dashed}
+@keyframes soFxFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes soFxShine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes soFxSpin{to{transform:rotate(360deg)}}
+@keyframes soFxSpinSlow{0%,70%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes soFxPop{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@keyframes soFxBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(.95)}45%{transform:scale(1.12)}}
+@keyframes soFxGlow{0%,100%{box-shadow:0 0 0 0 rgba(139,92,246,.45)}50%{box-shadow:0 0 0 7px rgba(139,92,246,0)}}
+@keyframes soFxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes soFxText{to{background-position:250% center}}
+@keyframes soFxBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-8deg)}}
+@keyframes soFxFlash{0%,100%{background:transparent}50%{background:#ccfbf1}}
+@media (prefers-reduced-motion:reduce){.so-fx-btn,.so-fx-btn::after,.so-fx-ico i,.so-big-ico,.so-big-ico i,.so-grad-txt,.so-lbl i,.so-fx-chip,.so-saved-count{animation:none!important}}
+@media (max-width:640px){.so-big-title{font-size:17px}.so-big-ico{width:34px;height:34px;font-size:18px}.so-fx-btn{height:34px;font-size:12px}}
+
+/* Quotation page: big animated section titles (r15) */
+.so-big-ico.price{background:linear-gradient(135deg,#f59e0b,#ef4444);box-shadow:0 8px 18px rgba(245,158,11,.38)}
+.so-big-ico.price i{animation:soFxSwing 2.4s ease-in-out infinite;transform-origin:50% 10%}
+.so-big-ico.req{background:linear-gradient(135deg,#f97316,#db2777);box-shadow:0 8px 18px rgba(249,115,22,.38)}
+.so-big-ico.req i{animation:soFxRing 2s ease-in-out infinite;transform-origin:50% 0}
+.so-big-ico.quo{background:linear-gradient(135deg,#7c3aed,#2563eb);box-shadow:0 8px 18px rgba(124,58,237,.38)}
+.so-grad-txt.price{background-image:linear-gradient(90deg,#d97706,#dc2626,#db2777,#d97706)}
+.so-grad-txt.req{background-image:linear-gradient(90deg,#ea580c,#db2777,#7c3aed,#ea580c)}
+.so-grad-txt.quo{background-image:linear-gradient(90deg,#7c3aed,#2563eb,#0891b2,#7c3aed)}
+.so-saved-count.quo{background:linear-gradient(135deg,#7c3aed,#2563eb)}
+#spCard .sp-head-ico{display:none}
+.qt-big{font-size:22px}
+.qt-big:hover .so-grad-txt{animation-duration:2.2s}
+.qr-pill{animation:soFxBeat 1.8s ease-in-out infinite}
+@keyframes soFxSwing{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}
+@keyframes soFxRing{0%,50%,100%{transform:rotate(0)}10%,30%{transform:rotate(18deg)}20%,40%{transform:rotate(-18deg)}}
+@media (max-width:640px){.qt-big{font-size:17px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -5806,6 +5886,7 @@ input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus
 </style>
 <script>
 /* HTML-escape helper used by every table/card that prints user-typed text */
+window.safeUrl=function(u){var v=String(u==null?'':u).trim();if(!/^https?:\/\//i.test(v))return '#';return v.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
 window.fiEsc=function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');};
 </script>
 <style id="so-v3">
@@ -6914,12 +6995,12 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
               </div>
             </div>
 
-            <div class="form-group">
+            <div class="form-group or-hidden-field" style="display:none" aria-hidden="true">
               <label for="orOrderSpec">Order Statement / Item Summary (بيان الأوردر)</label>
               <input type="text" id="orOrderSpec" class="form-control" placeholder="e.g. High-Density Foam Blocks D28 · 500 Sheets  or  Bonnell Spring Mattresses 120×200" />
             </div>
 
-            <div class="form-group">
+            <div class="form-group or-hidden-field" style="display:none" aria-hidden="true">
               <label for="orderNotes">Foam / Mattress Specifications / Dimensions / Notes</label>
               <textarea id="orderNotes" class="form-control" rows="3" style="min-height:62px;height:62px;resize:vertical" placeholder="Specify foam type, density, roll thickness, block dimensions, Incoterms..."></textarea>
             </div>
@@ -7054,7 +7135,7 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
           <div class="sp-head" onclick="toggleSpCard()">
             <span class="sp-head-ico"><i class="ti ti-coin"></i></span>
             <div>
-              <div class="sec-title" style="margin:0">Smart Pricing <small style="font-weight:600;color:var(--ink-4)">· price list &amp; shipping cost used by Smart Order (AI)</small></div>
+              <div class="so-big-title qt-big"><span class="so-big-ico price"><i class="ti ti-tags"></i></span><span class="so-grad-txt price">Smart Pricing</span> <small style="font-weight:600;font-size:12px;color:var(--ink-4)">· price list &amp; shipping cost used by Smart Order (AI)</small></div>
               <div class="sp-head-sub" id="spUpdated">Loading…</div>
             </div>
             <i class="ti ti-chevron-down sp-chev"></i>
@@ -7077,13 +7158,13 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
         </div>
 
         <div class="card qr-bar" id="qrBar" style="display:none">
-          <div class="sec-title"><i class="ti ti-bell-ringing" style="color:#f97316"></i>Quotation requests · طلبات عروض الأسعار <span class="qr-pill" id="qrCount">0</span>
+          <div class="so-big-title qt-big" style="margin-bottom:10px"><span class="so-big-ico req"><i class="ti ti-bell-ringing"></i></span><span class="so-grad-txt req">Quotation requests · طلبات عروض الأسعار</span> <span class="qr-pill" id="qrCount">0</span>
             <button class="qt-ico-btn qb-refresh" type="button" style="margin-left:auto;height:34px" onclick="qrPoll(true)"><span class="qn-ico" style="width:26px;height:26px"><i class="ti ti-refresh"></i></span>Refresh</button></div>
           <div id="qrList"></div>
         </div>
 
         <div class="card" style="margin-top:14px">
-          <div class="sec-title">Saved Quotations <small id="qtSavedCount" style="font-weight:600;color:var(--ink-4)"></small></div>
+          <div class="so-big-title qt-big" style="margin-bottom:10px"><span class="so-big-ico quo"><i class="ti ti-file-invoice"></i></span><span class="so-grad-txt quo">Saved Quotations</span> <small id="qtSavedCount" class="so-saved-count quo"></small></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
             <input class="fi" id="qtSearchText" type="text" autocomplete="off" placeholder="Search by registered mobile, email or user name" style="flex:1;min-width:220px" oninput="runQuoSearch()" onkeydown="if(event.key==='Enter'){event.preventDefault();runQuoSearch()}">
             <select class="fi" id="qtSearchMonth" style="width:auto;min-width:130px" onchange="runQuoSearch()">
@@ -7114,9 +7195,9 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
             <div class="page-sub so-sub">Create Your Order &amp; Get Instant Pricing</div>
           </div>
           <div class="so-head-right">
-            <span class="so-ai-chip" id="soAiChip" title="AI status"><i class="ti ti-brain"></i><span id="soAiChipText">AI…</span></span>
-            <button class="qt-glass-btn" type="button" id="soAiSettingsBtn" style="display:none" onclick="toggleSoAiSettings()"><i class="ti ti-settings"></i>AI settings</button>
-            <button class="qt-glass-btn" type="button" onclick="soNewOrder()"><i class="ti ti-file-plus"></i>New</button>
+            <span class="so-ai-chip so-fx-chip" id="soAiChip" title="AI status"><span class="so-fx-ico"><i class="ti ti-brain"></i></span><span id="soAiChipText">AI…</span></span>
+            <button class="so-fx-btn fx-violet" type="button" id="soAiSettingsBtn" style="display:none" onclick="toggleSoAiSettings()"><span class="so-fx-ico spin"><i class="ti ti-settings"></i></span>AI settings</button>
+            <button class="so-fx-btn fx-green" type="button" onclick="soNewOrder()"><span class="so-fx-ico pop"><i class="ti ti-file-plus"></i></span>New</button>
           </div>
         </div>
 
@@ -7262,20 +7343,26 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
 
         <div class="card so-order-card">
           <div class="so-order-top">
-            <div class="sec-title" style="margin:0"><i class="ti ti-list-details"></i> Standardized order <small id="soOrderNoChip" class="so-no-chip">New · SORD-…</small></div>
+            <div class="so-big-title"><span class="so-big-ico"><i class="ti ti-list-details"></i></span><span class="so-grad-txt">Standardized order</span> <small id="soOrderNoChip" class="so-no-chip">New · SORD-…</small></div>
             <div class="so-order-btns">
-              <button class="btn-outline" type="button" onclick="soAddRow()"><i class="ti ti-plus"></i>Add line</button>
-              <button class="btn-outline" type="button" onclick="soRepriceAll()" title="Apply the price list again"><i class="ti ti-refresh"></i>Re-price</button>
+              <button class="so-fx-btn fx-blue" type="button" onclick="soAddRow()"><span class="so-fx-ico pop"><i class="ti ti-row-insert-bottom"></i></span>Add line</button>
+              <button class="so-fx-btn fx-amber" type="button" onclick="soRepriceAll()" title="Apply the price list again"><span class="so-fx-ico spin"><i class="ti ti-currency-dollar"></i></span>Re-price</button>
             </div>
           </div>
+          <div class="so-type-bar" id="soTypeBar" style="display:none">
+            <span class="so-type-lbl"><i class="ti ti-category"></i> Order type · نوع الأوردر</span>
+            <button type="button" class="so-type-btn foam" data-type="Foam" onclick="soSetType('Foam')"><span class="so-fx-ico"><i class="ti ti-layers-intersect"></i></span>Foam · إسفنج</button>
+            <button type="button" class="so-type-btn mat" data-type="Mattress" onclick="soSetType('Mattress')"><span class="so-fx-ico"><i class="ti ti-bed"></i></span>Mattress · مراتب</button>
+            <span class="so-type-info" id="soTypeInfo"></span>
+          </div>
           <div class="no-form so-client-form">
-            <div style="position:relative"><label>Client name</label><input class="fi" id="soClient" type="text" autocomplete="off" list="soClientsList" onchange="soFillClient()"><datalist id="soClientsList"></datalist></div>
-            <div><label>Contact person</label><input class="fi" id="soContact" type="text"></div>
-            <div><label>Mobile</label><input class="fi" id="soMobile" type="text"></div>
-            <div><label>Email</label><input class="fi" id="soEmail" type="text"></div>
-            <div><label>Country</label><input class="fi" id="soCountry" type="text"></div>
-            <div><label>Order date &amp; time</label><div class="so-dt"><input class="fi" id="soDate" type="date"><input class="fi" id="soTime" type="time" step="60"></div></div>
-            <div><label>Currency</label><select class="fi" id="soCur" onchange="soRecalc()"><option>USD</option><option>EUR</option><option>EGP</option></select></div>
+            <div style="position:relative"><label class="so-lbl c1"><i class="ti ti-building-factory-2"></i>Client name</label><input class="fi" id="soClient" type="text" autocomplete="off" list="soClientsList" onchange="soFillClient()"><datalist id="soClientsList"></datalist></div>
+            <div><label class="so-lbl c2"><i class="ti ti-user-circle"></i>Contact person</label><input class="fi" id="soContact" type="text"></div>
+            <div><label class="so-lbl c3"><i class="ti ti-device-mobile"></i>Mobile</label><input class="fi" id="soMobile" type="text"></div>
+            <div><label class="so-lbl c4"><i class="ti ti-mail"></i>Email</label><input class="fi" id="soEmail" type="text"></div>
+            <div><label class="so-lbl c5"><i class="ti ti-world"></i>Country</label><input class="fi" id="soCountry" type="text"></div>
+            <div><label class="so-lbl c6"><i class="ti ti-calendar-time"></i>Order date &amp; time</label><div class="so-dt"><input class="fi" id="soDate" type="date"><input class="fi" id="soTime" type="time" step="60"></div></div>
+            <div><label class="so-lbl c7"><i class="ti ti-coins"></i>Currency</label><select class="fi" id="soCur" onchange="soRecalc()"><option>USD</option><option>EUR</option><option>EGP</option></select></div>
           </div>
           <div class="tbl-wrap so-tbl"><table>
             <thead><tr><th>#</th><th>Width (cm)</th><th>Length (cm)</th><th>Thickness (mm)</th><th>Qty</th><th>Foam code</th><th>Density</th><th>Colour</th><th>Volume m³</th><th>Weight kg</th><th>Unit price</th><th>Amount</th><th></th></tr></thead>
@@ -7305,11 +7392,11 @@ html.tab-hidden *,html.tab-hidden *::before,html.tab-hidden *::after{animation-p
         </div>
 
         <div class="card" style="margin-top:14px">
-          <div class="sec-title">Saved Smart Orders <small id="soSavedCount" style="font-weight:600;color:var(--ink-4)"></small>
-            <button class="btn-outline" type="button" style="margin-left:auto;font-size:11px" onclick="loadSmartOrders(true)"><i class="ti ti-refresh"></i>Refresh</button></div>
+          <div class="so-big-title" style="margin-bottom:10px"><span class="so-big-ico saved"><i class="ti ti-archive"></i></span><span class="so-grad-txt saved">Saved Smart Orders</span> <small id="soSavedCount" class="so-saved-count"></small>
+            <button class="so-fx-btn fx-teal" type="button" style="margin-left:auto" onclick="loadSmartOrders(true)"><span class="so-fx-ico spin"><i class="ti ti-refresh"></i></span>Refresh</button></div>
           <input class="fi" id="soSearch" type="text" placeholder="Search SORD no. or client" oninput="renderSmartOrders()" style="margin-bottom:8px">
           <div class="tbl-wrap"><table>
-            <thead><tr><th>SORD No.</th><th>Date</th><th>Client</th><th>Lines</th><th>Qty</th><th>Total</th><th>By</th><th>Actions</th></tr></thead>
+            <thead><tr><th>SORD No.</th><th>Date · last update</th><th>Client</th><th>Lines</th><th>Qty</th><th>Total</th><th>By</th><th>Actions</th></tr></thead>
             <tbody id="soSavedRows"><tr><td colspan="8">Loading…</td></tr></tbody>
           </table></div>
         </div>
@@ -10522,6 +10609,10 @@ function _showWelcomeSplashNow(username, touch) {
 async function enterPortal(loginRes) {
   const u = loginRes.me.username;
   sessionToken = loginRes.token;
+  const restoring = !!loginRes._restored;
+  // keep the session for THIS tab, so a refresh (F5 / pull-down on the phone) does not log out.
+  // sessionStorage dies when the tab is closed → closing the tab still ends the session.
+  try { sessionStorage.setItem('foam_tab_session', JSON.stringify({ token: loginRes.token, me: loginRes.me, at: Date.now() })); } catch (e) {}
   sessionIsAdmin = loginRes.me.admin;
 
   const matchedUser = systemUsers.find(x => String(x.username || '').toLowerCase() === String(u || '').toLowerCase());
@@ -10544,7 +10635,7 @@ async function enterPortal(loginRes) {
   applyPermissions(loginRes.me);
   if (typeof updateChatVisibilityForRole === 'function') updateChatVisibilityForRole();
 
-  showWelcomeSplash(u);
+  if (!restoring) showWelcomeSplash(u);
   document.getElementById('loginPage').style.display = 'none';
   document.getElementById('appShell').style.display = 'flex';
   document.getElementById('topbarUser').textContent = u;
@@ -10570,14 +10661,14 @@ async function enterPortal(loginRes) {
     }
   }
 
-  dispatchEmailNotification(
+  if (!restoring) dispatchEmailNotification(
     'login',
     u,
     `User Login: ${u}`,
     `User "${u}" signed into Foam Industries Global Export Portal at ${currentLoginTimestamp}.`
   );
   if (typeof initPortalChat === 'function') initPortalChat();
-  if (!document.getElementById('welcomeSplash')) showWelcomeBanner(u);
+  if (!restoring && !document.getElementById('welcomeSplash')) showWelcomeBanner(u);
   if (typeof startSoBadgePolling === 'function') startSoBadgePolling();   // the Welcome screen already greets the user
 }
 
@@ -11912,7 +12003,7 @@ function renderProductionTable() {
         <button class="btn-outline" type="button" onclick="downloadOrder('${o.ordNo}')" style="padding:4px 10px;font-size:11.5px" ${o.driveLink ? '' : 'disabled'}><i class="ti ti-download"></i>download order</button>
       </td>
       <td>
-        ${o.packingLink ? `<a href="${o.packingLink}" target="_blank" style="font-size:11px;font-weight:700;color:var(--royal)">${fiEsc(o.packingName)}</a><br>` : ''}
+        ${o.packingLink ? `<a href="${safeUrl(o.packingLink)}" target="_blank" style="font-size:11px;font-weight:700;color:var(--royal)">${fiEsc(o.packingName)}</a><br>` : ''}
         ${o.packingPdfName ? `<span style="font-size:10.5px;color:var(--ink-4)">PDF: ${o.packingPdfName}</span><br>` : ''}
         ${canWriteProd ? `<button class="btn-outline" type="button" onclick="triggerPackingUpload('${o.ordNo}')" style="padding:4px 10px;font-size:11.5px;margin-top:4px"><i class="ti ti-upload"></i>Upload</button>` : ''}
       </td>
@@ -12185,6 +12276,7 @@ function soApplyClientMode() {
     if (me) ['soContact:contact', 'soMobile:mobile', 'soEmail:email', 'soCountry:country'].forEach(x => { const [id, k] = x.split(':'); const el = document.getElementById(id); if (el && !el.value) el.value = me[k] || ''; });
   } else if (cl) { cl.readOnly = false; cl.setAttribute('list', 'soClientsList'); }
   document.querySelectorAll('#page-smartorder [onclick="soToQuotation()"], #page-smartorder .so-help-staff').forEach(b => { b.style.display = isClient ? 'none' : ''; });
+  try { soRenderTypeInfo(); } catch (e) {}
 }
 
 function initSmartOrderPage() {
@@ -12237,13 +12329,13 @@ async function loadSoAiStatus() {
     SO.aiConfigured = !!r.configured;
     SO.aiStatus = r;
     const names = (r.providers || []).filter(p => p.configured).map(p => p.label.replace(/\s*\(.*\)$/, ''));
-    if (chip) chip.className = 'so-ai-chip ' + (r.configured ? 'on' : 'off');
+    if (chip) chip.className = 'so-ai-chip so-fx-chip ' + (r.configured ? 'on' : 'off');
     if (txt) txt.textContent = r.configured ? ('AI ready · ' + names.slice(0, 2).join(' + ') + (names.length > 2 ? ' +' + (names.length - 2) : '')) : 'AI not set · built-in reader';
     const btn = document.getElementById('soAiSettingsBtn');
     if (btn) btn.style.display = r.canEdit ? '' : 'none';
     if (r.canEdit) renderSoAiProviders(r);
   } catch (e) {
-    if (chip) chip.className = 'so-ai-chip off';
+    if (chip) chip.className = 'so-ai-chip so-fx-chip off';
     if (txt) txt.textContent = 'AI offline';
   }
 }
@@ -12761,6 +12853,29 @@ function renderSoRows(items) {
   tb.innerHTML = items.map((it, i) => soRowHtml(it, i)).join('');
   soRecalc();
 }
+// Foam / Mattress running number for company users (FSORD / MSORD), like FORD / MORD in Order Request
+function soSetType(type, typeNo) {
+  SO.orderType = type === 'Foam' || type === 'Mattress' ? type : '';
+  SO.typeNo = typeNo != null ? String(typeNo || '') : (SO.typeNo || '');
+  if (typeNo === undefined && SO.sordNo) SO.dirty = true;
+  soRenderTypeInfo();
+}
+function soRenderTypeInfo() {
+  const bar = document.getElementById('soTypeBar');
+  if (!bar) return;
+  bar.style.display = soIsClientView() ? 'none' : '';
+  bar.querySelectorAll('.so-type-btn').forEach(b => b.classList.toggle('on', b.dataset.type === SO.orderType));
+  const box = document.getElementById('soTypeInfo'); if (!box) return;
+  const ti = SO.typeInfo || {};
+  if (!SO.orderType) { box.innerHTML = 'Choose Foam or Mattress for its own running number · اختر النوع'; return; }
+  const isMat = SO.orderType === 'Mattress';
+  const last = isMat ? ti.mattressLast : ti.foamLast;
+  const next = isMat ? ti.mattressNext : ti.foamNext;
+  box.innerHTML = SO.typeNo && SO.typeNo.toUpperCase().startsWith(isMat ? 'MSORD' : 'FSORD')
+    ? `This order: <b>${soEsc(SO.typeNo)}</b> · Last: <b>${soEsc(last || '—')}</b>`
+    : `Last: <b>${soEsc(last || '— (new sequence)')}</b> → Next: <b>${soEsc(next || (isMat ? 'MSORD' : 'FSORD') + '-' + new Date().getFullYear() + '-001')}</b> <small>(given on Save)</small>`;
+}
+function soIsClientView() { return !!isClientSelfAccount && !(myPerms && myPerms.admin); }
 function soRowHtml(it, i) {
   const conf = it.confidence == null ? 1 : Number(it.confidence);
   const dot = conf >= 0.85 ? '#10b981' : (conf >= 0.6 ? '#f59e0b' : '#ef4444');
@@ -12770,7 +12885,7 @@ function soRowHtml(it, i) {
     ${inp('widthCm', it.widthCm)}${inp('lengthCm', it.lengthCm)}${inp('thicknessMm', it.thicknessMm)}${inp('qty', it.qty)}
     ${inp('foamCode', it.foamCode, 'text')}${inp('density', it.density)}${inp('colour', it.colour, 'text')}
     <td class="so-calc" data-c="vol">0</td><td class="so-calc" data-c="kg">0</td>
-    ${inp('unitPrice', it.unitPrice != null ? +Number(it.unitPrice).toFixed(4) : 0)}
+    ${inp('unitPrice', it.unitPrice != null ? +Number(it.unitPrice).toFixed(4) : 0, '', soIsClientView() ? 'readonly tabindex="-1" title="Price from the company price list · السعر من قائمة أسعار الشركة"' : '')}
     <td class="so-amt" data-c="amt">0.00</td>
     <td><button class="so-del-btn" type="button" title="Remove line · مسح السطر" onclick="soDelRow(this)"><i class="ti ti-trash"></i></button></td></tr>`;
 }
@@ -12798,7 +12913,7 @@ function soDelRow(btn) {
 function soRowChanged(inp) {
   const tr = inp.closest('tr');
   SO.dirty = true;
-  if (inp.dataset.k === 'unitPrice') tr.dataset.manual = '1';
+  if (inp.dataset.k === 'unitPrice') { if (soIsClientView()) return; tr.dataset.manual = '1'; }
   else if (tr.dataset.manual !== '1' && ['widthCm', 'lengthCm', 'thicknessMm', 'foamCode', 'density'].includes(inp.dataset.k)) {
     const it = soReadRow(tr);
     tr.querySelector('[data-k="unitPrice"]').value = +soUnitPrice(it).price.toFixed(4);
@@ -12896,12 +13011,13 @@ function soRecord() {
     client: g('soClient'), contact: g('soContact'), mobile: g('soMobile'), email: g('soEmail'), country: g('soCountry'),
     orderDate: g('soDate'), orderTime: g('soTime'), currency: g('soCur') || 'USD', notes: g('soNotes'),
     sourceMode: SO.mode, sourceLabel: SO_MODES[SO.mode].label, sourceFileName: SO.file ? SO.file.name : '',
-    aiProvider: SO.aiProvider || '', items: soItems(), shipping: t.ship
+    aiProvider: SO.aiProvider || '', items: soItems(), shipping: t.ship, orderType: SO.orderType || ''
   };
 }
 
 async function soSave(silent) {
   if (!soCanWrite()) { showToast('You have read-only access to Smart Order.', 'error'); return false; }
+  if (SO.sordNo) { const tm = document.getElementById('soTime'); if (tm) tm.value = soNowTime(); }   // each update → new time
   const rec = soRecord();
   if (!rec.items.length) { showToast('Add at least one line first.', 'error'); return false; }
   if (!rec.client) { showToast('Enter the client name.', 'error'); document.getElementById('soClient').focus(); return false; }
@@ -12921,7 +13037,10 @@ async function soSave(silent) {
     soMarkSeen();
     const i = SO.list.findIndex(x => x.sordNo === r.sordNo);
     if (i >= 0) SO.list[i] = r.record; else SO.list.unshift(r.record);
+    SO.justSaved = r.sordNo;
+    try { const d = JSON.parse(r.record.itemsJson || '{}'); if (d.typeNo) soSetType(d.orderType, d.typeNo); } catch (e) {}
     renderSmartOrders();
+    if (!soIsClientView()) loadSmartOrders(false);   // refresh last / next numbers
     return true;
   } catch (e) {
     setSyncStatus && setSyncStatus('error', 'Save failed: ' + e.message);
@@ -12955,6 +13074,7 @@ function soNewOrder() {
   document.getElementById('soTime').value = soNowTime();
   if (smartPricing) document.getElementById('soCur').value = smartPricing.currency || 'USD';
   document.getElementById('soOrderNoChip').textContent = 'New · SORD-…';
+  soSetType('', '');
   soShowFile();
   renderSoRows([]);
 }
@@ -12970,8 +13090,9 @@ function soOpenSaved(sordNo) {
   put('soDate', soDateStr(r.orderDate)); put('soTime', r.orderTime || ''); put('soCur', r.currency || 'USD'); put('soNotes', r.notes);
   if (data.shipping && data.shipping.key) { SO.shipKey = data.shipping.key; if (data.shipping.unit === 'shipment') SO.shipUnits = data.shipping.units || 1; }
   renderSoShipGrid();
-  renderSoRows((data.items || []).map(it => Object.assign({}, it, { manualPrice: true })));
+  renderSoRows((data.items || []).map(it => Object.assign({}, it, { manualPrice: !soIsClientView() })));
   document.getElementById('soOrderNoChip').textContent = r.sordNo;
+  soSetType(data.orderType || '', data.typeNo || '');
   SO.dirty = false;
   window.scrollTo({ top: 0, behavior: 'smooth' });
   showToast('Opened ' + r.sordNo + ' — edit and save to replace its files.', 'info');
@@ -12992,6 +13113,7 @@ async function loadSmartOrders(showMsg) {
   try {
     const r = await api('listSmartOrders', {}, true);
     SO.list = r.list || [];
+    if (r.typeInfo) { SO.typeInfo = r.typeInfo; soRenderTypeInfo(); }
     renderSmartOrders();
     if (showMsg) showToast('Smart Orders refreshed.', 'success');
   } catch (e) {
@@ -13008,8 +13130,9 @@ function renderSmartOrders() {
   const cnt = document.getElementById('soSavedCount');
   if (cnt) cnt.textContent = '— ' + SO.list.length;
   const canDel = typeof hasPageFull === 'function' ? hasPageFull('smartorder') : false;
+  const typeOf = r => { try { const d = JSON.parse(r.itemsJson || '{}'); return d.typeNo ? `<span class="so-type-tag ${d.orderType === 'Mattress' ? 'mat' : ''}" title="${soEsc(d.orderType)}">${soEsc(d.typeNo)}</span>` : ''; } catch (e) { return ''; } };
   tb.innerHTML = list.length ? list.map(r => `<tr>
-      <td><b>${soEsc(r.sordNo)}</b></td><td style="white-space:nowrap">${soEsc(soDateStr(r.orderDate))}${r.orderTime ? ' <span class="so-time">' + soEsc(r.orderTime) + '</span>' : ''}</td><td>${soEsc(r.client)}</td>
+      <td><b>${soEsc(r.sordNo)}</b>${typeOf(r)}</td><td style="white-space:nowrap">${soEsc(soDateStr(r.orderDate))}${r.orderTime ? ' <span class="so-time">' + soEsc(r.orderTime) + '</span>' : ''}${r.updatedAt && r.updatedAt !== r.createdAt ? `<span class="so-upd ${SO.justSaved === r.sordNo ? 'flash' : ''}"><i class="ti ti-clock-edit"></i> Updated ${soEsc(r.updatedAt)}</span>` : ''}</td><td>${soEsc(r.client)}</td>
       <td>${soEsc(r.itemsCount)}</td><td>${soFmt(r.totalQty, 0)}</td><td><b>${soEsc(r.currency)} ${soFmt(r.total, 2)}</b></td><td>${soEsc(r.updatedBy || r.createdBy)}</td>
       <td style="white-space:nowrap">
         <button class="icon-btn" type="button" title="Open / edit" onclick="soOpenSaved('${soEsc(r.sordNo)}')"><i class="ti ti-edit"></i></button>
@@ -13311,13 +13434,12 @@ function soPlaceNavItem() {
     ['.nav-item', '.mb-item'].forEach(sel => {
       const so = document.querySelector(sel + '[data-page="smartorder"]');
       if (!so) return;
-      if (isClientSelfAccount) {
-        const req = [...document.querySelectorAll(sel + '[data-page="orderrequest"]')].find(x => x.parentNode === so.parentNode) || document.querySelector(sel + '[data-page="orderrequest"]');
-        if (req && req.parentNode) req.parentNode.insertBefore(so, req);
-      } else {
-        const q = document.querySelector(sel + '[data-page="quotation"]');
-        if (q && q.parentNode) q.after(so);
-      }
+      // Order Request first, then Smart Order — for staff and clients (falls back to after Quotation)
+      // staff see "Order Request" as the clientrequests page, clients as orderrequest
+      const req = (!isClientSelfAccount && document.querySelector(sel + '[data-page="clientrequests"]')) || document.querySelector(sel + '[data-page="orderrequest"]');
+      const q = document.querySelector(sel + '[data-page="quotation"]');
+      if (req && req.parentNode) req.after(so);
+      else if (q && q.parentNode) q.after(so);
     });
   } catch (e) {}
 }
@@ -13356,6 +13478,7 @@ function computePageVisibility(me) {
   if (!isClientSelfAccount && roNav && anchorNav && anchorNav.parentNode) {
     anchorNav.after(roNav);
   }
+  soPlaceNavItem();   // Order Request → Smart Order (after Record Order is pinned)
   Object.entries(pageVisible).forEach(([page, show]) => {
     document.querySelectorAll(`[data-page="${page}"]`).forEach(el => { el.style.display = show ? '' : 'none'; });
   });
@@ -13562,6 +13685,7 @@ refreshBioButton();
 
 function doLogout() {
   const departingUser = currentLoggedUser || 'admin';
+  try { sessionStorage.removeItem('foam_tab_session'); sessionStorage.removeItem('foam_tab_page'); } catch (e) {}
   try { localStorage.removeItem('foam_bio_session'); } catch (e) {}   // the saved token dies with the logout
   if (sessionToken) { api('logout', {}, true).catch(() => {}); sessionToken = null; }
   dispatchEmailNotification(
@@ -13672,6 +13796,7 @@ document.addEventListener('click', (e) => {
 });
 
 function goPage(id) {
+  try { if (sessionToken && id) sessionStorage.setItem('foam_tab_page', id); } catch (e) {}
   if (id === 'orders') id = 'orders-foam';
   if (id === 'recordorder' && typeof isClientSelfAccount !== 'undefined' && isClientSelfAccount && !(typeof myPerms !== 'undefined' && myPerms && myPerms.admin)) {
     id = 'orderrequest';
@@ -14817,13 +14942,14 @@ async function api(action, payload = {}, needsSession = true) {
   const data = await res.json().catch(() => ({ ok: false, error: 'Invalid server response.' }));
   if (!data.ok) {
     if (data.error === 'ACCOUNT_IN_USE') {
-      try { localStorage.removeItem('foam_bio_session'); } catch (e) {}
+      try { localStorage.removeItem('foam_bio_session'); sessionStorage.removeItem('foam_tab_session'); } catch (e) {}
       sessionToken = null;
       showToast('This account is already online on another device — only one session per account is allowed. · الحساب مفتوح في مكان آخر', 'error');
       setTimeout(() => location.reload(), 2500);
     }
     if (data.error === 'SESSION_EXPIRED') {
       localStorage.removeItem('foam_bio_session');
+      try { sessionStorage.removeItem('foam_tab_session'); } catch (e) {}
       showToast('Session expired. Please log in again.', 'error');
       setTimeout(() => location.reload(), 1500);
     }
@@ -15629,8 +15755,8 @@ async function submitNewOrderFile(file) {
     const r = await api('createClientOrder', { name: file.name, base64: base64 });
     document.getElementById('noAutoNumber').textContent = r.ordNo;
     const box = document.getElementById('noWaBox');
-    box.innerHTML = (r.clientWaLink ? `<a class="btn-outline no-wa" href="${r.clientWaLink}" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i>Send order details on WhatsApp</a>` : '') +
-      (r.companyWaLink ? `<a class="btn-outline" href="${r.companyWaLink}" target="_blank" rel="noopener"><i class="ti ti-building"></i>Send company details on WhatsApp</a>` : '');
+    box.innerHTML = (r.clientWaLink ? `<a class="btn-outline no-wa" href="${safeUrl(r.clientWaLink)}" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i>Send order details on WhatsApp</a>` : '') +
+      (r.companyWaLink ? `<a class="btn-outline" href="${safeUrl(r.companyWaLink)}" target="_blank" rel="noopener"><i class="ti ti-building"></i>Send company details on WhatsApp</a>` : '');
     if (r.order) {
       syncOrderAutoStatus(r.order);
       const tbl = r.targetTable || (/^MORD-/i.test(r.ordNo) ? 'Mattress' : (/^FORD-/i.test(r.ordNo) ? 'Foam' : 'Orders'));
@@ -16165,10 +16291,8 @@ generateClientReport(false);
   document.querySelectorAll('[data-page="orderrequest"]').forEach(q => {
     document.querySelectorAll('[data-page="myorder"]').forEach(m => { if (m.parentNode === q.parentNode) q.after(m); });
   });
-  // Smart Order sits right after Quotation (sidebar + mobile bar)
-  document.querySelectorAll('[data-page="quotation"]').forEach(q => {
-    document.querySelectorAll('[data-page="smartorder"]').forEach(so => { if (so.parentNode === q.parentNode) q.after(so); });
-  });
+  // Smart Order sits right after Order Request (sidebar + mobile bar)
+  if (typeof soPlaceNavItem === 'function') soPlaceNavItem();
 })();
 
 // ═══ COMPLETE SHIPMENT DETAILS MODULE (CORD-YYYY-001 · Google Sheets + Drive PDF & Excel) ═══
@@ -19645,11 +19769,48 @@ try {
     }
 
     // ==================== WHATSAPP ====================
-    function sendOrderViaWhatsApp() {
+    // WhatsApp: if the order comes from an AI order sheet, the Excel file is sent — ONLY after the end client
+    // approved its quotation. On a phone the share sheet sends the file itself to WhatsApp; on a computer the file
+    // is downloaded and WhatsApp opens with the message (attach the downloaded file).
+    async function sendOrderViaWhatsApp() {
       const name = document.getElementById('clientFullName').value || 'Client';
       const company = document.getElementById('clientCompany').value || 'N/A';
       const country = document.getElementById('clientCountry').value || 'N/A';
       const notes = document.getElementById('orderNotes').value || 'Standard Foam Export Inquiry';
+      const num = companyWA();
+      if (!num) { showToast('Set the WhatsApp number in User management first.', 'error'); return; }
+      const sordNo = window.aiUsedSord || window.aiLastApprovedSord || '';
+      let sheet = null;
+      try { sheet = (SO.list || []).find(x => x.sordNo === sordNo) || (typeof aiLatestSheet === 'function' ? aiLatestSheet() : null); } catch (e) {}
+      if (sheet && sheet.sordNo) {
+        const st = String(sheet.status || 'Saved');
+        if (!/^(Approved|Submitted)$/.test(st)) {
+          showToast('⏳ ' + sheet.sordNo + ': the order is sent by WhatsApp after the client approves the quotation (now: ' + st + '). · يُرسل بعد موافقة العميل على عرض السعر', 'error');
+          return;
+        }
+        const text = `Hello Foam Industries Co.,\nApproved order ${sheet.sordNo}\n• Name: ${name}\n• Company: ${company}\n• Country: ${country}\n• Lines: ${sheet.itemsCount || ''} · Qty: ${sheet.totalQty || ''} · Total: ${sheet.currency || ''} ${sheet.total || ''}\n(Excel file attached)`;
+        try {
+          showToast('Preparing the Excel file… · تجهيز ملف الإكسل', 'info');
+          const x = await api('downloadSmartOrderFile', { sordNo: sheet.sordNo, kind: 'xlsx' }, true);
+          const bin = atob(x.base64), u8 = new Uint8Array(bin.length);
+          for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
+          const file = new File([u8], x.name || (sheet.sordNo + '.xlsx'), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], text: text, title: sheet.sordNo });   // phone: choose WhatsApp
+            showToast('✓ ' + sheet.sordNo + ' Excel shared', 'success');
+            return;
+          }
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click();
+          setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+          window.open(`https://wa.me/${num}?text=${encodeURIComponent(text + '\n→ ' + file.name)}`, '_blank', 'noopener');
+          showToast('✓ Excel downloaded — attach “' + file.name + '” in WhatsApp · أرفق الملف في واتساب', 'success');
+          return;
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;       // the user closed the share sheet
+          showToast('Could not prepare the Excel: ' + e.message + ' — sending the text only.', 'error');
+        }
+      }
       const message = `Hello Foam Industries Co.,%0A` +
         `I would like to place an export order:%0A` +
         `• Name: ${encodeURIComponent(name)}%0A` +
@@ -19657,8 +19818,6 @@ try {
         `• Country: ${encodeURIComponent(country)}%0A` +
         `• Order File: ${encodeURIComponent(uploadedOrderFileName)}%0A` +
         `• Notes: ${encodeURIComponent(notes)}`;
-      const num = companyWA();
-      if (!num) { showToast('Set the WhatsApp number in User management first.', 'error'); return; }
       window.open(`https://wa.me/${num}?text=${message}`, '_blank', 'noopener');
     }
 
@@ -20010,7 +20169,7 @@ try {
           ? '<span class="badge bv"><i class="ti ti-bed"></i> Mattress</span>'
           : '<span class="badge bi"><i class="ti ti-layers-intersect"></i> Foam</span>';
         const fileHtml = r.fileLink
-          ? `<a class="btn-outline" href="${r.fileLink}" target="_blank" rel="noopener" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-download"></i>${r.fileName || 'Order File'}</a>`
+          ? `<a class="btn-outline" href="${safeUrl(r.fileLink)}" target="_blank" rel="noopener" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-download"></i>${fiEsc(r.fileName || 'Order File')}</a>`
           : (r.fileName || '—');
         const delBtn = canDel
           ? `<button class="icon-btn del" type="button" onclick="deleteAdminOrderRequest('${r.reqNo}','${r.ordNo || ''}')" title="Delete order request, linked order, files &amp; number"><i class="ti ti-trash"></i></button>`
@@ -23291,6 +23450,32 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
   window.addEventListener('pagehide', () => { try { if (sessionToken && navigator.sendBeacon) navigator.sendBeacon(API_URL, JSON.stringify({ action: 'release', token: sessionToken })); } catch (e) {} });
 })();
 
+// ═══ STAY SIGNED IN AFTER A REFRESH ═══
+// The token saved for this tab is checked with the server (ping). Valid → straight back into the portal,
+// on the same page, without the welcome screen or a new login e-mail. Invalid / expired → normal login page.
+(function restoreTabSession() {
+  let s = null;
+  try { s = JSON.parse(sessionStorage.getItem('foam_tab_session') || 'null'); } catch (e) {}
+  if (!s || !s.token || !s.me || /[?&]qr=/.test(location.search)) return;
+  if (Date.now() - Number(s.at || 0) > 5.5 * 3600 * 1000) { try { sessionStorage.removeItem('foam_tab_session'); } catch (e) {} return; }
+  const lp = document.getElementById('loginPage');
+  if (lp) lp.style.visibility = 'hidden';            // no login-page flash while we check
+  const go = async () => {
+    try {
+      sessionToken = s.token;
+      await api('ping', {}, true);
+      await enterPortal({ ok: true, token: s.token, me: s.me, _restored: true });
+      let pg = '';
+      try { pg = sessionStorage.getItem('foam_tab_page') || ''; } catch (e) {}
+      if (pg && document.getElementById('page-' + pg) && (typeof pageVisible === 'undefined' || pageVisible[pg] !== false)) setTimeout(() => goPage(pg), 50);
+    } catch (e) {
+      sessionToken = null;
+      try { sessionStorage.removeItem('foam_tab_session'); } catch (x) {}
+    } finally { if (lp) lp.style.visibility = ''; }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(go, 0)); else setTimeout(go, 0);
+})();
+
 // ═══ AI ORDER SHEET: Request Order → AI → Excel preview → Save (SSORD) → Quotation → client approves → Submit ═══
 const AI_STATUS_CLASS = { 'Saved': 'Saved', 'Quotation Requested': 'Requested', 'Quotation Sent': 'Sent', 'Approved': 'Approved', 'Changes requested': 'Changes', 'Rejected': 'Rejected', 'Submitted': 'Submitted' };
 const AI_STATUS_TXT = {
@@ -23338,7 +23523,8 @@ async function aiSheetRefresh() {
   const st = r.status || 'Saved';
   box.innerHTML = `<span>Last sheet: <b>${soEsc(r.sordNo)}</b></span><span class="ai-chip ${AI_STATUS_CLASS[st] || ''}">${soEsc(AI_STATUS_TXT[st] || st)}</span>
     <button type="button" class="qt-ico-btn qb-pdf" style="height:34px" onclick="soOpenSaved('${soEsc(r.sordNo)}');goPage('smartorder')"><span class="qn-ico" style="width:26px;height:26px"><i class="ti ti-edit"></i></span>Open · فتح</button>
-    ${st === 'Approved' ? `<button type="button" class="qt-ico-btn qb-submit" style="height:34px" onclick="aiUseApproved('${soEsc(r.sordNo)}')"><span class="qn-ico" style="width:26px;height:26px"><i class="ti ti-send"></i></span>Submit order request · تقديم الطلب</button>` : ''}`;
+    ${st === 'Approved' ? `<button type="button" class="qt-ico-btn qb-submit" style="height:34px" onclick="aiUseApproved('${soEsc(r.sordNo)}')"><span class="qn-ico" style="width:26px;height:26px"><i class="ti ti-send"></i></span>Submit order request · تقديم الطلب</button>` : ''}
+    ${st === 'Approved' || st === 'Submitted' ? `<button type="button" class="qt-ico-btn qb-wa" style="height:34px" onclick="window.aiLastApprovedSord='${soEsc(r.sordNo)}';sendOrderViaWhatsApp()"><span class="qn-ico" style="width:26px;height:26px"><i class="ti ti-brand-whatsapp"></i></span>Send Excel by WhatsApp · إرسال الإكسل</button>` : ''}`;
 }
 // approved quotation → fill the Request Order form from the sheet and let the client press Submit Order Request
 async function aiUseApproved(sordNo) {
@@ -23349,6 +23535,7 @@ async function aiUseApproved(sordNo) {
   if (spec) spec.value = (r.sordNo + ' · ' + items.length + ' lines · ' + (r.totalQty || 0) + ' pcs · ' + (r.currency || '') + ' ' + (r.total || 0)).substring(0, 150);
   if (notes) notes.value = items.map((it, i) => `${i + 1}) ${it.widthCm}x${it.lengthCm} cm × ${it.thicknessMm} mm${it.density ? ' · D' + it.density : ''}${it.colour ? ' · ' + it.colour : ''} · ${it.qty} pcs`).join('\n') + (r.notes ? '\n' + r.notes : '');
   window.aiUsedSord = r.sordNo;
+  window.aiLastApprovedSord = r.sordNo;      // WhatsApp can still send this approved sheet after Submit
   try {   // attach the Excel of the sheet as the order file
     const x = await api('downloadSmartOrderFile', { sordNo: r.sordNo, kind: 'xlsx' }, true);
     if (x && x.base64) {
