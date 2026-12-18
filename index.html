@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Foam Industries — Global Export Portal (S3)</title>
-<!-- BUILD: 2026-12-13-blocks-v3 -->
-<script>window.APP_BUILD="2026-12-13-blocks-v3";</script>
+<!-- BUILD: 2026-12-18-quoxlsx-v1 -->
+<script>window.APP_BUILD="2026-12-18-quoxlsx-v1";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -6292,6 +6292,22 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
 #page-quotation .no-form>div:nth-child(4n+1) label{--c:#2563eb}#page-quotation .no-form>div:nth-child(4n+2) label{--c:#db2777}
 #page-quotation .no-form>div:nth-child(4n+3) label{--c:#f59e0b}#page-quotation .no-form>div:nth-child(4n+4) label{--c:#10b981}
 #page-quotation .tbl-wrap thead th{font-size:13px!important;font-weight:900!important;color:#fff!important;-webkit-text-fill-color:#fff;background:linear-gradient(90deg,#2563eb,#c026d3,#ea580c,#059669,#2563eb)!important;background-size:200% 100%!important;animation:fxShift 6s linear infinite}
+/* Record Order Online: the icon strip at the right of each row (1, 2 or 3 icons, per row) */
+.ro-doc-icons{display:flex;gap:5px;align-items:center;justify-content:flex-end;flex-wrap:nowrap}
+.ro-doc-ico{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);
+  background:#fff;cursor:pointer;font-size:14px;padding:0;transition:transform .18s,box-shadow .18s}
+.ro-doc-ico:hover{transform:translateY(-2px);box-shadow:0 5px 12px rgba(15,23,42,.18)}
+.ro-doc-pdf{color:#e11d48}.ro-doc-xlsx{color:#059669}.ro-doc-file{color:#1d4ed8}
+.ro-doc-none{display:block;text-align:right;color:var(--ink-4);font-size:11px}
+/* Download PDF / Download XLSX on an order row */
+.odl-row{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.odl-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;font-size:11px;white-space:nowrap;border-radius:9px}
+.odl-btn span{font-weight:800}
+/* Order ref. — the label and its value sit together on one line (SORD / RORD / FORD / MORD) */
+#page-quotation .no-form>div.qt-ref-field{display:flex;align-items:center;gap:8px;white-space:nowrap;min-width:0;grid-column:span 2}
+#page-quotation .no-form>div.qt-ref-field>label{flex:0 0 auto;white-space:nowrap;margin:0!important}
+#page-quotation .no-form>div.qt-ref-field>input{flex:1 1 auto;min-width:90px;white-space:nowrap;text-overflow:ellipsis}
+@media (max-width:900px){#page-quotation .no-form>div.qt-ref-field{grid-column:span 1}}
 /* Record Order Online toolbar: narrower, small gaps, colourful */
 @media screen and (min-width:761px){
 #page-recordorder .ro-right-control-grid{grid-template-columns:repeat(4,minmax(0,1fr));width:min(430px,100%);gap:5px;margin-left:auto}
@@ -7206,7 +7222,6 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
         <div class="card">
           <div id="qtEditBanner" style="display:none;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:9px 12px;border-radius:10px;background:rgba(29,78,216,.10);border:1px solid rgba(29,78,216,.30);font-size:12px;font-weight:700">
             <i class="ti ti-edit"></i><span id="qtEditText"></span>
-            <button class="btn-outline" type="button" style="margin-left:auto;font-size:11px" onclick="newQuotationForm()"><i class="ti ti-file-plus"></i>New quotation</button>
           </div>
           <div class="no-form">
             <div style="position:relative">
@@ -7224,7 +7239,7 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
             <div><label>Order Type</label><select class="fi" id="qtCategory" onchange="onQuoCategoryChange()"><option value="Foam">Foam</option><option value="Mattress">Mattress</option></select></div>
             <div><label>Currency</label><select class="fi" id="qtCur" onchange="recalcQuote()"><option>USD</option><option>EUR</option><option>EGP</option></select></div>
             <div><label>Valid until</label><input class="fi" id="qtValid" type="date"></div>
-            <div><label>Order ref. (SORD / RORD…)</label><input class="fi" id="qtOrderRef" type="text" placeholder="e.g. SORD-2026-001" autocomplete="off"></div>
+            <div class="qt-ref-field" title="Order ref. — SORD / RORD / FORD / MORD"><label for="qtOrderRef">Order ref.</label><input class="fi" id="qtOrderRef" type="text" placeholder="SORD / RORD / FORD / MORD" autocomplete="off" spellcheck="false"></div>
           </div>
           <div class="tbl-wrap" style="margin-top:12px"><table>
             <thead><tr><th>Description</th><th>Dimensions</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead>
@@ -7238,6 +7253,7 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
             <button class="qt-ico-btn qb-save" type="button" id="qtSaveBtn" onclick="saveQuotation()" title="Save to Google Sheets and Google Drive"><span class="qn-ico"><i class="ti ti-device-floppy"></i></span>Save</button>
             <button class="qt-ico-btn qb-print" type="button" onclick="printQuotation()"><span class="qn-ico"><i class="ti ti-printer"></i></span>Print Preview</button>
             <button class="qt-ico-btn qb-pdf" type="button" id="qtPdfBtn" onclick="saveQuotationPdf()" title="Save and download the PDF to this computer"><span class="qn-ico"><i class="ti ti-file-download"></i></span>Quo PDF</button>
+            <button class="qt-ico-btn qb-pdf" type="button" id="qtXlsxBtn" onclick="saveQuotationXlsx()" title="Save and download the Excel (XLSX) to this computer"><span class="qn-ico"><i class="ti ti-file-spreadsheet"></i></span>Quo Xlsx</button>
             <button class="qt-new-btn" type="button" id="qtNewBtn" onclick="newQuoClick()" title="Start a new quotation and clear the form · عرض جديد"><span class="qn-ico"><i class="ti ti-file-plus"></i></span>New Quo</button>
             <button class="qt-send-btn" type="button" id="qtSendBtn" onclick="sendQuoToClient()" title="Send this quotation to the client by e-mail or WhatsApp · إرسال للعميل"><span class="qn-ico"><i class="ti ti-send"></i></span>Send to client</button>
           </div>
@@ -7902,6 +7918,8 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
                 </div>
                 <div class="ro-scale-settings" id="roScaleSettings" style="display:none">
                   <label>Connection <select id="roScaleSrc" onchange="roScaleSaveCfg()" style="width:190px"><option value="serial">Direct (Chrome Web Serial)</option><option value="bridge">PC bridge (scale_bridge.py)</option></select></label>
+                  <label>COM port <select id="roScalePortSel" onchange="roScalePickPort(this.value)" style="min-width:190px"><option value="">— no port allowed yet —</option></select></label>
+                  <label class="ro-scale-chk" style="gap:6px"><button type="button" class="ro-scale-mini" style="width:24px;height:24px;min-width:24px" onclick="roScaleRefreshPorts(true)" title="Allow another COM port (the browser asks once, then it stays in this list)"><i class="ti ti-plus"></i></button> Add / refresh COM ports</label>
                   <label>Baud <select id="roScaleBaud" onchange="roScaleSaveCfg()"><option>1200</option><option>2400</option><option>4800</option><option selected>9600</option><option>19200</option><option>38400</option></select></label>
                   <label>Data bits <select id="roScaleBits" onchange="roScaleSaveCfg()"><option>8</option><option>7</option></select></label>
                   <label>Parity <select id="roScaleParity" onchange="roScaleSaveCfg()"><option value="none">None</option><option value="even">Even</option><option value="odd">Odd</option></select></label>
@@ -11321,7 +11339,9 @@ function loadQuotationToForm(quoNo) {
 
 // Saves the quotation (Google Sheets + Google Drive). If one is open for editing,
 // the same number is kept and the old version is replaced.
-async function submitQuotation(downloadPdf) {
+async function submitQuotation(mode) {
+  const wantPdf = mode === true || mode === 'pdf';
+  const wantXlsx = mode === 'xlsx';
   const meta = currentQuoMeta(window.quoEditing || '');
   if (!meta.client) { showToast('Choose a client first.', 'error'); return; }
   if (!meta.items.length) { showToast('Add at least one item.', 'error'); return; }
@@ -11338,11 +11358,11 @@ async function submitQuotation(downloadPdf) {
       if (confirm('A quotation for “' + meta.client + '”' + (ref ? ' / order ' + ref : ' (same date)') + ' already exists: ' + old.quoNo +
         '.\n\nOK = replace it (same number ' + old.quoNo + ')\nCancel = save as a new quotation')) {
         setQuoEditing(old.quoNo);
-        return submitQuotation(downloadPdf);
+        return submitQuotation(mode);
       }
     }
   }
-  const btns = [document.getElementById('qtSaveBtn'), document.getElementById('qtPdfBtn')];
+  const btns = [document.getElementById('qtSaveBtn'), document.getElementById('qtPdfBtn'), document.getElementById('qtXlsxBtn')];
   btns.forEach(b => { if (b) b.disabled = true; });
   setSyncStatus('saving', 'Saving quotation…');
   try {
@@ -11350,12 +11370,19 @@ async function submitQuotation(downloadPdf) {
     const res = await api('createQuotation', {
       quoNo: window.quoEditing || '',
       category: meta.category,
-      withPdf: !!downloadPdf,
+      withPdf: wantPdf,
+      withXlsx: wantXlsx,
       html: quotationHtml(meta), clientName: meta.client, quoDate: meta.date, validUntil: meta.valid,
       currency: meta.currency, total: meta.total, items: meta.items,
       meta: { category: meta.category, contact: meta.contact, mobile: meta.mobile, email: meta.email, country: meta.country, region: meta.region, address: meta.address, orderRef: meta.orderRef }
     });
-    if (downloadPdf && res.base64) downloadPdfBase64(res.quoNo + '.pdf', res.base64, 'application/pdf');
+    if (wantPdf && res.base64) downloadPdfBase64(res.quoNo + '.pdf', res.base64, 'application/pdf');
+    if (wantXlsx) {
+      const xb64 = res.xlsxBase64 || '';
+      const xname = res.xlsxName || (res.quoNo + '.xlsx');
+      if (xb64) downloadPdfBase64(xname, xb64, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      else showToast('The quotation is saved, but the Excel file could not be built — open Saved Quotations and press the XLSX icon.', 'info');
+    }
     if (res.record) {
       const cache = window.quoListCache || [];
       const idx = cache.findIndex(q => String(q.quoNo) === String(res.quoNo));
@@ -11469,7 +11496,7 @@ function fxExport(pageId, fmt) {
   if (fmt === 'pdf') { const w = window.open('', '_blank'); if (!w) { showToast('Allow pop-ups to print / save as PDF', 'error'); return; } w.document.write(html); w.document.close(); setTimeout(() => w.print(), 400); return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel' })); a.download = pageId.replace('page-', '') + '-' + new Date().toISOString().slice(0, 10) + '.xls'; document.body.appendChild(a); a.click(); a.remove();
 }
-document.addEventListener('DOMContentLoaded', () => ['page-orders-foam', 'page-orders-mattress', 'page-clientrequests', 'page-production', 'page-packing'].forEach(id => {
+document.addEventListener('DOMContentLoaded', () => ['page-clientrequests', 'page-production', 'page-packing'].forEach(id => {
   const p = document.getElementById(id); if (!p) return; const d = document.createElement('div'); d.className = 'fx-export';
   d.innerHTML = '<button type="button" class="fx-xl" onclick="fxExport(\'' + id + '\',\'xls\')"><i class="ti ti-file-spreadsheet"></i> Excel</button><button type="button" class="fx-pdf" onclick="fxExport(\'' + id + '\',\'pdf\')"><i class="ti ti-file-type-pdf"></i> PDF</button>';
   p.insertBefore(d, p.firstChild);
@@ -11486,6 +11513,7 @@ function quoStatusBadge(q) {
 
 function saveQuotation() { return submitQuotation(false); }
 function saveQuotationPdf() { return submitQuotation(true); }
+function saveQuotationXlsx() { return submitQuotation('xlsx'); }
 
 window.quoSelected = null;   // quotation picked in the Saved Quotations box
 window.quoFilter = { text: '', month: '', year: '' };
@@ -11594,6 +11622,7 @@ function renderQuoList() {
       '<td><button class="btn-outline" type="button" onclick="loadQuotationToForm(\'' + q.quoNo + '\')" title="Edit"><i class="ti ti-edit"></i></button> ' +
       '<button class="btn-outline" type="button" onclick="sendQuoToClient(\'' + q.quoNo + '\')" title="Send to client"><i class="ti ti-send"></i></button> ' +
       '<button class="btn-outline" type="button" onclick="downloadSavedQuotation(\'' + q.quoNo + '\')" title="Download PDF"><i class="ti ti-download"></i></button> ' +
+      '<button class="btn-outline" type="button" onclick="downloadSavedQuotationXlsx(\'' + q.quoNo + '\')" title="Download Excel (XLSX)"><i class="ti ti-file-spreadsheet"></i></button> ' +
       quoFinalBtn(q) + '<button class="btn-outline" type="button" onclick="deleteSavedQuotation(\'' + q.quoNo + '\')" title="Delete" style="color:#e11d48"><i class="ti ti-trash"></i></button></td></tr>'
     : '<tr><td colspan="6">Select a quotation from the list above.</td></tr>';
 }
@@ -11616,6 +11645,15 @@ async function downloadSavedQuotation(quoNo) {
     const r = await api('getQuotationPdf', { quoNo: quoNo });
     downloadPdfBase64(r.name, r.base64, 'application/pdf');
   } catch (e) { showToast('Download failed: ' + e.message, 'error'); }
+}
+
+// the Excel (XLSX) of a saved quotation — built on the server from the saved record
+async function downloadSavedQuotationXlsx(quoNo) {
+  try {
+    showToast('Building ' + quoNo + '.xlsx…', 'info');
+    const r = await api('getQuotationXlsx', { quoNo: quoNo });
+    downloadPdfBase64(r.name || (quoNo + '.xlsx'), r.base64, r.mime || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  } catch (e) { showToast('Excel download failed: ' + e.message, 'error'); }
 }
 
 async function deleteSavedQuotation(quoNo) {
@@ -11720,6 +11758,30 @@ let pendingPackingOrd = null;
 
 function downloadOrder(ordNo) {
   downloadServerFile(ordNo, 'order', true);
+}
+
+// «Download PDF» + «Download XLSX» for ONE order row (Orders, Order Request, Production).
+// Same look and the same animated icons as the other Download PDF / Excel buttons in the portal.
+function orderDocPairHtml(ordNo, reqNo) {
+  const o = String(ordNo || '').replace(/'/g, '');
+  const r = String(reqNo || '').replace(/'/g, '');
+  return '<button class="btn-outline btn-pdf-anim odl-btn" type="button" onclick="downloadOrderDoc(\'' + o + '\',\'pdf\',\'' + r + '\')" title="Download this order as PDF"><i class="ti ti-file-type-pdf ico-anim-pdf"></i><span>Download PDF</span></button>' +
+    '<button class="btn-outline btn-xlsx-anim odl-btn" type="button" onclick="downloadOrderDoc(\'' + o + '\',\'xlsx\',\'' + r + '\')" title="Download this order as Excel (XLSX)"><i class="ti ti-file-spreadsheet ico-anim-xlsx"></i><span>Download XLSX</span></button>';
+}
+
+// The server serves the file already saved in Drive for the order, or builds the document when there is none.
+async function downloadOrderDoc(ordNo, kind, reqNo) {
+  const label = (kind === 'xlsx' ? 'Excel' : 'PDF');
+  try {
+    showToast('Preparing ' + label + ' of ' + ordNo + '…', 'info');
+    const r = await api('getOrderDoc', { ordNo: ordNo, kind: kind, reqNo: reqNo || '' });
+    const name = r.name || (ordNo + (kind === 'xlsx' ? '.xlsx' : '.pdf'));
+    const mime = r.mime || (kind === 'xlsx' ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'application/pdf');
+    downloadPdfBase64(name, r.base64, mime);
+    showToast('✓ ' + name, 'success');
+  } catch (e) {
+    showToast(label + ' download failed: ' + e.message, 'error');
+  }
 }
 
 function triggerPackingUpload(ordNo) {
@@ -12203,7 +12265,10 @@ function renderProductionTable() {
       <td><strong>${netKg.toLocaleString()}</strong></td>
       <td><strong>${Number(o.plasticKg).toLocaleString()}</strong></td>
       <td>
-        <button class="btn-outline" type="button" onclick="downloadOrder('${o.ordNo}')" style="padding:4px 10px;font-size:11.5px" ${o.driveLink ? '' : 'disabled'}><i class="ti ti-download"></i>download order</button>
+        <div class="odl-row">
+          <button class="btn-outline" type="button" onclick="downloadOrder('${o.ordNo}')" style="padding:4px 10px;font-size:11.5px" ${o.driveLink ? '' : 'disabled'}><i class="ti ti-download"></i>download order</button>
+          ${orderDocPairHtml(o.ordNo, o.reqNo)}
+        </div>
       </td>
       <td>
         ${o.packingLink ? `<a href="${safeUrl(o.packingLink)}" target="_blank" style="font-size:11px;font-weight:700;color:var(--royal)">${fiEsc(o.packingName)}</a><br>` : ''}
@@ -14582,7 +14647,7 @@ function renderOrdersCategoryBlock(cfg) {
           : o.expDate}</td>
         <td>${statusAnimHtml(curStatus)}</td>
         <td><button class="btn-outline" type="button" onclick="downloadOrder('${o.ordNo}')" title="Download the order file sent by the client" style="padding:5px 12px;font-size:11.5px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap"><i class="ti ti-file-download"></i>Download File</button></td>
-        <td>${(hasPageWrite('orders') || hasPageWrite('packing')) ? `<button class="btn-outline" type="button" onclick="triggerReplaceFile('${o.ordNo}')" style="padding:5px 12px;font-size:11.5px"><i class="ti ti-upload"></i>Upload File</button>` : ''}</td>
+        <td><div class="odl-row">${(hasPageWrite('orders') || hasPageWrite('packing')) ? `<button class="btn-outline" type="button" onclick="triggerReplaceFile('${o.ordNo}')" style="padding:5px 12px;font-size:11.5px"><i class="ti ti-upload"></i>Upload File</button>` : ''}${orderDocPairHtml(o.ordNo, reqNoVal)}</div></td>
         <td>${canFullOrd ? `<button class="btn-outline" type="button" onclick="deleteOrder('${o.ordNo}')" style="padding:5px 12px;font-size:11.5px;color:#e11d48;border-color:#fecdd3"><i class="ti ti-trash"></i>Delete</button>` : ''}</td>
       </tr>
     `;
@@ -19464,15 +19529,12 @@ function renderRecordOrdersOnlineTable() {
   }
   const canEdit = !isClientSelfAccount && (sessionIsAdmin || hasPageWrite('orders') || hasPageWrite('packing'));
   tb.innerHTML = filtered.map(ro => {
-    const pdfBtnHtml = ro.pdfLink
-      ? `<button type="button" class="badge br" style="border:none;cursor:pointer" onclick="downloadRecordOrderItem('${escRo(ro.rordoNo)}','pdf')"><i class="ti ti-file-type-pdf"></i> PDF</button>`
-      : '';
-    const xlsxBtnHtml = (ro.xlsxLink || ro.txtLink)
-      ? `<button type="button" class="badge bg" style="border:none;cursor:pointer" onclick="downloadRecordOrderItem('${escRo(ro.rordoNo)}','xlsx')"><i class="ti ti-file-spreadsheet"></i> XLSX</button>`
-      : '';
-    const attBtnHtml = ro.fileLink
-      ? `<button type="button" class="badge bo" style="border:none;cursor:pointer" onclick="downloadRecordOrderItem('${escRo(ro.rordoNo)}','file')"><i class="ti ti-paperclip"></i> File</button>`
-      : '';
+    // one, two or three icons at the right of the row — only the files that row really has
+    const docIcons = [
+      ro.pdfLink ? `<button type="button" class="ro-doc-ico ro-doc-pdf" title="Download the PDF of ${escRo(ro.rordoNo)}" onclick="downloadRecordOrderItem('${escRo(ro.rordoNo)}','pdf')"><i class="ti ti-file-type-pdf"></i></button>` : '',
+      (ro.xlsxLink || ro.txtLink) ? `<button type="button" class="ro-doc-ico ro-doc-xlsx" title="Download the XLSX of ${escRo(ro.rordoNo)}" onclick="downloadRecordOrderItem('${escRo(ro.rordoNo)}','xlsx')"><i class="ti ti-file-spreadsheet"></i></button>` : '',
+      ro.fileLink ? `<button type="button" class="ro-doc-ico ro-doc-file" title="Download the attached file of ${escRo(ro.rordoNo)}" onclick="downloadRecordOrderItem('${escRo(ro.rordoNo)}','file')"><i class="ti ti-paperclip"></i></button>` : ''
+    ].filter(Boolean);
     return `<tr>
       <td><strong style="color:#059669">${escRo(ro.rordoNo)}</strong></td>
       <td>${escRo(ro.year)}</td>
@@ -19482,7 +19544,7 @@ function renderRecordOrdersOnlineTable() {
       <td>${ro.sheets || 0}${(() => { const qk = getRoQtyInfo(ro.qtyType || (() => { try { const p = JSON.parse(ro.itemsJson || '{}'); return (p && p.headers && (p.headers.qty_mode || p.headers.qty_label)) || ''; } catch (e) { return ''; } })()); return qk.key === 'sheets' ? '' : ` <span style="font-size:10.5px;color:var(--ink-3)">${qk.short}</span>`; })()}</td>
       <td><b>${ro.foamKg || 0}</b> / ${ro.grossKg || 0} KG</td>
       <td style="font-size:10.5px;color:var(--ink-3)">${escRo(ro.updatedAt || ro.createdAt || '-')}</td>
-      <td><div style="display:flex;gap:4px;flex-wrap:wrap">${pdfBtnHtml}${xlsxBtnHtml}${attBtnHtml}</div></td>
+      <td><div class="ro-doc-icons">${docIcons.length ? docIcons.join('') : '<span class="ro-doc-none">—</span>'}</div></td>
       <td>
         <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
           <button type="button" class="icon-btn" title="View Order" onclick="viewRecordOrderOnline('${escRo(ro.rordoNo)}')"><i class="ti ti-eye"></i></button>
@@ -20385,7 +20447,7 @@ try {
           <td><div>${country}</div><div style="font-size:10.5px;color:var(--ink-3)">${mobile} · ${email}</div></td>
           <td style="max-width:210px;white-space:normal;font-size:11px;line-height:1.35">${notes}</td>
           <td>${r.createdAt || '—'}</td>
-          <td>${fileHtml}</td>
+          <td><div class="odl-row">${fileHtml}</div><div class="odl-row" style="margin-top:4px">${orderDocPairHtml(r.ordNo || '', r.reqNo || '')}</div></td>
           <td>${statusAnimHtml(stage)}</td>
           <td>${delBtn}</td>
         </tr>`;
@@ -23699,12 +23761,12 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
              cmd: c.cmd != null ? String(c.cmd) : 'W', pollMs: Math.max(100, Number(c.pollMs) || 300),
              bridge: String(c.bridge || 'http://127.0.0.1:8899').replace(/\/+$/, ''),
              min: c.min != null ? Number(c.min) : 1, tol: c.tol != null ? Number(c.tol) : 0.05,
-             delay: Number(c.delay) || 5, copy: c.copy !== false, send: c.send !== false };
+             delay: Number(c.delay) || 5, copy: c.copy !== false, send: c.send !== false, port: String(c.port || '') };
   }
   window.roScaleSaveCfg = function () {
     const v = id => ($(id) || {}).value;
     const old = cfg();
-    const c = { src: v('roScaleSrc'), baud: Number(v('roScaleBaud')) || 9600, bits: Number(v('roScaleBits')) || 8, parity: v('roScaleParity'),
+    const c = { port: old.port || '', src: v('roScaleSrc'), baud: Number(v('roScaleBaud')) || 9600, bits: Number(v('roScaleBits')) || 8, parity: v('roScaleParity'),
                 stop: Number(v('roScaleStop')) || 1, flow: v('roScaleFlow'), mode: v('roScaleMode'), cmd: v('roScaleCmd'),
                 pollMs: Number(v('roScalePollMs')) || 300, bridge: v('roScaleBridge'),
                 min: Number(v('roScaleMin')) || 0, tol: Number(v('roScaleTol')) || 0.05,
@@ -23891,6 +23953,74 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     S.bridgeTimer = setInterval(tick, Math.max(150, Math.min(c.pollMs, 500)));
     tick();
   }
+  // ---- COM port list (Web Serial): pick the port instead of always taking the first one the browser remembers ----
+  function portKey(p, i) {
+    let info = {};
+    try { info = p && p.getInfo ? p.getInfo() : {}; } catch (e) { info = {}; }
+    if (info.usbVendorId || info.usbProductId) {
+      return 'usb:' + Number(info.usbVendorId || 0).toString(16).padStart(4, '0') + ':' + Number(info.usbProductId || 0).toString(16).padStart(4, '0');
+    }
+    return 'idx:' + i;
+  }
+  const SERIAL_NAMES = {
+    'usb:067b:2303': 'Prolific USB-Serial (PL2303)', 'usb:1a86:7523': 'CH340 USB-Serial', 'usb:1a86:5523': 'CH343 USB-Serial',
+    'usb:0403:6001': 'FTDI USB-Serial', 'usb:10c4:ea60': 'Silicon Labs CP210x', 'usb:2341:0043': 'Arduino',
+    'usb:0483:5740': 'STM32 Virtual COM'
+  };
+  function portLabel(p, i) {
+    const k = portKey(p, i);
+    if (k.indexOf('usb:') === 0) return (SERIAL_NAMES[k] || 'USB COM port') + ' · ' + k.slice(4).toUpperCase();
+    return 'COM port ' + (i + 1);
+  }
+  async function serialPorts() {
+    if (!('serial' in navigator)) return [];
+    try { return await navigator.serial.getPorts(); } catch (e) { return []; }
+  }
+  // fill the list with the ports the browser has already allowed (a port appears here after it is allowed once)
+  window.roScaleRefreshPorts = async function (ask) {
+    const sel = $('roScalePortSel');
+    if (!('serial' in navigator)) {
+      if (sel) sel.innerHTML = '<option value="">Web Serial is not available in this browser</option>';
+      return [];
+    }
+    if (ask) { try { await navigator.serial.requestPort(); } catch (e) { /* the browser picker was closed */ } }
+    const ports = await serialPorts();
+    if (sel) {
+      const want = cfg().port || '';
+      sel.innerHTML = '<option value="">' + (ports.length ? '— choose a COM port —' : '— no port allowed yet —') + '</option>' +
+        ports.map((p, i) => '<option value="' + portKey(p, i) + '">' + portLabel(p, i) + '</option>').join('');
+      if (want && ports.some((p, i) => portKey(p, i) === want)) sel.value = want;
+      else if (ports.length === 1) sel.value = portKey(ports[0], 0);
+    }
+    return ports;
+  };
+  // picking a port remembers it and opens it (the same port is reused on the next visit)
+  window.roScalePickPort = async function (key) {
+    const ports = await serialPorts();
+    const idx = ports.findIndex((p, i) => portKey(p, i) === key);
+    const chosen = idx >= 0 ? ports[idx] : null;
+    const cur = cfg();
+    let stored = {}; try { stored = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { stored = {}; }
+    stored.port = chosen ? key : '';
+    try { localStorage.setItem(LS, JSON.stringify(stored)); } catch (e) {}
+    await roScaleDisconnect();
+    if (!chosen) { status('No COM port selected · لم يتم اختيار المنفذ'); return false; }
+    if (cur.src === 'bridge') { status('The scale is set to the PC bridge — switch Connection to Direct to use this COM port'); return false; }
+    try {
+      await chosen.open({ baudRate: cur.baud, dataBits: cur.bits, stopBits: cur.stop, parity: cur.parity, flowControl: cur.flow, bufferSize: 1024 });
+      chosen._baud = cur.baud; S.port = chosen;
+      const b = $('roScaleConnBtn'); if (b) b.classList.add('ok');
+      status('✓ Scale connected on ' + portLabel(chosen, idx) + ' · ' + cur.baud + ' ' + cur.bits + (cur.parity[0] || 'n').toUpperCase() + cur.stop);
+      showWeight(); readLoop(); startPolling(cur);
+      chosen.addEventListener && chosen.addEventListener('disconnect', () => { roScaleDisconnect(); status('⚠ Scale cable disconnected · الكابل اتفصل'); });
+      return true;
+    } catch (e) {
+      if (e && e.name === 'InvalidStateError') status('⚠ The COM port is already open in another program/tab — close it');
+      else status('⚠ ' + (e.message || e));
+      return false;
+    }
+  };
+
   window.roScaleConnect = async function (ask) {
     if (S.port) return true;
     const c = cfg();
@@ -23907,7 +24037,8 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     }
     try {
       const ports = await navigator.serial.getPorts();
-      let port = ports[0];
+      const wantKey = c.port || '';
+      let port = (wantKey && ports.find((p, i) => portKey(p, i) === wantKey)) || ports[0];
       if (!port) { if (ask !== true) return false; port = await navigator.serial.requestPort(); }
       if (!port) return false;
       await port.open({ baudRate: c.baud, dataBits: c.bits, stopBits: c.stop, parity: c.parity, flowControl: c.flow, bufferSize: 1024 });
@@ -23985,6 +24116,7 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     set('roScaleMin', c.min); set('roScaleTol', c.tol); set('roScaleDelay', c.delay); if ($('roScaleCopy')) $('roScaleCopy').checked = c.copy; if ($('roScaleSend')) $('roScaleSend').checked = c.send;
     try { const pk = localStorage.getItem(LSP); if (pk && $('roPlasticKg')) $('roPlasticKg').value = pk; } catch (e) {}
     paintMode();
+    if (typeof roScaleRefreshPorts === 'function') { try { roScaleRefreshPorts(false); } catch (e) {} }
     // reconnect silently to a scale that was allowed before (no prompt)
     if (c.src === 'bridge') roScaleConnect(false);
     else if ('serial' in navigator) navigator.serial.getPorts().then(p => { if (p.length) roScaleConnect(false); }).catch(() => {});
