@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Foam Industries — Global Export Portal (S3)</title>
 <!-- BUILD: 2026-12-18-quoxlsx-v1 -->
-<script>window.APP_BUILD="2026-12-18-portal-v9";</script>
+<script>window.APP_BUILD="2026-12-18-portal-v10";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -6754,28 +6754,54 @@ th,.btn,button,.card-title,.page-title,.section-title,.card-h,h1,h2,h3,h4,label,
 /* headers: pastel frosted glass, same everywhere, dark text so it stays readable */
 .tbl-head,
 #page-orderrequest .section-card-header,
+#page-orders-foam table thead tr,#page-orders-mattress table thead tr,#page-orderrequest table thead tr,
+#page-production table thead tr,#page-packing table thead tr,#page-completeshipment table thead tr,
+#page-clientrequests table thead tr,#page-dashboard table thead tr,#page-myorder table thead tr,
+#page-blocks table thead tr,#page-users table thead tr,#page-quotation table thead tr,#page-recordorder table thead tr,
+body #page-quotation .tbl-wrap thead tr{
+  background:linear-gradient(90deg,#bfdbfe 0%,#ddd6fe 10%,#fbcfe8 20%,#fde68a 30%,#a7f3d0 40%,#bfdbfe 50%,#ddd6fe 60%,#fbcfe8 70%,#fde68a 80%,#a7f3d0 90%,#bfdbfe 100%)!important;
+  background-size:200% 100%!important;
+  -webkit-backdrop-filter:blur(8px) saturate(1.25)!important;backdrop-filter:blur(8px) saturate(1.25)!important;
+  color:#0b2545!important;-webkit-text-fill-color:#0b2545!important;
+  border:0!important;border-right:0!important;border-bottom:2px solid rgba(37,99,235,.30)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.55),0 3px 10px rgba(37,99,235,.10)!important;
+  animation:fxShift 26s linear infinite!important;text-shadow:0 1px 0 rgba(255,255,255,.75)!important}
+.tbl-head,.tbl-head *,#page-orderrequest .section-card-header,#page-orderrequest .section-card-header *{
+  color:#0b2545!important;-webkit-text-fill-color:#0b2545!important}
+/* the cells themselves are see-through, so the gradient flows unbroken across the whole header row */
 #page-orders-foam table thead th,#page-orders-mattress table thead th,#page-orderrequest table thead th,
 #page-production table thead th,#page-packing table thead th,#page-completeshipment table thead th,
 #page-clientrequests table thead th,#page-dashboard table thead th,#page-myorder table thead th,
 #page-blocks table thead th,#page-users table thead th,#page-quotation table thead th,#page-recordorder table thead th,
 body #page-quotation .tbl-wrap thead th{
-  background:linear-gradient(90deg,rgba(219,234,254,.72),rgba(233,228,255,.72),rgba(254,243,199,.72),rgba(209,250,229,.72),rgba(219,234,254,.72))!important;
-  background-size:200% 100%!important;
-  -webkit-backdrop-filter:blur(10px) saturate(1.45)!important;backdrop-filter:blur(10px) saturate(1.45)!important;
-  color:#0b2545!important;-webkit-text-fill-color:#0b2545!important;
-  border:0!important;border-right:0!important;border-bottom:1.5px solid rgba(37,99,235,.28)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px rgba(37,99,235,.07)!important;
-  animation:fxShift 26s linear infinite!important;text-shadow:0 1px 0 rgba(255,255,255,.65)!important}
-.tbl-head,.tbl-head *,#page-orderrequest .section-card-header,#page-orderrequest .section-card-header *{
-  color:#0b2545!important;-webkit-text-fill-color:#0b2545!important}
+  background:transparent!important;background-image:none!important;color:#0b2545!important;-webkit-text-fill-color:#0b2545!important;
+  font-weight:900!important;text-shadow:0 1px 0 rgba(255,255,255,.75)!important;
+  border:0!important;border-right:0!important;border-bottom:2px solid rgba(37,99,235,.30)!important;
+  box-shadow:none!important}
 .tbl-head .btn-outline,.tbl-head button,#page-orderrequest .section-card-header .tag-badge{
   background:rgba(255,255,255,.88)!important;border:1px solid rgba(37,99,235,.32)!important;
   color:#1d4ed8!important;-webkit-text-fill-color:#1d4ed8!important;border-radius:9px!important;padding:2px 9px!important;font-size:11px!important}
 .tbl-head .btn-outline *,.tbl-head button *,#page-orderrequest .section-card-header .tag-badge *{
   color:#1d4ed8!important;-webkit-text-fill-color:#1d4ed8!important}
-/* Record Order Online: numbers centred in Package No. / Print Package No., Save Data bigger */
+/* Record Order Online: numbers centred in Package No. / Print Package No., Save Data bigger and centred */
 #page-recordorder .ro-right-control-grid .ro-control-box input{text-align:center!important;margin-left:0!important;margin-right:0!important}
+#page-recordorder .ro-right-control-grid #roPkgNoInput,
+#page-recordorder .ro-right-control-grid #roPrintPkgInput{
+  -webkit-appearance:none!important;appearance:textfield!important;text-align:center!important;padding:0 4px!important;text-indent:0!important}
+#page-recordorder .ro-right-control-grid #roPkgNoInput::-webkit-inner-spin-button,
+#page-recordorder .ro-right-control-grid #roPkgNoInput::-webkit-outer-spin-button,
+#page-recordorder .ro-right-control-grid #roPrintPkgInput::-webkit-inner-spin-button,
+#page-recordorder .ro-right-control-grid #roPrintPkgInput::-webkit-outer-spin-button{
+  -webkit-appearance:none!important;appearance:none!important;display:none!important;margin:0!important}
 #page-recordorder .ro-right-control-grid .ro-save-row #roSaveBtnLabel{font-size:16.5px!important;font-weight:900!important;letter-spacing:.2px}
+/* the Save Data button itself: icon + label in the middle, not pushed to the right */
+#page-recordorder .ro-right-control-grid #roBtnSaveData,
+#page-recordorder .ro-right-control-grid .ro-save-row .ro-btn{
+  justify-content:center!important;text-align:center!important;padding-left:8px!important;padding-right:8px!important}
+/* Order No. and Quantity Column: the same symmetric padding, so both values sit dead centre */
+#page-recordorder .ro-right-control-grid #roOrderLookupBar input,
+#page-recordorder .ro-right-control-grid #roQtyModeBox select{
+  text-align:center!important;padding-left:34px!important;padding-right:34px!important;text-indent:0!important}
 body #page-quotation .tbl-wrap thead th{padding:7px 8px!important;height:34px!important}
 /* the gear panel: title centred + coloured, everything else on the LEFT, Close alive */
 #roScaleSettings .ro-scale-head{flex:0 0 100%!important;display:flex!important;align-items:center!important;gap:10px!important;
