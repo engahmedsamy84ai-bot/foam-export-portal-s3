@@ -6278,6 +6278,33 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper{wi
 body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper img{height:2.8cm!important;width:auto!important;max-width:6cm!important;object-fit:contain;filter:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
+<style id="fix-2026-12-18">
+@keyframes fxShift{0%{background-position:0 50%}100%{background-position:200% 50%}}
+@keyframes fxBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(8deg)}}
+@keyframes fxPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes fxSpin{to{transform:rotate(360deg)}}
+.fx-title{font-family:'Outfit','Plus Jakarta Sans',sans-serif!important;font-size:clamp(14.5px,1.45vw,17px)!important;font-weight:800!important;
+ background:linear-gradient(90deg,#2563eb,#db2777,#f59e0b,#10b981,#2563eb);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:fxShift 4s linear infinite}
+/* Quotation form labels */
+#page-quotation .no-form label,#page-quotation .no-form+.tbl-wrap th{font-size:13px!important;font-weight:900!important;letter-spacing:.2px;display:flex;align-items:center;gap:6px;margin-bottom:4px!important;
+ background:linear-gradient(90deg,#1d4ed8,#c026d3,#ea580c,#059669,#1d4ed8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:fxShift 5s linear infinite}
+#page-quotation .no-form label::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--c,#2563eb);box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#2563eb) 22%,transparent);animation:fxPulse 1.8s ease-in-out infinite}
+#page-quotation .no-form>div:nth-child(4n+1) label{--c:#2563eb}#page-quotation .no-form>div:nth-child(4n+2) label{--c:#db2777}
+#page-quotation .no-form>div:nth-child(4n+3) label{--c:#f59e0b}#page-quotation .no-form>div:nth-child(4n+4) label{--c:#10b981}
+#page-quotation .tbl-wrap thead th{font-size:13px!important;font-weight:900!important;color:#fff!important;-webkit-text-fill-color:#fff;background:linear-gradient(90deg,#2563eb,#c026d3,#ea580c,#059669,#2563eb)!important;background-size:200% 100%!important;animation:fxShift 6s linear infinite}
+/* Record Order Online toolbar: narrower, small gaps, colourful */
+@media screen and (min-width:761px){
+#page-recordorder .ro-right-control-grid{grid-template-columns:repeat(4,minmax(0,1fr));width:min(430px,100%);gap:5px;margin-left:auto}
+#page-recordorder .ro-right-control-grid>*{height:34px;min-height:34px;font-size:11.5px;border-radius:10px;transition:transform .2s,box-shadow .2s}
+#page-recordorder .ro-right-control-grid>*:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(37,99,235,.25)}
+#page-recordorder .ro-right-control-grid .ro-btn i,#page-recordorder .ro-right-control-grid .ro-control-box i,#page-recordorder .ro-order-badge-box i,#page-recordorder .ro-anim-svg-box i{animation:fxBob 2.2s ease-in-out infinite}
+#page-recordorder .ro-order-lookup-bar{background:linear-gradient(135deg,#e0f2fe,#dbeafe)}
+#page-recordorder .ro-qty-mode-box{background:linear-gradient(135deg,#fef3c7,#ffedd5)}
+#page-recordorder .ro-right-control-grid>.ro-control-box{background:linear-gradient(135deg,#dcfce7,#d1fae5)}
+#page-recordorder .ro-right-control-grid>.ro-plastic-box{background:linear-gradient(135deg,#fae8ff,#fce7f3)}
+#page-recordorder .ro-animated-logistics-badge{background:linear-gradient(135deg,#ede9fe,#e0e7ff)}
+}
+</style>
 </head>
 <body>
 
@@ -7672,7 +7699,7 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
 
         <div class="tbl-wrap">
           <div class="tbl-head">
-            <span class="tbl-head-title" id="crTableTitle">Client Order Requests — 0</span>
+            <span class="tbl-head-title fx-title fx-req" id="crTableTitle" data-fx="1">Client Order Requests — 0</span>
           </div>
           <div class="tbl-scroll">
             <table>
@@ -7984,7 +8011,7 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
 
         <div class="tbl-wrap">
           <div class="tbl-head">
-            <span class="tbl-head-title">Production line</span>
+            <span class="tbl-head-title fx-title fx-prod">Production Line</span>
           </div>
           <div class="tbl-scroll">
             <table>
@@ -19332,8 +19359,9 @@ function renderRecordOrdersOnlineTable() {
 
   const navBadge = document.getElementById('rordoNavBadge');
   if (navBadge) {
-    navBadge.textContent = String(list.length);
-    navBadge.style.display = list.length ? 'inline-block' : 'none';
+    const pend = list.filter(x => !/^packing/i.test(String(x.status || ''))).length;   // orders already sent to Packing are not counted
+    navBadge.textContent = String(pend);
+    navBadge.style.display = pend ? 'inline-block' : 'none';
   }
   const chipEl = document.getElementById('roCurrentRordoChip');
   if (chipEl && !window.rordoEditing) {
