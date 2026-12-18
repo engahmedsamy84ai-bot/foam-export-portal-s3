@@ -6321,8 +6321,8 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
 #page-recordorder .ro-right-control-grid .ro-save-status-pill{order:13!important;grid-column:2!important;height:auto!important;min-height:38px}
 #page-recordorder .ro-right-control-grid .ro-animated-logistics-badge{order:14!important;grid-column:1/-1!important;height:auto!important}
 #page-recordorder .ro-right-control-grid .ro-control-box{display:flex!important;align-items:center;gap:5px;padding:0 7px!important}
-#page-recordorder .ro-right-control-grid .ro-control-box label{font-size:10px!important;white-space:nowrap;margin:0!important}
-#page-recordorder .ro-right-control-grid .ro-control-box input{width:auto!important;flex:1 1 46px;min-width:0!important;font-size:12px!important;text-align:center}
+#page-recordorder .ro-right-control-grid .ro-control-box label{font-size:11.5px!important;font-weight:900!important;white-space:nowrap;margin:0!important}
+#page-recordorder .ro-right-control-grid .ro-control-box input{width:auto!important;flex:1 1 46px;min-width:0!important;font-size:13.5px!important;font-weight:800!important;text-align:center}
 #page-recordorder .ro-right-control-grid .ro-order-badge-box{white-space:nowrap;font-size:10.5px!important;padding:0 5px;gap:4px}
 #page-recordorder .ro-right-control-grid .ro-order-badge-box i{font-size:14px}
 #page-recordorder .ro-right-control-grid .ro-order-lookup-bar{grid-template-columns:minmax(62px,auto) minmax(72px,1fr)!important;padding:0 7px!important;gap:6px!important}
@@ -6333,7 +6333,7 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
 #page-recordorder .ro-right-control-grid .ro-animated-logistics-badge .ro-badge-text{font-size:10px!important;line-height:1.25}
 #page-recordorder .ro-right-control-grid #roSaveStatusPill{padding:3px 6px!important;gap:5px!important}
 #page-recordorder .ro-right-control-grid #roSaveStatusPill .ro-status-main{font-size:10px!important}
-#page-recordorder .ro-right-control-grid #roSaveStatusPill .ro-status-sub{font-size:8.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+#page-recordorder .ro-right-control-grid #roSaveStatusPill .ro-status-sub{font-size:8.5px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;line-height:1.2!important;text-align:center!important}
 #page-recordorder .ro-right-control-grid .ro-btn,#page-recordorder .ro-right-control-grid .ro-btn span{font-size:10.5px!important}
 #page-recordorder .ro-right-control-grid #roScaleModeBtn,#page-recordorder .ro-right-control-grid #roScaleModeBtn span{font-size:11px!important}
 /* the settings half of the weight line */
@@ -6457,6 +6457,106 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
 #roScaleSettings small{text-align:right!important}
 .ro-scale-title{justify-content:flex-end!important;text-align:right!important;padding-right:96px!important}
 .ro-scale-close{right:14px!important}
+/* PART A: the second header on each page (the band above the column header) gets the same Quotation strip,
+   so the band and the column row read as one header block */
+.tbl-head{
+  background:linear-gradient(90deg,#2563eb,#c026d3,#ea580c,#059669,#2563eb)!important;
+  background-size:200% 100%!important;animation:fxShift 6s linear infinite;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:13px!important;font-weight:900!important;letter-spacing:.2px!important;
+  padding:7px 8px!important;height:34px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:10px 10px 0 0!important;margin-bottom:0!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+.tbl-head,.tbl-head *{color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:900!important}
+.tbl-head .btn-outline,.tbl-head button{background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.45)!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;border-radius:8px!important;padding:2px 8px!important;font-size:11px!important}
+#page-orderrequest .section-card-header{
+  background:linear-gradient(90deg,#2563eb,#c026d3,#ea580c,#059669,#2563eb)!important;
+  background-size:200% 100%!important;animation:fxShift 6s linear infinite;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:13px!important;font-weight:900!important;padding:7px 8px!important;height:34px!important;
+  box-sizing:border-box!important;border-radius:10px 10px 0 0!important;display:flex!important;align-items:center!important}
+#page-orderrequest .section-card-header h3,#page-orderrequest .section-card-header h3 i{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:13px!important;font-weight:900!important;margin:0!important}
+@media (max-width:760px){
+  .tbl-head{font-size:10.5px!important;padding:6px 5px!important;height:30px!important}
+  #page-orderrequest .section-card-header{font-size:10.5px!important;padding:6px 5px!important;height:30px!important}
+}
+/* ── this round: R1 identical, R2/R3/R5/R6/R7 centred, and the gear panel starts from the LEFT ── */
+#page-recordorder .ro-right-control-grid #roOrderLookupBar,
+#page-recordorder .ro-right-control-grid #roQtyModeBox{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important;
+  gap:3px!important;padding:5px 9px!important;height:68px!important;min-height:68px!important;box-sizing:border-box!important}
+#page-recordorder .ro-right-control-grid #roOrderLookupBar .ro-order-badge-box,
+#page-recordorder .ro-right-control-grid #roQtyModeBox .ro-badge-left{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;
+  height:auto!important;font-size:9.5px!important;font-weight:900!important;letter-spacing:.3px!important;
+  text-transform:capitalize!important;color:#1d4ed8!important;background:none!important;box-shadow:none!important;
+  padding:0!important;margin:0!important;text-align:left!important}
+#page-recordorder .ro-right-control-grid #roOrderLookupBar .ro-order-badge-box label,
+#page-recordorder .ro-right-control-grid #roQtyModeBox .ro-badge-left label{
+  font-size:9.5px!important;font-weight:900!important;color:#1d4ed8!important;margin:0!important;text-align:left!important}
+#page-recordorder .ro-right-control-grid #roOrderLookupBar .ro-anim-svg-box,
+#page-recordorder .ro-right-control-grid #roQtyModeBox .ro-anim-svg-box{width:16px!important;height:16px!important;min-width:16px!important}
+#page-recordorder .ro-right-control-grid #roOrderLookupBar .ro-order-input-wrap,
+#page-recordorder .ro-right-control-grid #roQtyModeBox select{
+  height:26px!important;min-height:26px!important;width:100%!important;font-size:12.5px!important;font-weight:800!important}
+#page-recordorder .ro-right-control-grid #roOrderLookupBar input,
+#page-recordorder .ro-right-control-grid #roQtyModeBox select{text-align:center!important}
+/* R2 */
+#page-recordorder .ro-right-control-grid #roScaleModeBtn,
+#page-recordorder .ro-right-control-grid .ro-plastic-box{justify-content:center!important;text-align:center!important}
+#page-recordorder .ro-right-control-grid #roScaleModeBtn span{font-size:15px!important;font-weight:900!important;text-align:center!important}
+#page-recordorder .ro-right-control-grid .ro-plastic-box label{font-size:13.5px!important;font-weight:900!important}
+#page-recordorder .ro-right-control-grid .ro-plastic-box{
+  flex-direction:column!important;justify-content:center!important;align-items:stretch!important;gap:3px!important;padding:5px 9px!important}
+#page-recordorder .ro-right-control-grid .ro-plastic-box label{width:100%!important;font-size:12px!important;font-weight:900!important}
+#page-recordorder .ro-right-control-grid .ro-plastic-box input{
+  width:100%!important;height:26px!important;min-height:26px!important;text-align:center!important;font-size:15px!important;
+  font-weight:900!important;margin:0!important;box-sizing:border-box!important}
+#page-recordorder .ro-right-control-grid #roOrderLookupBar .ro-order-badge-box span,
+#page-recordorder .ro-right-control-grid #roQtyModeBox .ro-badge-left label{font-size:9.5px!important;font-weight:900!important;line-height:1.1!important}
+/* R3 */
+#page-recordorder .ro-right-control-grid #roScaleLive{justify-content:center!important;text-align:center!important;gap:10px!important}
+#page-recordorder .ro-right-control-grid #roScaleLive #roScaleWeight{font-size:24px!important;font-weight:900!important;line-height:1}
+#page-recordorder .ro-right-control-grid #roScaleLive #roScaleStatus{font-size:11px!important;font-weight:800!important;text-align:center!important;max-width:none!important}
+#page-recordorder .ro-right-control-grid #roScaleTools{justify-content:center!important;text-align:center!important}
+#page-recordorder .ro-right-control-grid #roScaleTools .ro-scale-tools-ttl{
+  font-size:13px!important;font-weight:900!important;justify-content:center!important;width:100%!important;text-align:center!important}
+/* R5 */
+#page-recordorder .ro-right-control-grid #roBtnCopyNext,
+#page-recordorder .ro-right-control-grid #roBtnPrintPkg{justify-content:center!important;text-align:center!important}
+#page-recordorder .ro-right-control-grid #roBtnCopyNext span,
+#page-recordorder .ro-right-control-grid #roBtnPrintPkg span{
+  font-size:13.5px!important;font-weight:900!important;text-align:center!important;line-height:1.2!important}
+/* R6 + R7 */
+#page-recordorder .ro-right-control-grid .ro-save-row{justify-content:center!important;text-align:center!important}
+#page-recordorder .ro-right-control-grid .ro-save-row span{font-size:14.5px!important;font-weight:900!important;text-align:center!important}
+#page-recordorder .ro-right-control-grid #roSaveStatusPill{justify-content:center!important;text-align:center!important}
+#page-recordorder .ro-right-control-grid #roSaveStatusPill .ro-status-main,
+#page-recordorder .ro-right-control-grid #roSaveStatusPill .ro-status-sub{text-align:center!important}
+#page-recordorder .ro-right-control-grid .ro-animated-logistics-badge{justify-content:center!important;text-align:center!important}
+#page-recordorder .ro-right-control-grid .ro-animated-logistics-badge *{text-align:center!important}
+
+/* the gear panel: starts from the LEFT, bold, larger, coloured, alive */
+#roScaleSettings{background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%)!important}
+#roScaleSettings label{align-items:flex-start!important;text-align:left!important;position:relative;padding-left:28px!important;
+  font-size:13px!important;font-weight:900!important;color:#0f172a!important;transition:color .18s ease,transform .18s ease}
+#roScaleSettings label:hover{color:#1d4ed8!important;transform:translateX(2px)}
+#roScaleSettings label.ro-scale-chk{padding-left:28px!important;font-size:12.5px!important}
+#roScaleSettings .ro-si{position:absolute;left:0;top:1px;font-size:16px;line-height:1;
+  filter:drop-shadow(0 2px 4px rgba(2,6,23,.18));animation:roSiBob 3s ease-in-out infinite}
+@keyframes roSiBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+#roScaleSettings select,#roScaleSettings input[type="text"],#roScaleSettings input[type="number"]{
+  text-align:left!important;margin-left:0!important;align-self:stretch!important;width:100%!important;min-width:0!important;
+  font-weight:800!important;color:#0b2545!important;border:1.5px solid #93c5fd!important;border-radius:9px!important;
+  transition:border-color .18s,box-shadow .18s,transform .12s,background .18s}
+#roScaleSettings select:hover,#roScaleSettings input[type="text"]:hover,#roScaleSettings input[type="number"]:hover{
+  border-color:#1d4ed8!important;box-shadow:0 6px 16px rgba(29,78,216,.16);background:#f8fbff!important}
+#roScaleSettings select:active,#roScaleSettings input[type="text"]:active,#roScaleSettings input[type="number"]:active{transform:scale(.99)}
+#roScaleSettings select:focus,#roScaleSettings input:focus{outline:none!important;border-color:#1d4ed8!important;
+  box-shadow:0 0 0 3px rgba(29,78,216,.18)!important}
+#roScaleSettings small{text-align:left!important;font-weight:800;color:#334155;font-size:11.5px!important}
 /* the Connection settings open as their own overlay above the page, never squeezed inside the column */
 #roScaleSettings{position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
   z-index:9999!important;width:min(620px,94vw)!important;max-width:94vw!important;max-height:86vh!important;overflow:auto!important;
@@ -6528,6 +6628,44 @@ th,.btn,button,.card-title,.page-title,.section-title,.card-h,h1,h2,h3,h4,label,
 #page-quotation .no-form>div:nth-child(4n+1) label{--c:#2563eb}#page-quotation .no-form>div:nth-child(4n+2) label{--c:#db2777}
 #page-quotation .no-form>div:nth-child(4n+3) label{--c:#f59e0b}#page-quotation .no-form>div:nth-child(4n+4) label{--c:#10b981}
 #page-quotation .tbl-wrap thead th{font-size:13px!important;font-weight:900!important;color:#fff!important;-webkit-text-fill-color:#fff;background:linear-gradient(90deg,#2563eb,#c026d3,#ea580c,#059669,#2563eb)!important;background-size:200% 100%!important;animation:fxShift 6s linear infinite}
+/* every table header row in the build gets the same treatment as the Quotation header */
+#page-orders-foam table thead th,
+#page-orders-mattress table thead th,
+#page-orderrequest table thead th,
+#page-production table thead th,
+#page-packing table thead th,
+#page-completeshipment table thead th,
+#page-clientrequests table thead th,
+#page-dashboard table thead th,
+#page-myorder table thead th,
+#page-blocks table thead th,
+#page-users table thead th{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:linear-gradient(90deg,#2563eb,#c026d3,#ea580c,#059669,#2563eb)!important;
+  background-size:200% 100%!important;animation:fxShift 6s linear infinite;
+  font-size:13px!important;font-weight:900!important;letter-spacing:.2px;
+  padding:7px 8px!important;height:34px!important;vertical-align:middle!important;
+  border:0!important;border-right:1px solid rgba(255,255,255,.18)!important;text-align:center!important;
+  white-space:nowrap}
+#page-orders-foam table thead tr th:last-child,
+#page-orders-mattress table thead tr th:last-child,
+#page-orderrequest table thead tr th:last-child,
+#page-production table thead tr th:last-child,
+#page-packing table thead tr th:last-child,
+#page-completeshipment table thead tr th:last-child,
+#page-clientrequests table thead tr th:last-child,
+#page-dashboard table thead tr th:last-child,
+#page-myorder table thead tr th:last-child,
+#page-blocks table thead tr th:last-child,
+#page-users table thead tr th:last-child{border-right:0!important}
+@media (max-width:760px){
+  #page-orders-foam table thead th,#page-orders-mattress table thead th,
+  #page-orderrequest table thead th,#page-production table thead th,
+  #page-packing table thead th,#page-completeshipment table thead th,
+  #page-clientrequests table thead th,#page-dashboard table thead th,
+  #page-myorder table thead th,#page-blocks table thead th,
+  #page-users table thead th{font-size:10.5px!important;padding:6px 5px!important;height:30px!important}
+}
 /* Record Order Online: the icon strip at the right of each row (1, 2 or 3 icons, per row) */
 .ro-doc-icons{display:flex;gap:5px;align-items:center;justify-content:flex-start;flex-wrap:nowrap}
 .ro-doc-ico{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);
@@ -6576,6 +6714,41 @@ th,.btn,button,.card-title,.page-title,.section-title,.card-h,h1,h2,h3,h4,label,
 #page-recordorder .ro-right-control-grid{grid-template-columns:repeat(4,minmax(120px,1fr));width:min(600px,100%);gap:8px}
 #page-recordorder .ro-right-control-grid>*{height:48px;min-height:48px;font-size:12.5px;padding:4px 8px;display:flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box}
 #page-recordorder .ro-order-lookup-bar,#page-recordorder .ro-qty-mode-box{grid-column:span 2}
+}
+/* gear panel: every field starts at the LEFT edge of its own box, full width, bold text inside */
+#roScaleSettings label{flex:1 1 200px!important;min-width:0!important}
+#roScaleSettings select,#roScaleSettings input[type="text"],#roScaleSettings input[type="number"]{
+  width:100%!important;min-width:0!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;
+  align-self:stretch!important;text-align:left!important;box-sizing:border-box!important}
+#roScaleSettings select{padding-left:9px!important}
+/* the command line keeps its two small inputs inline, so the "ms" unit stays on the same line */
+#roScaleSettings label:has(#roScaleCmd){flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 6px!important}
+#roScaleSettings #roScaleCmd{width:74px!important;min-width:74px!important;max-width:74px!important;text-align:center!important;height:30px!important}
+#roScaleSettings #roScalePollMs{width:96px!important;min-width:96px!important;max-width:96px!important;text-align:center!important;height:30px!important}
+/* Packing header: one line only, so the band above it and the column header row are the same height */
+#page-packing table thead th{white-space:nowrap!important}
+@media screen and (min-width:761px){
+  #page-packing table thead th{font-size:12px!important;padding:6px 5px!important}
+  #page-packing .tbl-head{font-size:12px!important;letter-spacing:.1px}
+}
+/* phone: the Plastic Weight box stacks its label over its field, inside its own frame */
+@media screen and (max-width:760px){
+  #page-recordorder .ro-right-control-grid .ro-control-box.ro-plastic-box{
+    flex-direction:column!important;align-items:stretch!important;justify-content:center!important;
+    height:auto!important;min-height:56px!important;padding:5px 9px!important;gap:2px!important;box-sizing:border-box!important}
+  #page-recordorder .ro-right-control-grid .ro-control-box.ro-plastic-box label{
+    width:100%!important;font-size:11px!important;white-space:nowrap!important;margin:0!important;justify-content:flex-start!important}
+  #page-recordorder .ro-right-control-grid .ro-control-box.ro-plastic-box input{
+    position:static!important;left:auto!important;right:auto!important;margin:0!important;width:100%!important;max-width:100%!important;
+    flex:0 0 26px!important;height:26px!important;min-height:26px!important;text-align:center!important;box-sizing:border-box!important}
+  /* the KG card on a phone: the number on top, the scale state under it, both inside the card */
+  #page-recordorder .ro-right-control-grid #roScaleLive{
+    height:auto!important;min-height:60px!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;gap:2px!important;padding:5px 8px!important;box-sizing:border-box!important;overflow:hidden!important}
+  #page-recordorder .ro-right-control-grid #roScaleLive #roScaleWeight{font-size:22px!important;line-height:1!important}
+  #page-recordorder .ro-right-control-grid #roScaleLive #roScaleStatus{
+    font-size:10.5px!important;white-space:normal!important;line-height:1.2!important;text-align:center!important;
+    max-width:100%!important;overflow:visible!important}
 }
 </style>
 </head>
@@ -24037,12 +24210,37 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     if (S.port && needReconnect) roScaleDisconnect().then(() => roScaleConnect(false));
   };
   window.roScaleSavePlastic = function (v) { try { localStorage.setItem(LSP, String(v || '')); } catch (e) {} };
+  function roScaleDecorate(panel) {
+    const MAP = [
+      ['com port', 'ti-usb', '#0891b2'], ['connection', 'ti-plug-connected', '#1d4ed8'],
+      ['baud', 'ti-activity', '#7c3aed'], ['data bits', 'ti-binary', '#0d9488'],
+      ['parity', 'ti-adjust', '#ea580c'], ['stop bits', 'ti-player-stop', '#be123c'],
+      ['flow', 'ti-arrows-exchange', '#2563eb'], ['mode', 'ti-toggle-left', '#6d28d9'],
+      ['command', 'ti-terminal-2', '#059669'], ['bridge', 'ti-link', '#0284c7'],
+      ['min. load', 'ti-arrow-down-circle', '#b45309'], ['stable', 'ti-ruler-measure', '#7c3aed'],
+      ['print delay', 'ti-clock', '#c026d3'], ['send the weight', 'ti-scale', '#16a34a'],
+      ['copy item', 'ti-copy', '#2563eb'], ['last frame', 'ti-waveform', '#64748b']
+    ];
+    const put = function (el, text) {
+      if (!el || el.querySelector('.ro-si')) return;
+      const t = String(text || '').toLowerCase();
+      let hit = null;
+      for (let i = 0; i < MAP.length; i++) { if (t.indexOf(MAP[i][0]) >= 0) { hit = MAP[i]; break; } }
+      const ic = document.createElement('i');
+      ic.className = 'ti ' + (hit ? hit[1] : 'ti-point') + ' ro-si';
+      ic.style.color = hit ? hit[2] : '#475569';
+      el.insertBefore(ic, el.firstChild);
+    };
+    panel.querySelectorAll('label').forEach(function (lb) { put(lb, lb.textContent); });
+    put(panel.querySelector('small'), 'last frame');
+  }
   window.roScaleToggleSettings = function () {
     const b = $('roScaleSettings'); if (!b) return;
     const willOpen = b.style.display === 'none' || !b.style.display;
     if (willOpen) {
       // move it out of the sheet so no transformed ancestor can trap the fixed overlay
       if (b.parentElement !== document.body) document.body.appendChild(b);
+      roScaleDecorate(b);
       if (!b.querySelector('.ro-scale-title')) {
         const t = document.createElement('div');
         t.className = 'ro-scale-title';
