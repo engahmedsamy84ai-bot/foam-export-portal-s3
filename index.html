@@ -2291,7 +2291,7 @@ td:first-child{color:var(--ink);font-weight:700}
   body.printing-rordo-sheet #page-recordorder #roImporterFields .ro-info-row input{
     font-size:20px !important;font-weight:900 !important;color:#000000 !important;
   }
-  body.printing-rordo-sheet #page-recordorder #roExporterFields .ro-info-row input[data-rohdr="exp_company"]{font-size:24px !important}
+  body.printing-rordo-sheet #page-recordorder #roExporterFields .ro-info-row [data-rohdr="exp_company"]{font-size:24px !important}
 
   /* glass look is screen-only: the printed sheet stays solid like before */
   body.printing-rordo-sheet #page-recordorder .ro-top-hero-section,
@@ -4929,7 +4929,7 @@ tbody tr{transition:background-color .15s ease}
 #page-recordorder #roImporterFields .ro-info-row span.lbl,
 #page-recordorder #roExporterFields .ro-info-row input,
 #page-recordorder #roImporterFields .ro-info-row input{font-size:17px !important;font-weight:900 !important}
-#page-recordorder #roExporterFields .ro-info-row input[data-rohdr="exp_company"]{font-size:21px !important}
+#page-recordorder #roExporterFields .ro-info-row [data-rohdr="exp_company"]{font-size:21px !important}
 #page-recordorder table.ro-excel-grid thead tr.ro-head-r1 th:nth-child(3){border-bottom:none !important}
 #page-recordorder table.ro-excel-grid thead tr.ro-head-r2 th:first-child{border-top:none !important}
 #page-recordorder .ro-info-row input{
@@ -6278,6 +6278,104 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper{wi
 body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper img{height:2.8cm!important;width:auto!important;max-width:6cm!important;object-fit:contain;filter:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
+<style id="fix-2026-12-18-rordo-layout">
+/* ── New Foam / New Mattress Order buttons: colourful, interactive, animated icon ── */
+.order-new-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 17px;border:0;border-radius:13px;
+  color:#fff;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;background-size:200% 100%;box-shadow:0 10px 22px rgba(29,78,216,.28);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease,filter .22s ease}
+.order-new-btn i{font-size:18px;display:inline-block;animation:onbFloat 2.4s ease-in-out infinite}
+.onb-foam{background-image:linear-gradient(120deg,#1d4ed8,#0ea5e9,#22d3ee,#1d4ed8);animation:onbShift 6s linear infinite}
+.onb-mattress{background-image:linear-gradient(120deg,#7c3aed,#c026d3,#ec4899,#7c3aed);animation:onbShift 7s linear infinite}
+.order-new-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 15px 28px rgba(29,78,216,.36)}
+.order-new-btn.onb-mattress:hover{box-shadow:0 15px 28px rgba(124,58,237,.36)}
+.order-new-btn:active{transform:scale(.96)}
+.order-new-btn::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(circle at 18% 20%,rgba(255,255,255,.42),transparent 62%)}
+.order-new-btn:hover::after{opacity:1}
+.order-new-btn:hover i{animation:onbSpinPop .7s ease}
+@keyframes onbFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-7deg)}}
+@keyframes onbShift{to{background-position:200% 0}}
+@keyframes onbSpinPop{0%{transform:scale(1) rotate(0)}45%{transform:scale(1.28) rotate(18deg)}100%{transform:scale(1) rotate(0)}}
+
+/* ── Record Order Online: right column in his order, left company/client panel never covered ── */
+@media screen and (min-width:761px){
+  #page-recordorder .ro-top-hero-section{grid-template-columns:minmax(0,1fr) minmax(330px,430px)!important;column-gap:16px!important;align-items:start}
+}
+#page-recordorder .ro-left-header-panel,#page-recordorder .ro-parties-grid{min-width:0;max-width:100%}
+#page-recordorder .ro-right-control-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:8px!important;width:100%!important;max-width:100%!important;align-items:stretch}
+#page-recordorder .ro-right-control-grid>*{min-width:0!important;order:99;height:auto!important;min-height:0!important}
+#page-recordorder .ro-right-control-grid .ro-order-lookup-bar{order:1!important;grid-column:1!important;height:auto!important;grid-template-columns:auto minmax(0,1fr)!important}
+#page-recordorder .ro-right-control-grid .ro-qty-mode-box{order:2!important;grid-column:2!important;height:auto!important;padding:0 6px!important}
+#page-recordorder .ro-right-control-grid .ro-qty-mode-box select{max-width:100%;font-size:11px!important}
+#page-recordorder .ro-right-control-grid #roScaleModeBtn{order:3!important;grid-column:1!important;height:38px!important}
+#page-recordorder .ro-right-control-grid .ro-plastic-box{order:4!important;grid-column:2!important;height:38px!important}
+#page-recordorder .ro-right-control-grid #roScaleLive{order:5!important;grid-column:1!important;height:38px!important;min-height:38px!important}
+#page-recordorder .ro-right-control-grid #roScaleTools{order:6!important;grid-column:2!important;height:38px!important;min-height:38px!important}
+#page-recordorder .ro-right-control-grid #roScaleSettings{order:7!important;grid-column:1/-1!important;height:auto!important}
+#page-recordorder .ro-right-control-grid .ro-control-box:has(#roPkgNoInput){order:8!important;grid-column:1!important;height:38px!important}
+#page-recordorder .ro-right-control-grid .ro-control-box:has(#roPrintPkgInput){order:9!important;grid-column:2!important;height:38px!important}
+#page-recordorder .ro-right-control-grid #roBtnCopyNext{order:10!important;grid-column:1!important;height:38px!important}
+#page-recordorder .ro-right-control-grid #roBtnPrintPkg{order:11!important;grid-column:2!important;height:38px!important}
+#page-recordorder .ro-right-control-grid .ro-save-row{order:12!important;grid-column:1!important;height:auto!important}
+#page-recordorder .ro-right-control-grid .ro-save-status-pill{order:13!important;grid-column:2!important;height:auto!important;min-height:38px}
+#page-recordorder .ro-right-control-grid .ro-animated-logistics-badge{order:14!important;grid-column:1/-1!important;height:auto!important}
+#page-recordorder .ro-right-control-grid .ro-control-box{display:flex!important;align-items:center;gap:5px;padding:0 7px!important}
+#page-recordorder .ro-right-control-grid .ro-control-box label{font-size:10px!important;white-space:nowrap;margin:0!important}
+#page-recordorder .ro-right-control-grid .ro-control-box input{width:auto!important;flex:1 1 46px;min-width:0!important;font-size:12px!important;text-align:center}
+#page-recordorder .ro-right-control-grid .ro-order-badge-box{white-space:nowrap;font-size:10.5px!important;padding:0 5px;gap:4px}
+#page-recordorder .ro-right-control-grid .ro-order-badge-box i{font-size:14px}
+#page-recordorder .ro-right-control-grid .ro-order-lookup-bar{grid-template-columns:minmax(62px,auto) minmax(72px,1fr)!important;padding:0 7px!important;gap:6px!important}
+#page-recordorder .ro-right-control-grid .ro-qty-mode-box{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important;gap:1px!important}
+#page-recordorder .ro-right-control-grid .ro-qty-mode-box .ro-badge-left{font-size:9px!important;gap:4px!important;height:auto!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-recordorder .ro-right-control-grid .ro-qty-mode-box .ro-anim-svg-box{width:18px!important;height:18px!important;min-width:18px!important}
+#page-recordorder .ro-right-control-grid .ro-animated-logistics-badge{flex-wrap:wrap;row-gap:2px;font-size:10px!important}
+#page-recordorder .ro-right-control-grid .ro-animated-logistics-badge .ro-badge-text{font-size:10px!important;line-height:1.25}
+#page-recordorder .ro-right-control-grid #roSaveStatusPill{padding:3px 6px!important;gap:5px!important}
+#page-recordorder .ro-right-control-grid #roSaveStatusPill .ro-status-main{font-size:10px!important}
+#page-recordorder .ro-right-control-grid #roSaveStatusPill .ro-status-sub{font-size:8.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+#page-recordorder .ro-right-control-grid .ro-btn,#page-recordorder .ro-right-control-grid .ro-btn span{font-size:10.5px!important}
+#page-recordorder .ro-right-control-grid #roScaleModeBtn,#page-recordorder .ro-right-control-grid #roScaleModeBtn span{font-size:11px!important}
+/* the settings half of the weight line */
+#page-recordorder .ro-scale-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px;border-radius:11px;
+  background:linear-gradient(135deg,#eef2ff,#e0f2fe);border:1.5px solid #93c5fd;min-width:0}
+#page-recordorder .ro-scale-tools-ttl{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:900;color:#1e3a8a;white-space:nowrap;overflow:hidden}
+#page-recordorder .ro-scale-tools-ttl i{font-size:14px;animation:onbFloat 3s ease-in-out infinite}
+#page-recordorder .ro-scale-tools-btns{display:flex;align-items:center;gap:5px}
+#page-recordorder .ro-scale-tools .ro-scale-mini{width:26px;height:26px;min-width:26px}
+/* the weight half keeps the reading large and readable */
+#page-recordorder .ro-scale-live #roScaleWeight{font-size:15px}
+#page-recordorder .ro-scale-live #roScaleStatus{font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+/* the web site line fits on one line at every desktop width too */
+#page-recordorder #roExporterFields .ro-info-row [data-rohdr="exp_web"],
+#page-recordorder #roExporterFields .ro-info-row [data-rohdr="exp_email"]{font-size:16px!important}
+/* the Address field wraps instead of cutting the text (same look as the other lines) */
+#page-recordorder .ro-info-row textarea[data-rohdr]{flex:1;min-width:0;width:100%;border:1px dashed transparent;background:transparent;font-family:inherit;
+  font-size:17px;font-weight:900;color:#0f172a;padding:2px 6px;border-radius:6px;resize:none;overflow:hidden;line-height:1.25;
+  field-sizing:content;white-space:pre-wrap;overflow-wrap:anywhere;transition:all .2s ease;min-height:26px}
+#page-recordorder .ro-info-row textarea[data-rohdr]:hover,#page-recordorder .ro-info-row textarea[data-rohdr]:focus{border-color:var(--ro-royal);background:#f0f9ff;outline:none}
+@media screen and (max-width:760px){
+  #page-recordorder .ro-info-row textarea[data-rohdr]{font-size:11.5px!important;font-weight:800!important;min-height:0;padding:1px 3px!important}
+}
+@media screen and (max-width:760px){
+  #page-recordorder .ro-right-control-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  #page-recordorder .ro-left-header-panel{width:100%}
+}
+/* ── phone: the exporter/importer lines get the full width so nothing is cut ── */
+@media screen and (max-width:760px){
+  #page-recordorder .ro-parties-grid{grid-template-columns:1fr!important;gap:12px!important}
+  #page-recordorder #roExporterFields .ro-info-row,
+  #page-recordorder #roImporterFields .ro-info-row{flex-direction:column;align-items:stretch;gap:1px;min-height:0;padding:2px 0;overflow:visible!important}
+  #page-recordorder #roExporterFields .ro-info-row span.lbl,
+  #page-recordorder #roImporterFields .ro-info-row span.lbl{font-size:10.5px!important;white-space:normal!important;font-weight:800!important}
+  #page-recordorder #roExporterFields .ro-info-row input,
+  #page-recordorder #roImporterFields .ro-info-row input{width:100%!important;max-width:100%!important;font-size:11.5px!important;font-weight:800!important;padding:1px 3px!important;text-align:left!important;letter-spacing:-.1px}
+  #page-recordorder #roExporterFields .ro-info-row [data-rohdr="exp_company"]{font-size:15px!important}
+  #page-recordorder .ro-party-col{overflow:visible!important}
+}
+
+</style>
+
 <style id="fix-2026-12-18">
 @keyframes fxShift{0%{background-position:0 50%}100%{background-position:200% 50%}}
 @keyframes fxBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(8deg)}}
@@ -7239,7 +7337,7 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
             <div><label>Order Type</label><select class="fi" id="qtCategory" onchange="onQuoCategoryChange()"><option value="Foam">Foam</option><option value="Mattress">Mattress</option></select></div>
             <div><label>Currency</label><select class="fi" id="qtCur" onchange="recalcQuote()"><option>USD</option><option>EUR</option><option>EGP</option></select></div>
             <div><label>Valid until</label><input class="fi" id="qtValid" type="date"></div>
-            <div class="qt-ref-field" title="Order ref. — SORD / RORD / FORD / MORD"><label for="qtOrderRef">Order ref.</label><input class="fi" id="qtOrderRef" type="text" placeholder="SORD / RORD / FORD / MORD" autocomplete="off" spellcheck="false"></div>
+            <div title="Order ref. — SORD / RORD / FORD / MORD"><label for="qtOrderRef">Order ref.</label><input class="fi" id="qtOrderRef" type="text" placeholder="SORD / RORD / FORD / MORD" autocomplete="off" spellcheck="false"></div>
           </div>
           <div class="tbl-wrap" style="margin-top:12px"><table>
             <thead><tr><th>Description</th><th>Dimensions</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead>
@@ -7539,7 +7637,7 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
             <div class="page-sub">Manage Foam export purchase orders (FORD-YYYY-001).</div>
           </div>
           <div class="header-btn-group">
-            <button class="btn-blue" data-write="orders" onclick="openAddOrderModal('Foam')"><i class="ti ti-plus"></i>New Foam Order</button>
+            <button class="order-new-btn onb-foam" data-write="orders" onclick="openAddOrderModal('Foam')"><i class="ti ti-layers-intersect"></i>New Foam Order</button>
           </div>
         </div>
 
@@ -7615,7 +7713,7 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
             <div class="page-sub">Manage Mattress export purchase orders (MORD-YYYY-001).</div>
           </div>
           <div class="header-btn-group">
-            <button class="btn-blue" data-write="orders" onclick="openAddOrderModal('Mattress')"><i class="ti ti-plus"></i>New Mattress Order</button>
+            <button class="order-new-btn onb-mattress" data-write="orders" onclick="openAddOrderModal('Mattress')"><i class="ti ti-bed"></i>New Mattress Order</button>
           </div>
         </div>
 
@@ -7801,7 +7899,7 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
                   <div class="ro-party-col" id="roImporterFields">
                     <div class="ro-info-row" data-imp-field="imp_date"><span class="lbl">Date :</span><input type="text" data-rohdr="imp_date" id="roDocDate" placeholder="MM/YYYY"></div>
                     <div class="ro-info-row" data-imp-field="imp_name"><span class="lbl">Customer Name :</span><input type="text" data-rohdr="imp_name" id="roImpName" value="3-FFF SHPK"></div>
-                    <div class="ro-info-row" data-imp-field="imp_addr"><span class="lbl">Address :</span><input type="text" data-rohdr="imp_addr" value='Lagje "Partizani",Rruga "Hysen Lacej"Godine 2-Katesh,'></div>
+                    <div class="ro-info-row" data-imp-field="imp_addr"><span class="lbl">Address :</span><textarea data-rohdr="imp_addr" rows="1" spellcheck="false">Lagje "Partizani",Rruga "Hysen Lacej"Godine 2-Katesh,</textarea></div>
                     <div class="ro-info-row" data-imp-field="imp_vat"><span class="lbl">VAT No :</span><input type="text" data-rohdr="imp_vat" value="L16511001K"></div>
                     <div class="ro-info-row" data-imp-field="imp_mobile"><span class="lbl">MOBILE :</span><input type="text" data-rohdr="imp_mobile" value="00355 672003480"></div>
                     <div class="ro-info-row" data-imp-field="imp_email"><span class="lbl">Email :</span><input type="text" data-rohdr="imp_email" value="Florian.3fff@gmail.com"></div>
@@ -7913,8 +8011,13 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
                     <span id="roScaleStatus">Scale not connected · الميزان غير متصل</span>
                   </div>
                   <span class="ro-scale-count" id="roScaleCount" style="display:none">5</span>
-                  <button type="button" class="ro-scale-mini" id="roScaleConnBtn" onclick="event.shiftKey ? roScaleChoosePort() : (RoScale.port ? roScaleChoosePort() : roScaleConnect(true))" title="Connect the scale · click again to choose another COM port"><i class="ti ti-plug-connected"></i></button>
-                  <button type="button" class="ro-scale-mini" onclick="roScaleToggleSettings()" title="Scale settings"><i class="ti ti-settings"></i></button>
+                </div>
+                <div class="ro-scale-tools" id="roScaleTools">
+                  <div class="ro-scale-tools-ttl"><i class="ti ti-settings"></i> Settings</div>
+                  <div class="ro-scale-tools-btns">
+                    <button type="button" class="ro-scale-mini" id="roScaleConnBtn" onclick="event.shiftKey ? roScaleChoosePort() : (RoScale.port ? roScaleChoosePort() : roScaleConnect(true))" title="Connect the scale · click again to choose another COM port"><i class="ti ti-plug-connected"></i></button>
+                    <button type="button" class="ro-scale-mini" onclick="roScaleToggleSettings()" title="Scale settings · إعدادات الميزان"><i class="ti ti-settings"></i></button>
+                  </div>
                 </div>
                 <div class="ro-scale-settings" id="roScaleSettings" style="display:none">
                   <label>Connection <select id="roScaleSrc" onchange="roScaleSaveCfg()" style="width:190px"><option value="serial">Direct (Chrome Web Serial)</option><option value="bridge">PC bridge (scale_bridge.py)</option></select></label>
@@ -11480,8 +11583,17 @@ async function finalizeQuo(no) {
     try { refreshUI(); } catch (e) {}
     renderQuoList();
     setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
-    showToast(r.created ? '✓ Final order ' + r.ordNo + ' (' + r.reqNo + ') sent to all pages' : '✓ Final order ' + r.ordNo + ' downloaded', 'success');
-  } catch (e) { setSyncStatus('error', e.message); showToast('Final order failed: ' + e.message, 'error'); }
+    showToast((r.created ? '✓ Final order ' + r.ordNo + ' (' + r.reqNo + ') sent to all pages' : '✓ Final order ' + r.ordNo + ' downloaded') +
+      ' · PDF + Excel saved in Drive', 'success');
+  } catch (e) {
+    const raw = String((e && e.message) || e || '');
+    // never show a raw mime dump — name the step and the file instead
+    const msg = (/Conversion of the file|application\/(pdf|vnd\.)|غير متاح/i.test(raw) && /application\//.test(raw))
+      ? 'تعذر تجهيز ملف الإكسل للأوردر — خطوة: تصدير الشيت إلى Excel. جرّب تاني، ولو اتكرر ابعت اسم الأوردر. · The order Excel could not be prepared (step: spreadsheet to Excel export).'
+      : raw;
+    setSyncStatus('error', msg);
+    showToast('Final order failed: ' + msg, 'error');
+  }
 }
 function qrLogoHtml() {
   const src = (document.getElementById('roCompanyLogo') || {}).src || '';
@@ -11496,11 +11608,8 @@ function fxExport(pageId, fmt) {
   if (fmt === 'pdf') { const w = window.open('', '_blank'); if (!w) { showToast('Allow pop-ups to print / save as PDF', 'error'); return; } w.document.write(html); w.document.close(); setTimeout(() => w.print(), 400); return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel' })); a.download = pageId.replace('page-', '') + '-' + new Date().toISOString().slice(0, 10) + '.xls'; document.body.appendChild(a); a.click(); a.remove();
 }
-document.addEventListener('DOMContentLoaded', () => ['page-clientrequests', 'page-production', 'page-packing'].forEach(id => {
-  const p = document.getElementById(id); if (!p) return; const d = document.createElement('div'); d.className = 'fx-export';
-  d.innerHTML = '<button type="button" class="fx-xl" onclick="fxExport(\'' + id + '\',\'xls\')"><i class="ti ti-file-spreadsheet"></i> Excel</button><button type="button" class="fx-pdf" onclick="fxExport(\'' + id + '\',\'pdf\')"><i class="ti ti-file-type-pdf"></i> PDF</button>';
-  p.insertBefore(d, p.firstChild);
-}));
+// The old green «Excel» + red «PDF» line above the tables is gone from every page:
+// the same files are downloaded per order row (Download PDF / Download XLSX) instead.
 
 function quoStatusBadge(q) {
   const st = String(q.clientStatus || '');
@@ -17373,7 +17482,7 @@ function syncRoImporterRowVisibility(collapseEmpty) {
   const impCol = document.getElementById('roImporterFields');
   if (!impCol) return;
   impCol.querySelectorAll('.ro-info-row').forEach(row => {
-    const inp = row.querySelector('input[data-rohdr]');
+    const inp = row.querySelector('[data-rohdr]');
     if (!inp) return;
     if (collapseEmpty) {
       row.classList.toggle('ro-row-hidden', inp.value.trim() === '');
@@ -17706,7 +17815,7 @@ function loadRecordOrderRecordIntoSheet(rec, opts = {}) {
   })();
   const h = parsed.headers || {};
   const setHdr = (k, v) => {
-    const el = document.querySelector(`#page-recordorder input[data-rohdr="${k}"]`);
+    const el = document.querySelector(`#page-recordorder [data-rohdr="${k}"]`);
     if (el && v !== undefined && document.activeElement !== el) el.value = String(v);
   };
   Object.entries(h).forEach(([k, v]) => setHdr(k, v));
@@ -17783,7 +17892,7 @@ function applyRoClientDataForOrder(rawOrderNo) {
     _roAutoPrefilledPackages = false;
     if (_roWasMatchedOrder) {
       ['imp_name', 'imp_addr', 'imp_vat', 'imp_mobile', 'imp_email', 'imp_contact'].forEach(key => {
-        const inp = document.querySelector(`#page-recordorder input[data-rohdr="${key}"]`);
+        const inp = document.querySelector(`#page-recordorder [data-rohdr="${key}"]`);
         if (inp) inp.value = '';
       });
       _roWasMatchedOrder = false;
@@ -17822,7 +17931,7 @@ function applyRoClientDataForOrder(rawOrderNo) {
   if (matchedClient) {
     _roWasMatchedOrder = true;
     ['imp_name', 'imp_addr', 'imp_vat', 'imp_mobile', 'imp_email', 'imp_contact', 'imp_order'].forEach(key => {
-      const inp = document.querySelector(`#page-recordorder input[data-rohdr="${key}"]`);
+      const inp = document.querySelector(`#page-recordorder [data-rohdr="${key}"]`);
       if (inp && document.activeElement !== inp) {
         const nextVal = key === 'imp_order' ? (matchedClient.imp_order || cleanOrder) : String(matchedClient[key] || '').trim();
         inp.value = nextVal;
@@ -17857,7 +17966,7 @@ function applyRoClientDataForOrder(rawOrderNo) {
     }
     if (_roWasMatchedOrder) {
       ['imp_name', 'imp_addr', 'imp_vat', 'imp_mobile', 'imp_email', 'imp_contact'].forEach(key => {
-        const inp = document.querySelector(`#page-recordorder input[data-rohdr="${key}"]`);
+        const inp = document.querySelector(`#page-recordorder [data-rohdr="${key}"]`);
         if (inp) inp.value = '';
       });
       _roWasMatchedOrder = false;
@@ -17960,7 +18069,7 @@ function initRoQtyModeFromStorage() {
 function buildRoLongAddressPrintWrap() {
   removeRoLongAddressPrintWrap();
   const row = document.querySelector('#roImporterFields .ro-info-row[data-imp-field="imp_addr"]');
-  const inp = row ? row.querySelector('input[data-rohdr="imp_addr"]') : null;
+  const inp = row ? row.querySelector('[data-rohdr="imp_addr"]') : null;
   if (!row || !inp) return;
   const val = inp.value.trim();
   if (!val || row.classList.contains('ro-print-empty') || row.classList.contains('ro-row-hidden')) return;
@@ -18015,7 +18124,7 @@ function triggerRoButtonAnimation(btn) {
 
 function collectRoHeadersAndPackages() {
   const headers = {};
-  document.querySelectorAll('#page-recordorder input[data-rohdr]').forEach(inp => {
+  document.querySelectorAll('#page-recordorder [data-rohdr]').forEach(inp => {
     headers[inp.dataset.rohdr] = inp.value;
   });
   const qtyInfo = getRoQtyInfo(getRoQtyMode());
@@ -18513,7 +18622,7 @@ function resetRecordOrderForm() {
   if (banner) banner.style.display = 'none';
 
   const setHdr = (k, v) => {
-    const el = document.querySelector(`#page-recordorder input[data-rohdr="${k}"]`);
+    const el = document.querySelector(`#page-recordorder [data-rohdr="${k}"]`);
     if (el) el.value = v;
   };
   setHdr('exp_company', 'Foam Industries Co.');
@@ -18608,7 +18717,7 @@ function loadRoSavedData() {
 
     if (data.headers) {
       Object.entries(data.headers).forEach(([k, val]) => {
-        const inp = document.querySelector(`#page-recordorder input[data-rohdr="${k}"]`);
+        const inp = document.querySelector(`#page-recordorder [data-rohdr="${k}"]`);
         if (inp && typeof val === 'string') inp.value = val;
       });
       if (data.headers.qty_mode || data.headers.qty_label) applyRoQtyMode(data.headers.qty_mode || data.headers.qty_label, { skipRecalc: true });
@@ -18750,7 +18859,7 @@ function printRoSelectedPackage(btn) {
   const impCol = document.getElementById('roImporterFields');
   if (impCol) {
     impCol.querySelectorAll('.ro-info-row').forEach(row => {
-      const inp = row.querySelector('input[data-rohdr]');
+      const inp = row.querySelector('[data-rohdr]');
       row.classList.toggle('ro-print-empty', !inp || inp.value.trim() === '');
     });
   }
@@ -19557,7 +19666,7 @@ function renderRecordOrdersOnlineTable() {
   }).join('');
 }
 
-document.querySelectorAll('#page-recordorder input[data-rohdr]').forEach(inp => {
+document.querySelectorAll('#page-recordorder [data-rohdr]').forEach(inp => {
   const handleRoHdrEdit = () => {
     if (inp.dataset.rohdr === 'imp_order') {
       const topEl = document.getElementById('roTopOrderInput');
