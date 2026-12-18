@@ -6305,6 +6305,27 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
 #page-recordorder .ro-animated-logistics-badge{background:linear-gradient(135deg,#ede9fe,#e0e7ff)}
 }
 </style>
+<style id="fix-2026-12-19">
+/* quotation items table: normal table headers again (earlier rule turned <th> into flex boxes) */
+#page-quotation .tbl-wrap thead th{display:table-cell!important;text-align:left;padding:8px 10px}
+#page-quotation .tbl-wrap td input{width:100%;box-sizing:border-box}
+.qt-st4{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11.5px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);border:1px solid var(--c)}
+@keyframes qtBlink{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.0);background:#fff;color:#16a34a}50%{box-shadow:0 0 14px 5px rgba(22,163,74,.75);background:#16a34a;color:#fff}}
+.qt-final{font-size:17px;padding:6px 10px;border-width:2px}
+.qt-final.blink{border-color:#16a34a;animation:qtBlink 1.1s ease-in-out infinite}.qt-final.blink i{animation:fxBob 1s ease-in-out infinite}
+.qt-final.steady{border-color:#f59e0b;color:#f59e0b;background:#fffbeb;box-shadow:0 0 9px 2px rgba(245,158,11,.55)}
+.qt-final.done{border-color:#16a34a;color:#fff;background:#16a34a}
+.qr-logo-img{text-align:center;margin:0 auto 8px}.qr-logo-img img{max-height:70px;max-width:200px;object-fit:contain}
+.fx-export{display:flex;gap:6px;justify-content:flex-end;margin:0 0 8px}
+.fx-export button{border:0;border-radius:9px;padding:6px 12px;font-weight:800;font-size:12px;color:#fff;cursor:pointer;transition:transform .2s}.fx-export button:hover{transform:translateY(-2px)}
+.fx-xl{background:linear-gradient(120deg,#16a34a,#22c55e)}.fx-pdf{background:linear-gradient(120deg,#dc2626,#f97316)}
+/* Record Order Online toolbar: bigger boxes so the data fits, even sizes */
+@media screen and (min-width:761px){
+#page-recordorder .ro-right-control-grid{grid-template-columns:repeat(4,minmax(120px,1fr));width:min(600px,100%);gap:8px}
+#page-recordorder .ro-right-control-grid>*{height:48px;min-height:48px;font-size:12.5px;padding:4px 8px;display:flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box}
+#page-recordorder .ro-order-lookup-bar,#page-recordorder .ro-qty-mode-box{grid-column:span 2}
+}
+</style>
 </head>
 <body>
 
@@ -7274,8 +7295,8 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
             <div style="padding:12px;font-size:12px;color:var(--ink-3)">No saved quotations yet.</div>
           </div>
           <div class="tbl-wrap" id="qtSavedWrap" style="display:none;margin-top:10px"><table>
-            <thead><tr><th>Quotation No.</th><th>Type</th><th>Date</th><th>Client</th><th>Total</th><th>Actions</th></tr></thead>
-            <tbody id="qtSavedRows"><tr><td colspan="6">Select a quotation from the list above.</td></tr></tbody>
+            <thead><tr><th>Quotation No.</th><th>Type</th><th>Date</th><th>Client</th><th>Total</th><th>Modify</th><th>Update Time</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="qtSavedRows"><tr><td colspan="9">Select a quotation from the list above.</td></tr></tbody>
           </table></div>
         </div>
       </div>
@@ -7892,6 +7913,7 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
                   <label>Min. load KG <input type="number" id="roScaleMin" step="0.1" min="0" value="1" onchange="roScaleSaveCfg()"></label>
                   <label>Stable ± KG <input type="number" id="roScaleTol" step="0.01" min="0" value="0.05" onchange="roScaleSaveCfg()"></label>
                   <label>Print delay s <input type="number" id="roScaleDelay" step="1" min="1" value="5" onchange="roScaleSaveCfg()"></label>
+                  <label class="ro-scale-chk"><input type="checkbox" id="roScaleSend" checked onchange="roScaleSaveCfg()"> Send the weight to the computer when it is stable (Manual mode: fills Gross / Net of the selected package)</label>
                   <label class="ro-scale-chk"><input type="checkbox" id="roScaleCopy" checked onchange="roScaleSaveCfg()"> Copy Item / Dimension / Qty to the next package</label>
                   <small id="roScaleRaw">Last frame: —</small>
                 </div>
@@ -11402,6 +11424,57 @@ async function sendQuoToClient(quoNo) {
   finally { if (btn) btn.disabled = false; }
 }
 
+
+function quoStatus4(q) {
+  const st = String(q.clientStatus || '');
+  let k = '';
+  if (/Accepted/.test(st)) k = 'Accept'; else if (/Rejected/.test(st)) k = 'Reject'; else if (/Changes|Updated/.test(st)) k = 'Editing'; else if (q.sentAt || st) k = 'Pending';
+  if (!k) return '';
+  const col = { Accept: '#16a34a', Reject: '#dc2626', Editing: '#d97706', Pending: '#2563eb' }[k];
+  return '<span class="qt-st4" style="--c:' + col + '">' + k + '</span>';
+}
+function quoFinalBtn(q) {
+  const done = !!q.finalOrdNo, acc = /Accepted/.test(String(q.clientStatus || ''));
+  const cls = done ? 'done' : (acc ? 'blink' : 'steady');
+  const tip = done ? 'Final order sent: ' + q.finalOrdNo + ' (click to download the Excel again)' : (acc ? 'Client accepted — send the FINAL ORDER to Orders / Order Request / Production / Packing' : 'Final order — available after the client accepts');
+  return '<button class="btn-outline qt-final ' + cls + '" type="button" onclick="finalizeQuo(\'' + q.quoNo + '\')" title="' + fiEsc(tip) + '"><i class="ti ' + (done ? 'ti-circle-check' : 'ti-rocket') + '"></i></button> ';
+}
+async function finalizeQuo(no) {
+  const q = (window.quoListCache || []).find(x => x.quoNo === no) || {};
+  if (!/Accepted/.test(String(q.clientStatus || ''))) { showToast('The client has not accepted ' + no + ' yet · العميل لم يوافق بعد', 'error'); return; }
+  if (!q.finalOrdNo && !confirm('Send the final order of ' + no + ' to Orders, Order Request, Production and Packing list?\nإرسال الأوردر النهائي إلى كل الصفحات؟')) return;
+  try {
+    setSyncStatus('saving', 'Creating the final order…');
+    const r = await api('finalizeQuotationOrder', { quoNo: no }, true);
+    const a = document.createElement('a');
+    a.href = 'data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,' + r.base64; a.download = r.fileName; document.body.appendChild(a); a.click(); a.remove();
+    const cache = window.quoListCache || []; const i = cache.findIndex(x => x.quoNo === no); if (i >= 0 && r.record) cache[i] = r.record;
+    if (r.order) { try { upsertOrderLocally(/^MORD-/i.test(r.order.ordNo) ? mattressOrdersList : foamOrdersList, r.order); } catch (e) {} }
+    try { refreshUI(); } catch (e) {}
+    renderQuoList();
+    setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+    showToast(r.created ? '✓ Final order ' + r.ordNo + ' (' + r.reqNo + ') sent to all pages' : '✓ Final order ' + r.ordNo + ' downloaded', 'success');
+  } catch (e) { setSyncStatus('error', e.message); showToast('Final order failed: ' + e.message, 'error'); }
+}
+function qrLogoHtml() {
+  const src = (document.getElementById('roCompanyLogo') || {}).src || '';
+  return src ? '<div class="qr-logo-img"><img src="' + src + '" alt="Foam Industries Co."></div>' : '<div class="qr-logo"><i class="ti ti-file-invoice"></i></div>';
+}
+/* Excel / PDF export of the table on Orders, Order Request, Production and Packing list */
+function fxExport(pageId, fmt) {
+  const pg = document.getElementById(pageId); const t = pg && [...pg.querySelectorAll('table')].find(x => x.offsetParent && x.rows.length > 1);
+  if (!t) { showToast('No table to export on this page', 'error'); return; }
+  const title = (pg.querySelector('.page-title') || {}).textContent || pageId;
+  const html = '<html><head><meta charset="utf-8"><title>' + title + '</title><style>body{font-family:Arial}table{border-collapse:collapse;font-size:11px}td,th{border:1px solid #94a3b8;padding:4px 6px}th{background:#dbeafe}</style></head><body><h3>Foam Industries Co. — ' + title.trim() + ' · ' + new Date().toLocaleString('en-GB') + '</h3>' + t.outerHTML.replace(/<button[\s\S]*?<\/button>/g, '') + '</body></html>';
+  if (fmt === 'pdf') { const w = window.open('', '_blank'); if (!w) { showToast('Allow pop-ups to print / save as PDF', 'error'); return; } w.document.write(html); w.document.close(); setTimeout(() => w.print(), 400); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel' })); a.download = pageId.replace('page-', '') + '-' + new Date().toISOString().slice(0, 10) + '.xls'; document.body.appendChild(a); a.click(); a.remove();
+}
+document.addEventListener('DOMContentLoaded', () => ['page-orders-foam', 'page-orders-mattress', 'page-clientrequests', 'page-production', 'page-packing'].forEach(id => {
+  const p = document.getElementById(id); if (!p) return; const d = document.createElement('div'); d.className = 'fx-export';
+  d.innerHTML = '<button type="button" class="fx-xl" onclick="fxExport(\'' + id + '\',\'xls\')"><i class="ti ti-file-spreadsheet"></i> Excel</button><button type="button" class="fx-pdf" onclick="fxExport(\'' + id + '\',\'pdf\')"><i class="ti ti-file-type-pdf"></i> PDF</button>';
+  p.insertBefore(d, p.firstChild);
+}));
+
 function quoStatusBadge(q) {
   const st = String(q.clientStatus || '');
   if (!st) return '';
@@ -11513,12 +11586,15 @@ function renderQuoList() {
   if (q) { try { selMeta = JSON.parse(q.meta || '{}'); } catch (e) {} }
   const selCatLbl = q ? quoCategoryLabel(q.category || selMeta.category, q.quoNo) : '';
   tb.innerHTML = q
-    ? '<tr><td><strong style="color:var(--royal)">' + q.quoNo + '</strong></td><td><span style="font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:' + (selCatLbl === 'Mattress Order' ? '#ede9fe;color:#6d28d9' : '#dbeafe;color:#1d4ed8') + '">' + selCatLbl + '</span></td><td>' + (q.quoDate || '') + '</td><td>' + q.clientName + '</td>' +
-      '<td>' + q.currency + ' ' + Number(q.total || 0).toFixed(2) + ' ' + quoStatusBadge(q) + (q.clientReply ? '<div class="qt-reply"><i class="ti ti-message-2"></i>' + fiEsc(q.clientReply) + '</div>' : '') + '</td>' +
+    ? '<tr><td><strong style="color:var(--royal)">' + q.quoNo + '</strong></td><td><span style="font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:' + (selCatLbl === 'Mattress Order' ? '#ede9fe;color:#6d28d9' : '#dbeafe;color:#1d4ed8') + '">' + selCatLbl + '</span></td><td style="white-space:nowrap;font-size:11.5px">' + (q.createdAt || q.quoDate || '') + '</td><td>' + q.clientName + '</td>' +
+      '<td style="white-space:nowrap">' + q.currency + ' ' + Number(q.total || 0).toFixed(2) + '</td>' +
+      '<td style="min-width:140px">' + (q.clientReply ? '<div class="qt-reply"><i class="ti ti-message-2"></i>' + fiEsc(q.clientReply) + '</div>' : '') + '</td>' +
+      '<td style="white-space:nowrap;font-size:11.5px">' + (q.repliedAt || '') + '</td>' +
+      '<td>' + quoStatus4(q) + '</td>' +
       '<td><button class="btn-outline" type="button" onclick="loadQuotationToForm(\'' + q.quoNo + '\')" title="Edit"><i class="ti ti-edit"></i></button> ' +
       '<button class="btn-outline" type="button" onclick="sendQuoToClient(\'' + q.quoNo + '\')" title="Send to client"><i class="ti ti-send"></i></button> ' +
       '<button class="btn-outline" type="button" onclick="downloadSavedQuotation(\'' + q.quoNo + '\')" title="Download PDF"><i class="ti ti-download"></i></button> ' +
-      '<button class="btn-outline" type="button" onclick="deleteSavedQuotation(\'' + q.quoNo + '\')" title="Delete" style="color:#e11d48"><i class="ti ti-trash"></i></button></td></tr>'
+      quoFinalBtn(q) + '<button class="btn-outline" type="button" onclick="deleteSavedQuotation(\'' + q.quoNo + '\')" title="Delete" style="color:#e11d48"><i class="ti ti-trash"></i></button></td></tr>'
     : '<tr><td colspan="6">Select a quotation from the list above.</td></tr>';
 }
 
@@ -16113,7 +16189,7 @@ async function saveNewUser() {
     const el = document.createElement('div');
     el.id = 'qrScreen';
     el.className = 'qr-screen';
-    el.innerHTML = '<div class="qr-card"><div class="qr-logo"><i class="ti ti-file-invoice"></i></div><div class="qr-title">Foam Industries Co.</div><div class="qr-body" id="qrBody">Loading the quotation… · جاري التحميل…</div></div>';
+    el.innerHTML = '<div class="qr-card">' + qrLogoHtml() + '<div class="qr-title">Foam Industries Co.</div><div class="qr-body" id="qrBody">Loading the quotation… · جاري التحميل…</div></div>';
     document.body.appendChild(el);
     const body = document.getElementById('qrBody');
     let q;
@@ -23623,7 +23699,7 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
              cmd: c.cmd != null ? String(c.cmd) : 'W', pollMs: Math.max(100, Number(c.pollMs) || 300),
              bridge: String(c.bridge || 'http://127.0.0.1:8899').replace(/\/+$/, ''),
              min: c.min != null ? Number(c.min) : 1, tol: c.tol != null ? Number(c.tol) : 0.05,
-             delay: Number(c.delay) || 5, copy: c.copy !== false };
+             delay: Number(c.delay) || 5, copy: c.copy !== false, send: c.send !== false };
   }
   window.roScaleSaveCfg = function () {
     const v = id => ($(id) || {}).value;
@@ -23632,7 +23708,7 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
                 stop: Number(v('roScaleStop')) || 1, flow: v('roScaleFlow'), mode: v('roScaleMode'), cmd: v('roScaleCmd'),
                 pollMs: Number(v('roScalePollMs')) || 300, bridge: v('roScaleBridge'),
                 min: Number(v('roScaleMin')) || 0, tol: Number(v('roScaleTol')) || 0.05,
-                delay: Math.max(1, Number(v('roScaleDelay')) || 5), copy: !!($('roScaleCopy') || {}).checked };
+                delay: Math.max(1, Number(v('roScaleDelay')) || 5), copy: !!($('roScaleCopy') || {}).checked, send: !!($('roScaleSend') || {}).checked };
     try { localStorage.setItem(LS, JSON.stringify(c)); } catch (e) {}
     const n = cfg();
     const needReconnect = ['src', 'baud', 'bits', 'parity', 'stop', 'flow', 'mode', 'cmd', 'pollMs', 'bridge'].some(k => old[k] !== n[k]);
@@ -23702,7 +23778,18 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     S.hist.push({ v: S.w, t: S.lastAt }); if (S.hist.length > 60) S.hist.shift();
     const raw = $('roScaleRaw'); if (raw) raw.textContent = 'Last frame: ' + S.lastFrame;
     showWeight();
-    if (S.mode === 'auto') step();
+    if (S.mode === 'auto') step(); else sendStable();
+  }
+  // Manual mode: when the weight is stable (and above the minimum), write it into the selected package once; re-arms when the scale is emptied
+  function sendStable() {
+    const c = cfg(); if (!c.send || S.w == null) return;
+    if (S.w < c.min) { S.sent = false; return; }
+    if (S.sent || !isStable()) return;
+    const r = row(curPkg()); if (!r) return; S.sent = true;
+    const gross = S.w, net = Math.max(0, Math.round((gross - plasticKg()) * 100) / 100);
+    setVal(r, 'gross', gross.toFixed(2)); setVal(r, 'net', net.toFixed(2));
+    try { onRoCellEdit(curPkg()); } catch (e) {} try { saveRoLocalDraft(true); } catch (e) {}
+    status('✓ Stable weight sent: Gross ' + gross.toFixed(2) + ' · Net ' + net.toFixed(2) + ' KG');
   }
 
   // ---- automatic state machine ----
@@ -23895,7 +23982,7 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     const set = (id, v) => { const e = $(id); if (e) e.value = String(v); };
     set('roScaleSrc', c.src); set('roScaleBaud', c.baud); set('roScaleBits', c.bits); set('roScaleParity', c.parity); set('roScaleStop', c.stop);
     set('roScaleFlow', c.flow); set('roScaleMode', c.mode); set('roScaleCmd', c.cmd); set('roScalePollMs', c.pollMs); set('roScaleBridge', c.bridge);
-    set('roScaleMin', c.min); set('roScaleTol', c.tol); set('roScaleDelay', c.delay); if ($('roScaleCopy')) $('roScaleCopy').checked = c.copy;
+    set('roScaleMin', c.min); set('roScaleTol', c.tol); set('roScaleDelay', c.delay); if ($('roScaleCopy')) $('roScaleCopy').checked = c.copy; if ($('roScaleSend')) $('roScaleSend').checked = c.send;
     try { const pk = localStorage.getItem(LSP); if (pk && $('roPlasticKg')) $('roPlasticKg').value = pk; } catch (e) {}
     paintMode();
     // reconnect silently to a scale that was allowed before (no prompt)
