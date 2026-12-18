@@ -939,7 +939,7 @@ body.net-online .net-pill.online{
 .nav-section-lbl{
   font-size:10px;
   font-weight:800;
-  text-transform:uppercase;
+  text-transform:capitalize;
   letter-spacing:.08em;
   color:var(--ink-4);
   padding:0 10px 6px;
@@ -1847,7 +1847,7 @@ th{
   text-align:left;
   padding:8px 10px;
   font-weight:800;
-  text-transform:uppercase;
+  text-transform:capitalize;
   letter-spacing:.035em;
   background:rgba(241,245,249,0.78);
   border-bottom:1px solid var(--line);
@@ -2474,7 +2474,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   font-weight:700;
   color:var(--ink-2);
   letter-spacing:.03em;
-  text-transform:uppercase;
+  text-transform:capitalize;
   display:block;
   margin-bottom:5px;
 }
@@ -2946,7 +2946,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
   #page-myorder tbody td[data-label="STATUS"]{grid-column:1 / -1;padding-top:4px !important}
   #page-myorder tbody td[data-label]::before{
     content:attr(data-label);font-size:8px;font-weight:800;
-    text-transform:uppercase;letter-spacing:.03em;color:var(--ink-4);
+    text-transform:capitalize;letter-spacing:.03em;color:var(--ink-4);
   }
   #page-myorder tbody td[colspan]{grid-column:1 / -1;align-items:center;text-align:center;padding:12px !important}
   #page-myorder tbody td[colspan]::before{display:none}
@@ -3774,7 +3774,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 #page-completeshipment .cs-form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px}
 #page-completeshipment .cs-sec-divider{
   grid-column:1 / -1;display:flex;align-items:center;gap:7px;
-  font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+  font-size:10px;font-weight:800;text-transform:capitalize;letter-spacing:.05em;
   color:var(--navy);padding:5px 0 3px;border-bottom:1px solid var(--line);margin-top:2px;
 }
 #page-completeshipment .cs-sec-divider:first-child{margin-top:0}
@@ -4060,7 +4060,7 @@ tbody tr{transition:background-color .15s ease}
 .so-ship-units input{width:52px;height:24px !important;font-size:11px !important;padding:0 4px !important}
 .so-summary{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:14px 0 10px}
 .so-sum-card{border-radius:12px;padding:9px 11px;background:rgba(255,255,255,.72);border:1px solid rgba(148,163,184,.25);display:flex;flex-direction:column;gap:2px}
-.so-sum-card span{font-size:10.5px;font-weight:700;color:var(--ink-4);text-transform:uppercase;letter-spacing:.04em}
+.so-sum-card span{font-size:10.5px;font-weight:700;color:var(--ink-4);text-transform:capitalize;letter-spacing:.04em}
 .so-sum-card b{font-size:15px;font-weight:900;color:var(--ink)}
 .so-sum-card.grand{background:linear-gradient(135deg,#4f46e5,#7c3aed);border-color:transparent}
 .so-sum-card.grand span{color:#e0e7ff}.so-sum-card.grand b{color:#fff;font-size:17px}
@@ -5704,7 +5704,7 @@ tbody tr{transition:background-color .15s ease}
 .wl-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 34px rgba(34,211,238,.55)}
 .wl-card::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:30px 30px 0 0;
   background:linear-gradient(90deg,#3b82f6,#22d3ee,#a78bfa)}
-.wl-eyebrow{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.66);
+.wl-eyebrow{font-size:10.5px;letter-spacing:.32em;text-transform:capitalize;color:rgba(255,255,255,.66);
   font-weight:700;margin-bottom:18px;transform:translateZ(20px);opacity:0;animation:wlFade .7s ease .35s forwards}
 .wl-eyebrow::after{content:"";display:block;width:40px;height:2px;margin:10px auto 0;border-radius:2px;
   background:linear-gradient(90deg,#60a5fa,#22d3ee)}
@@ -6345,7 +6345,7 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
 #page-recordorder .ro-scale-tools .ro-scale-mini{width:26px;height:26px;min-width:26px}
 /* the weight half keeps the reading large and readable */
 #page-recordorder .ro-scale-live #roScaleWeight{font-size:15px}
-#page-recordorder .ro-scale-live #roScaleStatus{font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+#page-recordorder .ro-scale-live #roScaleStatus{font-size:9.5px;white-space:normal;overflow:visible;text-overflow:clip;max-width:none;line-height:1.2;overflow-wrap:anywhere}
 /* the web site line fits on one line at every desktop width too */
 #page-recordorder #roExporterFields .ro-info-row [data-rohdr="exp_web"],
 #page-recordorder #roExporterFields .ro-info-row [data-rohdr="exp_email"]{font-size:16px!important}
@@ -6364,7 +6364,21 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
 /* ── 7 control rows, one height (row 1 taller by 3 steps, row 3 by 2, row 6 shorter → then all equal) ── */
 @media screen and (min-width:761px){
   #page-recordorder .ro-right-control-grid{--ro-row-h:50px}
-  #page-recordorder .ro-right-control-grid>*{height:var(--ro-row-h)!important;min-height:var(--ro-row-h)!important;max-height:var(--ro-row-h)!important;overflow:hidden}
+  /* seven control rows, per his steps: row 1 +3, row 3 +2, row 6 one step shorter, the rest at row 1's height */
+  #page-recordorder .ro-right-control-grid>*{height:68px!important;min-height:68px!important;max-height:none!important;overflow:hidden}
+  #page-recordorder .ro-right-control-grid #roOrderLookupBar,
+  #page-recordorder .ro-right-control-grid #roQtyModeBox,
+  #page-recordorder .ro-right-control-grid #roScaleModeBtn,
+  #page-recordorder .ro-right-control-grid .ro-plastic-box,
+  #page-recordorder .ro-right-control-grid .ro-control-box:has(#roPkgNoInput),
+  #page-recordorder .ro-right-control-grid .ro-control-box:has(#roPrintPkgInput),
+  #page-recordorder .ro-right-control-grid #roBtnCopyNext,
+  #page-recordorder .ro-right-control-grid #roBtnPrintPkg,
+  #page-recordorder .ro-right-control-grid .ro-animated-logistics-badge{height:68px!important;min-height:68px!important;max-height:none!important}
+  #page-recordorder .ro-right-control-grid #roScaleLive,
+  #page-recordorder .ro-right-control-grid #roScaleTools,
+  #page-recordorder .ro-right-control-grid .ro-save-row,
+  #page-recordorder .ro-right-control-grid #roSaveStatusPill{height:62px!important;min-height:62px!important;max-height:none!important}
   #page-recordorder .ro-right-control-grid #roScaleSettings{height:auto!important;min-height:0!important}
 }
 #page-recordorder .ro-right-control-grid .ro-order-lookup-bar{display:flex!important;flex-direction:column!important;justify-content:center!important;
@@ -6379,6 +6393,95 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
 .ro-packing-btn{animation:roPackBlink 1.15s ease-in-out infinite;background:#ffffff!important;color:#1d4ed8!important;border:1.6px solid #1d4ed8!important}
 .ro-packing-btn.done{animation:none!important;background:linear-gradient(120deg,#1d4ed8,#0ea5e9)!important;color:#fff!important;border-color:transparent!important}
 @keyframes roPackBlink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(29,78,216,.45)}50%{opacity:.55;box-shadow:0 0 0 6px rgba(29,78,216,0)}}
+/* the save row and the status pill get their own motion, so all seven rows move */
+@keyframes roSaveBreathe{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.10)}50%{box-shadow:0 0 0 7px rgba(37,99,235,.09)}}
+#page-recordorder .ro-save-row{animation:roSaveBreathe 3.4s ease-in-out infinite}
+@keyframes roPillGlow{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.14);filter:saturate(1)}50%{box-shadow:0 0 0 6px rgba(16,185,129,.10);filter:saturate(1.25)}}
+#page-recordorder .ro-save-status-pill{animation:roPillGlow 2.9s ease-in-out infinite}
+/* the Drive Folder & Files icons: colour + motion */
+#page-recordorder .ro-doc-ico{animation:fxBob 2.6s ease-in-out infinite}
+#page-recordorder .ro-doc-ico:nth-child(2){animation-delay:.25s}
+#page-recordorder .ro-doc-ico:nth-child(3){animation-delay:.5s}
+#page-recordorder .ro-doc-ico:hover{animation:fxPulse 1.1s ease-in-out infinite}
+/* packing report cell: the generated file name on its own line, the two buttons under it */
+.pack-report-cell{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.pack-file-name{font-size:10.5px;font-weight:800;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:1px 6px;
+  max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;animation:fxBob 3.2s ease-in-out infinite}
+.pack-report-btns{display:flex;gap:4px;flex-wrap:wrap}
+/* small phones: one column in the control column and nothing clipped at 320-360px */
+@media screen and (max-width:560px){
+  #page-recordorder .ro-right-control-grid{grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+  #page-recordorder .ro-right-control-grid>*{grid-column:1!important}
+  #page-recordorder .ro-right-control-grid #roQtyModeBox,
+  #page-recordorder .ro-right-control-grid .ro-plastic-box,
+  #page-recordorder .ro-right-control-grid #roScaleTools,
+  #page-recordorder .ro-right-control-grid .ro-control-box:has(#roPrintPkgInput),
+  #page-recordorder .ro-right-control-grid #roBtnPrintPkg,
+  #page-recordorder .ro-right-control-grid #roSaveStatusPill,
+  #page-recordorder .ro-right-control-grid #roScaleLive{grid-column:1!important}
+  #page-recordorder .ro-right-control-grid>*{height:auto!important;min-height:46px!important;max-height:none!important;overflow:visible!important}
+  #page-recordorder .ro-right-control-grid input,
+  #page-recordorder .ro-right-control-grid select{min-width:0!important;width:100%!important;max-width:100%!important}
+  #page-recordorder .ro-right-control-grid .ro-plastic-box{flex-wrap:wrap;gap:6px}
+  #page-recordorder .ro-right-control-grid .ro-plastic-box input{flex:1 1 70px;min-width:70px!important}
+  #page-recordorder .ro-right-control-grid .ro-save-status-pill{flex-wrap:wrap;justify-content:flex-start;padding:5px 8px!important;min-height:56px!important;height:auto!important}
+  #page-recordorder .ro-right-control-grid .ro-save-status-pill .ro-status-main,
+  #page-recordorder .ro-right-control-grid .ro-save-status-pill .ro-status-sub{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;word-break:break-word;font-size:10px!important;line-height:1.25!important;width:100%}
+  #page-recordorder .ro-right-control-grid .ro-btn-clear-mini{flex:0 0 auto!important;min-width:56px!important;padding:0 9px!important;height:26px!important}
+  #page-recordorder .ro-right-control-grid .ro-scale-live{flex-wrap:wrap;height:auto!important;min-height:56px!important;padding:4px 8px!important}
+  #page-recordorder .ro-right-control-grid #roScaleStatus{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;font-size:9px!important;line-height:1.2}
+  #page-recordorder .ro-right-control-grid .ro-animated-logistics-badge{height:auto!important;min-height:48px!important;flex-wrap:wrap;justify-content:center;text-align:center;padding:5px 8px!important}
+  #page-recordorder .ro-right-control-grid .ro-animated-logistics-badge *{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+  #page-recordorder .ro-right-control-grid .ro-order-input-wrap{height:auto!important;min-height:26px!important}
+  #page-recordorder .ro-right-control-grid .ro-order-input-wrap input{font-size:12px!important}
+}
+/* his rule: the content starts at the inner right edge of the frame - no dead gap, nothing on the border */
+#page-recordorder .ro-right-control-grid .ro-control-box,
+#page-recordorder .ro-right-control-grid .ro-btn,
+#page-recordorder .ro-right-control-grid .ro-order-lookup-bar,
+#page-recordorder .ro-right-control-grid .ro-save-row,
+#page-recordorder .ro-right-control-grid .ro-animated-logistics-badge{justify-content:flex-end!important;text-align:right!important}
+#page-recordorder .ro-right-control-grid .ro-control-box label,
+#page-recordorder .ro-right-control-grid .ro-order-badge-box,
+#page-recordorder .ro-right-control-grid .ro-btn span{text-align:right!important}
+#page-recordorder .ro-right-control-grid .ro-control-box input,
+#page-recordorder .ro-right-control-grid .ro-control-box select{margin-left:auto!important;text-align:right!important}
+#page-recordorder .ro-right-control-grid .ro-save-status-pill{justify-content:flex-end!important;text-align:right!important}
+#page-recordorder .ro-right-control-grid .ro-save-status-pill .ro-status-main,
+#page-recordorder .ro-right-control-grid .ro-save-status-pill .ro-status-sub{text-align:right!important}
+/* the settings panel: labels and fields anchored to the inner right edge */
+#roScaleSettings{direction:ltr}
+#roScaleSettings label{align-items:flex-end!important;text-align:right!important}
+#roScaleSettings label.ro-scale-chk{justify-content:flex-end!important;text-align:right!important}
+#roScaleSettings select,#roScaleSettings input[type="text"],#roScaleSettings input[type="number"]{text-align:right!important}
+#roScaleSettings small{text-align:right!important}
+.ro-scale-title{justify-content:flex-end!important;text-align:right!important;padding-right:96px!important}
+.ro-scale-close{right:14px!important}
+/* the Connection settings open as their own overlay above the page, never squeezed inside the column */
+#roScaleSettings{position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+  z-index:9999!important;width:min(620px,94vw)!important;max-width:94vw!important;max-height:86vh!important;overflow:auto!important;
+  display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 14px;padding:16px 18px 18px!important;border-radius:16px!important;
+  background:#fff!important;border:1px solid #cbd5e1!important;box-shadow:0 26px 80px rgba(2,6,23,.38)!important;
+  font-size:12px;grid-column:auto!important;height:auto!important;min-height:0!important;
+  animation:roDrawerIn .2s ease both}
+@keyframes roDrawerIn{from{opacity:0;transform:translate(-50%,-46%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.ro-scale-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:9998;display:none}
+.ro-scale-title{flex:0 0 100%;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900;color:#0b2545;
+  margin:0 0 2px;padding:0 96px 8px 0;border-bottom:2px solid #1d4ed8;line-height:1.25}
+.ro-scale-close{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;
+  color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:9px;padding:5px 10px;cursor:pointer;font-family:inherit}
+.ro-scale-close:hover{background:#fee2e2}
+#roScaleSettings label{display:flex;flex-direction:column;gap:3px;flex:1 1 180px;font-size:11px;font-weight:800;color:#475569;min-width:0}
+#roScaleSettings label.ro-scale-chk{flex:0 0 100%;flex-direction:row;align-items:center;gap:7px;font-size:11.5px}
+#roScaleSettings select,#roScaleSettings input[type="text"],#roScaleSettings input[type="number"]{
+  width:auto!important;min-width:150px!important;max-width:100%!important;height:32px!important;font-size:12px!important;
+  margin-left:auto!important;align-self:flex-end!important}
+#roScaleSettings small{flex:0 0 100%;font-size:10.5px;color:#64748b;overflow-wrap:anywhere}
+@media (max-width:560px){
+  #roScaleSettings{width:94vw!important;max-height:88vh!important;padding:14px!important;gap:9px}
+  #roScaleSettings label{flex:0 0 100%}
+  #roScaleSettings .ro-scale-title{font-size:12.5px;padding-right:0}
+}
 /* the controls: colour, glow, motion */
 #page-recordorder .ro-right-control-grid .ro-btn{background-image:linear-gradient(120deg,#1d4ed8,#0ea5e9,#22d3ee,#1d4ed8);background-size:200% 100%;
   color:#fff;border:0;animation:onbShift 7s linear infinite;box-shadow:0 6px 14px rgba(29,78,216,.25);transition:transform .2s ease}
@@ -6386,7 +6489,8 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
 #page-recordorder .ro-right-control-grid .ro-control-box{background:linear-gradient(135deg,#eff6ff,#e0f2fe);border:1.4px solid #93c5fd;border-radius:11px;
   animation:roGlowSoft 3.6s ease-in-out infinite}
 @keyframes roGlowSoft{0%,100%{box-shadow:0 0 0 0 rgba(59,130,246,.12)}50%{box-shadow:0 0 0 5px rgba(59,130,246,.10)}}
-/* first letter of every word capital on the page chrome */
+/* first letter of every word capital, the rest lower - across the page chrome */
+th,.btn,button,.card-title,.page-title,.section-title,.card-h,h1,h2,h3,h4,label,.nav-item span,.mb-item span,.tab,.kpi-label,
 #page-recordorder .ro-right-control-grid .ro-btn span,
 #page-recordorder .ro-right-control-grid .ro-control-box label,
 #page-recordorder .ro-right-control-grid .ro-badge-left,
@@ -14898,7 +15002,7 @@ function renderPackingTable() {
       <td><strong>${netKg.toLocaleString()}</strong></td>
       <td><strong>${Number(o.plasticKg || 0).toLocaleString()}</strong></td>
       <td><strong>${Number(o.grossKg || 0).toLocaleString()}</strong></td>
-      <td><div style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn-outline" type="button" onclick="reportPackingFile('${o.ordNo}')"><i class="ti ti-file-type-pdf"></i>Packing.pdf</button><button class="btn-outline" type="button" onclick="reportPackingXlsm('${o.ordNo}')"><i class="ti ti-file-spreadsheet"></i>Packing.xlsm</button></div></td>
+      <td><div class="pack-report-cell"><div class="pack-file-name" title="${fiEsc(o.packingPdfName || o.packingName || ((o.ordNo || '') + '.pdf'))}">${fiEsc(o.packingPdfName || o.packingName || ((o.ordNo || '') + '.pdf'))}</div><div class="pack-report-btns"><button class="btn-outline" type="button" onclick="reportPackingFile('${o.ordNo}')"><i class="ti ti-file-type-pdf"></i>Packing PDF</button><button class="btn-outline" type="button" onclick="reportPackingXlsm('${o.ordNo}')"><i class="ti ti-file-spreadsheet"></i>Packing XLSX</button></div></div></td>
       <td class="pack-time-cell" style="font-size:9.5px;white-space:nowrap;color:#334155">${fiEsc(packingSentStamp(o))}</td>
       <td>
         <select class="fi" style="padding:3px 4px;font-size:9px;width:auto" ${canFullPack ? '' : 'disabled'} onchange="updateOrderStatus('${o.ordNo}', this.value)">
@@ -23933,7 +24037,44 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     if (S.port && needReconnect) roScaleDisconnect().then(() => roScaleConnect(false));
   };
   window.roScaleSavePlastic = function (v) { try { localStorage.setItem(LSP, String(v || '')); } catch (e) {} };
-  window.roScaleToggleSettings = function () { const b = $('roScaleSettings'); if (b) b.style.display = b.style.display === 'none' ? '' : 'none'; };
+  window.roScaleToggleSettings = function () {
+    const b = $('roScaleSettings'); if (!b) return;
+    const willOpen = b.style.display === 'none' || !b.style.display;
+    if (willOpen) {
+      // move it out of the sheet so no transformed ancestor can trap the fixed overlay
+      if (b.parentElement !== document.body) document.body.appendChild(b);
+      if (!b.querySelector('.ro-scale-title')) {
+        const t = document.createElement('div');
+        t.className = 'ro-scale-title';
+        t.innerHTML = '<i class="ti ti-plug-connected"></i> Connection Settings &middot; إعدادات الاتصال';
+        b.insertBefore(t, b.firstChild);
+      }
+      if (!b.querySelector('.ro-scale-close')) {
+        const c = document.createElement('button');
+        c.type = 'button'; c.className = 'ro-scale-close';
+        c.innerHTML = '<i class="ti ti-x"></i> Close';
+        c.onclick = function () { window.roScaleToggleSettings(); };
+        b.insertBefore(c, b.firstChild);
+      }
+      let bd = document.getElementById('roScaleBackdrop');
+      if (!bd) {
+        bd = document.createElement('div');
+        bd.id = 'roScaleBackdrop'; bd.className = 'ro-scale-backdrop';
+        bd.onclick = function () { window.roScaleToggleSettings(); };
+        document.body.appendChild(bd);
+      }
+      bd.style.display = 'block';
+      b.style.display = 'flex';
+      b.scrollTop = 0;
+    } else {
+      b.style.display = 'none';
+      const bd = document.getElementById('roScaleBackdrop');
+      if (bd) bd.style.display = 'none';
+    }
+  };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { const b = $('roScaleSettings'); if (b && b.style.display !== 'none') window.roScaleToggleSettings(); }
+  });
   function plasticKg() { return Math.max(0, Number(($('roPlasticKg') || {}).value) || 0); }
   function status(txt) { const e = $('roScaleStatus'); if (e) e.textContent = txt; }
   function showWeight() {
@@ -24427,6 +24568,33 @@ setTimeout(() => qrPoll(true), 6000);
   };
   document.addEventListener('DOMContentLoaded', ensureAiCard);
   setTimeout(ensureAiCard, 1500);
+})();
+/* Title Case across the page chrome: first letter of every word capital, the rest lower. */
+(function(){
+  var SEL = 'th,.btn,button,.card-title,.page-title,.section-title,.card-h,h1,h2,h3,h4,label,.nav-item span,.mb-item span,.tab,.kpi-label,.ro-label,.fi-label,.fi-legend,#page-recordorder .ro-right-control-grid span,#page-recordorder .ro-right-control-grid label';
+  var SKIP = /[0-9\u0600-\u06FF]/;
+  var ACRO = {PDF:1,XLSX:1,XLSM:1,KG:1,VAT:1,ID:1,SKU:1,API:1,URL:1,QR:1,USD:1,EGP:1,SAR:1,OEKO:1,TEX:1,PO:1};
+  function tc(s){ return s.replace(/[A-Za-z][A-Za-z'\-]*/g, function(w){ if (ACRO[w.toUpperCase()]) return w.toUpperCase(); return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }); }
+  function run(root){
+    var els = (root || document).querySelectorAll(SEL);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el || (el.closest && el.closest('.no-titlecase'))) continue;
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), jobs = [], n;
+      while ((n = w.nextNode())) {
+        var t = n.nodeValue;
+        if (!t || !/[A-Za-z]/.test(t) || SKIP.test(t) || t.trim().length > 60) continue;
+        var v = tc(t);
+        if (v !== t) jobs.push([n, v]);
+      }
+      for (var j = 0; j < jobs.length; j++) jobs[j][0].nodeValue = jobs[j][1];
+    }
+  }
+  var timer = null;
+  function schedule(){ if (timer) return; timer = setTimeout(function(){ timer = null; try { run(document); } catch (e) {} }, 250); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule); else schedule();
+  try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+  window.fiTitleCase = run;
 })();
 </script>
 </body>
