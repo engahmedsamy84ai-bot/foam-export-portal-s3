@@ -6361,6 +6361,40 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
   #page-recordorder .ro-right-control-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
   #page-recordorder .ro-left-header-panel{width:100%}
 }
+/* ── 7 control rows, one height (row 1 taller by 3 steps, row 3 by 2, row 6 shorter → then all equal) ── */
+@media screen and (min-width:761px){
+  #page-recordorder .ro-right-control-grid{--ro-row-h:50px}
+  #page-recordorder .ro-right-control-grid>*{height:var(--ro-row-h)!important;min-height:var(--ro-row-h)!important;max-height:var(--ro-row-h)!important;overflow:hidden}
+  #page-recordorder .ro-right-control-grid #roScaleSettings{height:auto!important;min-height:0!important}
+}
+#page-recordorder .ro-right-control-grid .ro-order-lookup-bar{display:flex!important;flex-direction:column!important;justify-content:center!important;
+  gap:2px!important;padding:4px 8px!important;grid-template-columns:none!important}
+#page-recordorder .ro-right-control-grid .ro-order-badge-box{height:auto!important;background:none!important;color:#1d4ed8!important;
+  box-shadow:none!important;justify-content:flex-start!important;font-size:9.5px!important;letter-spacing:.3px}
+#page-recordorder .ro-right-control-grid .ro-order-badge-box i{color:#1d4ed8;font-size:12px}
+#page-recordorder .ro-right-control-grid .ro-order-input-wrap{height:26px!important;width:100%!important}
+#page-recordorder .ro-right-control-grid .ro-order-input-wrap input{height:26px!important;font-size:13px!important}
+#page-recordorder #roScaleLive #roScaleWeight{font-size:19px!important;letter-spacing:.4px}
+/* packing: blinks, and fills like its neighbours once pressed */
+.ro-packing-btn{animation:roPackBlink 1.15s ease-in-out infinite;background:#ffffff!important;color:#1d4ed8!important;border:1.6px solid #1d4ed8!important}
+.ro-packing-btn.done{animation:none!important;background:linear-gradient(120deg,#1d4ed8,#0ea5e9)!important;color:#fff!important;border-color:transparent!important}
+@keyframes roPackBlink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(29,78,216,.45)}50%{opacity:.55;box-shadow:0 0 0 6px rgba(29,78,216,0)}}
+/* the controls: colour, glow, motion */
+#page-recordorder .ro-right-control-grid .ro-btn{background-image:linear-gradient(120deg,#1d4ed8,#0ea5e9,#22d3ee,#1d4ed8);background-size:200% 100%;
+  color:#fff;border:0;animation:onbShift 7s linear infinite;box-shadow:0 6px 14px rgba(29,78,216,.25);transition:transform .2s ease}
+#page-recordorder .ro-right-control-grid .ro-btn:hover{transform:translateY(-2px)}
+#page-recordorder .ro-right-control-grid .ro-control-box{background:linear-gradient(135deg,#eff6ff,#e0f2fe);border:1.4px solid #93c5fd;border-radius:11px;
+  animation:roGlowSoft 3.6s ease-in-out infinite}
+@keyframes roGlowSoft{0%,100%{box-shadow:0 0 0 0 rgba(59,130,246,.12)}50%{box-shadow:0 0 0 5px rgba(59,130,246,.10)}}
+/* first letter of every word capital on the page chrome */
+#page-recordorder .ro-right-control-grid .ro-btn span,
+#page-recordorder .ro-right-control-grid .ro-control-box label,
+#page-recordorder .ro-right-control-grid .ro-badge-left,
+#page-recordorder .ro-right-control-grid .ro-scale-tools-ttl,
+#page-recordorder .ro-save-status-pill .ro-status-main{text-transform:capitalize}
+/* Foam / Mattress rows look like the row above them (look only) */
+#page-orders-foam table tbody tr:nth-child(odd),#page-orders-mattress table tbody tr:nth-child(odd){background:#f8fbff}
+#page-orders-foam table tbody tr:hover,#page-orders-mattress table tbody tr:hover{background:#eef6ff}
 /* ── phone: the exporter/importer lines get the full width so nothing is cut ── */
 @media screen and (max-width:760px){
   #page-recordorder .ro-parties-grid{grid-template-columns:1fr!important;gap:12px!important}
@@ -6391,7 +6425,7 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
 #page-quotation .no-form>div:nth-child(4n+3) label{--c:#f59e0b}#page-quotation .no-form>div:nth-child(4n+4) label{--c:#10b981}
 #page-quotation .tbl-wrap thead th{font-size:13px!important;font-weight:900!important;color:#fff!important;-webkit-text-fill-color:#fff;background:linear-gradient(90deg,#2563eb,#c026d3,#ea580c,#059669,#2563eb)!important;background-size:200% 100%!important;animation:fxShift 6s linear infinite}
 /* Record Order Online: the icon strip at the right of each row (1, 2 or 3 icons, per row) */
-.ro-doc-icons{display:flex;gap:5px;align-items:center;justify-content:flex-end;flex-wrap:nowrap}
+.ro-doc-icons{display:flex;gap:5px;align-items:center;justify-content:flex-start;flex-wrap:nowrap}
 .ro-doc-ico{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(15,23,42,.12);
   background:#fff;cursor:pointer;font-size:14px;padding:0;transition:transform .18s,box-shadow .18s}
 .ro-doc-ico:hover{transform:translateY(-2px);box-shadow:0 5px 12px rgba(15,23,42,.18)}
@@ -6697,6 +6731,9 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-clipboard-check"></i></span><span>Order Request</span></div>
           <span class="nav-badge" id="reqOrdNavBadge" style="display:none">0</span>
         </div>
+        <div class="nav-item" data-page="production" onclick="goPage('production')">
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-settings-automation"></i></span><span>Production</span></div>
+        </div>
         <div class="nav-item" id="navRecordOrderItem" data-page="recordorder" onclick="goPage('recordorder')">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-clipboard-plus"></i></span><span>Record Order Online</span></div>
           <span class="nav-badge" id="rordoNavBadge" style="display:none">0</span>
@@ -6706,9 +6743,6 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
         </div>
         <div class="nav-item" data-page="neworder" onclick="goPage('neworder')" style="display:none">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-file-plus"></i></span><span>New Order</span></div>
-        </div>
-        <div class="nav-item" data-page="production" onclick="goPage('production')">
-          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-settings-automation"></i></span><span>Production</span></div>
         </div>
         <div class="nav-item" data-page="packing" onclick="goPage('packing')">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-clipboard-list"></i></span><span>Packing list</span></div>
@@ -7694,9 +7728,9 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
                   <th>Client</th>
                   <th>Destination</th>
                   <th>Export date</th>
-                  <th>Status</th>
                   <th>ORDER</th>
                   <th>Modify Order</th>
+                  <th>Status</th>
                   <th>Delete Order</th>
                 </tr>
               </thead>
@@ -7770,9 +7804,9 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
                   <th>Client</th>
                   <th>Destination</th>
                   <th>Export date</th>
-                  <th>Status</th>
                   <th>ORDER</th>
                   <th>Modify Order</th>
+                  <th>Status</th>
                   <th>Delete Order</th>
                 </tr>
               </thead>
@@ -8243,6 +8277,7 @@ body.printing-rordo-sheet #page-recordorder .ro-top-logo-row .ro-logo-wrapper im
                   <th>PLASTIC WEIGHT (KG)</th>
                   <th>GROSS WEIGHT (KG)</th>
                   <th>PACKING REPORT</th>
+                  <th>Packing Time</th>
                   <th>UPDATE STATUS</th>
                   <th>Progress</th>
                 </tr>
@@ -13851,7 +13886,7 @@ function computePageVisibility(me) {
     pageVisible.tracking = true;
   }
   const roNav = document.getElementById('navRecordOrderItem');
-  const anchorNav = document.querySelector('.nav-item[data-page="clientrequests"]');
+  const anchorNav = document.querySelector('.nav-item[data-page="production"]');   // Production sits above Record Order Online
   if (!isClientSelfAccount && roNav && anchorNav && anchorNav.parentNode) {
     anchorNav.after(roNav);
   }
@@ -14754,9 +14789,9 @@ function renderOrdersCategoryBlock(cfg) {
         <td>${canFullOrd
           ? `<input class="fi" type="date" value="${isoFromDisplay(o.expDate)}" style="padding:5px 8px;font-size:11.5px;width:150px" onchange="updateExportDate('${o.ordNo}', this.value)">`
           : o.expDate}</td>
-        <td>${statusAnimHtml(curStatus)}</td>
         <td><button class="btn-outline" type="button" onclick="downloadOrder('${o.ordNo}')" title="Download the order file sent by the client" style="padding:5px 12px;font-size:11.5px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap"><i class="ti ti-file-download"></i>Download File</button></td>
         <td><div class="odl-row">${(hasPageWrite('orders') || hasPageWrite('packing')) ? `<button class="btn-outline" type="button" onclick="triggerReplaceFile('${o.ordNo}')" style="padding:5px 12px;font-size:11.5px"><i class="ti ti-upload"></i>Upload File</button>` : ''}${orderDocPairHtml(o.ordNo, reqNoVal)}</div></td>
+        <td>${statusAnimHtml(curStatus)}</td>
         <td>${canFullOrd ? `<button class="btn-outline" type="button" onclick="deleteOrder('${o.ordNo}')" style="padding:5px 12px;font-size:11.5px;color:#e11d48;border-color:#fecdd3"><i class="ti ti-trash"></i>Delete</button>` : ''}</td>
       </tr>
     `;
@@ -14816,6 +14851,16 @@ function updateOrderStatus(ordNo, newStatus) {
   showToast(`Order ${ordNo} → ${order.progress}% ${cleanStage}`);
 }
 
+// When the sheet of this order was sent from the Packing button in Record Order Online (full date + time)
+function packingSentStamp(o) {
+  const no = String((o && o.ordNo) || '').toUpperCase();
+  if (!no) return '—';
+  const list = Array.isArray(recordOrdersOnlineList) ? recordOrdersOnlineList : [];
+  const hit = list.find(r => String(r.ordNo || '').toUpperCase() === no) || null;
+  const stamp = (hit && hit.packingSentAt) || (o && (o.packingSentAt || o.packingSentAtLabel)) || '';
+  return stamp || '—';
+}
+
 // PACKING LIST PAGE: UPDATE STATUS before Progress with 88% Sea Freight and 100% Delivered
 function renderPackingTable() {
   const tbody = document.getElementById('packingTableBody');
@@ -14854,6 +14899,7 @@ function renderPackingTable() {
       <td><strong>${Number(o.plasticKg || 0).toLocaleString()}</strong></td>
       <td><strong>${Number(o.grossKg || 0).toLocaleString()}</strong></td>
       <td><div style="display:flex;gap:4px;flex-wrap:wrap"><button class="btn-outline" type="button" onclick="reportPackingFile('${o.ordNo}')"><i class="ti ti-file-type-pdf"></i>Packing.pdf</button><button class="btn-outline" type="button" onclick="reportPackingXlsm('${o.ordNo}')"><i class="ti ti-file-spreadsheet"></i>Packing.xlsm</button></div></td>
+      <td class="pack-time-cell" style="font-size:9.5px;white-space:nowrap;color:#334155">${fiEsc(packingSentStamp(o))}</td>
       <td>
         <select class="fi" style="padding:3px 4px;font-size:9px;width:auto" ${canFullPack ? '' : 'disabled'} onchange="updateOrderStatus('${o.ordNo}', this.value)">
           ${extraPackStage}
@@ -19570,6 +19616,7 @@ async function confirmTransferRecordToPacking() {
     }
     if (res && res.record) {
       const rIdx = recordOrdersOnlineList.findIndex(x => String(x.rordoNo || '').toUpperCase() === String(res.record.rordoNo || '').toUpperCase());
+      res.record.packingSentAt = res.record.packingSentAt || new Date().toLocaleString('en-GB', { weekday: 'long', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).replace(',', ' —');
       if (rIdx >= 0) recordOrdersOnlineList[rIdx] = res.record;
     }
     refreshUI();
@@ -19659,7 +19706,7 @@ function renderRecordOrdersOnlineTable() {
           <button type="button" class="icon-btn" title="View Order" onclick="viewRecordOrderOnline('${escRo(ro.rordoNo)}')"><i class="ti ti-eye"></i></button>
           ${canEdit ? `<button type="button" class="icon-btn" title="Edit & Update in Packing Sheet" onclick="editRecordOrderOnline('${escRo(ro.rordoNo)}')"><i class="ti ti-edit"></i></button>` : ''}
           ${canEdit ? `<button type="button" class="icon-btn del" title="Delete Order" onclick="deleteRecordOrderOnlineEntry('${escRo(ro.rordoNo)}')"><i class="ti ti-trash"></i></button>` : ''}
-          ${canEdit ? `<button type="button" class="badge bi" title="Send to Packing (PDF & XLSM)" style="border:none;cursor:pointer;padding:5px 9px;font-size:11px;display:inline-flex;align-items:center;gap:4px" onclick="openSendToPackingModal('${escRo(ro.rordoNo)}')"><i class="ti ti-package-export"></i> Packing</button>` : ''}
+          ${canEdit ? `<button type="button" class="badge bi ro-packing-btn" title="Send to Packing (PDF & XLSM)" style="border:none;cursor:pointer;padding:5px 9px;font-size:11px;display:inline-flex;align-items:center;gap:4px" onclick="this.classList.add('done');openSendToPackingModal('${escRo(ro.rordoNo)}')"><i class="ti ti-package-export"></i> Packing</button>` : ''}
         </div>
       </td>
     </tr>`;
