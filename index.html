@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Foam Industries — Global Export Portal (S3)</title>
 <!-- BUILD: 2026-12-18-quoxlsx-v1 -->
-<script>window.APP_BUILD="2026-12-18-quoxlsx-v1";</script>
+<script>window.APP_BUILD="2026-12-18-portal-v9";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -6750,6 +6750,66 @@ th,.btn,button,.card-title,.page-title,.section-title,.card-h,h1,h2,h3,h4,label,
     font-size:10.5px!important;white-space:normal!important;line-height:1.2!important;text-align:center!important;
     max-width:100%!important;overflow:visible!important}
 }
+/* ═══ this round: pastel frosted headers, panel title centred, badge/field fixes ═══ */
+/* headers: pastel frosted glass, same everywhere, dark text so it stays readable */
+.tbl-head,
+#page-orderrequest .section-card-header,
+#page-orders-foam table thead th,#page-orders-mattress table thead th,#page-orderrequest table thead th,
+#page-production table thead th,#page-packing table thead th,#page-completeshipment table thead th,
+#page-clientrequests table thead th,#page-dashboard table thead th,#page-myorder table thead th,
+#page-blocks table thead th,#page-users table thead th,#page-quotation table thead th,#page-recordorder table thead th,
+body #page-quotation .tbl-wrap thead th{
+  background:linear-gradient(90deg,rgba(219,234,254,.72),rgba(233,228,255,.72),rgba(254,243,199,.72),rgba(209,250,229,.72),rgba(219,234,254,.72))!important;
+  background-size:200% 100%!important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.45)!important;backdrop-filter:blur(10px) saturate(1.45)!important;
+  color:#0b2545!important;-webkit-text-fill-color:#0b2545!important;
+  border:0!important;border-right:0!important;border-bottom:1.5px solid rgba(37,99,235,.28)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px rgba(37,99,235,.07)!important;
+  animation:fxShift 26s linear infinite!important;text-shadow:0 1px 0 rgba(255,255,255,.65)!important}
+.tbl-head,.tbl-head *,#page-orderrequest .section-card-header,#page-orderrequest .section-card-header *{
+  color:#0b2545!important;-webkit-text-fill-color:#0b2545!important}
+.tbl-head .btn-outline,.tbl-head button,#page-orderrequest .section-card-header .tag-badge{
+  background:rgba(255,255,255,.88)!important;border:1px solid rgba(37,99,235,.32)!important;
+  color:#1d4ed8!important;-webkit-text-fill-color:#1d4ed8!important;border-radius:9px!important;padding:2px 9px!important;font-size:11px!important}
+.tbl-head .btn-outline *,.tbl-head button *,#page-orderrequest .section-card-header .tag-badge *{
+  color:#1d4ed8!important;-webkit-text-fill-color:#1d4ed8!important}
+/* Record Order Online: numbers centred in Package No. / Print Package No., Save Data bigger */
+#page-recordorder .ro-right-control-grid .ro-control-box input{text-align:center!important;margin-left:0!important;margin-right:0!important}
+#page-recordorder .ro-right-control-grid .ro-save-row #roSaveBtnLabel{font-size:16.5px!important;font-weight:900!important;letter-spacing:.2px}
+body #page-quotation .tbl-wrap thead th{padding:7px 8px!important;height:34px!important}
+/* the gear panel: title centred + coloured, everything else on the LEFT, Close alive */
+#roScaleSettings .ro-scale-head{flex:0 0 100%!important;display:flex!important;align-items:center!important;gap:10px!important;
+  padding:0 0 8px!important;margin:0 0 2px!important;border-bottom:2px solid #1d4ed8!important}
+#roScaleSettings .ro-scale-title{flex:1 1 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:8px!important;text-align:center!important;font-size:15.5px!important;font-weight:900!important;padding:0!important;margin:0!important;
+  border:0!important;line-height:1.25!important;
+  background:linear-gradient(90deg,#1d4ed8,#c026d3,#ea580c,#059669,#1d4ed8)!important;background-size:200% 100%!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;animation:fxShift 7s linear infinite!important}
+#roScaleSettings .ro-scale-title i{-webkit-text-fill-color:#1d4ed8!important;color:#1d4ed8!important;font-size:17px!important}
+#roScaleSettings .ro-scale-close{position:static!important;flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;gap:6px!important;
+  font-size:12px!important;font-weight:900!important;font-family:inherit!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;border:0!important;border-radius:11px!important;padding:7px 13px!important;cursor:pointer!important;
+  background:linear-gradient(120deg,#ef4444,#f97316,#ef4444)!important;background-size:200% 100%!important;
+  animation:roCloseShift 5s linear infinite,roCloseGlow 2.2s ease-in-out infinite!important;transition:transform .18s ease!important}
+#roScaleSettings .ro-scale-close i{-webkit-text-fill-color:#fff!important;color:#fff!important;font-size:15px!important}
+#roScaleSettings .ro-scale-close:hover{transform:translateY(-2px) scale(1.04)!important}
+@keyframes roCloseShift{0%{background-position:0 50%}100%{background-position:200% 50%}}
+@keyframes roCloseGlow{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.42)}50%{box-shadow:0 0 0 9px rgba(239,68,68,0)}}
+#roScaleSettings label.ro-scale-chk{justify-content:flex-start!important;text-align:left!important;align-items:flex-start!important;gap:8px!important}
+#roScaleSettings label.ro-scale-chk input[type="checkbox"]{flex:0 0 auto!important;margin:3px 0 0 0!important}
+#roScaleSettings label.ro-scale-chk .ro-scale-mini{flex:0 0 auto!important}
+@media (min-width:561px){
+  #roScaleSettings .ro-scale-head{position:relative!important;height:40px!important;padding:0!important;align-items:center!important}
+  #roScaleSettings .ro-scale-title{position:absolute!important;left:0!important;right:0!important;top:0!important;height:100%!important}
+  #roScaleSettings .ro-scale-close{position:absolute!important;right:0!important;top:50%!important;transform:translateY(-50%)!important}
+  #roScaleSettings .ro-scale-close:hover{transform:translateY(-50%) scale(1.04)!important}
+}
+@media (max-width:560px){
+  #roScaleSettings .ro-scale-head{flex-wrap:wrap!important}
+  #roScaleSettings .ro-scale-title{flex:1 1 100%!important;order:2!important;font-size:14px!important}
+  #roScaleSettings .ro-scale-close{order:1!important;margin-left:auto!important}
+}
 </style>
 </head>
 <body>
@@ -8261,7 +8321,7 @@ th,.btn,button,.card-title,.page-title,.section-title,.card-h,h1,h2,h3,h4,label,
                 <!-- Row 2: Copy + Print Preview -->
                 <button type="button" class="ro-btn ro-btn-copy" id="roBtnCopyNext" onclick="copyRoToNextPackageAndPrint(this)">
                   <i class="ti ti-copy-plus"></i>
-                  <span>Copy To Next Package + Print Preview</span>
+                  <span>Copy To Next Package</span>
                 </button>
 
                 <button type="button" class="ro-btn ro-btn-print" id="roBtnPrintPkg" onclick="printRoSelectedPackage(this)">
@@ -19919,6 +19979,32 @@ async function transferRecordOrderOnline(rordoNo) {
   openSendToPackingModal(rordoNo);
 }
 
+// A downloaded order request is handled: the mark is written to the OrderRequests sheet (downloadedAt),
+// so the badge counts what is still pending and stays down after a reload.
+async function markOrderRequestDownloaded(reqNo) {
+  const rn = String(reqNo || '').trim().toUpperCase();
+  if (!rn) return;
+  const rec = (orderRequestsList || []).find(r => String(r.reqNo || '').trim().toUpperCase() === rn);
+  if (rec && rec.downloadedAt) return;
+  try {
+    const res = await api('markOrderRequestDownloaded', { reqNo: rn }, true);
+    const at = (res && res.downloadedAt) || new Date().toLocaleString('en-GB');
+    if (rec) rec.downloadedAt = at;
+    const badge = document.getElementById('reqOrdNavBadge');
+    const pending = (orderRequestsList || []).filter(r => !r.downloadedAt).length;
+    if (badge) { badge.textContent = String(Math.max(0, pending)); badge.style.display = pending ? '' : 'none'; }
+    const link = document.querySelector('#crTableBody a[onclick*="' + rn + '"]');
+    if (link && !link.parentElement.querySelector('.req-dl-mark')) {
+      const mk = document.createElement('div');
+      mk.className = 'req-dl-mark';
+      mk.style.cssText = 'font-size:9.5px;color:#059669;font-weight:900;margin-top:3px';
+      mk.innerHTML = '<i class="ti ti-check"></i> Downloaded';
+      link.insertAdjacentElement('afterend', mk);
+    }
+    if (typeof savePortalCache === 'function' && typeof currentLoggedUser !== 'undefined') savePortalCache(currentLoggedUser);
+  } catch (e) { showToast('Could not mark the request as downloaded: ' + (e && e.message ? e.message : e), 'error'); }
+}
+
 function renderRecordOrdersOnlineTable() {
   populateRoOrderDatalist();
   const list = (Array.isArray(recordOrdersOnlineList) ? recordOrdersOnlineList : []).slice();
@@ -19933,7 +20019,7 @@ function renderRecordOrdersOnlineTable() {
 
   const navBadge = document.getElementById('rordoNavBadge');
   if (navBadge) {
-    const pend = list.filter(x => !/^packing/i.test(String(x.status || ''))).length;   // orders already sent to Packing are not counted
+    const pend = list.filter(x => !/^packing/i.test(String(x.status || '')) && !x.packingSentAt).length;   // sent to Packing = handled, so it leaves the badge
     navBadge.textContent = String(pend);
     navBadge.style.display = pend ? 'inline-block' : 'none';
   }
@@ -20808,9 +20894,10 @@ try {
       const tbody = document.getElementById('crTableBody');
       const badge = document.getElementById('reqOrdNavBadge');
       const all = (Array.isArray(orderRequestsList) ? orderRequestsList : []).slice().sort((a, b) => reqSeq(b) - reqSeq(a));
+      const pendingReq = all.filter(r => !r.downloadedAt).length;   // a request leaves the badge once its file was downloaded
       if (badge) {
-        badge.textContent = String(all.length);
-        badge.style.display = all.length ? '' : 'none';
+        badge.textContent = String(Math.max(0, pendingReq));
+        badge.style.display = pendingReq ? '' : 'none';
       }
 
       const foamCnt = all.filter(r => /^mattress$/i.test(String(r.category || '')) === false && (/^FORD-/i.test(String(r.ordNo || '')) || /^foam$/i.test(String(r.category || '')) || !/^MORD-/i.test(String(r.ordNo || '')))).length;
@@ -20866,8 +20953,11 @@ try {
         const typeBadge = isMat
           ? '<span class="badge bv"><i class="ti ti-bed"></i> Mattress</span>'
           : '<span class="badge bi"><i class="ti ti-layers-intersect"></i> Foam</span>';
+        const dlMark = r.downloadedAt
+          ? '<div style="font-size:9.5px;color:#059669;font-weight:900;margin-top:3px"><i class="ti ti-check"></i> Downloaded</div>'
+          : '';
         const fileHtml = r.fileLink
-          ? `<a class="btn-outline" href="${safeUrl(r.fileLink)}" target="_blank" rel="noopener" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-download"></i>${fiEsc(r.fileName || 'Order File')}</a>`
+          ? `<a class="btn-outline" href="${safeUrl(r.fileLink)}" target="_blank" rel="noopener" onclick="markOrderRequestDownloaded('${r.reqNo}')" style="padding:4px 8px;font-size:11px"><i class="ti ti-file-download"></i>${fiEsc(r.fileName || 'Order File')}</a>${dlMark}`
           : (r.fileName || '—');
         const delBtn = canDel
           ? `<button class="icon-btn del" type="button" onclick="deleteAdminOrderRequest('${r.reqNo}','${r.ordNo || ''}')" title="Delete order request, linked order, files &amp; number"><i class="ti ti-trash"></i></button>`
@@ -24241,18 +24331,20 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
       // move it out of the sheet so no transformed ancestor can trap the fixed overlay
       if (b.parentElement !== document.body) document.body.appendChild(b);
       roScaleDecorate(b);
-      if (!b.querySelector('.ro-scale-title')) {
+      let head = b.querySelector('.ro-scale-head');
+      if (!head) { head = document.createElement('div'); head.className = 'ro-scale-head'; b.insertBefore(head, b.firstChild); }
+      if (!head.querySelector('.ro-scale-title')) {
         const t = document.createElement('div');
         t.className = 'ro-scale-title';
-        t.innerHTML = '<i class="ti ti-plug-connected"></i> Connection Settings &middot; إعدادات الاتصال';
-        b.insertBefore(t, b.firstChild);
+        t.innerHTML = '<i class="ti ti-plug-connected"></i><span>Connection Settings &middot; إعدادات الاتصال</span>';
+        head.appendChild(t);
       }
-      if (!b.querySelector('.ro-scale-close')) {
+      if (!head.querySelector('.ro-scale-close')) {
         const c = document.createElement('button');
         c.type = 'button'; c.className = 'ro-scale-close';
-        c.innerHTML = '<i class="ti ti-x"></i> Close';
+        c.innerHTML = '<i class="ti ti-circle-x"></i><span>Close</span>';
         c.onclick = function () { window.roScaleToggleSettings(); };
-        b.insertBefore(c, b.firstChild);
+        head.appendChild(c);
       }
       let bd = document.getElementById('roScaleBackdrop');
       if (!bd) {
