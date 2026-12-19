@@ -9193,6 +9193,111 @@ document.addEventListener('DOMContentLoaded', function(){
 }
 </style>
 
+<style id="dashChartsV2">
+/* ═══ DASHBOARD · CHART CARDS (v2) ═══
+   Hand-drawn SVG charts, no library. Each card carries a small chart-type
+   switch, so the dashboard can show a different chart in the same slot. */
+#page-dashboard .dc-card{padding:14px 14px 12px;display:flex;flex-direction:column}
+#dcStageRegions{flex:1 1 auto}
+.dc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.dc-head-txt{min-width:0}
+.dc-title{display:block;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:.1px;line-height:1.35}
+.dc-sub{display:block;font-size:10.5px;font-weight:600;color:var(--ink-4);margin-top:2px;line-height:1.3}
+.dc-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dc-switch{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:999px;
+  background:rgba(241,245,249,.92);border:1px solid rgba(15,23,42,.08)}
+.dc-sw{width:27px;height:23px;border:0;border-radius:999px;background:transparent;color:#7c8798;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+  transition:background .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease}
+.dc-sw svg{width:14px;height:14px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dc-sw:hover{color:var(--royal);background:rgba(255,255,255,.85)}
+.dc-sw.on{background:#fff;color:var(--royal);box-shadow:0 1px 4px rgba(15,23,42,.16),0 0 0 1px rgba(29,78,216,.10)}
+.dc-sw:active{transform:scale(.94)}
+
+.dc-stage{position:relative;border-radius:12px;padding:4px 2px 0;
+  background:linear-gradient(180deg,#ffffff 0%,#f7f9fc 100%);
+  border:1px solid rgba(15,23,42,.07);overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.dc-svg{display:block;width:100%;height:auto}
+#dcStageShipments{min-height:222px}
+#dcStageRegions{display:flex;align-items:center;justify-content:center;min-height:196px}
+
+.dc-grid{stroke:rgba(148,163,184,.26);stroke-width:1;stroke-dasharray:3 4}
+.dc-axis-line{stroke:rgba(148,163,184,.45);stroke-dasharray:none}
+.dc-y,.dc-x{font-size:9.5px;font-weight:700;fill:#94a3b8;font-family:inherit}
+.dc-x{font-size:10px;fill:#64748b}
+.dc-x.on{fill:var(--royal);font-weight:800}
+.dc-empty{font-size:11px;font-weight:700;fill:#94a3b8}
+.dc-col-active{fill:rgba(29,78,216,.055)}
+.dc-hit{cursor:pointer}
+.dc-dim{opacity:.34}
+
+.dc-bar{transition:opacity .18s ease,filter .18s ease}
+.dc-hit:hover ~ .dc-bar{filter:brightness(1.06)}
+@keyframes dcRise{from{transform:scaleY(.3);opacity:.55}to{transform:scaleY(1);opacity:1}}
+.dc-bar-anim{transform-box:fill-box;transform-origin:bottom;animation:dcRise .62s cubic-bezier(.22,1,.36,1) both}
+@keyframes dcDraw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+.dc-line{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dc-line-anim{stroke-dasharray:1400;animation:dcDraw 1s ease-out both}
+.dc-area{stroke:none}
+.dc-dot{transition:r .16s ease,stroke-width .16s ease}
+.dc-cross{stroke:rgba(29,78,216,.35);stroke-width:1;stroke-dasharray:3 3}
+
+.dc-donut-track{stroke:rgba(226,232,240,.85)}
+.dc-arc{transition:stroke-width .18s ease,opacity .18s ease;cursor:pointer}
+@keyframes dcSweep{from{opacity:.3}to{opacity:1}}
+.dc-arc-anim{animation:dcSweep .5s ease-out both}
+.dc-donut-num{font-size:23px;font-weight:800;fill:#0f172a;font-family:inherit}
+.dc-donut-lbl{font-size:9.5px;font-weight:700;fill:#94a3b8;letter-spacing:.4px;text-transform:uppercase}
+.dc-leg{cursor:pointer;transition:opacity .16s ease}
+.dc-leg-l{font-size:11px;font-weight:700;fill:#334155}
+.dc-leg-v{font-size:11px;font-weight:800;fill:#0f172a}
+.dc-svg.is-hover .dc-leg:not(.on){opacity:.45}
+.dc-svg.is-hover .dc-arc:not(.on){opacity:.4}
+.dc-arc.on{stroke-width:26}
+.dc-row-track{fill:rgba(226,232,240,.72)}
+@keyframes dcWipe{from{transform:scaleX(.3)}to{transform:scaleX(1)}}
+.dc-row-anim{transform-box:fill-box;transform-origin:left;animation:dcWipe .7s cubic-bezier(.22,1,.36,1) both}
+.dc-seg{cursor:pointer;transition:opacity .16s ease}
+.dc-svg.is-hover .dc-seg:not(.on){opacity:.45}
+
+.dc-tip{position:absolute;z-index:12;min-width:150px;padding:8px 10px;border-radius:11px;
+  background:rgba(9,20,38,.95);color:#e2e8f0;border:1px solid rgba(56,189,248,.30);
+  box-shadow:0 14px 30px rgba(9,20,38,.34);font-size:10.5px;font-weight:600;line-height:1.45;
+  pointer-events:none;opacity:0;transform:translateY(-3px) scale(.97);
+  transition:opacity .14s ease,transform .16s cubic-bezier(.34,1.56,.64,1)}
+.dc-tip.show{opacity:1;transform:translateY(0) scale(1)}
+.dc-tip-h{font-size:10.5px;font-weight:800;color:#7dd3fc;margin-bottom:4px;letter-spacing:.2px}
+.dc-tip-r{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dc-tip-d{width:8px;height:8px;border-radius:3px;flex:0 0 8px}
+.dc-tip-l{flex:1;color:#cbd5e1}
+.dc-tip-r strong{font-weight:800;color:#fff}
+.dc-tip-p{width:34px;text-align:right;color:#94a3b8;font-weight:700}
+.dc-tip-f{margin-top:5px;padding-top:5px;border-top:1px solid rgba(148,163,184,.22);color:#7dd3fc;font-weight:800}
+
+.dc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}
+.dc-readout{font-size:10.5px;font-weight:700;color:var(--ink-4);line-height:1.35}
+.dc-readout.live{color:var(--royal)}
+
+@media (max-width:900px){
+  #page-dashboard .dc-card{padding:12px 11px 10px}
+  .dc-title{font-size:12px}
+  .dc-readout{font-size:10px}
+  #dcStageRegions{min-height:0}
+}
+@media (max-width:640px){
+  .dc-head{gap:8px}
+  .dc-tools{width:100%;justify-content:space-between}
+  .dc-switch{padding:2px}
+  .dc-sw{width:30px;height:26px}
+  .dc-sw svg{width:15px;height:15px}
+  .dc-foot{flex-direction:column;align-items:flex-start;gap:6px}
+}
+@media (prefers-reduced-motion: reduce){
+  .dc-bar-anim,.dc-line-anim,.dc-arc-anim,.dc-row-anim{animation:none!important}
+}
+</style>
+
       <!-- ── PAGE 1: DASHBOARD ── -->
       <div class="page active" id="page-dashboard">
         <div class="page-header">
@@ -9293,45 +9398,49 @@ document.addEventListener('DOMContentLoaded', function(){
         </div>
 
         <div class="charts-row">
-          <div class="card">
-            <div class="c-title">
-              <span id="barChartTitle">Monthly Shipments (Foam , Mattress vs Plastic ) - 2026</span>
-              <div class="chart-head-pills">
+          <div class="card dc-card" id="dcCardShipments">
+            <div class="dc-head">
+              <div class="dc-head-txt">
+                <span class="dc-title" id="barChartTitle">Monthly Shipments (Foam, Mattress vs Plastic) - 2026</span>
+                <span class="dc-sub" id="dcShipmentsSub">KG shipped per month · tap a month for the full breakdown</span>
+              </div>
+              <div class="dc-tools">
                 <span class="chart-auto-pill" id="dashAutoSyncChip" title="Auto-synced with Google Sheets &amp; Google Drive"><i class="ti ti-cloud-check"></i><span>Auto · Sheets &amp; Drive</span></span>
                 <span class="badge ba" id="barChartScope">All Clients</span>
+                <div class="dc-switch" data-slot="shipments" role="tablist" aria-label="Shipments chart type">
+                  <button type="button" class="dc-sw on" data-type="bars" role="tab" aria-selected="true" title="Grouped bars" aria-label="Grouped bars" onclick="setDashChartType('shipments','bars')"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/><path d="M2.5 20h19"/></svg></button>
+                  <button type="button" class="dc-sw" data-type="stacked" role="tab" aria-selected="false" title="Stacked bars" aria-label="Stacked bars" onclick="setDashChartType('shipments','stacked')"><svg viewBox="0 0 24 24"><rect x="4.5" y="9" width="6" height="11" rx="1.6"/><path d="M4.5 14h6"/><rect x="13.5" y="4" width="6" height="16" rx="1.6"/><path d="M13.5 11h6"/></svg></button>
+                  <button type="button" class="dc-sw" data-type="area" role="tab" aria-selected="false" title="Trend area" aria-label="Trend area" onclick="setDashChartType('shipments','area')"><svg viewBox="0 0 24 24"><path d="M3 16.5l5-5 3.5 2.5 4.5-6.5 5 4.5"/><path d="M3 20.5h18"/></svg></button>
+                </div>
               </div>
             </div>
-            <div class="bars-stage">
-              <div class="bars-gridlines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-              <div class="bars" id="monthlyBarsContainer"></div>
-            </div>
-            <div class="bar-legend">
+            <div class="dc-stage" id="dcStageShipments"></div>
+            <div class="dc-foot">
               <div class="bl-group">
-                <button type="button" class="bl-item" data-series="foam" onclick="toggleChartSeries('foam', this)"><div class="bl-dot" style="background:linear-gradient(180deg,#3b82f6,#1d4ed8)"></div><span>Foam KG</span></button>
-                <button type="button" class="bl-item" data-series="mattress" onclick="toggleChartSeries('mattress', this)"><div class="bl-dot" style="background:linear-gradient(180deg,#a855f7,#7c3aed)"></div><span>Mattress KG</span></button>
+                <button type="button" class="bl-item" data-series="foam" onclick="toggleChartSeries('foam', this)"><div class="bl-dot" style="background:linear-gradient(180deg,#60a5fa,#1d4ed8)"></div><span>Foam KG</span></button>
+                <button type="button" class="bl-item" data-series="mattress" onclick="toggleChartSeries('mattress', this)"><div class="bl-dot" style="background:linear-gradient(180deg,#c084fc,#7c3aed)"></div><span>Mattress KG</span></button>
                 <button type="button" class="bl-item" data-series="plas" onclick="toggleChartSeries('plas', this)"><div class="bl-dot" style="background:linear-gradient(180deg,#38bdf8,#0284c7)"></div><span>Plastic KG</span></button>
               </div>
-              <span style="font-size:11px;font-weight:700;color:var(--ink-4)" id="barHoverReadout">Hover or tap any month for live KG breakdown</span>
+              <span class="dc-readout" id="barHoverReadout">Hover or tap any month for the full breakdown</span>
             </div>
           </div>
 
-          <div class="card">
-            <div class="c-title">
-              <span>Clients by region</span>
-              <span class="badge bi" id="regionScopeBadge">Global</span>
+          <div class="card dc-card" id="dcCardRegions">
+            <div class="dc-head">
+              <div class="dc-head-txt">
+                <span class="dc-title">Clients by region</span>
+                <span class="dc-sub" id="dcRegionsSub">Active accounts by region</span>
+              </div>
+              <div class="dc-tools">
+                <span class="badge bi" id="regionScopeBadge">Global</span>
+                <div class="dc-switch" data-slot="regions" role="tablist" aria-label="Region chart type">
+                  <button type="button" class="dc-sw on" data-type="donut" role="tab" aria-selected="true" title="Donut" aria-label="Donut" onclick="setDashChartType('regions','donut')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/></svg></button>
+                  <button type="button" class="dc-sw" data-type="bars" role="tab" aria-selected="false" title="Bars" aria-label="Bars" onclick="setDashChartType('regions','bars')"><svg viewBox="0 0 24 24"><path d="M4 6.5h12M4 12h17M4 17.5h8"/></svg></button>
+                  <button type="button" class="dc-sw" data-type="split" role="tab" aria-selected="false" title="Share bar" aria-label="Share bar" onclick="setDashChartType('regions','split')"><svg viewBox="0 0 24 24"><rect x="2.5" y="9" width="19" height="6" rx="3"/><path d="M9 9v6M15 9v6"/></svg></button>
+                </div>
+              </div>
             </div>
-            <div class="donut-area">
-              <svg class="donut-svg" viewBox="0 0 72 72">
-                <circle cx="36" cy="36" r="24" fill="none" stroke="#e2e8f0" stroke-width="11"/>
-                <circle id="donutArc1" cx="36" cy="36" r="24" fill="none" stroke="#1d4ed8" stroke-width="11" stroke-dasharray="62 89" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 36 36)"/>
-                <circle id="donutArc2" cx="36" cy="36" r="24" fill="none" stroke="#06b6d4" stroke-width="11" stroke-dasharray="36 89" stroke-dashoffset="-62" stroke-linecap="round" transform="rotate(-90 36 36)"/>
-                <circle id="donutArc3" cx="36" cy="36" r="24" fill="none" stroke="#10b981" stroke-width="11" stroke-dasharray="22 89" stroke-dashoffset="-98" stroke-linecap="round" transform="rotate(-90 36 36)"/>
-                <circle id="donutArc4" cx="36" cy="36" r="24" fill="none" stroke="#f59e0b" stroke-width="11" stroke-dasharray="14 89" stroke-dashoffset="-120" stroke-linecap="round" transform="rotate(-90 36 36)"/>
-                <text id="donutCenterNum" x="36" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">0</text>
-                <text id="donutCenterLbl" x="36" y="46" text-anchor="middle" font-size="7" font-weight="700" fill="#64748b">clients</text>
-              </svg>
-              <div class="donut-legend" id="donutLegendContainer"></div>
-            </div>
+            <div class="dc-stage" id="dcStageRegions"></div>
           </div>
         </div>
 
@@ -16738,6 +16847,508 @@ function toggleChartSeries(series, btnEl) {
   updateDashboard();
 }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   DASHBOARD CHART ENGINE — hand-drawn SVG, no library, no network.
+   Two slots (shipments / regions). Each slot can show a different chart
+   type; the choice is remembered per browser. Adding a chart type is one
+   entry in DC_TYPES plus one renderer function.
+   ══════════════════════════════════════════════════════════════════════════ */
+var DC_SERIES = [
+  { key: 'foam',     label: 'Foam KG',     top: '#60a5fa', base: '#1d4ed8', rgb: '29,78,216'  },
+  { key: 'mattress', label: 'Mattress KG', top: '#c084fc', base: '#7c3aed', rgb: '124,58,237' },
+  { key: 'plas',     label: 'Plastic KG',  top: '#38bdf8', base: '#0284c7', rgb: '2,132,199'  }
+];
+var DC_REGION_COLORS = ['#1d4ed8', '#06b6d4', '#10b981', '#f59e0b'];
+var DC_TYPES = { shipments: ['bars', 'stacked', 'area'], regions: ['donut', 'bars', 'split'] };
+var DC_TYPE_LABEL = {
+  bars: 'Grouped bars', stacked: 'Stacked bars', area: 'Trend area',
+  donut: 'Donut', split: 'Share bar'
+};
+var dcChartType = { shipments: 'bars', regions: 'donut' };
+var _dcCtx = null;
+var _dcResizeTimer = null;
+
+(function dcLoadPrefs() {
+  try {
+    var raw = localStorage.getItem('foam_dash_chart_types');
+    if (!raw) return;
+    var saved = JSON.parse(raw) || {};
+    Object.keys(DC_TYPES).forEach(function (slot) {
+      if (saved[slot] && DC_TYPES[slot].indexOf(saved[slot]) >= 0) dcChartType[slot] = saved[slot];
+    });
+  } catch (e) {}
+})();
+
+function dcSavePrefs() {
+  try { localStorage.setItem('foam_dash_chart_types', JSON.stringify(dcChartType)); } catch (e) {}
+}
+
+function setDashChartType(slot, type) {
+  if (!DC_TYPES[slot] || DC_TYPES[slot].indexOf(type) < 0) return;
+  dcChartType[slot] = type;
+  dcSavePrefs();
+  document.querySelectorAll('.dc-switch[data-slot="' + slot + '"] .dc-sw').forEach(function (b) {
+    b.classList.toggle('on', b.getAttribute('data-type') === type);
+    b.setAttribute('aria-selected', b.getAttribute('data-type') === type ? 'true' : 'false');
+  });
+  dcRenderAll();
+}
+
+function dcSyncSwitches() {
+  Object.keys(DC_TYPES).forEach(function (slot) {
+    document.querySelectorAll('.dc-switch[data-slot="' + slot + '"] .dc-sw').forEach(function (b) {
+      var on = b.getAttribute('data-type') === dcChartType[slot];
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  });
+}
+
+/* ── small helpers ─────────────────────────────────────────────────────── */
+function dcFmt(n) {
+  n = Number(n) || 0;
+  if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M';
+  if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, '') + 'k';
+  return String(Math.round(n));
+}
+function dcFull(n) { return (Number(n) || 0).toLocaleString(); }
+function dcNiceMax(v) {
+  if (!(v > 0)) return 10;
+  var exp = Math.pow(10, Math.floor(Math.log(v) / Math.LN10));
+  var f = v / exp;
+  var steps = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+  var step = 10;
+  for (var k = 0; k < steps.length; k++) { if (f <= steps[k]) { step = steps[k]; break; } }
+  return step * exp;
+}
+function dcBarPath(x, y, w, h, r) {
+  if (h <= 0.4 || w <= 0) return '';
+  r = Math.min(r, w / 2, h);
+  return 'M' + x.toFixed(2) + ',' + (y + h).toFixed(2) +
+    ' L' + x.toFixed(2) + ',' + (y + r).toFixed(2) +
+    ' Q' + x.toFixed(2) + ',' + y.toFixed(2) + ' ' + (x + r).toFixed(2) + ',' + y.toFixed(2) +
+    ' L' + (x + w - r).toFixed(2) + ',' + y.toFixed(2) +
+    ' Q' + (x + w).toFixed(2) + ',' + y.toFixed(2) + ' ' + (x + w).toFixed(2) + ',' + (y + r).toFixed(2) +
+    ' L' + (x + w).toFixed(2) + ',' + (y + h).toFixed(2) + ' Z';
+}
+function dcCurve(pts) {
+  if (!pts.length) return '';
+  if (pts.length === 1) return 'M' + pts[0][0] + ',' + pts[0][1];
+  var d = 'M' + pts[0][0].toFixed(2) + ',' + pts[0][1].toFixed(2);
+  for (var i = 0; i < pts.length - 1; i++) {
+    var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ' C' + c1x.toFixed(2) + ',' + c1y.toFixed(2) + ' ' + c2x.toFixed(2) + ',' + c2y.toFixed(2) +
+      ' ' + p2[0].toFixed(2) + ',' + p2[1].toFixed(2);
+  }
+  return d;
+}
+function dcVisible() {
+  var sv = window.chartSeriesVisible || {};
+  return DC_SERIES.filter(function (s) { return sv[s.key] !== false; });
+}
+
+/* ── master render ─────────────────────────────────────────────────────── */
+function renderDashboardCharts(ctx) {
+  if (ctx) _dcCtx = ctx;
+  if (!_dcCtx) return;
+  dcSyncSwitches();
+  var ds0 = _dcCtx.dataset || {};
+  var tot0 = 0;
+  DC_SERIES.forEach(function (s) { tot0 += (ds0[s.key] || []).reduce(function (a, b) { return a + (Number(b) || 0); }, 0); });
+  var sub0 = document.getElementById('dcShipmentsSub');
+  if (sub0) sub0.textContent = 'KG shipped per month · ' + dcFull(tot0) + ' KG total';
+  var regSum0 = (ds0.regions || [0, 0, 0, 0]).reduce(function (a, b) { return a + (Number(b) || 0); }, 0);
+  var rsub0 = document.getElementById('dcRegionsSub');
+  if (rsub0) rsub0.textContent = 'Active accounts by region · ' + regSum0 + ' ' + (regSum0 === 1 ? 'client' : 'clients');
+  dcRenderShipments(_dcCtx);
+  dcRenderRegions(_dcCtx);
+}
+
+function dcRenderAll() {
+  if (!_dcCtx) { try { updateDashboard(); } catch (e) {} return; }
+  dcRenderShipments(_dcCtx);
+  dcRenderRegions(_dcCtx);
+}
+
+if (typeof window !== 'undefined' && !window.__dcResizeBound) {
+  window.__dcResizeBound = true;
+  window.addEventListener('resize', function () {
+    clearTimeout(_dcResizeTimer);
+    _dcResizeTimer = setTimeout(function () { dcRenderAll(); }, 140);
+  });
+}
+
+/* ── slot 1: monthly shipments ─────────────────────────────────────────── */
+function dcRenderShipments(ctx) {
+  var stage = document.getElementById('dcStageShipments');
+  if (!stage) return;
+  var months = ctx.months || MONTH_NAMES;
+  var vis = dcVisible();
+  var sv = window.chartSeriesVisible || {};
+  var monthFilter = ctx.monthIdx !== 'ALL' ? parseInt(ctx.monthIdx, 10) : null;
+  var active = (typeof _activeDashMonth === 'number') ? _activeDashMonth : monthFilter;
+  var type = dcChartType.shipments;
+
+  var W = Math.max(280, Math.round(stage.clientWidth || 600));
+  var narrow = W < 520;
+  var H = narrow ? 216 : 244;
+  var pad = { l: narrow ? 30 : 38, r: 10, t: 14, b: 24 };
+  var plotW = W - pad.l - pad.r;
+  var plotH = H - pad.t - pad.b;
+
+  var series = vis.map(function (s) { return { meta: s, vals: (ctx.dataset[s.key] || []).slice(0, 12) }; });
+  var totals = months.map(function (_, i) {
+    return series.reduce(function (a, s) { return a + (s.vals[i] || 0); }, 0);
+  });
+  var peak = 0;
+  if (type === 'stacked') { totals.forEach(function (t) { if (t > peak) peak = t; }); }
+  else { series.forEach(function (s) { s.vals.forEach(function (v) { if (v > peak) peak = v; }); }); }
+  var maxV = dcNiceMax(peak);
+  var hasData = peak > 0;
+
+  var svg = '<svg class="dc-svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H +
+    '" role="img" aria-label="Monthly shipments by material">';
+
+  /* gridlines + y labels */
+  var ticks = 4;
+  for (var g = 0; g <= ticks; g++) {
+    var gy = pad.t + plotH - (plotH * g / ticks);
+    svg += '<line class="dc-grid' + (g === 0 ? ' dc-axis-line' : '') + '" x1="' + pad.l + '" x2="' + (pad.l + plotW) +
+      '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '"/>';
+    svg += '<text class="dc-y" x="' + (pad.l - 7) + '" y="' + (gy + 3.2).toFixed(1) + '" text-anchor="end">' +
+      (hasData ? dcFmt(maxV * g / ticks) : '') + '</text>';
+  }
+
+  var band = plotW / 12;
+  var step = narrow ? 2 : 1;
+
+  /* hover column highlight */
+  if (active !== null && active >= 0 && active < 12) {
+    svg += '<rect class="dc-col-active" x="' + (pad.l + band * active + 1).toFixed(1) + '" y="' + pad.t +
+      '" width="' + (band - 2).toFixed(1) + '" height="' + plotH + '" rx="6"/>';
+  }
+
+  if (type === 'bars') {
+    var n = Math.max(1, series.length);
+    var groupW = Math.min(band * 0.78, narrow ? 26 : 46);
+    var gap = n > 1 ? Math.min(3, groupW * 0.08) : 0;
+    var barW = Math.min(15, Math.max(2.5, (groupW - gap * (n - 1)) / n));
+    months.forEach(function (m, i) {
+      var x0 = pad.l + band * i + (band - groupW) / 2;
+      series.forEach(function (s, si) {
+        var v = s.vals[i] || 0;
+        var h = maxV > 0 ? (v / maxV) * plotH : 0;
+        if (v > 0) h = Math.max(h, 2.5);
+        var x = x0 + si * (barW + gap);
+        var y = pad.t + plotH - h;
+        var dim = (monthFilter !== null && monthFilter !== i) ? ' dc-dim' : '';
+        svg += '<path class="dc-bar dc-bar-anim' + dim + '" d="' + dcBarPath(x, y, barW, h, 3.2) +
+          '" fill="url(#dcg-' + s.meta.key + ')" style="animation-delay:' + (i * 22 + si * 40) + 'ms"/>';
+      });
+    });
+  } else if (type === 'stacked') {
+    var sBarW = Math.min(band * 0.62, narrow ? 22 : 34);
+    months.forEach(function (m, i) {
+      var x = pad.l + band * i + (band - sBarW) / 2;
+      var acc = 0;
+      var dim = (monthFilter !== null && monthFilter !== i) ? ' dc-dim' : '';
+      series.forEach(function (s, si) {
+        var v = s.vals[i] || 0;
+        if (v <= 0) return;
+        var h = (v / maxV) * plotH;
+        var y = pad.t + plotH - acc - h;
+        var isTop = si === series.length - 1;
+        acc += h;
+        if (isTop) {
+          svg += '<path class="dc-bar dc-bar-anim' + dim + '" d="' + dcBarPath(x, y, sBarW, h, 3.6) +
+            '" fill="url(#dcg-' + s.meta.key + ')" style="animation-delay:' + (i * 22) + 'ms"/>';
+        } else {
+          svg += '<rect class="dc-bar dc-bar-anim' + dim + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) +
+            '" width="' + sBarW.toFixed(1) + '" height="' + Math.max(h - 0.8, 0.8).toFixed(1) +
+            '" fill="url(#dcg-' + s.meta.key + ')" style="animation-delay:' + (i * 22) + 'ms"/>';
+        }
+      });
+    });
+  } else if (type === 'area') {
+    var xs = months.map(function (_, i) { return pad.l + band * i + band / 2; });
+    series.forEach(function (s) {
+      var pts = s.vals.map(function (v, i) {
+        var y = pad.t + plotH - (maxV > 0 ? (v / maxV) * plotH : 0);
+        return [xs[i], Math.max(pad.t, Math.min(pad.t + plotH, y))];
+      });
+      var line = dcCurve(pts);
+      var area = line + ' L' + xs[11].toFixed(2) + ',' + (pad.t + plotH) + ' L' + xs[0].toFixed(2) + ',' + (pad.t + plotH) + ' Z';
+      svg += '<path class="dc-area" d="' + area + '" fill="url(#dcga-' + s.meta.key + ')"/>';
+      svg += '<path class="dc-line dc-line-anim" d="' + line + '" stroke="' + s.meta.base + '"/>';
+      pts.forEach(function (p, i) {
+        var on = (active === i);
+        svg += '<circle class="dc-dot' + (on ? ' on' : '') + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) +
+          '" r="' + (on ? 4.6 : 2.6) + '" fill="#fff" stroke="' + s.meta.base + '" stroke-width="' + (on ? 2.6 : 2) + '"/>';
+      });
+    });
+    if (active !== null && active >= 0 && active < 12) {
+      svg += '<line class="dc-cross" x1="' + xs[active].toFixed(1) + '" x2="' + xs[active].toFixed(1) +
+        '" y1="' + pad.t + '" y2="' + (pad.t + plotH) + '"/>';
+    }
+  }
+
+  /* x labels */
+  months.forEach(function (m, i) {
+    if (i % step !== 0) return;
+    svg += '<text class="dc-x' + (active === i ? ' on' : '') + '" x="' + (pad.l + band * i + band / 2).toFixed(1) +
+      '" y="' + (pad.t + plotH + 15) + '" text-anchor="middle">' + m + '</text>';
+  });
+
+  /* hit areas (full column, above everything) */
+  months.forEach(function (m, i) {
+    svg += '<rect class="dc-hit" data-month="' + i + '" x="' + (pad.l + band * i).toFixed(1) + '" y="' + pad.t +
+      '" width="' + band.toFixed(1) + '" height="' + plotH + '" fill="transparent"/>';
+  });
+
+  svg += '<defs>';
+  DC_SERIES.forEach(function (s) {
+    svg += '<linearGradient id="dcg-' + s.key + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="' + s.top + '"/><stop offset="100%" stop-color="' + s.base + '"/></linearGradient>' +
+      '<linearGradient id="dcga-' + s.key + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="rgba(' + s.rgb + ',0.26)"/><stop offset="100%" stop-color="rgba(' + s.rgb + ',0.02)"/></linearGradient>';
+  });
+  svg += '</defs>';
+
+  if (!hasData) {
+    svg += '<text class="dc-empty" x="' + (W / 2) + '" y="' + (pad.t + plotH / 2) + '" text-anchor="middle">No shipments match this filter</text>';
+  }
+  svg += '</svg>';
+
+  stage.innerHTML = '<div class="dc-tip" id="dcTipShipments" aria-hidden="true"></div>' + svg;
+  dcBindShipments(stage, ctx);
+  var tip = document.getElementById('dcTipShipments');
+  if (active !== null && active >= 0 && active < 12 && !('ontouchstart' in window)) {
+    dcShowShipTip(active, ctx);
+  }
+}
+
+function dcBindShipments(stage, ctx) {
+  var svg = stage.querySelector('svg');
+  if (!svg) return;
+  svg.addEventListener('mouseover', function (e) {
+    var t = e.target.closest('[data-month]');
+    if (!t) return;
+    dcShowShipTip(parseInt(t.getAttribute('data-month'), 10), ctx);
+  });
+  svg.addEventListener('mouseleave', function () { dcHideTip('dcTipShipments'); });
+  svg.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-month]');
+    if (!t) return;
+    dcPickMonth(parseInt(t.getAttribute('data-month'), 10));
+  });
+}
+
+function dcShowShipTip(i, ctx) {
+  var tip = document.getElementById('dcTipShipments');
+  var stage = document.getElementById('dcStageShipments');
+  if (!tip || !stage) return;
+  var ds = ctx.dataset;
+  var sv = window.chartSeriesVisible || {};
+  var orders = (ds.monthOrders && ds.monthOrders[i]) || 0;
+  var total = 0;
+  DC_SERIES.forEach(function (s) { if (sv[s.key] !== false) total += (ds[s.key][i] || 0); });
+  var html = '<div class="dc-tip-h">' + MONTH_NAMES[i] + ' · ' + orders + ' ' + (orders === 1 ? 'order' : 'orders') + '</div>';
+  DC_SERIES.forEach(function (s) {
+    if (sv[s.key] === false) return;
+    var v = ds[s.key][i] || 0;
+    var share = total > 0 ? Math.round((v / total) * 100) : 0;
+    html += '<div class="dc-tip-r"><span class="dc-tip-d" style="background:linear-gradient(180deg,' + s.top + ',' + s.base + ')"></span>' +
+      '<span class="dc-tip-l">' + s.label + '</span><strong>' + dcFull(v) + '</strong>' +
+      '<span class="dc-tip-p">' + share + '%</span></div>';
+  });
+  html += '<div class="dc-tip-f">Total ' + dcFull(total) + ' KG</div>';
+  tip.innerHTML = html;
+  tip.classList.add('show');
+
+  var W = svgWidth(stage);
+  var band = (W - (W < 520 ? 30 : 38) - 10) / 12;
+  var left = (W < 520 ? 30 : 38) + band * i + band / 2;
+  var tw = tip.offsetWidth || 170;
+  var x = Math.max(6, Math.min(W - tw - 6, left - tw / 2));
+  tip.style.left = x + 'px';
+  tip.style.top = '8px';
+}
+function svgWidth(stage) {
+  var s = stage.querySelector('svg');
+  if (!s) return Math.max(280, stage.clientWidth || 600);
+  return parseFloat(s.getAttribute('width')) || Math.max(280, stage.clientWidth || 600);
+}
+function dcHideTip(id) {
+  var t = document.getElementById(id);
+  if (t) t.classList.remove('show');
+}
+
+function dcPickMonth(i) {
+  _activeDashMonth = (_activeDashMonth === i) ? null : i;
+  var el = document.getElementById('barHoverReadout');
+  if (el) el.classList.add('live');
+  if (el && _dcCtx) {
+    var ds = _dcCtx.dataset;
+    el.textContent = MONTH_NAMES[i] + ': Foam ' + dcFull(ds.foam[i]) + ' KG · Mattress ' + dcFull(ds.mattress[i]) +
+      ' KG · Plastic ' + dcFull(ds.plas[i]) + ' KG (' + ((ds.monthOrders && ds.monthOrders[i]) || 0) + ' orders)';
+  }
+  dcRenderShipments(_dcCtx);
+}
+/* kept for any legacy caller */
+function inspectBarMonth(idx) { dcPickMonth(idx); }
+
+/* ── slot 2: clients by region ─────────────────────────────────────────── */
+function dcRenderRegions(ctx) {
+  var stage = document.getElementById('dcStageRegions');
+  if (!stage) return;
+  var reg = ctx.dataset.regions || [0, 0, 0, 0];
+  var items = [
+    { label: 'Europe', count: reg[0] || 0, color: DC_REGION_COLORS[0] },
+    { label: 'Middle East', count: reg[1] || 0, color: DC_REGION_COLORS[1] },
+    { label: 'Africa', count: reg[2] || 0, color: DC_REGION_COLORS[2] },
+    { label: 'Other', count: reg[3] || 0, color: DC_REGION_COLORS[3] }
+  ];
+  var total = items.reduce(function (a, b) { return a + b.count; }, 0);
+  var type = dcChartType.regions;
+  var W = Math.max(240, Math.round(stage.clientWidth || 360));
+  var narrow = W < 330;
+
+  var svg = '';
+  if (type === 'donut') svg = dcRegionDonut(items, total, W, ctx, narrow);
+  else if (type === 'bars') svg = dcRegionBars(items, total, W, narrow);
+  else svg = dcRegionSplit(items, total, W, narrow);
+
+  stage.innerHTML = svg;
+  var host = stage.querySelector('svg');
+  if (host) {
+    host.addEventListener('mouseover', function (e) {
+      var t = e.target.closest('[data-region]');
+      if (!t) return;
+      host.classList.add('is-hover');
+      host.querySelectorAll('[data-region]').forEach(function (n) {
+        n.classList.toggle('on', n === t);
+      });
+      var idx = parseInt(t.getAttribute('data-region'), 10);
+      var c = host.querySelector('[data-region-center]');
+      if (c) {
+        var pct = total > 0 ? Math.round((items[idx].count / total) * 100) : 0;
+        c.textContent = pct + '%';
+      }
+      var lbl = host.querySelector('[data-region-center-label]');
+      if (lbl) lbl.textContent = items[idx].label;
+    });
+    host.addEventListener('mouseleave', function () {
+      host.classList.remove('is-hover');
+      host.querySelectorAll('[data-region]').forEach(function (n) { n.classList.remove('on'); });
+      var c = host.querySelector('[data-region-center]');
+      if (c) c.textContent = String(total);
+      var lbl = host.querySelector('[data-region-center-label]');
+      if (lbl) lbl.textContent = total === 1 ? 'client' : 'clients';
+    });
+  }
+}
+
+function dcRegionDonut(items, total, W, ctx, narrow) {
+  var size = narrow ? Math.min(W - 24, 190) : Math.min(W * 0.52, 210);
+  var H = narrow ? size + 108 : Math.max(size + 16, 214);
+  var cx = narrow ? W / 2 : 12 + size / 2;
+  var cy = narrow ? 12 + size / 2 : H / 2;
+  var r = size / 2 - 16;
+  var sw = Math.max(12, size * 0.115);
+  var circ = 2 * Math.PI * r;
+  var gap = total > 1 ? Math.max(2, circ * 0.008) : 0;
+  var svg = '<svg class="dc-svg dc-donut" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H +
+    '" role="img" aria-label="Clients by region">';
+  svg += '<circle class="dc-donut-track" cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke-width="' + sw + '"/>';
+  var acc = 0;
+  items.forEach(function (it, i) {
+    if (it.count <= 0 || total <= 0) return;
+    var len = (it.count / total) * circ;
+    var dash = Math.max(len - gap, 0.8);
+    svg += '<circle class="dc-arc dc-arc-anim" data-region="' + i + '" cx="' + cx + '" cy="' + cy + '" r="' + r +
+      '" fill="none" stroke="' + it.color + '" stroke-width="' + sw + '" stroke-linecap="round"' +
+      ' stroke-dasharray="' + dash.toFixed(2) + ' ' + (circ - dash).toFixed(2) + '"' +
+      ' stroke-dashoffset="' + (-acc).toFixed(2) + '" transform="rotate(-90 ' + cx + ' ' + cy + ')"' +
+      ' style="animation-delay:' + (i * 90) + 'ms"/>';
+    acc += len;
+  });
+  svg += '<text class="dc-donut-num" data-region-center x="' + cx + '" y="' + (cy - 1) + '" text-anchor="middle">' + total + '</text>';
+  svg += '<text class="dc-donut-lbl" data-region-center-label x="' + cx + '" y="' + (cy + 15) + '" text-anchor="middle">' +
+    (total === 1 ? 'client' : 'clients') + '</text>';
+
+  var lx = narrow ? 10 : size + 26;
+  var ly = narrow ? size + 34 : Math.max(26, cy - (items.length * 24) / 2 + 8);
+  var rowH = narrow ? 26 : 24;
+  items.forEach(function (it, i) {
+    var pct = total > 0 ? Math.round((it.count / total) * 100) : 0;
+    var y = ly + i * rowH;
+    svg += '<g class="dc-leg" data-region="' + i + '">';
+    svg += '<rect x="' + lx + '" y="' + (y - 7) + '" width="9" height="9" rx="3" fill="' + it.color + '"/>';
+    svg += '<text class="dc-leg-l" x="' + (lx + 15) + '" y="' + y + '">' + it.label + '</text>';
+    svg += '<text class="dc-leg-v" x="' + (W - 12) + '" y="' + y + '" text-anchor="end">' + it.count + ' · ' + pct + '%</text>';
+    svg += '</g>';
+  });
+  svg += '</svg>';
+  return svg;
+}
+
+function dcRegionBars(items, total, W, narrow) {
+  var H = 26 + items.length * (narrow ? 38 : 42);
+  var padL = narrow ? 78 : 96;
+  var padR = narrow ? 54 : 62;
+  var barMax = Math.max(40, W - padL - padR);
+  var maxCount = Math.max.apply(null, items.map(function (i) { return i.count; }).concat([1]));
+  var svg = '<svg class="dc-svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H +
+    '" role="img" aria-label="Clients by region">';
+  items.forEach(function (it, i) {
+    var y = 12 + i * (narrow ? 38 : 42);
+    var w = maxCount > 0 ? Math.max(3, (it.count / maxCount) * barMax) : 3;
+    var pct = total > 0 ? Math.round((it.count / total) * 100) : 0;
+    svg += '<g class="dc-leg" data-region="' + i + '">';
+    svg += '<text class="dc-leg-l" x="0" y="' + (y + 13) + '">' + it.label + '</text>';
+    svg += '<rect class="dc-row-track" x="' + padL + '" y="' + (y + 3) + '" width="' + barMax + '" height="14" rx="7"/>';
+    svg += '<rect class="dc-row-fill dc-row-anim" x="' + padL + '" y="' + (y + 3) + '" width="' + w.toFixed(1) +
+      '" height="14" rx="7" fill="' + it.color + '" style="animation-delay:' + (i * 70) + 'ms"/>';
+    svg += '<text class="dc-leg-v" x="' + (W - 4) + '" y="' + (y + 14) + '" text-anchor="end">' + it.count +
+      (narrow ? '' : ' · ' + pct + '%') + '</text>';
+    svg += '</g>';
+  });
+  svg += '</svg>';
+  return svg;
+}
+
+function dcRegionSplit(items, total, W, narrow) {
+  var barY = 22, barH = narrow ? 26 : 32, barX = 4, barW = W - 8;
+  var H = barY + barH + 26 + items.length * 24 + 6;
+  var svg = '<svg class="dc-svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H +
+    '" role="img" aria-label="Clients by region share">';
+  var acc = 0;
+  var gapPx = 3;
+  var usable = barW - gapPx * Math.max(0, items.filter(function (i) { return i.count > 0; }).length - 1);
+  items.forEach(function (it, i) {
+    if (it.count <= 0 || total <= 0) return;
+    var w = Math.max(6, (it.count / total) * usable);
+    svg += '<rect class="dc-seg dc-row-anim" data-region="' + i + '" x="' + (barX + acc).toFixed(1) + '" y="' + barY +
+      '" width="' + w.toFixed(1) + '" height="' + barH + '" rx="' + (barH / 2) + '" fill="' + it.color +
+      '" style="animation-delay:' + (i * 70) + 'ms"/>';
+    acc += w + gapPx;
+  });
+  var ly = barY + barH + 30;
+  items.forEach(function (it, i) {
+    var pct = total > 0 ? Math.round((it.count / total) * 100) : 0;
+    var y = ly + i * 24;
+    svg += '<g class="dc-leg" data-region="' + i + '">';
+    svg += '<rect x="4" y="' + (y - 7) + '" width="9" height="9" rx="3" fill="' + it.color + '"/>';
+    svg += '<text class="dc-leg-l" x="19" y="' + y + '">' + it.label + '</text>';
+    svg += '<text class="dc-leg-v" x="' + (W - 4) + '" y="' + y + '" text-anchor="end">' + it.count + ' · ' + pct + '%</text>';
+    svg += '</g>';
+  });
+  svg += '</svg>';
+  return svg;
+}
+
 // ═══ INTERACTIVE DASHBOARD CHARTS & FILTERS ═══
 function updateDashboard() {
   MONTHLY_DATA = buildMonthlyData();
@@ -16821,78 +17432,17 @@ function updateDashboard() {
   if (oUnit) oUnit.textContent = `shipments ${periodLabel}`;
 
   document.getElementById('barChartTitle').textContent =
-    `Monthly Shipments (Foam , Mattress vs Plastic ) - ${year === 'ALL' ? yrSpan : year}`;
+    `Monthly shipments · Foam, Mattress & Plastic · ${year === 'ALL' ? yrSpan : year}`;
   document.getElementById('barChartScope').textContent = client === 'ALL' ? 'All Clients' : client;
 
-  const sv = window.chartSeriesVisible || { foam: true, mattress: true, plas: true };
-  const maxCandidates = [
-    ...(sv.foam ? dataset.foam : [0]),
-    ...(sv.mattress ? dataset.mattress : [0]),
-    ...(sv.plas ? dataset.plas : [0]),
-    1
-  ];
-  const maxVal = Math.max(...maxCandidates);
-  const barsContainer = document.getElementById('monthlyBarsContainer');
-  barsContainer.innerHTML = dataset.foam.map((fVal, i) => {
-    const mVal = dataset.mattress[i] || 0;
-    const pVal = dataset.plas[i] || 0;
-    const mOrds = (dataset.monthOrders && dataset.monthOrders[i]) || 0;
-    const fHeight = fVal > 0 ? Math.max(8, Math.round((fVal / maxVal) * 96)) : 3;
-    const mHeight = mVal > 0 ? Math.max(8, Math.round((mVal / maxVal) * 96)) : 3;
-    const pHeight = pVal > 0 ? Math.max(6, Math.round((pVal / maxVal) * 96)) : 3;
-    const isSelected = _activeDashMonth === i || (monthIdx !== 'ALL' && parseInt(monthIdx, 10) === i);
-    const isDimmed = (monthIdx !== 'ALL' && parseInt(monthIdx, 10) !== i);
-    const opacityStyle = isDimmed ? 'opacity:0.38;' : '';
-    return `
-      <div class="bw${isSelected ? ' active-month' : ''}" style="animation-delay:${i * 25}ms" onclick="inspectBarMonth(${i}, ${fVal}, ${mVal}, ${pVal}, ${mOrds}, this)" onmouseenter="inspectBarMonth(${i}, ${fVal}, ${mVal}, ${pVal}, ${mOrds})">
-        <div class="bar-tip">
-          <div style="font-weight:800;color:#7dd3fc;margin-bottom:2px">${MONTH_NAMES[i]} · ${mOrds} ${mOrds === 1 ? 'order' : 'orders'}</div>
-          <div>Foam: <strong>${fVal.toLocaleString()} KG</strong></div>
-          <div>Mattress: <strong>${mVal.toLocaleString()} KG</strong></div>
-          <div>Plastic: <strong>${pVal.toLocaleString()} KG</strong></div>
-        </div>
-        <div class="bw-bars">
-          <div class="bar foam${sv.foam ? '' : ' series-hidden'}" style="height:${fHeight}px;animation-delay:${i * 28}ms;${opacityStyle}"></div>
-          <div class="bar mattress${sv.mattress ? '' : ' series-hidden'}" style="height:${mHeight}px;animation-delay:${i * 28 + 40}ms;${opacityStyle}"></div>
-          <div class="bar plas${sv.plas ? '' : ' series-hidden'}" style="height:${pHeight}px;animation-delay:${i * 28 + 80}ms;${opacityStyle}"></div>
-        </div>
-        <div class="bar-lbl">${MONTH_NAMES[i]}</div>
-      </div>
-    `;
-  }).join('');
-
-  const [eu, me, af, ot] = dataset.regions;
-  const regSum = Math.max(eu + me + af + ot, 1);
-  const circ = 150.8;
-  const l1 = (eu / regSum) * circ;
-  const l2 = (me / regSum) * circ;
-  const l3 = (af / regSum) * circ;
-
-  document.getElementById('donutArc1').setAttribute('stroke-dasharray', `${l1} ${circ}`);
-  document.getElementById('donutArc1').setAttribute('stroke-dashoffset', `0`);
-  document.getElementById('donutArc2').setAttribute('stroke-dasharray', `${l2} ${circ}`);
-  document.getElementById('donutArc2').setAttribute('stroke-dashoffset', `${-l1}`);
-  document.getElementById('donutArc3').setAttribute('stroke-dasharray', `${l3} ${circ}`);
-  document.getElementById('donutArc3').setAttribute('stroke-dashoffset', `${-(l1 + l2)}`);
-  document.getElementById('donutArc4').setAttribute('stroke-dasharray', `${(ot / regSum) * circ} ${circ}`);
-  document.getElementById('donutArc4').setAttribute('stroke-dashoffset', `${-(l1 + l2 + l3)}`);
-
-  document.getElementById('donutCenterNum').textContent = totalClients;
-  document.getElementById('donutCenterLbl').textContent = totalClients === 1 ? 'client' : 'clients';
-  document.getElementById('regionScopeBadge').textContent = client === 'ALL' ? 'Global' : client;
-
-  const regionItems = [
-    { label: 'Europe', count: eu, color: '#1d4ed8' },
-    { label: 'Middle East', count: me, color: '#06b6d4' },
-    { label: 'Africa', count: af, color: '#10b981' },
-    { label: 'Other', count: ot, color: '#f59e0b' }
-  ];
-  document.getElementById('donutLegendContainer').innerHTML = regionItems.map(r => `
-    <div class="dl-item">
-      <span class="dl-dot" style="background:${r.color}"></span>
-      <span>${r.label} — ${r.count}</span>
-    </div>
-  `).join('');
+  renderDashboardCharts({
+    dataset: dataset,
+    client: client,
+    year: year,
+    monthIdx: monthIdx,
+    totalClients: totalClients,
+    months: MONTH_NAMES
+  });
 
   const filteredClients = client === 'ALL' ? visClients : visClients.filter(c => String(c.name || '').trim().toLowerCase() === String(client || '').trim().toLowerCase());
   document.getElementById('dashRecentClientsBody').innerHTML = filteredClients.map(c => {
@@ -16913,20 +17463,6 @@ function updateDashboard() {
       </tr>
     `;
   }).join('');
-}
-
-function inspectBarMonth(idx, foamKg, mattressKg, plasKg, ordCount, el) {
-  if (el) {
-    _activeDashMonth = _activeDashMonth === idx ? null : idx;
-    document.querySelectorAll('#monthlyBarsContainer .bw').forEach((node, nIdx) => {
-      node.classList.toggle('active-month', _activeDashMonth === nIdx);
-    });
-  }
-  const elOut = document.getElementById('barHoverReadout');
-  if (elOut) {
-    elOut.textContent =
-      `${MONTH_NAMES[idx]}: Foam ${Number(foamKg || 0).toLocaleString()} KG · Mattress ${Number(mattressKg || 0).toLocaleString()} KG · Plastic ${Number(plasKg || 0).toLocaleString()} KG (${ordCount || 0} orders)`;
-  }
 }
 
 // Render All Tables
