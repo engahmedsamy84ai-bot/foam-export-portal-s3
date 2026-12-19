@@ -8644,6 +8644,159 @@ document.addEventListener('DOMContentLoaded', function(){
 .sidebar .nav-ico{width:31px;height:31px;font-size:17px}
 .sidebar .nav-ico i{font-size:17px}
 </style>
+<style id="glassAllPages">
+/* ═══ every page as transparent as the Blocks Warehouse page ═══
+   Values read off the live Blocks Warehouse page in this build:
+   card background rgba(255,255,255,.52), backdrop blur(9px) saturate(1.6),
+   border rgba(255,255,255,.7), shadow 0 10px 30px rgba(15,23,42,.10) + inset 0 1px 0 rgba(255,255,255,.85);
+   inputs rgba(255,255,255,.45), outline buttons rgba(255,255,255,.40); table cells transparent. */
+@media screen{
+.page .card,.page .kpi,.page .tbl-wrap,.page .section-card,.page .glass-panel,
+.page .stage-card,.page .detail-item,.page .sc-conv-card,.page .sc-threads-card,
+.page .admin-setting-card,.page .pl-item,.page .foam-roll-item,.page .exporter-identity-box,
+.page .foam-motion-stage,.page .ro-top-hero-section,.page .ro-table-viewport,
+.page .qt-glass-btn,.page .msg-mode-tabs,.page .main-progress-track,.page .um-photo-slot,
+.page .um-ticker-box,.page .cw-composer,.page .tracking-hero,.page .bl-item,
+.page .illustration-stage{
+  background-color:rgba(255,255,255,.52)!important;
+  background-image:none!important;
+  -webkit-backdrop-filter:blur(9px) saturate(1.6)!important;
+  backdrop-filter:blur(9px) saturate(1.6)!important;
+  border-color:rgba(255,255,255,.7)!important;
+  box-shadow:0 10px 30px rgba(15,23,42,.10),inset 0 1px 0 rgba(255,255,255,.85)!important;
+}
+.page .search-box,.page .fi,.page .form-control,.page .cw-input,.page .sel-wrap,.page .upload-zone{
+  background-color:rgba(255,255,255,.45)!important;
+  border-color:rgba(255,255,255,.7)!important;
+  -webkit-backdrop-filter:blur(9px) saturate(1.6)!important;
+  backdrop-filter:blur(9px) saturate(1.6)!important;
+}
+.page .btn-outline{background-color:rgba(255,255,255,.40)!important;border-color:rgba(255,255,255,.7)!important}
+/* the tables go see-through the way the blocks table does */
+.page .tbl-wrap table,.page .tbl-wrap thead,.page .tbl-wrap tbody,.page .tbl-wrap tr,
+.page .tbl-wrap th,.page .tbl-wrap td{background-color:transparent!important}
+/* small grey secondary text darkened from #64748B to #475569 so it clears 4.5:1 on the glass panels.
+   The card fill (0.52), the blur and the borders stay exactly at the Blocks Warehouse values. */
+.page .kpi-unit,
+.page .sp-head-sub,
+.page .qt-big small,
+.page .qt-big,
+.page .ro-hero-state,
+.page .badge.b-none,
+.page .doc-ci .dci,
+.page .pg-ticks span,
+.page .bar-legend > span:last-child,
+#page-clients .c-title span:last-child,
+.page .sc-threads-list > div:not([class]),
+.page .cw-msgs > div:not([class]),
+.page table td > span:not([class]){
+  color:#475569!important;
+}
+/* the page photo itself is softened behind the glass: blur 6px and darkened 8%.
+   The glass values (0.52 / blur 9 saturate 1.6 / border 0.7) are untouched, and the header,
+   the left sidebar and the login screen are not affected. */
+.global-backdrop .gb-layer{
+  inset:-14px;
+  filter:blur(6px) brightness(.92);
+}
+/* Complete Shipment Details: the field labels and the placeholder text inside its inputs.
+   The glass, the header and the sidebar are not touched. */
+.page .cs-field label{
+  color:#334155!important;
+}
+.page .cs-field input::placeholder,
+.page .cs-field textarea::placeholder{
+  color:#334155!important;
+  opacity:1!important;
+}
+}
+</style>
+<style id="pageBgPicker">
+/* ═══ per-page background picker ═══
+   Sits in the header row right after the language chip and copies its geometry and colours:
+   same 36px pill (30px on phones), same 26px (22px) round icon tile, same blue-glass palette. */
+#bgPickerChip{
+  background:linear-gradient(135deg, rgba(255,255,255,0.96), rgba(224,242,254,0.94));
+  border:1px solid rgba(29,78,216,0.22);
+  color:#0f296b;
+  padding:4px 13px 4px 4px;
+}
+#bgPickerChip:hover{
+  border-color:rgba(29,78,216,0.45);
+  box-shadow:0 10px 22px rgba(29,78,216,0.22), inset 0 1px 0 rgba(255,255,255,0.95);
+}
+/* admin only: the chip starts hidden and is built by the script for an admin session */
+#bgPickerChip[hidden]{display:none!important}
+#bgPickerChip .pbp-ico{
+  width:26px;height:26px;border-radius:50%;position:relative;overflow:hidden;flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 32% 26%, #f0f9ff 0%, #7dd3fc 16%, #2563eb 52%, #0b2a6b 100%);
+  box-shadow:inset 0 0 5px rgba(2,6,23,.45), inset 0 1px 2px rgba(255,255,255,.65), 0 2px 7px rgba(29,78,216,.38);
+  color:#ffffff;font-size:14px;
+  transition:transform .24s cubic-bezier(0.16,1,0.3,1);
+}
+#bgPickerChip:hover .pbp-ico{transform:scale(1.09)}
+#bgPickerChip .pbp-ico i{display:block;line-height:1;animation:pbpIdle 3.4s ease-in-out infinite}
+#bgPickerChip .pbp-lbl{font-weight:800;font-size:11.5px;line-height:1;letter-spacing:.01em}
+#bgPickerChip .pbp-dot{
+  position:absolute;right:-1px;bottom:-1px;width:8px;height:8px;border-radius:50%;
+  background:#10b981;border:1.5px solid #ffffff;box-shadow:0 0 6px rgba(16,185,129,.85);
+  opacity:0;transform:scale(.4);
+  transition:opacity .25s ease, transform .25s ease;
+  pointer-events:none;
+}
+#bgPickerChip.has-custom .pbp-dot{opacity:1;transform:scale(1)}
+/* state: picking / reading / saving the photo */
+#bgPickerChip.is-busy{pointer-events:none}
+#bgPickerChip.is-busy .pbp-ico{animation:pbpBusyRing 1.15s ease-in-out infinite}
+#bgPickerChip.is-busy .pbp-ico i{animation:pbpSpin .85s linear infinite}
+/* state: saved */
+#bgPickerChip.is-saved .pbp-ico{animation:pbpSavedPop .95s cubic-bezier(0.34,1.56,0.64,1)}
+#bgPickerChip.is-saved .pbp-ico i{animation:none}
+@keyframes pbpIdle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.5px) scale(1.06)}}
+@keyframes pbpSpin{to{transform:rotate(360deg)}}
+@keyframes pbpBusyRing{
+  0%,100%{box-shadow:inset 0 0 5px rgba(2,6,23,.45), 0 0 0 0 rgba(37,99,235,.55)}
+  50%{box-shadow:inset 0 0 5px rgba(2,6,23,.45), 0 0 0 5px rgba(37,99,235,0)}
+}
+@keyframes pbpSavedPop{
+  0%{transform:scale(1);box-shadow:0 0 0 0 rgba(16,185,129,0)}
+  35%{transform:scale(1.18);box-shadow:0 0 0 6px rgba(16,185,129,.38)}
+  100%{transform:scale(1);box-shadow:0 0 0 0 rgba(16,185,129,0)}
+}
+@media(max-width:480px){
+  #bgPickerChip{height:30px;min-height:30px;padding:3px 6px 3px 3px;gap:5px}
+  #bgPickerChip .pbp-ico{width:22px;height:22px;font-size:12px}
+  #bgPickerChip .pbp-lbl{display:none}
+}
+/* the photo the user picked for this page, softened exactly like the built-in page photos */
+.global-backdrop .gb-user-layer{
+  position:absolute;inset:-14px;
+  background-size:cover;background-repeat:no-repeat;background-position:center center;
+  background-color:#dfe8f3;opacity:0;
+  transition:opacity .45s ease;
+  filter:blur(6px) brightness(.92);
+}
+.global-backdrop .gb-user-layer.on{opacity:1}
+@media (max-width:900px){
+  .global-backdrop .gb-user-layer{background-position:center top}
+}
+
+/* ═══ fingerprint sign-in: same colour as the Login button above it ═══ */
+#loginPage #bioLoginBtn{
+  background:linear-gradient(90deg, #1d4ed8 0%, #2563eb 48%, #22b8cf 100%);
+  border:1.3px solid rgba(255,255,255,0.26);
+  color:#ffffff;
+  box-shadow:0 12px 28px rgba(29,78,216,0.44), inset 0 1px 0 rgba(255,255,255,0.42);
+}
+#loginPage #bioLoginBtn .bio-ico,
+#loginPage #bioLoginBtn i{color:#ffffff}
+#loginPage #bioLoginBtn:hover{
+  border-color:rgba(255,255,255,0.50);
+  box-shadow:0 16px 34px rgba(14,165,233,0.48), inset 0 1px 0 rgba(255,255,255,0.55);
+}
+</style>
+
 </head>
 <body>
 
@@ -8661,6 +8814,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <div class="gb-layer gb-prod" data-bg="prod" aria-hidden="true"></div>
   <div class="gb-layer gb-rep" data-bg="rep" aria-hidden="true"></div>
   <div class="gb-layer gb-weights" data-bg="weights" aria-hidden="true"></div>
+  <div class="gb-user-layer" id="gbUserLayer" aria-hidden="true"></div>
   <div class="gb-scrim" aria-hidden="true"></div>
 </div>
 
@@ -8884,6 +9038,13 @@ document.addEventListener('DOMContentLoaded', function(){
         </svg><span class="lang-sheen"></span></span>
         <span class="lang-lbl" id="langChipLbl">العربية</span>
       </button>
+
+      <button type="button" class="tb-chip" id="bgPickerChip" hidden title="تغيير خلفية الصفحة · Change this page background" aria-label="Change this page background">
+        <span class="pbp-ico"><i class="ti ti-photo" id="bgPickerGlyph"></i></span>
+        <span class="pbp-dot" aria-hidden="true"></span>
+        <span class="pbp-lbl">الخلفية</span>
+      </button>
+      <input type="file" id="bgPickerFile" accept="image/*" style="display:none" aria-hidden="true">
 
       <button type="button" class="tb-chip tb-user" id="topbarUserChip" onclick="onTopbarUserClick()" title="Active user profile">
         <span class="tb-chip-ico tb-avatar" id="avatarInitial">A</span>
@@ -13153,6 +13314,7 @@ async function enterPortal(loginRes) {
 
   const hadCache = hydratePortalCache(u);
   applyPermissions(loginRes.me);
+  try { if (typeof window.__pbpReload === 'function') window.__pbpReload(); } catch (e) {}
   if (typeof updateChatVisibilityForRole === 'function') updateChatVisibilityForRole();
 
   if (!restoring) showWelcomeSplash(u);
@@ -27259,6 +27421,436 @@ function resolveClientDupe(choice) {
   }
   showToast('Using the existing client.', 'info');
 }
+</script>
+
+<script id="pageBgPickerJS">
+/* ═══ per-page background photo — one source of truth: the server ═══
+   The admin picks a photo for the page in front of them. The browser shrinks it to 900 KB or
+   less, code.gs keeps the file in Drive and the page→file mapping in the Settings sheet, and
+   every user on every device then loads that page's photo from the backend.
+   The browser keeps only a cache of what the server sent, keyed by the Drive file id, so a
+   page is downloaded once and not again on every navigation. Nothing on the device is a
+   source of truth, and any device-only copy from the earlier build is deleted on load.
+   The chip is built only for an admin session; the server refuses a non-admin on save and
+   reset even when the request is sent by hand. */
+(function(){
+  var layer = document.getElementById('gbUserLayer');
+  if(!layer) return;
+
+  var chipSeed  = document.getElementById('bgPickerChip');
+  var inputSeed = document.getElementById('bgPickerFile');
+  var CHIP_HTML  = chipSeed  ? chipSeed.outerHTML  : '';
+  var INPUT_HTML = inputSeed ? inputSeed.outerHTML : '';
+  if(chipSeed)  chipSeed.remove();
+  if(inputSeed) inputSeed.remove();
+
+  var MAX_BYTES = 900 * 1024;        // the same ceiling code.gs enforces on the server
+  var MAX_EDGE  = 1600;
+  var DB_NAME = 'foamPageBg', STORE = 'pageBgCache', DB = null, DB_BROKEN = false;
+  var MAP_LS = 'foamPageBgMap';      // last mapping the server sent: only to paint sooner, never a source
+  var map = null, mapAt = 0, mapBusy = null;
+  var blobs = {};                    // page -> { id: drive file id, url: object URL }
+  var imgBusy = {};                  // page -> true while its photo is downloading (no double download)
+  var currentPage = 'dashboard';
+  var picked = false, suppressClick = false, savedTimer = null, pressTimer = null;
+
+  /* ---------- who is signed in ---------- */
+  function isAdminSession(){
+    try{ if(typeof sessionIsAdmin !== 'undefined' && sessionIsAdmin) return true; }catch(e){}
+    try{ if(typeof myPerms !== 'undefined' && myPerms && myPerms.admin) return true; }catch(e){}
+    try{
+      var raw = sessionStorage.getItem('foam_tab_session');
+      if(raw){ var o = JSON.parse(raw); if(o && o.me && o.me.admin) return true; }
+    }catch(e){}
+    return false;
+  }
+  function hasSession(){
+    try{ return typeof sessionToken !== 'undefined' && !!sessionToken; }catch(e){ return false; }
+  }
+  function apiCall(action, payload){
+    if(typeof api !== 'function') return Promise.reject(new Error('The portal API is not ready.'));
+    return api(action, payload || {});
+  }
+
+  /* ---------- chip states ---------- */
+  function chipEl(){ return document.getElementById('bgPickerChip'); }
+  function glyphEl(){ return document.getElementById('bgPickerGlyph'); }
+  function setGlyph(cls){ var g = glyphEl(); if(g) g.className = 'ti ' + cls; }
+  function setIdle(){ var c = chipEl(); if(c) c.classList.remove('is-busy','is-saved'); setGlyph('ti-photo'); }
+  function flashSaved(){
+    var c = chipEl(); if(!c) return;
+    c.classList.remove('is-busy');
+    c.classList.add('is-saved');
+    setGlyph('ti-check');
+    clearTimeout(savedTimer);
+    savedTimer = setTimeout(function(){ c.classList.remove('is-saved'); setGlyph('ti-photo'); }, 1600);
+  }
+  function toast(msg, type){
+    if(typeof showToast === 'function'){ try{ showToast(msg, type || 'success'); return; }catch(e){} }
+  }
+
+  /* the control exists only while an admin is signed in */
+  function gate(){
+    var admin = isAdminSession();
+    if(admin){
+      if(!chipEl() && CHIP_HTML){
+        var anchor = document.getElementById('langChip');
+        if(anchor && anchor.parentNode) anchor.insertAdjacentHTML('afterend', CHIP_HTML + INPUT_HTML);
+      }
+      var c = chipEl();
+      if(c) c.hidden = false;
+    }else{
+      var c2 = chipEl(); if(c2 && c2.parentNode) c2.parentNode.removeChild(c2);
+      var f = document.getElementById('bgPickerFile'); if(f && f.parentNode) f.parentNode.removeChild(f);
+    }
+    return admin;
+  }
+
+  /* ---------- browser cache (IndexedDB): a copy of what the server sent, keyed by file id ---------- */
+  function openDB(cb){
+    if(DB || DB_BROKEN) return cb(DB);
+    var done = false;
+    function finish(v){ if(done) return; done = true; if(!v) DB_BROKEN = true; cb(v); }
+    try{
+      if(!window.indexedDB) return finish(null);
+      var req = indexedDB.open(DB_NAME, 2);
+      req.onupgradeneeded = function(e){
+        var d = e.target.result;
+        try{ if(d.objectStoreNames.contains('pageBg')) d.deleteObjectStore('pageBg'); }catch(x){}   // the old device-only store
+        if(!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE);
+      };
+      req.onsuccess = function(e){ DB = e.target.result; finish(DB); };
+      req.onerror = function(){ finish(null); };
+      req.onblocked = function(){ finish(null); };
+    }catch(e){ finish(null); }
+  }
+  function cacheGet(page, cb){
+    openDB(function(db){
+      if(!db) return cb(null);
+      try{
+        var r = db.transaction(STORE,'readonly').objectStore(STORE).get(page);
+        r.onsuccess = function(){ cb(r.result || null); };
+        r.onerror = function(){ cb(null); };
+      }catch(e){ cb(null); }
+    });
+  }
+  function cachePut(page, id, blob, cb){
+    openDB(function(db){
+      if(!db) return cb && cb(false);
+      try{
+        var tx = db.transaction(STORE,'readwrite');
+        tx.objectStore(STORE).put({ id: id, blob: blob }, page);
+        tx.oncomplete = function(){ cb && cb(true); };
+        tx.onerror = function(){ cb && cb(false); };
+        tx.onabort = function(){ cb && cb(false); };
+      }catch(e){ cb && cb(false); }
+    });
+  }
+  function cacheDel(page, cb){
+    openDB(function(db){
+      if(!db) return cb && cb();
+      try{
+        var tx = db.transaction(STORE,'readwrite');
+        tx.objectStore(STORE).delete(page);
+        tx.oncomplete = function(){ cb && cb(); };
+        tx.onerror = function(){ cb && cb(); };
+      }catch(e){ cb && cb(); }
+    });
+  }
+  /* the earlier build kept the photo itself on the device — that copy is deleted on load */
+  function clearLegacy(){
+    try{
+      var kill = [];
+      for(var i=0;i<localStorage.length;i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf('pbp_') === 0) kill.push(k);
+      }
+      for(var j=0;j<kill.length;j++) localStorage.removeItem(kill[j]);
+    }catch(e){}
+  }
+  function b64toBlob(b64, mime){
+    try{
+      var bin = atob(String(b64 || '')), n = bin.length, u8 = new Uint8Array(n);
+      for(var i=0;i<n;i++) u8[i] = bin.charCodeAt(i);
+      return new Blob([u8], { type: mime || 'image/jpeg' });
+    }catch(e){ return null; }
+  }
+  function dataURLtoBlob(d){
+    try{
+      var p = String(d).split(',');
+      return b64toBlob(p[1], (p[0].match(/:(.*?);/) || [])[1] || 'image/jpeg');
+    }catch(e){ return null; }
+  }
+
+  /* ---------- paint ---------- */
+  function paint(url){
+    var c = chipEl();
+    if(!url){
+      layer.classList.remove('on');
+      layer.style.backgroundImage = '';
+      if(c) c.classList.remove('has-custom');
+      return;
+    }
+    layer.style.backgroundImage = 'url("' + url + '")';
+    layer.classList.add('on');
+    if(c) c.classList.add('has-custom');
+  }
+  function showBlob(page, rec, id){
+    if(!rec || !rec.blob) return false;
+    if(blobs[page]) return true;
+    try{ blobs[page] = { id: id || rec.id || '', url: URL.createObjectURL(rec.blob) }; }catch(e){ return false; }
+    if(page === currentPage) paint(blobs[page].url);
+    return true;
+  }
+
+  /* ---------- the server is the truth ---------- */
+  function loadMap(force){
+    if(map && !force) return Promise.resolve(map);
+    if(mapBusy) return mapBusy;
+    mapBusy = apiCall('getPageBgInfo', {}).then(function(r){
+      mapBusy = null;
+      map = (r && r.map) || {};
+      mapAt = Date.now();
+      try{ localStorage.setItem(MAP_LS, JSON.stringify(map)); }catch(e){}
+      return map;
+    }, function(e){ mapBusy = null; throw e; });
+    return mapBusy;
+  }
+  function fetchImage(page, id){
+    if(imgBusy[page]) return;
+    imgBusy[page] = true;
+    apiCall('getPageBgImage', { page: page }).then(function(r){
+      imgBusy[page] = false;
+      if(!r || !r.base64) { if(page === currentPage) paint(null); return; }
+      var blob = b64toBlob(r.base64, r.mime);
+      if(!blob){ if(page === currentPage) paint(null); return; }
+      var fileId = r.id || id;
+      cachePut(page, fileId, blob);
+      if(blobs[page]){ if(page === currentPage) paint(blobs[page].url); return; }
+      blobs[page] = { id: fileId, url: URL.createObjectURL(blob) };
+      if(page === currentPage) paint(blobs[page].url);
+    }).catch(function(){ imgBusy[page] = false; if(page === currentPage) paint(null); });
+  }
+  function resolve(page, force){
+    // before a session exists the login screen keeps its own look; the server photo paints after sign-in
+    if(!hasSession()){ paint(null); return; }
+    loadMap(force).then(function(m){
+      var id = (m && m[page]) || '';
+      if(!id){ paint(null); cacheDel(page); return; }
+      if(blobs[page] && blobs[page].id === id){ paint(blobs[page].url); return; }
+      cacheGet(page, function(rec){
+        if(rec && rec.id === id && rec.blob){ showBlob(page, rec, id); return; }
+        fetchImage(page, id);
+      });
+    }).catch(function(){
+      // no server right now: show the last photo this browser downloaded, otherwise the built-in photo
+      cacheGet(page, function(rec){ if(!showBlob(page, rec)) paint(null); });
+    });
+  }
+  function sync(pageId){
+    if(!pageId) return;
+    currentPage = pageId;
+    gate();
+    resolve(pageId, false);
+  }
+  window.__pbpSync = sync;
+  window.__pbpReload = function(){
+    gate();
+    resolve(currentPage || activeId(), true);
+  };
+
+  /* keep the layer in step with the page the app just opened */
+  if(typeof window.setPageBackdrop === 'function'){
+    var origSet = window.setPageBackdrop;
+    window.setPageBackdrop = function(id){ origSet(id); sync(id); };
+  }
+
+  /* ---------- shrink the photo before it leaves the browser ---------- */
+  function compress(file, cb){
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    var finished = false;
+    function finish(b, why){ if(finished) return; finished = true; try{ URL.revokeObjectURL(url); }catch(e){} cb(b || null, why || ''); }
+    img.onload = function(){
+      try{
+        var w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
+        if(!w0 || !h0) return finish(null);
+        var scale = Math.min(1, MAX_EDGE / Math.max(w0, h0));
+        var q = 0.82, attempt = 0;
+        function step(){
+          attempt++;
+          var cw = Math.max(1, Math.round(w0 * scale)), ch = Math.max(1, Math.round(h0 * scale));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          var ctx = cv.getContext('2d');
+          ctx.fillStyle = '#dfe8f3'; ctx.fillRect(0, 0, cw, ch);   // a transparent PNG keeps a light base
+          ctx.drawImage(img, 0, 0, cw, ch);
+          function handle(b){
+            if(!b) return finish(null);
+            if(b.size <= MAX_BYTES) return finish(b);
+            if(attempt >= 6) return finish(null, 'big');
+            if(q > 0.6){ q = Math.max(0.55, q - 0.08); return step(); }
+            scale = scale * 0.78; q = 0.72; return step();
+          }
+          if(cv.toBlob) cv.toBlob(handle, 'image/jpeg', q);
+          else handle(dataURLtoBlob(cv.toDataURL('image/jpeg', q)));
+        }
+        step();
+      }catch(e){ finish(null); }
+    };
+    img.onerror = function(){ finish(null); };
+    img.src = url;
+  }
+
+  /* ---------- save / reset (the server decides whether the caller may) ---------- */
+  function saveToServer(page, b64, mime, blob){
+    apiCall('savePageBg', { page: page, base64: b64, mime: mime }).then(function(r){
+      if(!r || !r.ok || !r.id) throw new Error((r && r.error) || 'The server did not confirm the save.');
+      var newId = r.id;
+      // the mapping is read back from the sheet before the admin is told it worked
+      return apiCall('getPageBgInfo', {}).then(function(info){
+        map = (info && info.map) || {};
+        mapAt = Date.now();
+        try{ localStorage.setItem(MAP_LS, JSON.stringify(map)); }catch(e){}
+        if((map[page] || '') !== newId) throw new Error('not-stored');
+        cachePut(page, newId, blob);
+        if(blobs[page]){ try{ URL.revokeObjectURL(blobs[page].url); }catch(e){} }
+        blobs[page] = { id: newId, url: URL.createObjectURL(blob) };
+        if(page === currentPage) paint(blobs[page].url);
+        flashSaved();
+        toast('تم حفظ الخلفية لكل المستخدمين على كل الأجهزة · Background saved for every user');
+      });
+    }).catch(function(e){
+      setIdle();
+      var msg = String((e && e.message) || '');
+      if(msg === 'not-stored') msg = 'الصورة اتحملت بس إعداد الصفحة مااتسجلش · The photo uploaded but the page setting did not save. Try again.';
+      else if(/only the admin/i.test(msg)) msg = 'تغيير الخلفية للأدمن فقط · Only an admin can change a page background.';
+      else if(/too large/i.test(msg)) msg = 'الصورة كبيرة · ' + msg;
+      else msg = 'الخلفية مااتحفظتش · Background not saved: ' + msg;
+      toast(msg, 'error');
+    });
+  }
+
+  function openPicker(e){
+    if(e) e.preventDefault();
+    if(!isAdminSession()){ toast('تغيير الخلفية للأدمن فقط · Only an admin can change the page background', 'error'); return; }
+    if(suppressClick){ suppressClick = false; return; }
+    var c = chipEl(), input = document.getElementById('bgPickerFile');
+    if(!c || !input) return;
+    if(c.classList.contains('is-busy')) return;
+    picked = false;
+    c.classList.remove('is-saved');
+    c.classList.add('is-busy');
+    setGlyph('ti-loader-2');
+    try{ input.value = ''; }catch(err){}
+    input.click();
+    setTimeout(function(){
+      window.addEventListener('focus', function(){
+        setTimeout(function(){ if(!picked) setIdle(); }, 700);
+      }, {once:true});
+    }, 250);
+  }
+
+  function onFile(input){
+    if(!isAdminSession()){ try{ input.value = ''; }catch(e){} setIdle(); return; }
+    var f = input.files && input.files[0];
+    if(!f){ setIdle(); return; }
+    picked = true;
+    if(!/^image\//.test(f.type)){ setIdle(); toast('اختار صورة · Please pick an image file', 'error'); return; }
+    var page = currentPage;
+    compress(f, function(blob, why){
+      if(!blob){
+        setIdle();
+        toast(why === 'big'
+          ? 'الصورة كبيرة جداً حتى بعد الضغط · That photo is still too large after compressing. Please pick a smaller one.'
+          : 'تعذر قراءة الصورة · Could not read that image', 'error');
+        return;
+      }
+      var fr = new FileReader();
+      fr.onload = function(){
+        var dataUrl = String(fr.result || '');
+        var b64 = dataUrl.replace(/^data:[^,]*,/, '');
+        var mime = (dataUrl.match(/^data:([^;,]+)/) || [])[1] || 'image/jpeg';
+        if(!b64){ setIdle(); toast('تعذر قراءة الصورة · Could not read that image', 'error'); return; }
+        saveToServer(page, b64, mime, blob);
+      };
+      fr.onerror = function(){ setIdle(); toast('تعذر قراءة الصورة · Could not read that image', 'error'); };
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  function resetBg(){
+    if(!isAdminSession()) return;
+    var c = chipEl();
+    if(!c || !c.classList.contains('has-custom')) return;
+    var page = currentPage;
+    apiCall('resetPageBg', { page: page }).then(function(){
+      return apiCall('getPageBgInfo', {});
+    }).then(function(info){
+      map = (info && info.map) || {};
+      mapAt = Date.now();
+      try{ localStorage.setItem(MAP_LS, JSON.stringify(map)); }catch(e){}
+      if(map[page]) throw new Error('still-set');
+      if(blobs[page]){ try{ URL.revokeObjectURL(blobs[page].url); }catch(e){} delete blobs[page]; }
+      cacheDel(page);
+      paint(null);
+      toast('رجعت الخلفية الأصلية لكل المستخدمين · Default background restored for every user', 'info');
+    }).catch(function(e){
+      var msg = String((e && e.message) || '');
+      if(/only the admin/i.test(msg)) msg = 'الأدمن فقط · Only an admin can reset a page background.';
+      else if(msg === 'still-set') msg = 'الخلفية لسه متسجلة · The background is still set on the server. Try again.';
+      else msg = 'تعذر الرجوع للخلفية الأصلية · Could not reset: ' + msg;
+      toast(msg, 'error');
+    });
+  }
+
+  /* ---------- interactions (delegated, so the chip can be rebuilt) ---------- */
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('#bgPickerChip') : null;
+    if(t) openPicker(e);
+  });
+  document.addEventListener('change', function(e){
+    if(e.target && e.target.id === 'bgPickerFile') onFile(e.target);
+  });
+  document.addEventListener('contextmenu', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('#bgPickerChip') : null;
+    if(t){ e.preventDefault(); resetBg(); }
+  });
+  document.addEventListener('touchstart', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('#bgPickerChip') : null;
+    if(!t) return;
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(function(){ suppressClick = true; resetBg(); }, 700);
+  }, {passive:true});
+  ['touchend','touchmove','touchcancel'].forEach(function(ev){
+    document.addEventListener(ev, function(){ clearTimeout(pressTimer); }, {passive:true});
+  });
+
+  /* a background changed by the admin reaches an open tab when it comes back to the front */
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState !== 'visible') return;
+    if(!hasSession()) return;
+    if(Date.now() - mapAt < 60000) return;
+    resolve(currentPage || activeId(), true);
+  });
+
+  /* ---------- first paint ---------- */
+  function activeId(){
+    var a = document.querySelector('.page.active');
+    return a ? a.id.replace('page-','') : 'dashboard';
+  }
+  function boot(){
+    clearLegacy();
+    try{ var raw = localStorage.getItem(MAP_LS); if(raw) map = JSON.parse(raw) || null; }catch(e){}
+    currentPage = activeId();
+    gate();
+    if(hasSession()) resolve(currentPage, true); else paint(null);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  /* the session can settle a moment after load (login, or a restored tab) */
+  setTimeout(function(){ if(hasSession() && !mapAt) window.__pbpReload(); }, 1200);
+  setTimeout(function(){ if(hasSession() && !mapAt) window.__pbpReload(); }, 4000);
+})();
 </script>
 
 </body>
