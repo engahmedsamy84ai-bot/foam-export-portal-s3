@@ -24686,17 +24686,21 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     const lines = S.buf.split(/[\r\n]+/);
     S.buf = lines.pop();
     lines.forEach(l => {
-      if (/\bUS\b|\bMOTION\b/i.test(l)) S.flag = 'US'; else if (/\bST\b/i.test(l)) S.flag = 'ST'; else S.flag = '';
+      if (/\bUS\b|\bMOTION\b/i.test(l)) { S.flag = 'US'; S.flagAt = Date.now(); }
+      else if (/\bST\b/i.test(l)) { S.flag = 'ST'; S.flagAt = Date.now(); }
+      else S.flag = '';
       const mm = /([+\-]?)\s*(\d+(?:\.\d+)?)/.exec(l.replace(/^[^\d+\-]*/, ''));
       if (mm) { const v = parseFloat(mm[2]) * (mm[1] === '-' ? -1 : 1); if (isFinite(v)) { out.push(v); S.lastFrame = l.trim(); } }
     });
     return out;
   }
   function isStable() {
-    if (S.flag === 'US') return false;                         // the indicator itself says "unstable"
     const c = cfg(), now = Date.now();
-    const h = S.hist.filter(x => now - x.t <= 1500);
-    if (h.length < 3 || now - S.lastAt > 800) return false;
+    if (now - S.lastAt > 1500) return false;                   // no fresh frame
+    if (S.flag === 'US') return false;                         // the indicator itself says "unstable"
+    if (S.flag === 'ST' && now - (S.flagAt || 0) < 2000) return true;   // the indicator itself says "stable" - trust it
+    const h = S.hist.filter(x => now - x.t <= 3000);
+    if (h.length < 2) return false;
     const vals = h.map(x => x.v);
     return Math.max.apply(null, vals) - Math.min.apply(null, vals) <= c.tol;
   }
@@ -24779,7 +24783,12 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
         for (;;) {
           const { value, done } = await S.reader.read();
           if (done) break;
-          if (value) parseFrames(dec.decode(value)).forEach(onWeight);
+          if (value) {
+            S.rx = (S.rx || 0) + value.length;
+            const fr = parseFrames(dec.decode(value));
+            if (fr.length) S.parsed = (S.parsed || 0) + fr.length;
+            fr.forEach(onWeight);
+          }
         }
       } catch (e) {
         status('⚠ Scale read error: ' + e.message); if (!S.reading) break;
@@ -24876,7 +24885,7 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
       chosen._baud = cur.baud; S.port = chosen;
       const b = $('roScaleConnBtn'); if (b) b.classList.add('ok');
       status('✓ Scale connected on ' + portLabel(chosen, idx) + ' · ' + cur.baud + ' ' + cur.bits + (cur.parity[0] || 'n').toUpperCase() + cur.stop);
-      showWeight(); readLoop(); startPolling(cur);
+      showWeight(); readLoop(); startPolling(cur); scaleWatchdog();
       chosen.addEventListener && chosen.addEventListener('disconnect', () => { roScaleDisconnect(); status('⚠ Scale cable disconnected · الكابل اتفصل'); });
       return true;
     } catch (e) {
@@ -24908,14 +24917,21 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
       if (!port) return false;
       await port.open({ baudRate: c.baud, dataBits: c.bits, stopBits: c.stop, parity: c.parity, flowControl: c.flow, bufferSize: 1024 });
       port._baud = c.baud; S.port = port;
+      try { const kk = portKey(port, 0); if (kk) { const st = JSON.parse(localStorage.getItem(LS) || '{}'); st.port = kk; localStorage.setItem(LS, JSON.stringify(st)); } } catch (e) {}
       const b = $('roScaleConnBtn'); if (b) b.classList.add('ok');
       status('✓ Scale connected · ' + c.baud + ' ' + c.bits + (c.parity[0] || 'n').toUpperCase() + c.stop + (c.mode === 'poll' ? ' · polling "' + c.cmd + '"' : ' · continuous'));
-      showWeight(); readLoop(); startPolling(c);
+      showWeight(); readLoop(); startPolling(c); scaleWatchdog();
+      try { roScaleRefreshPorts(false); } catch (e) {}
       port.addEventListener && port.addEventListener('disconnect', () => { roScaleDisconnect(); status('⚠ Scale cable disconnected · الكابل اتفصل'); });
       return true;
     } catch (e) {
-      if (e && e.name === 'NotFoundError') status('No port chosen · لم يتم اختيار المنفذ');
+      if (e && e.name === 'NotFoundError') {
+        status('No COM port chosen · لم يتم اختيار المنفذ — plug the USB-RS232 cable, install its driver (CH340 / PL2303 / FTDI), then click the plug again');
+        showToast('No COM port chosen. Plug the USB-RS232 cable into the computer, make sure Windows shows it in Device Manager (CH340 / PL2303 / FTDI driver), then click the plug button again. · وصّل كابل الـUSB وثبّت الدرايفر ثم اضغط زر الفيشة تاني', 'error');
+      }
+      else if (e && e.name === 'SecurityError') status('⚠ The browser only opens the port picker from a direct click on the plug button — click it again');
       else if (e && e.name === 'InvalidStateError') status('⚠ The COM port is already open in another program/tab — close it');
+      else if (e && e.name === 'NetworkError') status('⚠ The COM port is gone (cable unplugged?) — plug it back and click the plug');
       else { status('⚠ ' + (e.message || e)); showToast('Scale: ' + (e.message || e), 'error'); }
       return false;
     }
@@ -24934,7 +24950,7 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
   };
   window.roScaleDisconnect = async function () {
     S.reading = false;
-    clearInterval(S.pollTimer); clearInterval(S.bridgeTimer); S.bridgeOk = false;
+    clearInterval(S.pollTimer); clearInterval(S.bridgeTimer); clearInterval(S.wdTimer); S.bridgeOk = false;
     try { if (S.reader) await S.reader.cancel(); } catch (e) {}
     try { if (S.port && S.port.close) await S.port.close(); } catch (e) {}
     S.port = null; S.w = null; S.hist = []; S.flag = '';
@@ -24973,6 +24989,20 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     showToast('Automatic weighing started from package 1 · بدأ الوزن الأوتوماتيك', 'success');
   };
 
+  // Watchdog: after a connect, say plainly whether bytes arrive and whether they parse
+  function scaleWatchdog() {
+    clearInterval(S.wdTimer);
+    const t0 = Date.now();
+    S.rx = 0; S.parsed = 0;
+    S.wdTimer = setInterval(function () {
+      if (!S.port) { clearInterval(S.wdTimer); return; }
+      if (S.parsed > 0) { clearInterval(S.wdTimer); return; }
+      if (Date.now() - t0 < 4000) return;
+      if (!S.rx) status('✓ Connected · no data yet — set the indicator to continuous send (P3) and check the cable · متصل بس مفيش قراءة');
+      else status('⚠ Receiving data but no readable frame — the baud rate (P1) does not match ' + cfg().baud + ' · راجع سرعة النقل');
+    }, 1000);
+  }
+
   function init() {
     const c = cfg();
     const set = (id, v) => { const e = $(id); if (e) e.value = String(v); };
@@ -24984,7 +25014,10 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     if (typeof roScaleRefreshPorts === 'function') { try { roScaleRefreshPorts(false); } catch (e) {} }
     // reconnect silently to a scale that was allowed before (no prompt)
     if (c.src === 'bridge') roScaleConnect(false);
-    else if ('serial' in navigator) navigator.serial.getPorts().then(p => { if (p.length) roScaleConnect(false); }).catch(() => {});
+    else if ('serial' in navigator) {
+      navigator.serial.getPorts().then(p => { if (p.length) roScaleConnect(false); }).catch(() => {});
+      try { navigator.serial.addEventListener('connect', () => { if (!S.port) roScaleConnect(false); }); } catch (e) {}
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.__roScaleParse = parseFrames;   // used by tests
