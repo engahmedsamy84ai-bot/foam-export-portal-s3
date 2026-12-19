@@ -6872,6 +6872,57 @@ body #page-quotation .tbl-wrap thead th{padding:7px 8px!important;height:34px!im
   #roScaleSettings .ro-scale-close{order:1!important;margin-left:auto!important}
 }
 </style>
+<style>
+/* ═══ HOVER-EXPANDING SIDEBAR — desktop only (min-width 901px) ═══
+   The panel is an overlay in the row, but the CONTENT IS PUSHED, never covered:
+   collapsed = 68px rail + content margin 68px, open = 268px panel + content margin 268px.
+   Both animate with the same timing, so the page edge tracks the panel edge at every frame. */
+@media screen and (min-width:901px){
+  .body-row{position:relative;--sb-rail:68px}
+  .sidebar{
+    position:absolute;
+    top:0;bottom:0;left:0;
+    width:var(--sidebar);
+    z-index:40;
+    transform:translateX(calc(-1 * (var(--sidebar) - var(--sb-rail))));
+    transition:transform .34s cubic-bezier(.22,.8,.24,1), box-shadow .34s ease;
+    scrollbar-width:none;
+  }
+  .sidebar::-webkit-scrollbar{width:0;height:0}
+  .sidebar:hover,.sidebar:focus-within{
+    transform:translateX(0);
+    box-shadow:10px 0 30px rgba(15,23,42,0.13);
+  }
+  /* the page moves with the panel — it is never underneath it */
+  .content{
+    margin-left:var(--sb-rail);
+    transition:margin-left .34s cubic-bezier(.22,.8,.24,1);
+  }
+  .sidebar:hover ~ .content,
+  .sidebar:focus-within ~ .content{margin-left:var(--sidebar)}
+
+  /* the icon column must not move while the panel slides */
+  .sidebar .nav-item-left{transition:transform .34s cubic-bezier(.22,.8,.24,1)}
+  .sidebar:not(:hover):not(:focus-within) .nav-item-left{transform:translateX(calc(var(--sidebar) - var(--sb-rail)))}
+  .sidebar:not(:hover):not(:focus-within) .nav-subitem .nav-item-left{transform:none}
+
+  /* everything textual fades out of the rail */
+  .sidebar .nav-section-lbl,
+  .sidebar .nav-item-left > span:last-child,
+  .sidebar .nav-badge,
+  .sidebar .nav-chevron,
+  .sidebar .drive-box,
+  .sidebar .nav-footer{transition:opacity .2s ease}
+  .sidebar:not(:hover):not(:focus-within) .nav-section-lbl,
+  .sidebar:not(:hover):not(:focus-within) .nav-item-left > span:last-child,
+  .sidebar:not(:hover):not(:focus-within) .nav-badge,
+  .sidebar:not(:hover):not(:focus-within) .nav-chevron{opacity:0;pointer-events:none}
+  .sidebar:not(:hover):not(:focus-within) .drive-box,
+  .sidebar:not(:hover):not(:focus-within) .nav-footer{
+    opacity:0;visibility:hidden;transition:opacity .16s ease, visibility 0s .16s;
+  }
+}
+</style>
 </head>
 <body>
 
