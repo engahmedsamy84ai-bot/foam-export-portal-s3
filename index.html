@@ -6937,6 +6937,158 @@ body #page-quotation .tbl-wrap thead th{padding:7px 8px!important;height:34px!im
   .dl-item{font-size:12px}
 }
 </style>
+<style>
+/* ═══ TABLE HEADERS · left-aligned, translucent tinted glass, one hue per page ═══
+   The header band is a soft tinted glass strip (alpha .15-.24 of each page's hue over the card),
+   with a light hairline top edge, a slow drift, and rounded outer corners.
+   Text is the portal's dark ink so it stays legible on the light tints. */
+@keyframes thGlassDrift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+html:root th{text-align:left!important}
+html:root .doc-tbl th,html:root .doc-tbl thead th{background:transparent!important;background-image:none!important;color:#0f172a!important}
+
+html:root #page-orders-foam table thead th,
+html:root #page-orders-mattress table thead th,
+html:root #page-orderrequest table thead th,
+html:root #page-production table thead th,
+html:root #page-packing table thead th,
+html:root #page-completeshipment table thead th,
+html:root #page-clientrequests table thead th,
+html:root #page-dashboard table thead th,
+html:root #page-myorder table thead th,
+html:root #page-blocks table thead th,
+html:root #page-users table thead th,
+html:root #page-quotation .tbl-wrap thead th,
+html:root #page-quotation table thead th,
+html:root #page-clients table thead th,
+html:root #page-recordorder .ro-excel-grid thead th{
+  text-align:left!important;
+  color:#0f172a!important;
+  -webkit-text-fill-color:#0f172a!important;
+  text-shadow:none!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+  background-size:200% 100%!important;
+  border-top:1px solid rgba(255,255,255,.60)!important;
+  border-bottom:1px solid rgba(15,23,42,.10)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55)!important;
+  -webkit-backdrop-filter:blur(10px) saturate(150%);
+  backdrop-filter:blur(10px) saturate(150%);
+  animation:thGlassDrift 26s ease-in-out infinite!important;
+}
+html:root #page-orders-foam table thead tr>th:first-child{border-top-left-radius:14px!important;border-bottom-left-radius:14px!important}
+html:root #page-orders-mattress table thead tr>th:first-child{border-top-left-radius:14px!important;border-bottom-left-radius:14px!important}
+html:root #page-orderrequest table thead tr>th:first-child{border-top-left-radius:14px!important;border-bottom-left-radius:14px!important}
+html:root #page-production table thead tr>th:first-child{border-top-left-radius:14px!important;border-bottom-left-radius:14px!important}
+html:root #page-packing table thead tr>th:first-child{border-top-left-radius:14px!important;border-bottom-left-radius:14px!important}
+html:root #page-completeshipment table thead tr>th:first-child{border-top-left-radius:14px!important;border-bottom-left-radius:14px!important}
+html:root #page-clientrequests table thead tr>th:first-child{border-top-left-radius:14px!important;border-bottom-left-radius:14px!important}
+html:root #page-dashboard table thead tr>th:first-child{border-top-left-radius:14px!important;border-bottom-left-radius:14px!important}
+html:root #page-myorder table thead tr>th:first-child{border-top-left-radius:14px!important;border-bottom-left-radius:14px!important}
+html:root #page-blocks table thead tr>th:first-child{border-top-left-radius:14px!important;border-bottom-left-radius:14px!important}
+html:root #page-users table thead tr>th:first-child{border-top-left-radius:14px!important;border-bottom-left-radius:14px!important}
+html:root #page-quotation table thead tr>th:first-child{border-top-left-radius:14px!important;border-bottom-left-radius:14px!important}
+html:root #page-clients table thead tr>th:first-child{border-top-left-radius:8px!important;border-bottom-left-radius:8px!important}
+html:root #page-recordorder .ro-excel-grid thead tr>th:first-child{border-top-left-radius:14px!important;border-bottom-left-radius:14px!important}
+html:root #page-orders-foam table thead tr>th:last-child{border-top-right-radius:14px!important;border-bottom-right-radius:14px!important}
+html:root #page-orders-mattress table thead tr>th:last-child{border-top-right-radius:14px!important;border-bottom-right-radius:14px!important}
+html:root #page-orderrequest table thead tr>th:last-child{border-top-right-radius:14px!important;border-bottom-right-radius:14px!important}
+html:root #page-production table thead tr>th:last-child{border-top-right-radius:14px!important;border-bottom-right-radius:14px!important}
+html:root #page-packing table thead tr>th:last-child{border-top-right-radius:14px!important;border-bottom-right-radius:14px!important}
+html:root #page-completeshipment table thead tr>th:last-child{border-top-right-radius:14px!important;border-bottom-right-radius:14px!important}
+html:root #page-clientrequests table thead tr>th:last-child{border-top-right-radius:14px!important;border-bottom-right-radius:14px!important}
+html:root #page-dashboard table thead tr>th:last-child{border-top-right-radius:14px!important;border-bottom-right-radius:14px!important}
+html:root #page-myorder table thead tr>th:last-child{border-top-right-radius:14px!important;border-bottom-right-radius:14px!important}
+html:root #page-blocks table thead tr>th:last-child{border-top-right-radius:14px!important;border-bottom-right-radius:14px!important}
+html:root #page-users table thead tr>th:last-child{border-top-right-radius:14px!important;border-bottom-right-radius:14px!important}
+html:root #page-quotation table thead tr>th:last-child{border-top-right-radius:14px!important;border-bottom-right-radius:14px!important}
+html:root #page-clients table thead tr>th:last-child{border-top-right-radius:8px!important;border-bottom-right-radius:8px!important}
+html:root #page-recordorder .ro-excel-grid thead tr>th:last-child{border-top-right-radius:14px!important;border-bottom-right-radius:14px!important}
+html:root #page-dashboard table thead tr{background-image:linear-gradient(90deg,rgba(124,58,237,.34) 0%,rgba(192,38,211,.30) 30%,rgba(219,39,119,.28) 52%,rgba(192,38,211,.30) 74%,rgba(124,58,237,.34) 100%)!important;background-size:200% 100%!important;background-attachment:fixed!important;background-repeat:no-repeat!important;animation:thGlassDrift 26s ease-in-out infinite!important}
+html:root #page-clients table thead tr{background-image:linear-gradient(90deg,rgba(13,148,136,.34) 0%,rgba(20,184,166,.30) 32%,rgba(6,182,212,.28) 56%,rgba(20,184,166,.30) 78%,rgba(13,148,136,.34) 100%)!important;background-size:200% 100%!important;background-attachment:fixed!important;background-repeat:no-repeat!important;animation:thGlassDrift 26s ease-in-out infinite!important}
+html:root #page-packing table thead tr{background-image:linear-gradient(90deg,rgba(5,150,105,.34) 0%,rgba(16,185,129,.30) 32%,rgba(13,148,136,.28) 56%,rgba(16,185,129,.30) 78%,rgba(5,150,105,.34) 100%)!important;background-size:200% 100%!important;background-attachment:fixed!important;background-repeat:no-repeat!important;animation:thGlassDrift 26s ease-in-out infinite!important}
+html:root #page-completeshipment table thead tr{background-image:linear-gradient(90deg,rgba(217,119,6,.34) 0%,rgba(245,158,11,.30) 32%,rgba(234,88,12,.28) 56%,rgba(245,158,11,.30) 78%,rgba(217,119,6,.34) 100%)!important;background-size:200% 100%!important;background-attachment:fixed!important;background-repeat:no-repeat!important;animation:thGlassDrift 26s ease-in-out infinite!important}
+html:root #page-myorder table thead tr{background-image:linear-gradient(90deg,rgba(225,29,72,.32) 0%,rgba(244,63,94,.28) 32%,rgba(190,18,60,.30) 56%,rgba(244,63,94,.28) 78%,rgba(225,29,72,.32) 100%)!important;background-size:200% 100%!important;background-attachment:fixed!important;background-repeat:no-repeat!important;animation:thGlassDrift 26s ease-in-out infinite!important}
+html:root #page-users table thead tr{background-image:linear-gradient(90deg,rgba(192,38,211,.32) 0%,rgba(217,70,239,.28) 32%,rgba(162,28,175,.30) 56%,rgba(217,70,239,.28) 78%,rgba(192,38,211,.32) 100%)!important;background-size:200% 100%!important;background-attachment:fixed!important;background-repeat:no-repeat!important;animation:thGlassDrift 26s ease-in-out infinite!important}
+html:root #page-quotation .tbl-wrap thead tr,
+html:root #page-quotation table thead tr{background-image:linear-gradient(90deg,rgba(124,58,237,.34) 0%,rgba(168,85,247,.30) 32%,rgba(219,39,119,.28) 56%,rgba(168,85,247,.30) 78%,rgba(124,58,237,.34) 100%)!important;background-size:200% 100%!important;background-attachment:fixed!important;background-repeat:no-repeat!important;animation:thGlassDrift 26s ease-in-out infinite!important}
+html:root #page-production table thead tr{background-image:linear-gradient(90deg,rgba(79,70,229,.32) 0%,rgba(99,102,241,.28) 32%,rgba(124,58,237,.30) 56%,rgba(99,102,241,.28) 78%,rgba(79,70,229,.32) 100%)!important;background-size:200% 100%!important;background-attachment:fixed!important;background-repeat:no-repeat!important;animation:thGlassDrift 26s ease-in-out infinite!important}
+html:root #page-orderrequest table thead tr{background-image:linear-gradient(90deg,rgba(101,163,13,.34) 0%,rgba(132,204,22,.28) 32%,rgba(77,124,15,.30) 56%,rgba(132,204,22,.28) 78%,rgba(101,163,13,.34) 100%)!important;background-size:200% 100%!important;background-attachment:fixed!important;background-repeat:no-repeat!important;animation:thGlassDrift 26s ease-in-out infinite!important}
+html:root #page-clientrequests table thead tr{background-image:linear-gradient(90deg,rgba(101,163,13,.34) 0%,rgba(132,204,22,.28) 32%,rgba(77,124,15,.30) 56%,rgba(132,204,22,.28) 78%,rgba(101,163,13,.34) 100%)!important;background-size:200% 100%!important;background-attachment:fixed!important;background-repeat:no-repeat!important;animation:thGlassDrift 26s ease-in-out infinite!important}
+html:root #page-blocks table thead tr{background-image:linear-gradient(90deg,rgba(180,83,9,.32) 0%,rgba(217,119,6,.28) 32%,rgba(146,64,14,.30) 56%,rgba(217,119,6,.28) 78%,rgba(180,83,9,.32) 100%)!important;background-size:200% 100%!important;background-attachment:fixed!important;background-repeat:no-repeat!important;animation:thGlassDrift 26s ease-in-out infinite!important}
+html:root #page-orders-foam table thead tr{background-image:linear-gradient(90deg,rgba(124,58,237,.32) 0%,rgba(168,85,247,.28) 32%,rgba(20,184,166,.28) 56%,rgba(168,85,247,.28) 78%,rgba(124,58,237,.32) 100%)!important;background-size:200% 100%!important;background-attachment:fixed!important;background-repeat:no-repeat!important;animation:thGlassDrift 26s ease-in-out infinite!important}
+html:root #page-orders-mattress table thead tr{background-image:linear-gradient(90deg,rgba(124,58,237,.32) 0%,rgba(168,85,247,.28) 32%,rgba(20,184,166,.28) 56%,rgba(168,85,247,.28) 78%,rgba(124,58,237,.32) 100%)!important;background-size:200% 100%!important;background-attachment:fixed!important;background-repeat:no-repeat!important;animation:thGlassDrift 26s ease-in-out infinite!important}
+html:root #page-recordorder .ro-excel-grid thead tr{background-image:linear-gradient(90deg,rgba(13,148,136,.34) 0%,rgba(20,184,166,.30) 32%,rgba(16,185,129,.28) 56%,rgba(20,184,166,.30) 78%,rgba(13,148,136,.34) 100%)!important;background-size:200% 100%!important;background-attachment:fixed!important;background-repeat:no-repeat!important;animation:thGlassDrift 26s ease-in-out infinite!important}
+
+@media (prefers-reduced-motion: reduce){
+  html:root #page-orders-foam table thead tr,
+html:root #page-orders-mattress table thead tr,
+html:root #page-orderrequest table thead tr,
+html:root #page-production table thead tr,
+html:root #page-packing table thead tr,
+html:root #page-completeshipment table thead tr,
+html:root #page-clientrequests table thead tr,
+html:root #page-dashboard table thead tr,
+html:root #page-myorder table thead tr,
+html:root #page-blocks table thead tr,
+html:root #page-users table thead tr,
+html:root #page-quotation .tbl-wrap thead tr,
+html:root #page-quotation table thead tr,
+html:root #page-clients table thead tr,
+html:root #page-recordorder .ro-excel-grid thead tr,html:root #page-orders-foam table thead th,
+html:root #page-orders-mattress table thead th,
+html:root #page-orderrequest table thead th,
+html:root #page-production table thead th,
+html:root #page-packing table thead th,
+html:root #page-completeshipment table thead th,
+html:root #page-clientrequests table thead th,
+html:root #page-dashboard table thead th,
+html:root #page-myorder table thead th,
+html:root #page-blocks table thead th,
+html:root #page-users table thead th,
+html:root #page-quotation .tbl-wrap thead th,
+html:root #page-quotation table thead th,
+html:root #page-clients table thead th,
+html:root #page-recordorder .ro-excel-grid thead th{animation:none!important}
+}
+@media print{
+  html:root #page-orders-foam table thead tr,
+html:root #page-orders-mattress table thead tr,
+html:root #page-orderrequest table thead tr,
+html:root #page-production table thead tr,
+html:root #page-packing table thead tr,
+html:root #page-completeshipment table thead tr,
+html:root #page-clientrequests table thead tr,
+html:root #page-dashboard table thead tr,
+html:root #page-myorder table thead tr,
+html:root #page-blocks table thead tr,
+html:root #page-users table thead tr,
+html:root #page-quotation .tbl-wrap thead tr,
+html:root #page-quotation table thead tr,
+html:root #page-clients table thead tr,
+html:root #page-recordorder .ro-excel-grid thead tr,html:root #page-orders-foam table thead th,
+html:root #page-orders-mattress table thead th,
+html:root #page-orderrequest table thead th,
+html:root #page-production table thead th,
+html:root #page-packing table thead th,
+html:root #page-completeshipment table thead th,
+html:root #page-clientrequests table thead th,
+html:root #page-dashboard table thead th,
+html:root #page-myorder table thead th,
+html:root #page-blocks table thead th,
+html:root #page-users table thead th,
+html:root #page-quotation .tbl-wrap thead th,
+html:root #page-quotation table thead th,
+html:root #page-clients table thead th,
+html:root #page-recordorder .ro-excel-grid thead th{
+    background:#0f172a!important;background-image:none!important;animation:none!important;
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+    border-radius:0!important;box-shadow:none!important;text-shadow:none!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    border-color:rgba(255,255,255,.20)!important;
+  }
+}
+</style>
 </head>
 <body>
 
