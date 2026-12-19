@@ -17341,6 +17341,31 @@ function snapshot(list, key) {
   return new Map(list.map(o => [String(o[key]), JSON.stringify(o)]));
 }
 
+// A new order gets its number from the server (inside its lock). If it came back different
+// because another order had already taken that number, rename the row here so the screen,
+// the printed order and the sheet all show the same number.
+function applyAssignedOrderNumbers(assigned) {
+  const lists = { Orders: () => packingOrders, Foam: () => foamOrdersList, Mattress: () => mattressOrdersList };
+  const changed = [];
+  (assigned || []).forEach(a => {
+    if (!a || !a.to || !lists[a.table]) return;
+    if (String(a.from || '').toUpperCase() === String(a.to).toUpperCase()) return;
+    const row = (lists[a.table]() || []).find(o => String(o && o.ordNo || '').trim().toUpperCase() === String(a.from || '').toUpperCase());
+    if (!row) return;
+    row.ordNo = a.to;
+    changed.push(a.to);
+    if (serverBaseline[a.table]) {
+      serverBaseline[a.table].delete(String(a.from));
+      serverBaseline[a.table].set(String(a.to), JSON.stringify(row));
+    }
+  });
+  if (changed.length) {
+    renderAllTables();
+    updateDashboard();
+    showToast('Order number was already taken — saved as ' + changed.join(', ') + '.', 'info');
+  }
+}
+
 async function flushChanges() {
   const ops = [];
   const nexts = {};
@@ -17374,6 +17399,7 @@ async function flushChanges() {
   }
   Object.keys(nexts).forEach(t => { serverBaseline[t] = nexts[t]; });
   if (batchRes) {
+    if (Array.isArray(batchRes.assignedOrders) && batchRes.assignedOrders.length) applyAssignedOrderNumbers(batchRes.assignedOrders);
     if (batchRes.rev) serverDataRev = String(batchRes.rev);
     if (batchRes.nextOrderNo || batchRes.nextFoamOrderNo || batchRes.nextMattressOrderNo || batchRes.nextRorderNo || batchRes.lastFoamOrderNo !== undefined || batchRes.lastMattressOrderNo !== undefined || batchRes.lastRorderNo !== undefined) {
       applyAdminSettingsToUI({
@@ -18247,9 +18273,16 @@ async function saveNewOrder() {
     if (r && r.driveLink) {
       newOrd.driveLink = r.driveLink;
     }
+    // The server issues the order number inside its lock. If it gave a different one (another
+    // order took that number first), the screen must show the number that was really saved.
+    const savedOrdNo = String((r && r.record && r.record.ordNo) || newOrd.ordNo || ordNo);
+    if (savedOrdNo !== ordNo) {
+      showToast(`Order number ${ordNo} was already taken — saved as ${savedOrdNo}.`, 'info');
+      ordNo = savedOrdNo;
+    }
     syncOrderAutoStatus(newOrd);
     upsertOrderLocally(targetList, newOrd);
-    if (serverBaseline[targetTable]) serverBaseline[targetTable].set(String(ordNo), JSON.stringify(newOrd));
+    if (serverBaseline[targetTable]) serverBaseline[targetTable].set(String(savedOrdNo), JSON.stringify(newOrd));
     if (r) {
       applyAdminSettingsToUI({
         nextOrderNo: r.nextOrderNo,
