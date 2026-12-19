@@ -17271,7 +17271,7 @@ const DIFF_TABLES = {
   Audit:    { key: 'id',    get: () => emailAuditLogs }
 };
 
-async function api(action, payload = {}, needsSession = true) {
+async function api(action, payload = {}, needsSession = true, retried = false) {
   if (API_URL.startsWith('PASTE_')) throw new Error('API_URL is not set in index.html.');
   const body = { action, ...payload };
   if (needsSession) body.token = sessionToken;
@@ -17303,6 +17303,13 @@ async function api(action, payload = {}, needsSession = true) {
       try { sessionStorage.removeItem('foam_tab_session'); } catch (e) {}
       showToast('Session expired. Please log in again.', 'error');
       setTimeout(() => location.reload(), 1500);
+    }
+    // The server was busy with another save for a moment (the script lock): wait a couple of
+    // seconds and send the same request once more instead of showing a hard failure.
+    const msg = String(data.error || '');
+    if (!retried && /lock timeout|holding the lock|system is busy with another save|another save right now/i.test(msg)) {
+      await new Promise(r => setTimeout(r, 2500));
+      return api(action, payload, needsSession, true);
     }
     const err = new Error(data.error || 'Server error');
     err.payload = data;
@@ -19076,8 +19083,24 @@ async function saveCompleteShipmentEntry(downloadPdf, downloadXlsx) {
       html: html,
       xlsxBase64: xlsxBase64,
       withPdf: !!downloadPdf,
-      withXlsx: !!downloadXlsx
+      withXlsx: !!downloadXlsx,
+      newShipment: !window.csEditing        // a new shipment: the server issues the number
     }));
+    if (res && res.renumbered && res.cordNo && !window.__csRenumberRetry) {
+      // The number on screen was taken by another save a moment ago. The server saved this shipment
+      // under the next free number, so carry on as an edit of that number and rebuild the PDF/Excel with it.
+      window.__csRenumberRetry = true;
+      try {
+        window.csEditing = res.cordNo;
+        const inp = document.getElementById('csCordNo');
+        if (inp) inp.value = res.cordNo;
+        showToast('That shipment number was just taken — saved as ' + res.cordNo + '.', 'info');
+        btns.forEach(b => { if (b) b.disabled = false; });
+        return await saveCompleteShipmentEntry(downloadPdf, downloadXlsx);
+      } finally {
+        window.__csRenumberRetry = false;
+      }
+    }
     if (res.record) {
       const idx = completeShipmentsList.findIndex(x => String(x.cordNo).toUpperCase() === String(res.cordNo).toUpperCase());
       if (idx >= 0) completeShipmentsList[idx] = res.record;
