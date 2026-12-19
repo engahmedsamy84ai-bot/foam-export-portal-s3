@@ -6923,6 +6923,20 @@ body #page-quotation .tbl-wrap thead th{padding:7px 8px!important;height:34px!im
   }
 }
 </style>
+<style>
+/* ═══ DASHBOARD · Clients by region — bigger, clearer donut ═══ */
+.donut-area{gap:20px;min-height:0;padding:6px 0 2px}
+.donut-svg{width:clamp(140px,12.8vw,184px);height:auto;aspect-ratio:1/1}
+.donut-legend{gap:9px}
+.dl-item{font-size:12.5px;gap:8px}
+.dl-dot{width:10px;height:10px}
+@media(max-width:900px){
+  .donut-area{gap:14px;padding:4px 0 0}
+  .donut-svg{width:min(58vw,200px)}
+  .donut-legend{gap:10px 14px}
+  .dl-item{font-size:12px}
+}
+</style>
 </head>
 <body>
 
@@ -7366,7 +7380,7 @@ body #page-quotation .tbl-wrap thead th{padding:7px 8px!important;height:34px!im
                 <circle id="donutArc3" cx="36" cy="36" r="24" fill="none" stroke="#10b981" stroke-width="11" stroke-dasharray="22 89" stroke-dashoffset="-98" stroke-linecap="round" transform="rotate(-90 36 36)"/>
                 <circle id="donutArc4" cx="36" cy="36" r="24" fill="none" stroke="#f59e0b" stroke-width="11" stroke-dasharray="14 89" stroke-dashoffset="-120" stroke-linecap="round" transform="rotate(-90 36 36)"/>
                 <text id="donutCenterNum" x="36" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">0</text>
-                <text id="donutCenterLbl" x="36" y="46" text-anchor="middle" font-size="8" font-weight="700" fill="#64748b">clients</text>
+                <text id="donutCenterLbl" x="36" y="46" text-anchor="middle" font-size="7" font-weight="700" fill="#64748b">clients</text>
               </svg>
               <div class="donut-legend" id="donutLegendContainer"></div>
             </div>
