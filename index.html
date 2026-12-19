@@ -7497,7 +7497,7 @@ html:root #page-recordorder .ro-excel-grid thead th{
 #page-recordorder .ro-right-control-grid .ro-hero-right #roSaveStatusPill.ro-save-card .ro-status-texts{
   flex:1 1 auto!important;min-width:0!important;text-align:left!important;align-items:flex-start!important;gap:1px!important}
 #page-recordorder .ro-right-control-grid .ro-hero-right #roSaveStatusPill.ro-save-card .ro-status-main{
-  font-size:11px!important;font-weight:900!important;line-height:1.2!important;white-space:nowrap!important;text-align:left!important;width:100%!important;overflow:visible!important}
+  font-size:9.5px!important;font-weight:900!important;line-height:1.25!important;white-space:nowrap!important;text-align:left!important;width:100%!important;overflow:hidden!important}
 #page-recordorder .ro-right-control-grid .ro-hero-right #roSaveStatusPill.ro-save-card .ro-status-sub{
   font-size:8.5px!important;line-height:1.45!important;white-space:pre-line!important;overflow:visible!important;
   text-overflow:clip!important;max-width:none!important;text-align:left!important;width:100%!important}
@@ -7505,13 +7505,13 @@ html:root #page-recordorder .ro-excel-grid thead th{
   display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;flex:0 0 auto!important}
 /* Save Data = floppy icon button, glowing on and off */
 #page-recordorder .ro-right-control-grid .ro-hero-right #roSaveStatusPill.ro-save-card #roBtnSaveData{
-  width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-height:40px!important;
+  width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;max-height:34px!important;
   padding:0!important;border-radius:14px!important;display:flex!important;align-items:center!important;justify-content:center!important;
   position:relative!important;overflow:hidden!important;
   animation:roSaveFlash .9s linear infinite!important}
 #page-recordorder .ro-right-control-grid .ro-hero-right #roSaveStatusPill.ro-save-card #roBtnSaveData span{display:none!important}
 #page-recordorder .ro-right-control-grid .ro-hero-right #roSaveStatusPill.ro-save-card #roBtnSaveData i{
-  font-size:19px!important;color:#fff!important;animation:roSaveIcoPulse .9s linear infinite!important}
+  font-size:16px!important;color:#fff!important;animation:roSaveIcoPulse .9s linear infinite!important}
 /* hard flash: bright ON, then dark OFF, switching instantly - twice a second */
 @keyframes roSaveFlash{
   0%,45%{box-shadow:0 0 0 2px rgba(34,211,238,.5),0 0 24px 6px rgba(34,211,238,1),0 0 46px 16px rgba(59,130,246,.55);
@@ -7522,28 +7522,35 @@ html:root #page-recordorder .ro-excel-grid thead th{
 @keyframes roSaveIcoPulse{0%,45%{transform:scale(1.1);opacity:1}46%,99%{transform:scale(.94);opacity:.78}100%{transform:scale(1.1);opacity:1}}
 /* Reset = coloured icon button with its own animation */
 #page-recordorder .ro-right-control-grid .ro-hero-right #roSaveStatusPill.ro-save-card .ro-btn-clear-mini{
-  width:50px!important;height:29px!important;min-width:50px!important;min-height:29px!important;max-height:29px!important;
-  border-radius:13px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
-  gap:2px!important;font-size:8px!important;font-weight:900!important;color:#fff!important;
+  width:44px!important;height:25px!important;min-width:44px!important;min-height:25px!important;max-height:25px!important;
+  border-radius:12px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:2px!important;font-size:7.5px!important;font-weight:900!important;color:#fff!important;
   background:linear-gradient(135deg,#f97316,#ef4444)!important;border:0!important;
   box-shadow:0 8px 16px -12px rgba(239,68,68,.95)!important;transition:opacity .25s ease,transform .18s ease;
   position:relative!important;overflow:hidden!important;animation:none!important;filter:none!important}
 #page-recordorder .ro-right-control-grid .ro-hero-right #roSaveStatusPill.ro-save-card .ro-btn-clear-mini:hover{
   filter:brightness(1.08)!important;transform:translateY(-1px)}
 #page-recordorder .ro-right-control-grid .ro-hero-right #roSaveStatusPill.ro-save-card .ro-btn-clear-mini i{
-  font-size:12px!important;color:#fff!important;animation:none!important;transform:none!important}
+  font-size:10.5px!important;color:#fff!important;animation:none!important;transform:none!important}
 #page-recordorder .ro-right-control-grid .ro-hero-right #roSaveStatusPill.ro-save-card.is-saved .ro-btn-clear-mini{opacity:.55!important}
 
-/* Order No. label two steps smaller so the number reads clearly */
-html:root #page-recordorder #roImporterFields .ro-info-row[data-imp-field="imp_order"] span.lbl{
-  font-size:12px!important;font-weight:800!important;color:#64748b!important}
+/* Order No. : same label size and weight as the other rows (Customer Name, Contact Person) */
+html:root #page-recordorder #roImporterFields .ro-info-row[data-imp-field="imp_order"] span.lbl,
 html:root #page-recordorder #roImporterFields .ro-info-row[data-imp-field="imp_order"] input{
-  font-size:17px!important;font-weight:900!important;color:#0f172a!important}
+  font-size:17px!important;font-weight:900!important}
 
 /* table header: no added background, cells centred, KG inside the Net/Gross cells */
 html:root #page-recordorder .ro-excel-grid thead tr{background-image:none!important;background-color:transparent!important;animation:none!important}
+/* header text: dark, bold, a step bigger - readable on the light header */
 html:root #page-recordorder .ro-excel-grid thead th{
-  background-image:none!important;background-color:rgba(248,250,252,.94)!important;text-align:center!important;animation:none!important}
+  background-image:none!important;background-color:rgba(248,250,252,.96)!important;text-align:center!important;animation:none!important;
+  color:#0b1220!important;-webkit-text-fill-color:#0b1220!important;text-shadow:none!important;
+  font-weight:900!important;font-size:15.5px!important;line-height:1.15!important}
+html:root #page-recordorder .ro-excel-grid thead tr.ro-head-r2 th{
+  color:#0b1220!important;-webkit-text-fill-color:#0b1220!important;font-weight:900!important;font-size:14px!important}
+html:root #page-recordorder .ro-excel-grid thead th.ro-freeze-col-a,
+html:root #page-recordorder .ro-excel-grid thead th.ro-freeze-col-b{
+  color:#0b1220!important;-webkit-text-fill-color:#0b1220!important}
 
 @media (prefers-reduced-motion:reduce){
   #page-recordorder .ro-right-control-grid .ro-card-mini,
@@ -7709,6 +7716,95 @@ html:root #page-recordorder .ro-excel-grid thead th{
   function init() {
     if (build()) return;
     var n = 0, t = setInterval(function () { if (build() || ++n > 80) clearInterval(t); }, 250);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+</script>
+
+<style id="ro-fit-v4">
+/* ═══ RECORD ORDER · long values never clip: the font shrinks to fit, and the order field keeps clear of the green badge ═══ */
+#page-recordorder .ro-right-control-grid #roOrderLookupBar .ro-order-input-wrap input{
+  padding-right:30px!important;padding-left:10px!important;text-overflow:clip!important}
+#page-recordorder .ro-order-input-wrap input,
+#page-recordorder #roImporterFields .ro-info-row input[type="text"],
+#page-recordorder #roExporterFields .ro-info-row input[type="text"],
+#page-recordorder table.ro-excel-grid input[type="text"]{
+  text-overflow:clip!important;min-width:0!important}
+/* the shrinking itself is applied inline (with !important) by the script, per value length */
+
+</style>
+
+<script id="ro-fit-v4-js">
+/* ═══ RECORD ORDER · auto-fit: shrink the font of any text field so the whole value stays visible ═══ */
+(function () {
+  "use strict";
+  var cv = document.createElement('canvas').getContext('2d');
+  var MIN = 8.5;
+
+  function px(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function isTextField(el) {
+    if (!el || el.tagName !== 'INPUT' || el.disabled || el.readOnly) return false;
+    var t = (el.getAttribute('type') || 'text').toLowerCase();
+    return t === 'text' || t === 'search' || t === 'tel' || t === 'url';
+  }
+  function fit(el) {
+    if (!isTextField(el) || !el.offsetParent) return;
+    var cs = getComputedStyle(el);
+    if (!el.dataset.rofitBase) {
+      var b = px(cs.fontSize);
+      if (!b) return;
+      el.dataset.rofitBase = b;
+    }
+    var base = parseFloat(el.dataset.rofitBase);
+    el.style.removeProperty('font-size');
+    var val = el.value || '';
+    if (!val) return;
+    var avail = el.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight) - 2;
+    if (avail <= 4) return;
+    cv.font = (cs.fontStyle || 'normal') + ' ' + (cs.fontWeight || '400') + ' ' + base + 'px ' + (cs.fontFamily || 'sans-serif');
+    var w = cv.measureText(val).width;
+    if (w <= avail) return;
+    var size = Math.max(MIN, base * (avail / w));
+    el.style.setProperty('font-size', size.toFixed(1) + 'px', 'important');
+  }
+  /* the save card's first line: shrink it until it passes beside the icons */
+  function fitLine(el) {
+    if (!el || !el.offsetParent) return;
+    if (!el.dataset.rofitBase) {
+      var b = px(getComputedStyle(el).fontSize);
+      if (!b) return;
+      el.dataset.rofitBase = b;
+    }
+    var base = parseFloat(el.dataset.rofitBase);
+    el.style.removeProperty('font-size');
+    var avail = el.clientWidth;
+    if (avail <= 4) return;
+    var txt = (el.textContent || '').trim();
+    if (!txt) return;
+    var cs = getComputedStyle(el);
+    cv.font = (cs.fontStyle || 'normal') + ' ' + (cs.fontWeight || '400') + ' ' + base + 'px ' + (cs.fontFamily || 'sans-serif');
+    var w = cv.measureText(txt).width;
+    if (w <= avail) return;
+    el.style.setProperty('font-size', Math.max(7, base * (avail / w)).toFixed(1) + 'px', 'important');
+  }
+  function fitAll() {
+    var root = document.getElementById('page-recordorder');
+    if (!root) return;
+    var list = root.querySelectorAll('input');
+    for (var i = 0; i < list.length; i++) fit(list[i]);
+    var lines = root.querySelectorAll('#roSaveStatusPill .ro-status-main');
+    for (var k = 0; k < lines.length; k++) fitLine(lines[k]);
+  }
+  var t = null;
+  function soon() { if (t) return; t = setTimeout(function () { t = null; fitAll(); }, 60); }
+  function init() {
+    fitAll();
+    document.addEventListener('input', function (e) { if (isTextField(e.target)) fit(e.target); }, true);
+    document.addEventListener('change', function (e) { if (isTextField(e.target)) fit(e.target); }, true);
+    window.addEventListener('resize', soon);
+    try { new MutationObserver(soon).observe(document.getElementById('page-recordorder') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['value'] }); } catch (e) {}
+    setInterval(fitAll, 900);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
