@@ -8492,6 +8492,158 @@ document.addEventListener('DOMContentLoaded', function(){
   setPageBackdrop(a ? a.id.replace('page-','') : 'dashboard');
 });
 </script>
+
+<style id="sbDarkTheme">
+/* ═══ Dark navy sidebar — approved design ═══
+   Colours sampled from the reference image. Geometry, icons and hover behaviour unchanged. */
+.sidebar{
+  background:linear-gradient(180deg,#24518F 0%,#1E3A6C 18%,#1B2F5E 52%,#172A52 78%,#142444 100%);
+  border-right:1px solid rgba(255,255,255,0.10);
+  border-radius:0 18px 18px 0;
+  box-shadow:10px 0 30px rgba(4,14,34,0.26);
+}
+.sidebar .nav-section-lbl{color:rgba(255,255,255,0.55)}
+.sidebar .nav-item{color:#E7F0FF}
+.sidebar .nav-item:hover{
+  background:rgba(255,255,255,0.10);
+  color:#FFFFFF;
+  box-shadow:0 6px 16px rgba(3,12,30,0.32);
+}
+.sidebar .nav-item.active{
+  background:linear-gradient(135deg,#2E6FBB 0%,#4A93D6 100%);
+  color:#FFFFFF;
+  box-shadow:0 8px 18px rgba(46,111,187,0.45), inset 0 1px 0 rgba(255,255,255,0.22);
+}
+.sidebar .nav-item.active .nav-ico i,
+.sidebar .nav-item:hover .nav-ico i{color:#FFFFFF}
+.sidebar .nav-badge{background:rgba(255,255,255,0.18);color:#FFFFFF;border-color:rgba(255,255,255,0.22)}
+.sidebar .nav-chevron{color:rgba(255,255,255,0.72)}
+.sidebar .nav-subitem{color:rgba(255,255,255,0.86)}
+.sidebar .nav-subitem.active{background:linear-gradient(135deg,#2E6FBB 0%,#4A93D6 100%);color:#fff}
+.sidebar .drive-box{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.10);
+}
+.sidebar .drive-box-head span,.sidebar .drive-path{color:rgba(255,255,255,0.88)}
+.sidebar .sync-status{color:#8FE9C0}
+.sidebar .btn-sync-now{
+  background:linear-gradient(135deg,#2E6FBB,#4A93D6);
+  border-color:rgba(255,255,255,0.18);
+  color:#fff;
+}
+.sidebar .nav-footer{
+  background:rgba(255,255,255,0.06);
+  border-top:1px solid rgba(255,255,255,0.10);
+}
+.sidebar .nf-dev,.sidebar .nf-meta{color:rgba(255,255,255,0.78)}
+.sidebar .nf-dev .nf-ico{color:#9CC3F5}
+.sidebar .nf-name{
+  background:linear-gradient(90deg,#FFFFFF,#BEE0FF,#FFFFFF);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+</style>
+
+<style id="tbDarkTheme">
+/* ═══ Dark navy top header — approved design ═══
+   Palette from the same samples: #24518F -> #142444, accents #2E6FBB -> #4A93D6.
+   The header's bottom edge is exactly #24518F, the sidebar's top stop, so the
+   two meet with no seam. Geometry, positions and every element stay unchanged. */
+.topbar{
+  background:linear-gradient(180deg,#2A5C9E 0%,#24518F 54%,#24518F 100%);
+  border-bottom:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.10);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.topbar .menu-btn{color:#EAF3FF}
+.topbar-title .co-name{color:#FFFFFF}
+.topbar-title span.sub-portal{color:#B9D3F2}
+
+/* the four action pills: kill the pale fills, keep their own icon colours */
+.topbar-actions .tb-chip,
+.topbar-actions #appNetPill,
+.topbar-actions .btn-logout{
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.18), 0 6px 16px rgba(3,12,30,0.26);
+  animation:none;
+}
+/* Client Chat — translucent white, orange dot kept */
+.topbar-actions #chatFab{
+  background:rgba(255,255,255,0.13);
+  border:1px solid rgba(147,197,253,0.36);
+  color:#FFFFFF;
+}
+.topbar-actions #chatFab:hover{
+  background:rgba(147,197,253,0.24);
+  border-color:rgba(191,219,254,0.62);
+  box-shadow:0 10px 22px rgba(3,12,30,0.34), inset 0 1px 0 rgba(255,255,255,0.28);
+}
+.topbar-actions #chatFab.is-open{
+  background:linear-gradient(135deg,#2E6FBB,#4A93D6);
+  border-color:rgba(255,255,255,0.30);
+  color:#FFFFFF;
+}
+/* Online — translucent green so the state still reads green */
+.topbar-actions #appNetPill{
+  background:linear-gradient(135deg,#065F46 0%,#047857 100%);
+  border:1px solid rgba(110,231,183,0.55);
+  color:#FFFFFF;
+}
+.topbar-actions #appNetPill:hover{
+  background:linear-gradient(135deg,#047857 0%,#059669 100%);
+  border-color:rgba(167,243,208,0.80);
+  box-shadow:0 10px 22px rgba(3,12,30,0.34), inset 0 1px 0 rgba(255,255,255,0.26);
+}
+.topbar-actions #appNetPill.offline{
+  background:linear-gradient(135deg,#B45309 0%,#D97706 100%);
+  border-color:rgba(253,230,138,0.55);
+  color:#FFFFFF;
+}
+/* العربية — translucent white, globe kept */
+#langChip{
+  background:rgba(255,255,255,0.13);
+  border:1px solid rgba(255,255,255,0.28);
+  color:#EAF3FF;
+}
+#langChip:hover{
+  background:rgba(255,255,255,0.20);
+  border-color:rgba(255,255,255,0.48);
+  box-shadow:0 10px 22px rgba(3,12,30,0.34), inset 0 1px 0 rgba(255,255,255,0.30);
+}
+/* admin — translucent white, violet avatar kept */
+.topbar-actions #topbarUserChip{
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(199,210,254,0.34);
+  color:#EEF2FF;
+}
+.topbar-actions #topbarUserChip:hover{
+  background:rgba(199,210,254,0.22);
+  border-color:rgba(199,210,254,0.60);
+  box-shadow:0 10px 22px rgba(3,12,30,0.34), inset 0 1px 0 rgba(255,255,255,0.28);
+}
+/* Logout — translucent red, red icon kept */
+.topbar-actions .btn-logout{
+  background:linear-gradient(135deg,#9F1239 0%,#BE123C 100%);
+  border:1px solid rgba(253,164,175,0.45);
+  color:#FFFFFF;
+}
+.topbar-actions .btn-logout:hover{
+  background:linear-gradient(135deg,#BE123C 0%,#E11D48 100%);
+  border-color:rgba(253,164,175,0.75);
+  color:#FFFFFF;
+  box-shadow:0 10px 22px rgba(3,12,30,0.34), inset 0 1px 0 rgba(255,255,255,0.28);
+}
+</style>
+
+<style id="sbIconSize">
+/* his pastel icon chips, untouched, only slightly larger.
+   chip 28 -> 31 px, glyph 15.5 -> 17 px, and the row's vertical padding
+   5 -> 3.5 px so the row height stays exactly 38 px and nothing below moves. */
+.sidebar .nav-item{padding:3.5px 9px}
+.sidebar .nav-ico{width:31px;height:31px;font-size:17px}
+.sidebar .nav-ico i{font-size:17px}
+</style>
 </head>
 <body>
 
