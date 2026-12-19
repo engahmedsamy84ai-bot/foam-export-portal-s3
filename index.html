@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Foam Industries — Global Export Portal (S3)</title>
 <!-- BUILD: 2026-12-18-quoxlsx-v1 -->
-<script>window.APP_BUILD="2026-12-18-portal-v10";</script>
+<script>window.APP_BUILD="2026-12-19-portal-v11";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -6627,7 +6627,7 @@ th,.btn,button,.card-title,.page-title,.section-title,.card-h,h1,h2,h3,h4,label,
 #page-quotation .no-form label::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--c,#2563eb);box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#2563eb) 22%,transparent);animation:fxPulse 1.8s ease-in-out infinite}
 #page-quotation .no-form>div:nth-child(4n+1) label{--c:#2563eb}#page-quotation .no-form>div:nth-child(4n+2) label{--c:#db2777}
 #page-quotation .no-form>div:nth-child(4n+3) label{--c:#f59e0b}#page-quotation .no-form>div:nth-child(4n+4) label{--c:#10b981}
-#page-quotation .tbl-wrap thead th{font-size:13px!important;font-weight:900!important;color:#fff!important;-webkit-text-fill-color:#fff;background:linear-gradient(90deg,#2563eb,#c026d3,#ea580c,#059669,#2563eb)!important;background-size:200% 100%!important;animation:fxShift 6s linear infinite}
+#page-quotation .tbl-wrap thead th{font-size:13px!important;font-weight:900!important;color:#fff!important;-webkit-text-fill-color:#fff;background:linear-gradient(90deg,#2563eb,#c026d3,#ea580c,#059669,#2563eb)!important;background-size:200% 100%!important}
 /* every table header row in the build gets the same treatment as the Quotation header */
 #page-orders-foam table thead th,
 #page-orders-mattress table thead th,
@@ -6642,7 +6642,7 @@ th,.btn,button,.card-title,.page-title,.section-title,.card-h,h1,h2,h3,h4,label,
 #page-users table thead th{
   color:#fff!important;-webkit-text-fill-color:#fff!important;
   background:linear-gradient(90deg,#2563eb,#c026d3,#ea580c,#059669,#2563eb)!important;
-  background-size:200% 100%!important;animation:fxShift 6s linear infinite;
+  background-size:200% 100%!important;
   font-size:13px!important;font-weight:900!important;letter-spacing:.2px;
   padding:7px 8px!important;height:34px!important;vertical-align:middle!important;
   border:0!important;border-right:1px solid rgba(255,255,255,.18)!important;text-align:center!important;
@@ -6751,38 +6751,73 @@ th,.btn,button,.card-title,.page-title,.section-title,.card-h,h1,h2,h3,h4,label,
     max-width:100%!important;overflow:visible!important}
 }
 /* ═══ this round: pastel frosted headers, panel title centred, badge/field fixes ═══ */
-/* headers: pastel frosted glass, same everywhere, dark text so it stays readable */
-.tbl-head,
-#page-orderrequest .section-card-header,
+/* the title band above a table: plain, no fill, no blur, no motion - the page shows through */
+.tbl-head,#page-orderrequest .section-card-header{
+  background:transparent!important;background-image:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:none!important;border:0!important;
+  color:#0b2545!important;-webkit-text-fill-color:#0b2545!important;
+  animation:none!important;text-shadow:none!important}
+.tbl-head,.tbl-head *,#page-orderrequest .section-card-header,#page-orderrequest .section-card-header *{
+  color:#0b2545!important;-webkit-text-fill-color:#0b2545!important;text-shadow:none!important}
+.tbl-head .btn-outline,.tbl-head button,#page-orderrequest .section-card-header .tag-badge{
+  background:rgba(255,255,255,.92)!important;border:1px solid rgba(37,99,235,.32)!important;
+  color:#1d4ed8!important;-webkit-text-fill-color:#1d4ed8!important;border-radius:9px!important;padding:2px 9px!important;font-size:11px!important}
+.tbl-head .btn-outline *,.tbl-head button *,#page-orderrequest .section-card-header .tag-badge *{
+  color:#1d4ed8!important;-webkit-text-fill-color:#1d4ed8!important}
+/* only the column header row is coloured: one strong blue band flowing across the whole width */
 #page-orders-foam table thead tr,#page-orders-mattress table thead tr,#page-orderrequest table thead tr,
 #page-production table thead tr,#page-packing table thead tr,#page-completeshipment table thead tr,
 #page-clientrequests table thead tr,#page-dashboard table thead tr,#page-myorder table thead tr,
 #page-blocks table thead tr,#page-users table thead tr,#page-quotation table thead tr,#page-recordorder table thead tr,
 body #page-quotation .tbl-wrap thead tr{
-  background:linear-gradient(90deg,#bfdbfe 0%,#ddd6fe 10%,#fbcfe8 20%,#fde68a 30%,#a7f3d0 40%,#bfdbfe 50%,#ddd6fe 60%,#fbcfe8 70%,#fde68a 80%,#a7f3d0 90%,#bfdbfe 100%)!important;
+  background:linear-gradient(90deg,#1e3a8a 0%,#2563eb 22%,#3b82f6 45%,#1d4ed8 70%,#1e3a8a 100%)!important;
   background-size:200% 100%!important;
-  -webkit-backdrop-filter:blur(8px) saturate(1.25)!important;backdrop-filter:blur(8px) saturate(1.25)!important;
-  color:#0b2545!important;-webkit-text-fill-color:#0b2545!important;
-  border:0!important;border-right:0!important;border-bottom:2px solid rgba(37,99,235,.30)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.55),0 3px 10px rgba(37,99,235,.10)!important;
-  animation:fxShift 26s linear infinite!important;text-shadow:0 1px 0 rgba(255,255,255,.75)!important}
-.tbl-head,.tbl-head *,#page-orderrequest .section-card-header,#page-orderrequest .section-card-header *{
-  color:#0b2545!important;-webkit-text-fill-color:#0b2545!important}
-/* the cells themselves are see-through, so the gradient flows unbroken across the whole header row */
+  animation:fxShift 26s linear infinite!important;
+  border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)!important}
 #page-orders-foam table thead th,#page-orders-mattress table thead th,#page-orderrequest table thead th,
 #page-production table thead th,#page-packing table thead th,#page-completeshipment table thead th,
 #page-clientrequests table thead th,#page-dashboard table thead th,#page-myorder table thead th,
 #page-blocks table thead th,#page-users table thead th,#page-quotation table thead th,#page-recordorder table thead th,
 body #page-quotation .tbl-wrap thead th{
-  background:transparent!important;background-image:none!important;color:#0b2545!important;-webkit-text-fill-color:#0b2545!important;
-  font-weight:900!important;text-shadow:0 1px 0 rgba(255,255,255,.75)!important;
-  border:0!important;border-right:0!important;border-bottom:2px solid rgba(37,99,235,.30)!important;
-  box-shadow:none!important}
-.tbl-head .btn-outline,.tbl-head button,#page-orderrequest .section-card-header .tag-badge{
-  background:rgba(255,255,255,.88)!important;border:1px solid rgba(37,99,235,.32)!important;
-  color:#1d4ed8!important;-webkit-text-fill-color:#1d4ed8!important;border-radius:9px!important;padding:2px 9px!important;font-size:11px!important}
-.tbl-head .btn-outline *,.tbl-head button *,#page-orderrequest .section-card-header .tag-badge *{
-  color:#1d4ed8!important;-webkit-text-fill-color:#1d4ed8!important}
+  background:transparent!important;background-image:none!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:900!important;
+  border:0!important;border-right:1px solid rgba(255,255,255,.42)!important;border-bottom:0!important;box-shadow:none!important}
+#page-orders-foam table thead tr th:last-child,#page-orders-mattress table thead tr th:last-child,#page-orderrequest table thead tr th:last-child,
+#page-production table thead tr th:last-child,#page-packing table thead tr th:last-child,#page-completeshipment table thead tr th:last-child,
+#page-clientrequests table thead tr th:last-child,#page-dashboard table thead tr th:last-child,#page-myorder table thead tr th:last-child,
+#page-blocks table thead tr th:last-child,#page-users table thead tr th:last-child,#page-quotation table thead tr th:last-child,
+#page-recordorder table thead tr th:last-child,body #page-quotation .tbl-wrap thead tr th:last-child{
+  border-right:0!important}
+/* column titles glow: a slow light pulse, one column after the next, plus a bright lift on hover / tap */
+@keyframes hdrGlowPulse{
+  0%,100%{text-shadow:0 1px 2px rgba(2,6,23,.30);color:#eaf2ff}
+  45%{text-shadow:0 1px 2px rgba(2,6,23,.30),0 0 6px #fff,0 0 15px #dbeafe,0 0 28px rgba(147,197,253,.95);color:#ffffff}}
+.tbl-wrap table thead th{
+  animation:hdrGlowPulse 5.2s ease-in-out infinite;
+  transition:text-shadow .22s ease,transform .22s ease,color .22s ease;
+  -webkit-tap-highlight-color:transparent}
+.tbl-wrap table thead th:nth-child(1){animation-delay:0.00s}
+.tbl-wrap table thead th:nth-child(2){animation-delay:0.28s}
+.tbl-wrap table thead th:nth-child(3){animation-delay:0.56s}
+.tbl-wrap table thead th:nth-child(4){animation-delay:0.84s}
+.tbl-wrap table thead th:nth-child(5){animation-delay:1.12s}
+.tbl-wrap table thead th:nth-child(6){animation-delay:1.40s}
+.tbl-wrap table thead th:nth-child(7){animation-delay:1.68s}
+.tbl-wrap table thead th:nth-child(8){animation-delay:1.96s}
+.tbl-wrap table thead th:nth-child(9){animation-delay:2.24s}
+.tbl-wrap table thead th:nth-child(10){animation-delay:2.52s}
+.tbl-wrap table thead th:nth-child(11){animation-delay:2.80s}
+.tbl-wrap table thead th:nth-child(12){animation-delay:3.08s}
+.tbl-wrap table thead th:nth-child(13){animation-delay:3.36s}
+.tbl-wrap table thead th:nth-child(14){animation-delay:3.64s}
+.tbl-wrap table thead th:hover,.tbl-wrap table thead th:active{
+  text-shadow:0 1px 2px rgba(2,6,23,.30),0 0 14px rgba(255,255,255,1),0 0 30px rgba(191,219,254,.95)!important;
+  transform:translateY(-1px) scale(1.03);color:#fff!important;-webkit-text-fill-color:#fff!important}
+@media (prefers-reduced-motion:reduce){
+  .tbl-wrap table thead th{animation:none!important;transition:none!important}
+  .tbl-wrap table thead th:hover,.tbl-wrap table thead th:active{transform:none!important}
+}
 /* Record Order Online: numbers centred in Package No. / Print Package No., Save Data bigger and centred */
 #page-recordorder .ro-right-control-grid .ro-control-box input{text-align:center!important;margin-left:0!important;margin-right:0!important}
 #page-recordorder .ro-right-control-grid #roPkgNoInput,
