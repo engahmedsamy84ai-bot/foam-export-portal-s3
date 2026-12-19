@@ -17230,6 +17230,17 @@ function saveNewClient() {
     lastOrder: 'Nov 2026',
     status: 'Active'
   };
+  // the same client typed twice: never add it silently
+  const dup = (typeof localClientMatch === 'function') ? localClientMatch(name) : { exact: null, similar: [] };
+  if (dup.exact) {
+    showToast('A client named "' + dup.exact.name + '" already exists — open that client instead of adding a new one.', 'error');
+    return;
+  }
+  if (dup.similar.length) {
+    window.__pendingNewClient = newC;
+    showClientDupes([{ kind: 'similar', name: name, candidates: dup.similar }]);
+    return;
+  }
   clientsList.unshift(newC);
   if (isClientSelfAccount) clientSelfName = newC.name;
   persistData();
@@ -17393,7 +17404,16 @@ async function flushChanges() {
     }
     for (const o of list) {
       const k = String(o[cfg.key]);
-      if (base.get(k) !== now.get(k)) ops.push(Object.assign({ op: 'upsert', table: table, record: o }, base.has(k) ? {} : { newOrder: true }));
+      if (base.get(k) !== now.get(k)) {
+        const isNew = !base.has(k);
+        const isOrder = (table === 'Orders' || table === 'Foam' || table === 'Mattress');
+        if (table === 'Clients' && isNew && pendingClientDecisions.has(String(o.name || '').trim().toLowerCase())) continue;
+        const op = { op: 'upsert', table: table, record: o };
+        if (isNew && isOrder) op.newOrder = true;
+        if (isNew && table === 'Clients') { op.newClient = true; if (clientAllowDup.has(String(o.name || '').trim().toLowerCase())) op.allowDuplicate = true; }
+        if (!isNew && isOrder && o._fp) op.fp = o._fp;      // what this page loaded: the server checks it
+        ops.push(op);
+      }
     }
     for (const k of base.keys()) {
       if (!now.has(k)) ops.push({ op: 'remove', table: table, key: k });
@@ -17407,6 +17427,17 @@ async function flushChanges() {
   Object.keys(nexts).forEach(t => { serverBaseline[t] = nexts[t]; });
   if (batchRes) {
     if (Array.isArray(batchRes.assignedOrders) && batchRes.assignedOrders.length) applyAssignedOrderNumbers(batchRes.assignedOrders);
+    if (Array.isArray(batchRes.written) && batchRes.written.length) {
+      batchRes.written.forEach(w => {
+        const cfg = DIFF_TABLES[w.table];
+        if (!cfg) return;
+        const row = (cfg.get() || []).find(o => String(o[cfg.key]) === String(w.key));
+        if (row) row._fp = w.fp;
+        if (serverBaseline[w.table] && row) serverBaseline[w.table].set(String(w.key), JSON.stringify(row));
+      });
+    }
+    if (Array.isArray(batchRes.conflicts) && batchRes.conflicts.length) showConflictDialog(batchRes.conflicts);
+    if (Array.isArray(batchRes.clientDupes) && batchRes.clientDupes.length) showClientDupes(batchRes.clientDupes);
     if (batchRes.rev) serverDataRev = String(batchRes.rev);
     if (batchRes.nextOrderNo || batchRes.nextFoamOrderNo || batchRes.nextMattressOrderNo || batchRes.nextRorderNo || batchRes.lastFoamOrderNo !== undefined || batchRes.lastMattressOrderNo !== undefined || batchRes.lastRorderNo !== undefined) {
       applyAdminSettingsToUI({
@@ -17974,15 +18005,14 @@ function queueSync(skipPull = false, forcePull = false, quietPoll = false) {
         }
       }
       if (pushedCount > 0) scheduleDashboardAnalyticsSync(800);
+      clearSaveFailedBanner();
       setSyncStatus('ok', (pushedCount > 0 ? 'Online · saved ' : 'Online · synced ') + new Date().toLocaleTimeString('en-GB'));
     } catch (e) {
       console.error(e);
-      if (quietPoll && navigator.onLine) {
-        setSyncStatus('ok', 'Online · Auto-Sync (10s)');
-      } else {
-        setSyncStatus('error', 'Sync error: ' + e.message);
-        if (!quietPoll) showToast('Sync issue: ' + e.message, 'error');
-      }
+      // the changes are still only on this screen: say so, loudly, and keep saying it
+      markSaveFailed(e && e.message ? e.message : String(e));
+      setSyncStatus('error', 'Not saved: ' + e.message);
+      if (!quietPoll) showToast('Not saved: ' + e.message, 'error');
     } finally {
       isSyncRunning = false;
       refreshUI();
@@ -26568,5 +26598,380 @@ setTimeout(() => qrPoll(true), 6000);
   window.fiTitleCase = run;
 })();
 </script>
+<style id="save-fail-style">
+#saveFailBanner{display:none;align-items:center;gap:12px;width:auto;max-width:100%;box-sizing:border-box;margin:10px 18px;
+  background:linear-gradient(90deg,#b91c1c,#dc2626);color:#fff;padding:10px 14px;border-radius:12px;
+  font:600 13px/1.4 Cairo,system-ui,sans-serif;box-shadow:0 8px 20px rgba(185,28,28,.28)}
+#saveFailBanner .sfb-ico{font-size:20px}
+#saveFailBanner .sfb-txt{flex:1;min-width:0}
+#saveFailBanner .sfb-txt b{font-weight:800}
+#saveFailBanner button{border:0;border-radius:8px;padding:7px 12px;font:700 12px Cairo,system-ui,sans-serif;cursor:pointer;background:#fff;color:#b91c1c}
+#saveFailBanner button.ghost{background:rgba(255,255,255,.16);color:#fff}
+/* narrow column (Record Order: same width as the Active box) - text on top, the three buttons in one row */
+#saveFailBanner.sfb-narrow{flex-wrap:wrap;align-items:flex-start;gap:8px;padding:9px 11px;font-size:12px;line-height:1.45}
+#saveFailBanner.sfb-narrow .sfb-ico{font-size:17px;margin-top:1px}
+#saveFailBanner.sfb-narrow .sfb-txt{flex:1 1 calc(100% - 44px);min-width:0;font-size:12px;overflow-wrap:anywhere}
+#saveFailBanner.sfb-narrow button{flex:0 1 auto;min-width:0;padding:6px 9px;font-size:11px;white-space:nowrap}
+@media print{#saveFailBanner{display:none!important}}
+td.row-unsaved{background:#fee2e2 !important;color:#991b1b !important;box-shadow:inset 3px 0 0 #dc2626}
+.sfb-modal{position:fixed;inset:0;z-index:99998;display:none;align-items:center;justify-content:center;
+  background:rgba(15,23,42,.55);padding:18px;font-family:Cairo,system-ui,sans-serif}
+.sfb-modal.open{display:flex}
+.sfb-card{background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.35);width:100%;max-width:560px;overflow:hidden}
+.sfb-head{padding:16px 20px;border-bottom:1px solid #e2e8f0;font-weight:800;font-size:15px;color:#0f172a;line-height:1.35}
+.sfb-body{padding:14px 20px;font-size:13px;line-height:1.7;color:#334155;max-height:55vh;overflow:auto}
+.sfb-foot{display:flex;gap:10px;justify-content:flex-end;padding:12px 20px 18px;flex-wrap:wrap}
+.sfb-foot button{border:0;border-radius:10px;padding:9px 14px;font:700 13px Cairo,system-ui,sans-serif;cursor:pointer}
+.sfb-foot .sfb-ghost{background:#eef2f7;color:#334155}
+.sfb-foot .sfb-primary{background:#2563eb;color:#fff}
+.sfb-row{padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:10px;background:#f8fafc}
+.sfb-row .sfb-meta{color:#64748b;font-size:12px;margin-top:4px}
+@media (max-width:640px){
+  .sfb-foot button{flex:1 1 100%}
+  .sfb-card{max-width:100%}
+  .sfb-head{font-size:14px;padding:14px 16px}
+  .sfb-body{font-size:12.5px;padding:12px 16px}
+}
+@media (max-width:640px){
+  #saveFailBanner{flex-wrap:wrap;padding:8px 10px;gap:6px 8px;font-size:12px}
+  #saveFailBanner .sfb-ico{display:none}
+  #saveFailBanner .sfb-txt{flex:1 1 100%;font-size:11.5px;line-height:1.35}
+  #saveFailBanner button{padding:6px 10px;font-size:11px;flex:1 1 0;min-width:0}
+}
+</style>
+<div id="saveFailBanner" role="alert">
+  <i class="ti ti-alert-triangle sfb-ico"></i>
+  <div class="sfb-txt"><b>Not saved.</b> <span id="sfbCount"></span> <span id="sfbReason" style="opacity:.9"></span></div>
+  <button type="button" onclick="retrySaveNow()">Retry now</button>
+  <button type="button" class="ghost" onclick="downloadUnsavedCopy()">Download a copy</button>
+  <button type="button" class="ghost" onclick="clearSaveFailedBanner()">Dismiss</button>
+</div>
+<script id="save-guard-js">
+/* ---------- what is on this screen but not in the sheet ---------- */
+var saveFailedInfo = null;
+var pendingClientDecisions = new Set();
+var clientAllowDup = new Set();
+var pendingConflicts = [];
+
+function sfbEsc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+function diffRowsPending() {
+  var out = [];
+  if (typeof DIFF_TABLES === 'undefined') return out;
+  Object.keys(DIFF_TABLES).forEach(function (table) {
+    var cfg = DIFF_TABLES[table];
+    var base = serverBaseline[table] || new Map();
+    (cfg.get() || []).forEach(function (o) {
+      var k = String(o[cfg.key]);
+      if (base.get(k) !== JSON.stringify(o)) out.push({ table: table, key: k, row: o });
+    });
+  });
+  return out;
+}
+
+var sfbBlinkTimer = null;
+function sfbBannerEl(){ return document.getElementById('saveFailBanner'); }
+// The banner lives inside the page: on Record Order right after the Active packages box, everywhere
+// else at the top of the page content. It is never on top of the header, and its box is copied from
+// the element it lines up with: the Active box on Record Order, the right-hand toolbar group elsewhere.
+var sfbPageEl = null, sfbObserver = null, sfbRaf = 0;
+
+function sfbAlignTarget(page) {
+  if (!page) return null;
+  if (page.id === 'page-recordorder') return page.querySelector('.ro-animated-logistics-badge');
+  return page.querySelector('.page-header .header-btn-group');
+}
+
+// Copy the target's left edge and width, measured in the live layout. Runs again on resize and
+// whenever the target changes size, so the two boxes stay on the same lines.
+function alignSaveBanner() {
+  var el = sfbBannerEl();
+  if (!el || !sfbPageEl || el.style.display === 'none') return;
+  var parent = el.parentElement;
+  if (!parent) return;
+  var tgt = sfbAlignTarget(sfbPageEl);
+  var tr = tgt ? tgt.getBoundingClientRect() : null;
+  var pr = parent.getBoundingClientRect();
+  if (!tr || tr.width < 1 || pr.width < 1) {
+    el.style.marginLeft = ''; el.style.marginRight = ''; el.style.width = ''; el.style.maxWidth = '';
+    el.classList.remove('sfb-narrow');
+    return;
+  }
+  var cs = window.getComputedStyle(parent);
+  var contentLeft = pr.left + (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.paddingLeft) || 0);
+  var ml = Math.max(0, Math.round(tr.left - contentLeft));
+  var w = Math.round(tr.width);
+  if (el.style.marginLeft === ml + 'px' && el.style.width === w + 'px') return;
+  el.style.marginLeft = ml + 'px';
+  el.style.marginRight = '0px';
+  el.style.width = w + 'px';
+  el.style.maxWidth = '100%';
+  el.classList.toggle('sfb-narrow', w < 560);
+}
+
+function watchSaveTarget() {
+  if (typeof ResizeObserver === 'undefined') return;
+  try { if (sfbObserver) sfbObserver.disconnect(); } catch (e) {}
+  sfbObserver = null;
+  var tgt = sfbAlignTarget(sfbPageEl);
+  if (!tgt) return;
+  sfbObserver = new ResizeObserver(function () { alignSaveBanner(); });
+  sfbObserver.observe(tgt);
+}
+
+function placeSaveBanner() {
+  var el = sfbBannerEl();
+  if (!el) return;
+  var page = document.querySelector('.page.active') || document.getElementById('page-dashboard');
+  if (!page) return;
+  sfbPageEl = page;
+  var parent = null, before = null;
+  if (page.id === 'page-recordorder') {
+    var hero = page.querySelector('.ro-top-hero-section');
+    if (hero && hero.parentNode) { parent = hero.parentNode; before = hero.nextSibling; }
+  }
+  if (!parent) {
+    var head = page.querySelector('.page-header');
+    parent = page;
+    before = head ? head.nextSibling : page.firstChild;
+  }
+  if (el.parentNode !== parent || el.nextSibling !== before) parent.insertBefore(el, before);
+  alignSaveBanner();
+  watchSaveTarget();
+}
+window.addEventListener('resize', function () {
+  if (sfbRaf) cancelAnimationFrame(sfbRaf);
+  sfbRaf = requestAnimationFrame(function () { sfbRaf = 0; alignSaveBanner(); });
+});
+
+// 10 seconds visible, 2 seconds hidden, for as long as the unsaved state lasts
+function sfbBlinkShow() { var e = sfbBannerEl(); if (!e) return; e.style.visibility = 'visible'; sfbBlinkTimer = setTimeout(sfbBlinkHide, 10000); }
+function sfbBlinkHide() { var e = sfbBannerEl(); if (!e) return; e.style.visibility = 'hidden'; sfbBlinkTimer = setTimeout(sfbBlinkShow, 2000); }
+function startSaveBlink() { stopSaveBlink(); sfbBlinkTimer = setTimeout(sfbBlinkHide, 10000); }
+function stopSaveBlink() { if (sfbBlinkTimer) { clearTimeout(sfbBlinkTimer); sfbBlinkTimer = null; } var e = sfbBannerEl(); if (e) e.style.visibility = 'visible'; }
+
+function markSaveFailed(reason) {
+  var rows = diffRowsPending();
+  saveFailedInfo = { at: Date.now(), reason: String(reason || ''), rows: rows };
+  var el = document.getElementById('saveFailBanner');
+  var cnt = document.getElementById('sfbCount');
+  var rsn = document.getElementById('sfbReason');
+  if (cnt) cnt.textContent = rows.length
+    ? (rows.length + ' change' + (rows.length === 1 ? ' is' : 's are') + ' on this screen NOT saved.')
+    : 'The last save did not reach the server.';
+  if (rsn) rsn.textContent = reason ? '(' + reason + ')' : '';
+  if (el) el.style.display = 'flex';
+  placeSaveBanner();
+  startSaveBlink();
+  markUnsavedRows();
+  try { document.title = 'NOT SAVED - ' + document.title.replace(/^NOT SAVED - /, ''); } catch (e) {}
+}
+
+function clearSaveFailedBanner() {
+  if (!saveFailedInfo) return;
+  saveFailedInfo = null;
+  stopSaveBlink();
+  var el = document.getElementById('saveFailBanner');
+  if (el) el.style.display = 'none';
+  markUnsavedRows();
+  try { document.title = document.title.replace(/^NOT SAVED - /, ''); } catch (e) {}
+}
+
+function markUnsavedRows() {
+  document.querySelectorAll('td.row-unsaved').forEach(function (td) { td.classList.remove('row-unsaved'); });
+  var keys = new Set(((saveFailedInfo && saveFailedInfo.rows) || []).map(function (r) { return String(r.key); }));
+  if (!keys.size) return;
+  document.querySelectorAll('td').forEach(function (td) {
+    if (keys.has((td.textContent || '').trim())) td.classList.add('row-unsaved');
+  });
+}
+
+function retrySaveNow() {
+  if (typeof persistData === 'function') persistData();
+  if (typeof showToast === 'function') showToast('Trying to save again…', 'info');
+}
+
+function downloadUnsavedCopy() {
+  var rows = (saveFailedInfo && saveFailedInfo.rows.length) ? saveFailedInfo.rows : diffRowsPending();
+  var payload = {
+    exportedAt: new Date().toISOString(),
+    user: (typeof currentLoggedUser !== 'undefined' ? currentLoggedUser : ''),
+    note: 'These changes were on the screen but not saved in the sheet when this copy was made.',
+    unsaved: rows
+  };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'foam-unsaved-' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+}
+
+(function () {
+  var g = window.goPage;
+  if (typeof g === 'function') {
+    window.goPage = function () {
+      var r = g.apply(this, arguments);
+      try { if (saveFailedInfo) placeSaveBanner(); } catch (e) {}
+      return r;
+    };
+  }
+})();
+
+window.addEventListener('beforeunload', function (e) {
+  if (!saveFailedInfo) return;
+  e.preventDefault();
+  e.returnValue = 'Some changes on this page are not saved yet.';
+  return e.returnValue;
+});
+
+/* ---------- two people editing the same order ---------- */
+function showConflictDialog(list) {
+  pendingConflicts = pendingConflicts.concat(list);
+  var box = document.getElementById('conflictModal');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'conflictModal';
+    box.className = 'modal';
+    document.body.appendChild(box);
+  }
+  var body = pendingConflicts.map(function (c) {
+    var cur = c.current || {};
+    return '<div class="sfb-row"><b>' + sfbEsc(c.key) + '</b> — changed on the server after you opened it.' +
+      '<div class="sfb-meta">Server now: ' + sfbEsc(cur.client || '') + ' · status ' + sfbEsc(cur.status || '') +
+      ' · ' + sfbEsc(cur.progress || 0) + '%</div></div>';
+  }).join('');
+  box.className = 'sfb-modal open';
+  box.innerHTML = '<div class="sfb-card">' +
+    '<div class="sfb-head">Someone changed ' + (pendingConflicts.length > 1 ? 'these orders' : 'this order') + ' while you were editing</div>' +
+    '<div class="sfb-body">' + body +
+      '<div style="color:#475569">Reload their version, or save yours over it.</div></div>' +
+    '<div class="sfb-foot">' +
+      '<button class="sfb-ghost" type="button" onclick="resolveConflicts(\'theirs\')">Reload theirs</button>' +
+      '<button class="sfb-primary" type="button" onclick="resolveConflicts(\'mine\')">Overwrite with mine</button>' +
+    '</div></div>';
+  box.classList.add('open');
+  box.style.display = 'flex';
+}
+
+function resolveConflicts(choice) {
+  var list = pendingConflicts.slice();
+  pendingConflicts = [];
+  var box = document.getElementById('conflictModal');
+  if (box) { box.classList.remove('open'); box.style.display = 'none'; }
+  list.forEach(function (c) {
+    var cfg = DIFF_TABLES[c.table];
+    if (!cfg) return;
+    var arr = cfg.get() || [];
+    var idx = arr.findIndex(function (o) { return String(o[cfg.key]) === String(c.key); });
+    if (choice === 'theirs') {
+      if (idx >= 0 && c.current) Object.assign(arr[idx], c.current);
+      if (serverBaseline[c.table]) serverBaseline[c.table].set(String(c.key), JSON.stringify(arr[idx] || c.current));
+    } else if (idx >= 0) {
+      arr[idx]._fp = c.fp;
+      if (serverBaseline[c.table]) serverBaseline[c.table].set(String(c.key), JSON.stringify(Object.assign({}, c.current, { _fp: c.fp })));
+    }
+  });
+  renderAllTables();
+  updateDashboard();
+  if (choice === 'mine') { persistData(); showToast('Saving your version…', 'info'); }
+  else showToast('Reloaded the server version.', 'info');
+}
+
+/* ---------- the same client typed twice ---------- */
+function localClientMatch(name) {
+  var want = String(name || '').trim().toLowerCase();
+  if (!want) return { exact: null, similar: [] };
+  var norm = function (v) {
+    return String(v || '').toLowerCase().replace(/[.,;:'"()\-_\/\\&]/g, ' ')
+      .replace(/\b(ltd|llc|co|company|inc|gmbh|corp|group|trading|est|establishment|import|export)\b/g, ' ')
+      .replace(/\s+/g, ' ').trim().replace(/\s+/g, '');
+  };
+  var lev = function (a, b) {
+    if (a === b) return 0; if (!a.length) return b.length; if (!b.length) return a.length;
+    var prev = [], i, j, cur;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      for (j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length];
+  };
+  var exact = null, similar = [];
+  (typeof clientsList !== 'undefined' ? clientsList : []).forEach(function (c) {
+    if (String(c.name || '').trim().toLowerCase() === want) { exact = c; return; }
+    var a = norm(c.name), b = norm(name);
+    if (!a || !b) return;
+    if (a === b || (a.length >= 6 && b.length >= 6 && lev(a, b) <= 2)) similar.push(c);
+  });
+  return { exact: exact, similar: similar };
+}
+
+function showClientDupes(list) {
+  var item = list[0] || {};
+  var names = item.kind === 'similar' ? (item.candidates || []).map(function (c) { return c.name; })
+                                      : [(item.existing && item.existing.name) || item.name];
+  var key = String(item.name || '').trim().toLowerCase();
+  pendingClientDecisions.add(key);
+  var box = document.getElementById('clientDupModal');
+  if (!box) { box = document.createElement('div'); box.id = 'clientDupModal'; box.className = 'modal'; document.body.appendChild(box); }
+  box.className = 'sfb-modal open';
+  box.innerHTML = '<div class="sfb-card">' +
+    '<div class="sfb-head">This client may already exist</div>' +
+    '<div class="sfb-body">You are adding <b>' + sfbEsc(item.name || '') + '</b>. The list already has <b>' +
+      names.map(sfbEsc).join(', ') + '</b>.' +
+      '<div style="margin-top:6px;color:#475569">Use the existing client, or create a separate one.</div></div>' +
+    '<div class="sfb-foot">' +
+      '<button class="sfb-ghost" type="button" onclick="resolveClientDupe(\'existing\')">Use the existing client</button>' +
+      '<button class="sfb-primary" type="button" onclick="resolveClientDupe(\'new\')">Create a new one</button>' +
+    '</div></div>';
+  box.classList.add('open');
+  box.style.display = 'flex';
+  box.dataset.pendingName = item.name || '';
+}
+
+function resolveClientDupe(choice) {
+  var box = document.getElementById('clientDupModal');
+  var name = box ? (box.dataset.pendingName || '') : '';
+  var key = String(name || '').trim().toLowerCase();
+  if (box) { box.classList.remove('open'); box.style.display = 'none'; }
+  if (choice === 'new') {
+    clientAllowDup.add(key);
+    pendingClientDecisions.delete(key);
+    if (window.__pendingNewClient) {
+      var nc = window.__pendingNewClient;
+      window.__pendingNewClient = null;
+      if (typeof clientsList !== 'undefined') clientsList.unshift(nc);
+      var modal = document.getElementById('addClientModal');
+      if (modal) modal.classList.remove('open');
+      ['ncName','ncCountry','ncVat','ncMobile','ncContact','ncAddress','ncEmail'].forEach(function (id) {
+        var el = document.getElementById(id); if (el) el.value = '';
+      });
+      renderAllTables();
+      updateDashboard();
+    }
+    persistData();
+    showToast('Saving it as a new client…', 'info');
+    return;
+  }
+  var match = localClientMatch(name);
+  var keep = match.exact || (match.similar || [])[0];
+  if (typeof clientsList !== 'undefined') {
+    var i = clientsList.findIndex(function (c) { return String(c.name || '').trim().toLowerCase() === key; });
+    if (i >= 0 && !serverBaseline.Clients.has(String(clientsList[i].name))) clientsList.splice(i, 1);
+  }
+  pendingClientDecisions.delete(key);
+  renderAllTables();
+  if (keep && typeof openEditClient === 'function') {
+    var idx = clientsList.findIndex(function (c) { return c.name === keep.name; });
+    if (idx >= 0) openEditClient(idx);
+  }
+  showToast('Using the existing client.', 'info');
+}
+</script>
+
 </body>
 </html>
