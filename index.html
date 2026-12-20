@@ -28610,5 +28610,188 @@ function resolveClientDupe(choice) {
 })();
 </script>
 
+
+<style id="loginIntroCSS">
+/* ═══ login intro: the page opens on the mark and the word Login, the card follows ═══ */
+#loginPage.intro-closed .login-box{visibility:hidden}
+#loginPage.intro-closed .login-showcase-rail{visibility:hidden}
+
+.login-intro{
+  display:none;
+  position:absolute;z-index:6;
+  flex-direction:column;align-items:center;
+  padding-top:8px;                  /* the mark sits at the card's top edge */
+  text-align:center;
+}
+#loginPage.intro-closed .login-intro{display:flex}
+.login-intro.is-leaving{animation:introIntroOut .30s ease both}
+@keyframes introIntroOut{to{opacity:0;transform:translateY(-8px)}}
+
+/* the mark, with a soft halo breathing around it on a three second cycle */
+.login-intro-hit{
+  display:flex;flex-direction:column;align-items:center;gap:22px;
+  background:none;border:0;padding:0;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.login-intro-mark{
+  position:relative;display:block;width:176px;line-height:0;
+  filter:drop-shadow(0 8px 18px rgba(255,255,255,0.75));
+}
+.login-intro-mark svg{width:100%;height:auto;display:block}
+.login-intro-mark::after{
+  content:'';position:absolute;left:50%;top:50%;width:250px;height:250px;
+  margin:-125px 0 0 -125px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle, rgba(96,196,255,0.26) 0%, rgba(56,189,248,0.12) 46%, rgba(56,189,248,0) 72%);
+}
+.login-intro-hit:hover .login-intro-mark{filter:drop-shadow(0 10px 22px rgba(255,255,255,0.9))}
+
+/* the word Login: light glass, the word is the strong element, and it carries the pulse */
+.login-intro-login{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:12px 30px;border-radius:999px;
+  font-family:'Cairo','Outfit','Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:900;letter-spacing:0.03em;
+  color:#08213f;
+  text-shadow:0 1px 2px rgba(255,255,255,0.9), 0 0 12px rgba(255,255,255,0.55);
+  background:rgba(22,83,200,0.08);
+  border:1px solid rgba(255,255,255,0.46);
+  -webkit-backdrop-filter:blur(7px) saturate(120%);backdrop-filter:blur(7px) saturate(120%);
+  box-shadow:0 10px 26px rgba(8,28,62,0.16), inset 0 1px 0 rgba(255,255,255,0.4);
+  animation:introGlassPulse 3s ease-in-out infinite;
+  transition:transform .2s cubic-bezier(0.16,1,0.3,1), background .2s ease;
+}
+.login-intro-hit:hover .login-intro-login{transform:translateY(-1px);background:rgba(22,83,200,0.18)}
+.login-intro-hit:active .login-intro-login{transform:translateY(0) scale(0.985)}
+.login-intro-login i{color:#1240a8;font-size:15px}
+@keyframes introGlassPulse{
+  0%,100%{
+    background:rgba(22,83,200,0.05);
+    box-shadow:0 10px 26px rgba(8,28,62,0.14), 0 0 0 0 rgba(37,99,214,0), inset 0 0 16px rgba(37,99,214,0.10), inset 0 1px 0 rgba(255,255,255,0.26);
+  }
+  50%{
+    background:rgba(22,83,200,0.13);
+    box-shadow:0 14px 34px rgba(8,28,62,0.20), 0 0 26px 4px rgba(37,99,214,0.32), inset 0 0 22px rgba(37,99,214,0.22), inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+}
+
+/* the reveal: the card and the two floating cards slide up with a fade */
+#loginPage.intro-open .login-box{animation:introCardIn .52s cubic-bezier(0.16,1,0.3,1) both}
+@keyframes introCardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#loginPage.intro-open .login-showcase-rail{animation:introRailIn .52s cubic-bezier(0.16,1,0.3,1) .05s both}
+@keyframes introRailIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* once the reveal is done the animations are dropped, so nothing is left pinned to a first frame */
+#loginPage.intro-done .login-box,#loginPage.intro-done .login-showcase-rail{animation:none !important}
+
+@media (max-width:600px){
+  .login-intro{padding-top:6px}
+  .login-intro-mark{width:138px}
+  .login-intro-mark::after{width:190px;height:190px;margin:-95px 0 0 -95px}
+  .login-intro-hit{gap:18px}
+  .login-intro-login{padding:11px 26px;font-size:14.5px}
+}
+@media (prefers-reduced-motion: reduce){
+  .login-intro-login{animation:none !important}
+  #loginPage.intro-open .login-box,#loginPage.intro-open .login-showcase-rail{animation:none !important}
+}
+</style>
+
+<script id="loginIntroJS">
+/* ═══ login intro: the mark and Login first, the card on a press or after 10 seconds ═══ */
+(function(){
+  var page = document.getElementById('loginPage');
+  if(!page) return;
+  var wrap = page.querySelector('.login-center-wrap');
+  var box = page.querySelector('.login-box');
+  if(!wrap || !box) return;
+
+  var intro = document.createElement('div');
+  intro.className = 'login-intro';
+  intro.id = 'loginIntro';
+  intro.innerHTML =
+    '<button class="login-intro-hit" id="loginIntroHit" type="button" aria-label="Login">' +
+      '<span class="login-intro-mark" id="loginIntroMark"></span>' +
+      '<span class="login-intro-login"><i class="ti ti-arrow-left"></i>Login</span>' +
+    '</button>';
+  wrap.appendChild(intro);
+
+  var mark = document.getElementById('loginIntroMark');
+  try{ mark.innerHTML = getBrandLogoSVG(); }catch(e){}
+
+  /* the intro sits in the card's own column; its height inside that column is set by padding-top */
+  function place(){
+    try{
+      var wr = wrap.getBoundingClientRect(), br = box.getBoundingClientRect();
+      intro.style.top = Math.max(0, Math.round(br.top - wr.top)) + 'px';
+      intro.style.left = Math.round(br.left - wr.left) + 'px';
+      intro.style.width = Math.round(br.width) + 'px';
+    }catch(e){}
+  }
+  place();
+  window.addEventListener('resize', place);
+
+  var opened = false, timer = null;
+  function open(){
+    if(opened) return;
+    opened = true;
+    if(timer){ clearTimeout(timer); timer = null; }
+    intro.classList.add('is-leaving');
+    page.classList.remove('intro-closed');
+    page.classList.add('intro-open');
+    setTimeout(function(){ intro.style.display = 'none'; }, 300);
+    setTimeout(function(){ page.classList.add('intro-done'); }, 700);
+  }
+  function close(){
+    opened = false;
+    intro.style.display = '';
+    intro.classList.remove('is-leaving');
+    intro.classList.remove('is-press');
+    page.classList.remove('intro-open');
+    page.classList.remove('intro-done');
+    page.classList.add('intro-closed');
+    place();
+    if(timer) clearTimeout(timer);
+    timer = setTimeout(open, 10000);
+  }
+
+  /* the press registers on the mark itself: a short glint that runs while it fades out */
+  var glint = null;
+  function flashMark(){
+    try{
+      glint = mark.animate([
+        { filter: 'drop-shadow(0 8px 18px rgba(255,255,255,0.75)) brightness(1)' },
+        { filter: 'drop-shadow(0 0 26px rgba(170,214,255,0.95)) brightness(1.6)', offset: 0.32 },
+        { filter: 'drop-shadow(0 8px 18px rgba(255,255,255,0.75)) brightness(1)' }
+      ], { duration: 340, easing: 'ease-out' });
+    }catch(e){}
+  }
+  function press(){
+    if(opened) return;
+    flashMark();
+    open();
+  }
+  page.classList.add('intro-closed');
+  document.getElementById('loginIntroHit').addEventListener('click', press);
+  document.addEventListener('keydown', function(e){
+    if(opened) return;
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); press(); }
+  });
+  timer = setTimeout(open, 10000);
+
+  window.loginIntro = {
+    open: open, close: close,
+    isOpen: function(){ return opened; },
+    setTop: function(px){ intro.style.paddingTop = Math.round(px) + 'px'; },
+    cancelAuto: function(){ if(timer){ clearTimeout(timer); timer = null; } },
+    flash: function(atMs){
+      flashMark();
+      try{ if(glint){ glint.pause(); glint.currentTime = atMs == null ? 110 : atMs; } }catch(e){}
+      return !!glint;
+    },
+    parts: function(){
+      var m = mark.getBoundingClientRect(), l = intro.querySelector('.login-intro-login').getBoundingClientRect();
+      return { mark: { t: m.top, b: m.bottom, h: m.height }, login: { t: l.top, b: l.bottom, h: l.height } };
+    }
+  };
+})();
+</script>
 </body>
 </html>
