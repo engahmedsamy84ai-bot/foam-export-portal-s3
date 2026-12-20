@@ -12989,6 +12989,9 @@ function updateInternetStatusLED() {
 
 let serverDataRev = '';
 let syncCheckInFlight = false;
+let lastFullSyncAt = 0;          // when the whole dataset was last pulled from the server
+let pendingFullSync = false;     // a save was refused or skipped on the server: pull once, soon
+const FULL_SYNC_MS = 60000;      // safety-net full sync: a save whose answer was lost heals itself here
 let sessionRefused = false;      // this page lost the account to another device: it never polls again
 
 function hasLocalDiffChanges() {
@@ -14565,8 +14568,14 @@ async function submitQuotation(mode) {
   setSyncStatus('saving', 'Saving quotation…');
   try {
     showToast('Saving quotation…', 'info');
+    const editNo = String(window.quoEditing || '');
+    const cachedQuo = (window.quoListCache || []).find(q => String(q.quoNo) === editNo) || null;
+    // the fingerprint of the row this page opened: the server refuses the save if it changed since
+    const fpSent = window.quoOverwriteFp || String((cachedQuo && cachedQuo._fp) || '');
+    window.quoOverwriteFp = '';
     const res = await api('createQuotation', {
-      quoNo: window.quoEditing || '',
+      quoNo: editNo,
+      fp: fpSent,
       category: meta.category,
       withPdf: wantPdf,
       withXlsx: wantXlsx,
@@ -14603,6 +14612,15 @@ async function submitQuotation(mode) {
     setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
     showToast((res.updated ? 'Updated ' : 'Saved as ') + res.quoNo + ' (' + quoCategoryLabel(meta.category, res.quoNo) + ' — Google Drive & Sheets).', 'success');
   } catch (e) {
+    const pay = (e && e.payload) ? e.payload : null;
+    if (pay && pay.error === 'EDIT_CONFLICT') {
+      // someone else changed this quotation: the normal conflict dialog, with the same two choices
+      const key = String(pay.key || window.quoEditing || '');
+      showConflictDialog([{ table: 'Quotations', key: key, current: pay.current || {}, fp: String(pay.fp || '') }]);
+      setSyncStatus('error', 'Not saved: ' + key + ' was changed by someone else.');
+      showToast(key + ' was changed by someone else. Choose "Reload theirs" or "Overwrite with mine".', 'error');
+      return;
+    }
     setSyncStatus('error', 'Save failed: ' + e.message);
     showToast('Could not save: ' + e.message, 'error');
   } finally {
@@ -19003,15 +19021,22 @@ async function flushChanges() {
   Object.keys(nexts).forEach(t => { serverBaseline[t] = nexts[t]; });
   if (batchRes) {
     if (Array.isArray(batchRes.assignedOrders) && batchRes.assignedOrders.length) applyAssignedOrderNumbers(batchRes.assignedOrders);
+    // Only the rows this save touched come back, and they are patched in here — the page no longer
+    // pulls every table after every save. The full sync below still runs on a timer and on first load.
     if (Array.isArray(batchRes.written) && batchRes.written.length) {
       batchRes.written.forEach(w => {
         const cfg = DIFF_TABLES[w.table];
         if (!cfg) return;
         const row = (cfg.get() || []).find(o => String(o[cfg.key]) === String(w.key));
-        if (row) row._fp = w.fp;
-        if (serverBaseline[w.table] && row) serverBaseline[w.table].set(String(w.key), JSON.stringify(row));
+        if (!row) return;
+        if (w.row && typeof w.row === 'object') Object.assign(row, w.row);   // what the sheet now holds
+        if (w.fp) row._fp = w.fp;
+        if (serverBaseline[w.table]) serverBaseline[w.table].set(String(w.key), JSON.stringify(row));
       });
     }
+    // the server refused or skipped something (for example an audit row this user may not write):
+    // the page is now out of step with the sheet, so a full sync is due at once
+    if (Array.isArray(batchRes.skipped) && batchRes.skipped.length) pendingFullSync = true;
     if (Array.isArray(batchRes.conflicts) && batchRes.conflicts.length) showConflictDialog(batchRes.conflicts);
     if (Array.isArray(batchRes.clientDupes) && batchRes.clientDupes.length) showClientDupes(batchRes.clientDupes);
     if (batchRes.rev) serverDataRev = String(batchRes.rev);
@@ -19472,6 +19497,7 @@ async function pullFromServer(quietBg = false) {
     includeChat: false
   });
   applyServerSyncData(r);
+  lastFullSyncAt = Date.now();
   if (!Array.isArray(r.data.OrderRequests) && (isClientSelfAccount || hasPageRead('orders') || hasPageRead('clientrequests') || hasPageRead('packing') || sessionIsAdmin)) {
     try {
       const reqRes = await api('listOrderRequests', {});
@@ -19493,6 +19519,16 @@ async function pullFromServer(quietBg = false) {
   }
 }
 
+// A full pull is now the exception: first load, an explicit "Sync now", and once every FULL_SYNC_MS
+// as the safety net. A normal save patches the rows the server sent back instead.
+async function fullSyncIfDue(force) {
+  const due = !!force || pendingFullSync || !lastFullSyncAt || (Date.now() - lastFullSyncAt) > FULL_SYNC_MS;
+  if (!due) return false;
+  pendingFullSync = false;
+  await pullFromServer(true);
+  return true;
+}
+
 async function checkServerRevisionAndSync(forceFull = false) {
   if (!sessionToken || syncCheckInFlight || isSyncRunning) return;
   if (typeof navigator !== 'undefined' && !navigator.onLine) return;
@@ -19505,6 +19541,7 @@ async function checkServerRevisionAndSync(forceFull = false) {
     if (r && r.rev) serverDataRev = String(r.rev);
     if (r && r.changed && r.data) {
       applyServerSyncData(r);
+      lastFullSyncAt = Date.now();
       refreshUI();
       setSyncStatus('ok', 'Online · Live Sync ' + new Date().toLocaleTimeString('en-GB'));
     } else if (r && r.ok) {
@@ -19576,8 +19613,13 @@ function queueSync(skipPull = false, forcePull = false, quietPoll = false) {
             throw pushErr;
           }
         }
+        // the server refused or skipped an op: the page is out of step, so pull once right here
+        if (pendingFullSync) {
+          pendingFullSync = false;
+          await pullFromServer(true);
+        }
         if (!skipPull || forcePull) {
-          await pullFromServer();
+          await fullSyncIfDue(!!forcePull);
         }
       }
       if (pushedCount > 0) scheduleDashboardAnalyticsSync(800);
@@ -29031,6 +29073,26 @@ window.addEventListener('beforeunload', function (e) {
 });
 
 /* ---------- two people editing the same order ---------- */
+// The same two choices, for a quotation instead of an order row.
+function quoResolveConflict(c, choice) {
+  var cache = window.quoListCache || [];
+  var idx = cache.findIndex(function (q) { return String(q.quoNo) === String(c.key); });
+  if (choice === 'theirs') {
+    if (c.current) {
+      if (idx >= 0) cache[idx] = Object.assign({}, c.current, { _fp: c.fp });
+      else cache.unshift(Object.assign({}, c.current, { _fp: c.fp }));
+      window.quoListCache = cache;
+      try { renderQuoList(); } catch (e) {}
+      if (typeof loadQuotationToForm === 'function') loadQuotationToForm(c.key);
+    }
+    showToast('Reloaded the server version of ' + c.key + '.', 'info');
+    return;
+  }
+  // save this page's version over the server's: the fingerprint it hands back is the current one
+  window.quoOverwriteFp = String(c.fp || '');
+  if (typeof submitQuotation === 'function') submitQuotation(false);
+}
+
 function showConflictDialog(list) {
   pendingConflicts = pendingConflicts.concat(list);
   var box = document.getElementById('conflictModal');
@@ -29042,9 +29104,12 @@ function showConflictDialog(list) {
   }
   var body = pendingConflicts.map(function (c) {
     var cur = c.current || {};
+    var meta = 'Server now: ' + sfbEsc(cur.client || cur.clientName || '');
+    if (cur.status) meta += ' · status ' + sfbEsc(cur.status);
+    if (cur.progress !== undefined && cur.progress !== null && cur.progress !== '') meta += ' · ' + sfbEsc(cur.progress) + '%';
+    if (c.table === 'Quotations') meta += ' · total ' + sfbEsc(cur.total || 0) + ' ' + sfbEsc(cur.currency || '');
     return '<div class="sfb-row"><b>' + sfbEsc(c.key) + '</b> — changed on the server after you opened it.' +
-      '<div class="sfb-meta">Server now: ' + sfbEsc(cur.client || '') + ' · status ' + sfbEsc(cur.status || '') +
-      ' · ' + sfbEsc(cur.progress || 0) + '%</div></div>';
+      '<div class="sfb-meta">' + meta + '</div></div>';
   }).join('');
   box.className = 'sfb-modal open';
   box.innerHTML = '<div class="sfb-card">' +
@@ -29065,6 +29130,7 @@ function resolveConflicts(choice) {
   var box = document.getElementById('conflictModal');
   if (box) { box.classList.remove('open'); box.style.display = 'none'; }
   list.forEach(function (c) {
+    if (c.table === 'Quotations') { quoResolveConflict(c, choice); return; }
     var cfg = DIFF_TABLES[c.table];
     if (!cfg) return;
     var arr = cfg.get() || [];
@@ -29917,9 +29983,11 @@ function resolveClientDupe(choice) {
   --v2-accent-2:var(--v2-teal-2);
 }
 
-html,body{background:var(--v2-paper)!important}
-body.xd-on{background:#061331!important}
-html{color-scheme:light}
+/* the paper ground belongs to the app shell only: while the login screen is up
+   his own page paints itself, exactly as it does in his upload. */
+body.portal-on{background:var(--v2-paper)!important}
+body.xd-on.portal-on{background:#061331!important}
+html:has(body.portal-on){background:var(--v2-paper);color-scheme:light}
 
 /* ─────────── the page ground: soft aurora, fine grid, two shapes ─────────── */
 body:not(.xd-on) #globalBackdrop{
@@ -30059,7 +30127,7 @@ html[dir="rtl"] .blk-date-bar,html[dir="rtl"] .blk-sel-actions{direction:rtl}
 }
 
 /* ─────────── the light ground must win on every page, including the dashboard ─────────── */
-body{background:var(--v2-paper)!important}
+body.portal-on{background:var(--v2-paper)!important}
 body:not(.xd-on) .content{background:transparent!important}
 /* ═══ the Dashboard page is frozen exactly as he uploaded it ═══ */
 body.xd-on{background:#061331!important}
@@ -30141,6 +30209,11 @@ html[dir="rtl"] #page-dashboard .xd-wrap{direction:ltr;text-align:left}
 #page-orderrequest .section-card-header h3,#page-orderrequest .section-card-header h3 *,
 #page-tracking .section-card-header h3,#page-tracking .section-card-header h3 *{
   color:#0b2545!important;-webkit-text-fill-color:#0b2545!important;text-shadow:none!important}
+
+/* ═══ the login screen is his, untouched ═══
+   No translation, no RTL re-flow, no theme ground. Arabic mode starts after login. */
+html[dir="rtl"] #loginPage{direction:ltr;text-align:initial}
+html[dir="rtl"] #loginPage *{text-align:inherit}
 
 </style>
 <script id="v2Fixes">
@@ -30245,6 +30318,22 @@ html[dir="rtl"] #page-dashboard .xd-wrap{direction:ltr;text-align:left}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+
+  /* the paper ground is the shell's, not the login screen's: mark the body only
+     while the app shell is actually on screen */
+  function markShell() {
+    var app = document.getElementById('appShell');
+    var on = false;
+    try { on = !!(app && app.getClientRects().length && app.getBoundingClientRect().height > 40); } catch (e) { }
+    document.body.classList.toggle('portal-on', on);
+  }
+  markShell();
+  [60, 400, 1200, 2500].forEach(function (ms) { setTimeout(markShell, ms); });
+  try {
+    var appEl = document.getElementById('appShell');
+    if (appEl && window.MutationObserver) new MutationObserver(markShell).observe(appEl, { attributes: true, attributeFilter: ['style', 'class'] });
+  } catch (e) { }
+
 })();
 
 </script>
@@ -30742,7 +30831,7 @@ html[dir="rtl"] #page-dashboard .xd-wrap{direction:ltr;text-align:left}
     var tag = p.nodeName;
     if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') return true;
     /* the Dashboard page stays exactly as he uploaded it: never translated, in either mode */
-    if (p.closest && p.closest('[data-no-i18n],#page-dashboard')) return true;
+    if (p.closest && p.closest('[data-no-i18n],#page-dashboard,#loginPage')) return true;
     return false;
   }
   function apply(root) {
@@ -30766,7 +30855,7 @@ html[dir="rtl"] #page-dashboard .xd-wrap{direction:ltr;text-align:left}
     var els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[title],[aria-label]') : [];
     for (var j = 0; j < els.length; j++) {
       var el = els[j];
-      if (el.closest && el.closest('[data-no-i18n],#page-dashboard')) continue;
+      if (el.closest && el.closest('[data-no-i18n],#page-dashboard,#loginPage')) continue;
       var store = origAttr.get(el);
       if (!store) { store = {}; origAttr.set(el, store); }
       for (var a = 0; a < ATTRS.length; a++) {
@@ -30793,7 +30882,7 @@ html[dir="rtl"] #page-dashboard .xd-wrap{direction:ltr;text-align:left}
       if (!n.nodeValue) continue;
       var p = n.parentNode;
       if (!p || !p.nodeName || p.nodeName === 'BDI' || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE') continue;
-      if (p.closest && p.closest('[data-no-i18n],#page-dashboard')) continue;
+      if (p.closest && p.closest('[data-no-i18n],#page-dashboard,#loginPage')) continue;
       var t = n.nodeValue.trim();
       if (!t || t.length > 80) continue;
       var phone = /^\+?[\d][\d\s\-().]{6,}$/.test(t);
@@ -30864,6 +30953,259 @@ html[dir="rtl"] #page-dashboard .xd-wrap{direction:ltr;text-align:left}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+
+</script>
+<script id="v2Manual">
+/* ═══════════════════════════════════════════════════════════════════════
+   V2 · MANUAL ORDER
+   The rocket stays exactly as it is: it sends the final order of a quotation
+   the client accepted online, and its blink is that signal. This adds the
+   second door next to it, for a client who approves in the room: the same
+   final order, typed by hand, with no online acceptance needed.
+
+   It does not invent a parallel path. The form saves a normal quotation
+   marked accepted-by-manual-entry, then calls the very same
+   finalizeQuotationOrder the rocket calls, so the FORD/MORD number, the
+   order request, the PDF, the Excel and the rows on Orders / Order Request /
+   Production / Packing list all come from the identical server code.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function () {
+  var AR = function () { try { return document.documentElement.getAttribute('dir') === 'rtl'; } catch (e) { return false; } };
+  function L(en, ar) { return AR() ? ar : en; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function plusDays(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+
+  /* ── the two buttons ────────────────────────────────────────────────── */
+  function manualBtn(quoNo) {
+    return '<button class="btn-outline qt-manual" type="button" onclick="openManualOrder(\'' + quoNo + '\')" title="' +
+      esc(L('Type the order by hand — no online acceptance needed', 'اكتب الأوردر بإيدك — من غير انتظار موافقة أونلاين')) +
+      '"><i class="ti ti-pencil-plus"></i><span class="qt-lbl">' + L('Manual Order', 'أوردر يدوي') + '</span></button>';
+  }
+  function wrapRocket() {
+    if (!window.quoFinalBtn || window.quoFinalBtn.__v2wrapped) return;
+    var base = window.quoFinalBtn;
+    var wrapped = function (q) {
+      var html = base(q);
+      /* the rocket keeps its icon, its blink and its guard — it only gains its name */
+      html = html.replace(/<\/button>/, '<span class="qt-lbl">' + L('Online Order', 'أوردر أونلاين') + '</span></button>');
+      /* the two order buttons share one narrow column, stacked, so the saved-quotations
+         table still fits the 1280 shell without pushing the Actions cell off screen */
+      return '<span class="qt-ordpair">' + html + manualBtn(q.quoNo) + '</span>';
+    };
+    wrapped.__v2wrapped = true;
+    window.quoFinalBtn = wrapped;
+  }
+  wrapRocket();
+  setTimeout(function () { wrapRocket(); try { if (typeof renderQuoList === 'function') renderQuoList(); } catch (e) { } }, 900);
+
+  /* ── the form ───────────────────────────────────────────────────────── */
+  var CSS = ''
+    + '.qt-final .qt-lbl,.qt-manual .qt-lbl{margin-inline-start:6px;font-weight:800;font-size:10px;white-space:nowrap}'
+    + '.qt-ordpair{display:inline-flex;flex-direction:column;gap:3px;vertical-align:middle;align-items:stretch}'
+    + '.qt-ordpair>.qt-final,.qt-ordpair>.qt-manual{display:inline-flex;align-items:center;justify-content:center;padding:3px 6px;font-size:13px;line-height:1.35}'
+    + '#qtSavedRows td:last-child{white-space:normal;vertical-align:middle}'
+    + '#qtSavedRows td:last-child>.btn-outline{padding:3px 5px;font-size:13px;margin:1px}'
+    + '#qtSavedRows td:last-child{padding-inline:5px}'
+    /* the saved-quotations table now carries seven action buttons: free the Modify column's
+       fixed 140px so the row still fits the 1280 shell with no sideways scroll */
+    + '#qtSavedRows td:nth-child(6){min-width:84px!important}'
+    /* the same animated, interactive button as the rocket — but it pulses all the time.
+       Amber instead of green, so the green blink still means "the client accepted online". */
+    + '@keyframes moBlink{0%,100%{box-shadow:0 0 0 0 rgba(180,83,9,0);background:#fff;color:#b45309}50%{box-shadow:0 0 14px 5px rgba(180,83,9,.72);background:#b45309;color:#fff}}'
+    + '.qt-manual{font-size:17px;padding:6px 10px;border-width:2px;border-color:#b45309;color:#b45309;background:#fff;'
+    + 'animation:moBlink 1.6s ease-in-out infinite;transition:transform .18s ease,box-shadow .18s ease;cursor:pointer}'
+    + '.qt-manual i{animation:fxBob 1s ease-in-out infinite;font-size:17px}'
+    + '.qt-manual:hover{transform:translateY(-2px) scale(1.03)}'
+    + '.qt-manual:active{transform:translateY(0) scale(.98)}'
+    + '#moWrap{position:fixed;inset:0;z-index:100000;display:none;align-items:flex-start;justify-content:center;padding:18px;overflow:auto;background:rgba(6,19,49,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}'
+    + '#moWrap.on{display:flex}'
+    + '#moCard{width:min(980px,100%);background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(4,16,40,.42);overflow:hidden;direction:inherit}'
+    + '#moCard .mo-hd{display:flex;align-items:center;gap:10px;padding:14px 18px;background:linear-gradient(90deg,#0A2240,#0E3357);color:#fff}'
+    + '#moCard .mo-hd b{font-size:15px;font-weight:900}'
+    + '#moCard .mo-hd small{opacity:.8;font-size:11px}'
+    + '#moCard .mo-hd .mo-x{margin-inline-start:auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:9px;padding:4px 10px;cursor:pointer;font-weight:800}'
+    + '#moCard .mo-bd{padding:14px 18px 6px}'
+    + '#moCard .mo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}'
+    + '#moCard .mo-grid .mo-f{display:flex;flex-direction:column;gap:4px}'
+    + '#moCard .mo-f label{font-size:11px;font-weight:800;color:#3C5069}'
+    + '#moCard .mo-f input,#moCard .mo-f select,#moCard .mo-f textarea{border:1px solid rgba(10,34,64,.16);border-radius:10px;padding:7px 9px;font-size:12.5px;background:#fff;color:#0B1B33;font-family:inherit}'
+    + '#moCard .mo-f input:focus,#moCard .mo-f select:focus,#moCard .mo-f textarea:focus{outline:2px solid rgba(14,116,144,.35);border-color:#0E7490}'
+    + '#moCard .mo-sec{margin:12px 0 6px;font-size:11.5px;font-weight:900;color:#0A2240;display:flex;align-items:center;gap:8px}'
+    + '#moCard .mo-sec::after{content:"";flex:1;height:1px;background:rgba(10,34,64,.12)}'
+    + '#moItems{width:100%;border-collapse:collapse;font-size:12px}'
+    + '#moItems th{background:#eef4fb;color:#0A2240;font-size:11px;font-weight:900;padding:6px;border-bottom:1px solid rgba(10,34,64,.12)}'
+    + '#moItems td{padding:3px;border-bottom:1px solid rgba(10,34,64,.06)}'
+    + '#moItems input{width:100%;border:1px solid rgba(10,34,64,.14);border-radius:8px;padding:5px 7px;font-size:12px;font-family:inherit}'
+    + '#moItems td.mo-amt{text-align:center;font-weight:800;color:#0E7490;white-space:nowrap}'
+    + '#moItems .mo-del{border:0;background:transparent;color:#dc2626;cursor:pointer;font-size:15px;line-height:1}'
+    + '#moCard .mo-foot{display:flex;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid rgba(10,34,64,.1);background:#f8fbff}'
+    + '#moCard .mo-total{margin-inline-end:auto;font-weight:900;color:#0A2240;font-size:13px}'
+    + '#moCard .mo-save{background:linear-gradient(135deg,#0E7490,#17A2B8);color:#fff;border:0;border-radius:11px;padding:9px 16px;font-weight:900;cursor:pointer;font-size:13px}'
+    + '#moCard .mo-save[disabled]{opacity:.55;cursor:progress}'
+    + '#moCard .mo-cancel{background:#fff;border:1px solid rgba(10,34,64,.2);border-radius:11px;padding:9px 14px;font-weight:800;cursor:pointer;font-size:12.5px;color:#0B1B33}'
+    + '@media(max-width:760px){#moCard .mo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}';
+
+  function style() {
+    if (document.getElementById('moStyle')) return;
+    var s = document.createElement('style'); s.id = 'moStyle'; s.textContent = CSS; document.head.appendChild(s);
+  }
+  style(); /* the pulse on the table button must be live before the form is ever opened */
+
+  var rows = [];
+  function rowHtml(it, i) {
+    it = it || {};
+    return '<tr data-i="' + i + '">'
+      + '<td><input class="mo-desc" value="' + esc(it.desc || '') + '" placeholder="' + esc(L('Item', 'الصنف')) + '"></td>'
+      + '<td style="width:130px"><input class="mo-dim" value="' + esc(it.dim || '') + '" placeholder="200x160x120"></td>'
+      + '<td style="width:80px"><input class="mo-qty" type="number" min="0" step="any" value="' + (it.qty != null ? it.qty : '') + '"></td>'
+      + '<td style="width:100px"><input class="mo-price" type="number" min="0" step="any" value="' + (it.price != null ? it.price : '') + '"></td>'
+      + '<td class="mo-amt">0.00</td>'
+      + '<td style="width:34px"><button class="mo-del" type="button" onclick="moRemoveRow(this)">&times;</button></td></tr>';
+  }
+  function readRows() {
+    var out = [];
+    document.querySelectorAll('#moItems tbody tr').forEach(function (tr) {
+      var g = function (c) { var el = tr.querySelector(c); return el ? el.value.trim() : ''; };
+      var qty = Number(g('.mo-qty')) || 0, price = Number(g('.mo-price')) || 0;
+      out.push({ desc: g('.mo-desc'), dim: g('.mo-dim'), qty: qty, price: price, amount: +(qty * price).toFixed(2) });
+    });
+    return out;
+  }
+  function paintTotals() {
+    var total = 0;
+    document.querySelectorAll('#moItems tbody tr').forEach(function (tr) {
+      var qty = Number((tr.querySelector('.mo-qty') || {}).value) || 0;
+      var price = Number((tr.querySelector('.mo-price') || {}).value) || 0;
+      var amt = qty * price; total += amt;
+      tr.querySelector('.mo-amt').textContent = amt.toFixed(2);
+    });
+    var cur = (document.getElementById('moCurrency') || {}).value || 'USD';
+    var t = document.getElementById('moTotal');
+    if (t) t.textContent = L('Total', 'الإجمالي') + ': ' + cur + ' ' + total.toFixed(2);
+    return total;
+  }
+  window.moRemoveRow = function (btn) {
+    var tr = btn.closest('tr'); if (tr) tr.remove();
+    if (!document.querySelectorAll('#moItems tbody tr').length) window.moAddRow();
+    paintTotals();
+  };
+  window.moAddRow = function () {
+    var tb = document.querySelector('#moItems tbody'); if (!tb) return;
+    tb.insertAdjacentHTML('beforeend', rowHtml({}, tb.children.length));
+    paintTotals();
+  };
+
+  window.openManualOrder = function (quoNo) {
+    style();
+    var q = (window.quoListCache || []).find(function (x) { return String(x.quoNo) === String(quoNo); }) || null;
+    var meta = {}; try { meta = JSON.parse((q && q.meta) || '{}'); } catch (e) { }
+    var items = []; try { items = JSON.parse((q && q.items) || '[]'); } catch (e) { }
+    if (!items.length) items = [{ desc: '', dim: '', qty: '', price: '' }];
+    var cat = (q && (q.category || meta.category)) || 'Foam';
+    var cur = (q && q.currency) || 'USD';
+    var clients = {};
+    (window.quoListCache || []).forEach(function (x) { if (x.clientName) clients[x.clientName] = 1; });
+    (window.clientsList || window.clientList || []).forEach(function (c) { if (c && c.name) clients[c.name] = 1; });
+    var opts = Object.keys(clients).sort().map(function (n) { return '<option value="' + esc(n) + '">'; }).join('');
+
+    var old = document.getElementById('moWrap'); if (old) old.remove();
+    var html = ''
+      + '<div id="moCard" role="dialog" aria-modal="true">'
+      + '<div class="mo-hd"><i class="ti ti-pencil-plus" style="font-size:20px"></i><div><b>' + L('Manual Order', 'أوردر يدوي') + '</b><br><small>' +
+        L('Typed by hand, saved exactly like the online order', 'مكتوب بإيدك، بيتحفظ بنفس طريقة الأوردر الأونلاين') + '</small></div>'
+      + '<button class="mo-x" type="button" onclick="moClose()">' + L('Close', 'إغلاق') + '</button></div>'
+      + '<div class="mo-bd">'
+      + '<div class="mo-grid">'
+      + '<div class="mo-f"><label>' + L('Client *', 'العميل *') + '</label><input id="moClient" list="moClients" value="' + esc((q && q.clientName) || '') + '"><datalist id="moClients">' + opts + '</datalist></div>'
+      + '<div class="mo-f"><label>' + L('Category *', 'النوع *') + '</label><select id="moCategory"><option value="Foam"' + (cat === 'Foam' ? ' selected' : '') + '>' + L('Foam', 'إسفنج') + '</option><option value="Mattress"' + (cat === 'Mattress' ? ' selected' : '') + '>' + L('Mattress', 'مراتب') + '</option></select></div>'
+      + '<div class="mo-f"><label>' + L('Currency *', 'العملة *') + '</label><select id="moCurrency"><option' + (cur === 'USD' ? ' selected' : '') + '>USD</option><option' + (cur === 'EUR' ? ' selected' : '') + '>EUR</option><option' + (cur === 'EGP' ? ' selected' : '') + '>EGP</option></select></div>'
+      + '<div class="mo-f"><label>' + L('Order date', 'تاريخ الأوردر') + '</label><input id="moDate" type="date" value="' + ((q && q.quoDate) || today()) + '"></div>'
+      + '<div class="mo-f"><label>' + L('Contact', 'مسؤول التواصل') + '</label><input id="moContact" value="' + esc(meta.contact || '') + '"></div>'
+      + '<div class="mo-f"><label>' + L('Mobile', 'الموبايل') + '</label><input id="moMobile" value="' + esc(meta.mobile || '') + '"></div>'
+      + '<div class="mo-f"><label>' + L('Country', 'الدولة') + '</label><input id="moCountry" value="' + esc(meta.country || '') + '"></div>'
+      + '<div class="mo-f"><label>' + L('Valid until', 'صالح حتى') + '</label><input id="moValid" type="date" value="' + ((q && q.validUntil) || plusDays(14)) + '"></div>'
+      + '</div>'
+      + '<div class="mo-sec">' + L('Line items', 'بنود الأوردر') + '</div>'
+      + '<table id="moItems"><thead><tr><th>' + L('Description', 'الوصف') + '</th><th>' + L('Dimensions', 'المقاسات') + '</th><th>' + L('Qty', 'الكمية') + '</th><th>' + L('Unit price', 'سعر الوحدة') + '</th><th>' + L('Amount', 'المبلغ') + '</th><th></th></tr></thead><tbody>'
+      + items.map(rowHtml).join('') + '</tbody></table>'
+      + '<div style="margin-top:8px"><button class="btn-outline" type="button" onclick="moAddRow()" style="font-size:11.5px;font-weight:800"><i class="ti ti-plus"></i> ' + L('Add line', 'أضف بند') + '</button></div>'
+      + '<div class="mo-sec">' + L('Notes', 'ملاحظات') + '</div>'
+      + '<div class="mo-f"><textarea id="moNotes" rows="2" placeholder="' + esc(L('Anything the order should carry', 'أي تفاصيل تخص الأوردر')) + '">' + esc(meta.notes || '') + '</textarea></div>'
+      + '</div>'
+      + '<div class="mo-foot"><div class="mo-total" id="moTotal"></div>'
+      + '<button class="mo-cancel" type="button" onclick="moClose()">' + L('Cancel', 'إلغاء') + '</button>'
+      + '<button class="mo-save" type="button" id="moSave" onclick="moSave()"><i class="ti ti-device-floppy"></i> ' + L('Save order', 'حفظ الأوردر') + '</button></div>'
+      + '</div>';
+    var wrap = document.createElement('div');
+    wrap.id = 'moWrap'; wrap.className = 'on'; wrap.innerHTML = html;
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) moClose(); });
+    document.body.appendChild(wrap);
+    wrap.addEventListener('input', paintTotals);
+    wrap.addEventListener('change', paintTotals);
+    paintTotals();
+    setTimeout(function () { var c = document.getElementById('moClient'); if (c) c.focus(); }, 60);
+  };
+  window.moClose = function () { var w = document.getElementById('moWrap'); if (w) w.remove(); };
+
+  window.moSave = async function () {
+    var btn = document.getElementById('moSave');
+    var val = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    var items = readRows().filter(function (r) { return r.desc || r.qty || r.price; });
+    if (!val('moClient')) { showToast(L('Type the client name.', 'اكتب اسم العميل.'), 'error'); return; }
+    if (!items.length) { showToast(L('Add at least one line.', 'أضف بند واحد على الأقل.'), 'error'); return; }
+    if (items.some(function (r) { return !r.qty || r.qty <= 0; })) { showToast(L('Every line needs a quantity.', 'كل بند لازم يكون له كمية.'), 'error'); return; }
+    var meta = {
+      quoNo: '', category: val('moCategory'), client: val('moClient'), contact: val('moContact'), mobile: val('moMobile'),
+      email: '', country: val('moCountry'), region: '', address: '',
+      date: val('moDate'), valid: val('moValid'), currency: val('moCurrency'), orderRef: '',
+      items: items, total: +items.reduce(function (s, r) { return s + r.amount; }, 0).toFixed(2)
+    };
+    var notes = val('moNotes');
+    if (btn) btn.disabled = true;
+    try {
+      setSyncStatus('saving', L('Saving the manual order…', 'جارٍ حفظ الأوردر اليدوي…'));
+      /* 1. the quotation row, marked accepted by manual entry */
+      var created = await api('createQuotation', {
+        quoNo: '', category: meta.category, withPdf: false, withXlsx: false,
+        html: quotationHtml(meta), clientName: meta.client, quoDate: meta.date, validUntil: meta.valid,
+        currency: meta.currency, total: meta.total, items: meta.items, acceptBy: 'manual',
+        meta: { category: meta.category, contact: meta.contact, mobile: meta.mobile, email: meta.email, country: meta.country, region: meta.region, address: meta.address, orderRef: '', notes: notes }
+      });
+      /* 2. the same final order the rocket sends */
+      var r = await api('finalizeQuotationOrder', { quoNo: created.quoNo }, true);
+      var a = document.createElement('a');
+      a.href = 'data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,' + r.base64;
+      a.download = r.fileName; document.body.appendChild(a); a.click(); a.remove();
+      var cache = window.quoListCache || []; var i = cache.findIndex(function (x) { return String(x.quoNo) === String(created.quoNo); });
+      if (i >= 0 && r.record) cache[i] = r.record; else if (r.record) cache.unshift(r.record);
+      window.quoListCache = cache;
+      if (r.order) { try { upsertOrderLocally(/^MORD-/i.test(r.order.ordNo) ? mattressOrdersList : foamOrdersList, r.order); } catch (e) { } }
+      if (r.pillows && window.XD) { XD.pillows = r.pillows; try { plRender(); } catch (e) { } }
+      try { refreshUI(); } catch (e) { }
+      try { renderQuoList(); } catch (e) { }
+      setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+      moClose();
+      showToast('✓ ' + L('Manual order ', 'أوردر يدوي ') + r.ordNo + (r.reqNo ? ' (' + r.reqNo + ')' : '') +
+        L(' created — same as the online order: Orders, Order Request, Production and Packing list.', ' اتعمل — زي الأوردر الأونلاين: الأوردرات وطلب الأوردر والإنتاج وقائمة التعبئة.'), 'success');
+    } catch (e) {
+      var raw = String((e && e.message) || e || '');
+      setSyncStatus('error', raw);
+      showToast(L('Manual order failed: ', 'الأوردر اليدوي فشل: ') + raw, 'error');
+    } finally { if (btn) btn.disabled = false; }
+  };
+
+  /* the form follows the language switch while it is open */
+  document.addEventListener('click', function (e) {
+    var chip = e.target && e.target.closest && e.target.closest('#langChip');
+    if (!chip) return;
+    var w = document.getElementById('moWrap');
+    if (w) { var was = w.querySelector('#moClient'); if (was) { var v = was.value; w.remove(); setTimeout(function () { openManualOrder(); var c = document.getElementById('moClient'); if (c) c.value = v; }, 200); } }
+    setTimeout(function () { wrapRocket(); try { renderQuoList(); } catch (err) { } }, 400);
+  });
+  if (window.__v2Retranslate) { /* i18n boots after this file: re-run the row buttons once it is ready */ }
+  setTimeout(function () { wrapRocket(); try { if (typeof renderQuoList === 'function') renderQuoList(); } catch (e) { } }, 1600);
 })();
 
 </script>
