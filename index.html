@@ -6089,6 +6089,75 @@ html.wl-lock,html.wl-lock body{overflow:hidden !important;height:100%;overscroll
 .nav-item[data-page="orders-pillows"] .nav-ico i{animation:navIcoPulse 2.6s ease-in-out infinite}
 .pl-st{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;background:#e0e7ff;color:#3730a3}
 .pl-st.s-shipped{background:#dbeafe;color:#1d4ed8}.pl-st.s-delivered{background:#dcfce7;color:#15803d}.pl-st.s-ready{background:#fef3c7;color:#b45309}.pl-st.s-in{background:#ede9fe;color:#6d28d9}
+
+/* ═══ r19: dashboard polish ═══ */
+/* 3 — header + sidebar in the same navy as the dashboard (only while the dashboard is open) */
+body.xd-on .topbar{background:linear-gradient(180deg,#0a1f4d 0%,#071636 100%)!important;box-shadow:0 1px 0 rgba(96,165,250,.18)!important}
+body.xd-on .sidebar{background:linear-gradient(180deg,#071636 0%,#0a1f4d 45%,#061331 100%)!important;border-right:1px solid rgba(96,165,250,.18)!important}
+body.xd-on .content{background:#061331!important}
+body.xd-on #globalBackdrop{opacity:0!important;transition:opacity .3s}
+body.xd-on{background:#061331!important}
+/* 4 — the dashboard fills the whole page height */
+#page-dashboard.active{display:flex;flex-direction:column;min-height:100%}
+.xd-wrap{flex:1 0 auto;min-height:calc(100vh - 62px - 40px);display:flex;flex-direction:column}
+.xd-row3{flex:1 0 auto}.xd-row3 > .xd-card{display:flex;flex-direction:column}
+.xd-row3 > .xd-card > .xd-stage,.xd-row3 > .xd-card > .xd-donut-wrap,.xd-row3 > .xd-card > .xd-insights{flex:1;justify-content:center}
+/* 5/6 — eight narrower cards, same style */
+.xd-kpis{grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.xd-kpi{flex-direction:column;align-items:flex-start;gap:2px;min-height:178px;padding:13px 13px 12px}
+.xd-kpi-top{display:flex;align-items:flex-start;justify-content:space-between;width:100%;gap:6px}
+.xd-kpi-art{width:62px;height:62px;flex:0 0 62px;filter:drop-shadow(0 0 12px var(--xd-c));animation:xdFloat 3.4s ease-in-out infinite}
+.xd-kpi-art svg{width:100%;height:100%;display:block;overflow:visible}
+.xd-kpi:hover .xd-kpi-art{animation-duration:1.2s;transform:scale(1.08)}
+.xd-kpi .xd-growth{font-size:12.5px;padding:3px 7px;border-radius:999px;background:rgba(34,197,94,.14);white-space:nowrap}
+.xd-kpi .xd-growth.down{background:rgba(248,113,113,.14)}.xd-kpi .xd-growth.flat{background:rgba(147,197,253,.12)}
+.xd-kpi-lbl{font-size:13.5px!important;margin-top:6px;color:#dbe7ff!important}
+.xd-kpi > strong{font-size:27px;line-height:1.1;font-weight:900;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 14px color-mix(in srgb,var(--xd-c) 70%,transparent)}
+.xd-kpi-unit{font-size:10.5px;font-weight:700;color:#93c5fd;line-height:1.3;max-width:58%;position:relative;z-index:1}
+.xd-kpi .xd-spark{right:10px;bottom:10px;height:34px;gap:3px}.xd-kpi .xd-spark i{width:6px}
+.xd-kpi.k-cyan{--xd-c:#22d3ee;background:linear-gradient(145deg,rgba(8,70,95,.8),rgba(8,22,60,.9))}
+.xd-kpi.k-rose{--xd-c:#fb7185;background:linear-gradient(145deg,rgba(95,20,45,.75),rgba(12,22,60,.9))}
+.xd-kpi.k-indigo{--xd-c:#8b5cf6;background:linear-gradient(145deg,rgba(45,25,110,.8),rgba(12,22,60,.9))}
+.xd-kpi.k-gold{--xd-c:#3b82f6;background:linear-gradient(145deg,rgba(17,40,100,.85),rgba(8,22,60,.9))}
+.xd-kpi.k-violet{--xd-c:#a855f7;background:linear-gradient(145deg,rgba(60,20,110,.8),rgba(12,22,60,.9))}
+.xd-kpi.k-green{--xd-c:#22c55e}.xd-kpi.k-amber{--xd-c:#f59e0b}.xd-kpi.k-blue{--xd-c:#3b82f6}
+.xd-kpi:nth-child(5){animation-delay:.32s}.xd-kpi:nth-child(6){animation-delay:.4s}.xd-kpi:nth-child(7){animation-delay:.48s}.xd-kpi:nth-child(8){animation-delay:.56s}
+/* illustration motions */
+.xd-kpi-art .a-bob{animation:aBob 2.4s ease-in-out infinite}.xd-kpi-art .a-bob.d2{animation-delay:.6s}
+.xd-kpi-art .a-pop{animation:aPop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+.xd-kpi-art .a-stack{animation:aStack 2.6s ease-in-out infinite}
+.xd-kpi-art .a-bounce{animation:aBounce 2s cubic-bezier(.3,1.6,.5,1) infinite}
+.xd-kpi-art .a-squish{animation:aSquish 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+.xd-kpi-art .a-spin{animation:aSpin 3s linear infinite}
+.xd-kpi-art .a-wave{animation:aWave 1.8s ease-in-out infinite}
+.xd-kpi-art .a-globe{animation:aGlobe 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.xd-kpi-art .a-rock{animation:aRock 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes aBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes aPop{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes aStack{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes aBounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}60%{transform:translateY(0)}}
+@keyframes aSquish{0%,100%{transform:scale(1,1)}50%{transform:scale(1.06,.9)}}
+@keyframes aSpin{to{transform:rotate(360deg)}}
+@keyframes aWave{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+@keyframes aGlobe{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.35)}}
+@keyframes aRock{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+/* 7 — glowing map */
+.xd-land path{transition:fill .3s}.xd-land .xd-land-on{animation:xdLandGlow 2.6s ease-in-out infinite}
+@keyframes xdLandGlow{0%,100%{filter:none}50%{filter:brightness(1.35) drop-shadow(0 0 6px #60a5fa)}}
+.xd-map svg{filter:drop-shadow(0 0 18px rgba(59,130,246,.45))}
+/* 9 — 3D donut, centred */
+.xd-donut-wrap{flex-direction:column;justify-content:center;align-items:center;gap:6px}
+.xd-donut-wrap > svg{flex:0 0 auto;width:100%;max-width:340px}
+.xd-donut3d .xd-donut-spin{animation:xdRise .8s ease both}
+.xd-legend.row{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px 18px}
+.xd-legend.row div{font-size:14px}.xd-legend.row b{margin-left:4px;color:#bfdbfe;font-weight:800}
+/* 10 — bigger company logo */
+.topbar-logo{width:74px!important;height:56px!important;border-radius:12px!important;padding:4px!important;box-shadow:0 6px 18px rgba(3,12,30,.28)}
+.topbar-logo img{max-width:100%;max-height:100%;object-fit:contain}
+@media (min-width:1381px){.xd-kpi > strong{font-size:24px}.xd-kpi-art{width:54px;height:54px;flex-basis:54px}.xd-kpi .xd-growth{font-size:11px;padding:2px 6px}}
+@media (max-width:1380px){.xd-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){.xd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.xd-kpi{min-height:160px}.xd-kpi > strong{font-size:22px}.xd-kpi-art{width:48px;height:48px;flex-basis:48px}
+  .topbar-logo{width:54px!important;height:44px!important}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -8550,6 +8619,59 @@ html:root #loginPage .net-led{animation:lbPulse 2.2s ease-in-out infinite!import
 }
 </style>
 
+<style id="login-r19">
+/* ═══ r19 — login polish (look only; the login logic is untouched) ═══ */
+/* 1 — "Developed By" pill: transparent + blur, exactly like the "Online — Connected" pill */
+html:root #loginPage .dev-signature{background:rgba(12,34,76,0.48)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;
+  border:1px solid rgba(255,255,255,0.42)!important;color:#f8fbff!important;box-shadow:0 10px 24px rgba(4,14,36,0.34)!important}
+html:root #loginPage .dev-signature span{color:#e6efff!important}
+html:root #loginPage .dev-signature strong{background:linear-gradient(90deg,#7dd3fc,#c4b5fd,#7dd3fc)!important;background-size:200% auto!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:lr19Shine 4s linear infinite!important}
+html:root #loginPage .dev-signature i{color:#7dd3fc!important}
+/* 2 — input frames: glass field with a moving colour border; animated icon badges */
+html:root #loginPage .iw .fi{
+  border:2px solid transparent!important;
+  background:linear-gradient(rgba(255,255,255,.74),rgba(255,255,255,.74)) padding-box,
+             linear-gradient(90deg,#38bdf8,#818cf8,#ec4899,#22d3ee,#38bdf8) border-box!important;
+  background-size:100% 100%,300% 100%!important;animation:lr19Border 6s linear infinite!important;
+  box-shadow:0 8px 20px rgba(8,28,68,.14),inset 0 1px 2px rgba(10,34,64,.08)!important;transition:box-shadow .25s,transform .25s!important}
+html:root #loginPage .iw .fi:hover{transform:translateY(-1px)}
+html:root #loginPage .iw .fi:focus{
+  background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95)) padding-box,
+             linear-gradient(90deg,#2563eb,#a855f7,#ec4899,#06b6d4,#2563eb) border-box!important;
+  background-size:100% 100%,300% 100%!important;animation-duration:2s!important;
+  box-shadow:0 0 0 4px rgba(56,189,248,.25),0 10px 26px rgba(29,78,216,.22)!important}
+html:root #loginPage .iw .ico{color:#fff!important;border:none!important;
+  background:linear-gradient(135deg,#2563eb,#06b6d4)!important;box-shadow:0 4px 12px rgba(37,99,235,.45)!important}
+html:root #loginPage .iw .ico.ti-lock{background:linear-gradient(135deg,#a855f7,#ec4899)!important;box-shadow:0 4px 12px rgba(168,85,247,.45)!important}
+html:root #loginPage .iw .ico.ti-user,html:root #loginPage .iw .ico.ti-world{background:linear-gradient(135deg,#6366f1,#22d3ee)!important}
+html:root #loginPage .iw .ico.ti-phone{background:linear-gradient(135deg,#f59e0b,#ec4899)!important}
+html:root #loginPage .iw .ico.ti-mail::before{display:inline-block;animation:lr19Mail 2.6s ease-in-out infinite}
+html:root #loginPage .iw .ico.ti-lock::before{display:inline-block;animation:lr19Lock 3s ease-in-out infinite;transform-origin:50% 30%}
+/* Sign in: blurred glass blue with a light sweep and an arrow that keeps "entering" */
+html:root #loginPage .btn-primary{position:relative!important;overflow:hidden!important;
+  background:linear-gradient(120deg,rgba(29,78,216,.62),rgba(6,182,212,.55))!important;backdrop-filter:blur(12px) saturate(1.3)!important;-webkit-backdrop-filter:blur(12px) saturate(1.3)!important;
+  border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 12px 28px rgba(29,78,216,.40),inset 0 1px 0 rgba(255,255,255,.5)!important}
+html:root #loginPage .btn-primary::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:lr19Sweep 2.8s ease-in-out infinite;pointer-events:none;z-index:0}
+html:root #loginPage .btn-primary > *{position:relative;z-index:1}
+html:root #loginPage .btn-primary .ti-login::before{display:inline-block;animation:lr19Enter 1.6s ease-in-out infinite}
+html:root #loginPage .btn-primary:hover{background:linear-gradient(120deg,rgba(37,99,235,.78),rgba(6,182,212,.72))!important}
+/* Fingerprint / Face ID: blurred glass violet with a scan line moving over the fingerprint */
+html:root #loginPage #bioLoginBtn{position:relative!important;overflow:hidden!important;color:#fff!important;
+  background:linear-gradient(120deg,rgba(124,58,237,.55),rgba(16,185,129,.45))!important;backdrop-filter:blur(12px) saturate(1.3)!important;-webkit-backdrop-filter:blur(12px) saturate(1.3)!important;
+  border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 10px 24px rgba(124,58,237,.35),inset 0 1px 0 rgba(255,255,255,.45)!important}
+html:root #loginPage #bioLoginBtn svg.bio-ico{color:#fff!important;animation:lr19Bio 2.2s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(110,231,183,.9))}
+html:root #loginPage #bioLoginBtn::after{content:"";position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,#6ee7b7,transparent);box-shadow:0 0 10px #6ee7b7;animation:lr19Scan 2.2s ease-in-out infinite;pointer-events:none}
+html:root #loginPage #bioLoginBtn:hover{background:linear-gradient(120deg,rgba(124,58,237,.72),rgba(16,185,129,.62))!important}
+@keyframes lr19Shine{to{background-position:200% center}}
+@keyframes lr19Border{to{background-position:0 0,300% 0}}
+@keyframes lr19Mail{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-2px) rotate(-8deg)}60%{transform:translateY(0) rotate(6deg)}}
+@keyframes lr19Lock{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-12deg)}90%{transform:rotate(10deg)}95%{transform:rotate(-6deg)}}
+@keyframes lr19Sweep{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes lr19Enter{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@keyframes lr19Bio{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes lr19Scan{0%{top:0;opacity:0}15%{opacity:1}50%{top:calc(100% - 2px)}85%{opacity:1}100%{top:0;opacity:0}}
+@media (prefers-reduced-motion:reduce){html:root #loginPage *{animation:none!important}}
+</style>
 <script id="login-pass9-js">
 (function(){
   var KIND={'ti-mail':'mail','ti-lock':'lock','ti-user':'user','ti-user-plus':'new','ti-building':'new',
@@ -9501,25 +9623,61 @@ document.addEventListener('DOMContentLoaded', function(){
           </div>
 
           <div class="xd-kpis">
-            <div class="xd-kpi k-blue">
-              <div class="xd-kpi-ico"><i class="ti ti-ship"></i></div>
-              <div class="xd-kpi-txt"><span class="xd-kpi-lbl">Total Exports Value</span><strong id="xdKValue">$0</strong><em id="xdKValueG" class="xd-growth">—</em></div>
-              <div class="xd-spark" id="xdSValue"></div>
+            <div class="xd-kpi k-cyan" data-k="clients">
+              <div class="xd-kpi-top"><div class="xd-kpi-art" data-art="clients"></div><em id="xdG_clients" class="xd-growth">—</em></div>
+              <span class="xd-kpi-lbl">Total Clients</span>
+              <strong id="xdV_clients">0</strong>
+              <small class="xd-kpi-unit" id="xdU_clients">registered</small>
+              <div class="xd-spark" id="xdS_clients"></div>
             </div>
-            <div class="xd-kpi k-amber">
-              <div class="xd-kpi-ico"><i class="ti ti-package"></i></div>
-              <div class="xd-kpi-txt"><span class="xd-kpi-lbl">Total Quantity</span><strong id="xdKQty">0 Tons</strong><em id="xdKQtyG" class="xd-growth">—</em></div>
-              <div class="xd-spark" id="xdSQty"></div>
+            <div class="xd-kpi k-blue" data-k="foam">
+              <div class="xd-kpi-top"><div class="xd-kpi-art" data-art="foam"></div><em id="xdG_foam" class="xd-growth">—</em></div>
+              <span class="xd-kpi-lbl">Total Foam</span>
+              <strong id="xdV_foam">0</strong>
+              <small class="xd-kpi-unit" id="xdU_foam">Tons · 100% delivered</small>
+              <div class="xd-spark" id="xdS_foam"></div>
             </div>
-            <div class="xd-kpi k-violet">
-              <div class="xd-kpi-ico"><i class="ti ti-world"></i></div>
-              <div class="xd-kpi-txt"><span class="xd-kpi-lbl">Export Countries</span><strong id="xdKCountries">0</strong><em id="xdKCountriesG" class="xd-growth">—</em></div>
-              <div class="xd-spark" id="xdSCountries"></div>
+            <div class="xd-kpi k-violet" data-k="mattress">
+              <div class="xd-kpi-top"><div class="xd-kpi-art" data-art="mattress"></div><em id="xdG_mattress" class="xd-growth">—</em></div>
+              <span class="xd-kpi-lbl">Total Mattress</span>
+              <strong id="xdV_mattress">0</strong>
+              <small class="xd-kpi-unit" id="xdU_mattress">Tons · 100% delivered</small>
+              <div class="xd-spark" id="xdS_mattress"></div>
             </div>
-            <div class="xd-kpi k-green">
-              <div class="xd-kpi-ico"><i class="ti ti-heart-handshake"></i></div>
-              <div class="xd-kpi-txt"><span class="xd-kpi-lbl">Total Customers</span><strong id="xdKCustomers">0</strong><em id="xdKCustomersG" class="xd-growth">—</em></div>
-              <div class="xd-spark" id="xdSCustomers"></div>
+            <div class="xd-kpi k-green" data-k="pillows">
+              <div class="xd-kpi-top"><div class="xd-kpi-art" data-art="pillows"></div><em id="xdG_pillows" class="xd-growth">—</em></div>
+              <span class="xd-kpi-lbl">Total Pillows</span>
+              <strong id="xdV_pillows">0</strong>
+              <small class="xd-kpi-unit" id="xdU_pillows">pcs · 100% delivered</small>
+              <div class="xd-spark" id="xdS_pillows"></div>
+            </div>
+            <div class="xd-kpi k-rose" data-k="plastic">
+              <div class="xd-kpi-top"><div class="xd-kpi-art" data-art="plastic"></div><em id="xdG_plastic" class="xd-growth">—</em></div>
+              <span class="xd-kpi-lbl">Total Plastic</span>
+              <strong id="xdV_plastic">0</strong>
+              <small class="xd-kpi-unit" id="xdU_plastic">Tons · 100% delivered</small>
+              <div class="xd-spark" id="xdS_plastic"></div>
+            </div>
+            <div class="xd-kpi k-amber" data-k="qty">
+              <div class="xd-kpi-top"><div class="xd-kpi-art" data-art="qty"></div><em id="xdG_qty" class="xd-growth">—</em></div>
+              <span class="xd-kpi-lbl">Total Quantity</span>
+              <strong id="xdV_qty">0</strong>
+              <small class="xd-kpi-unit" id="xdU_qty">Tons · Foam + Mattress + Pillows</small>
+              <div class="xd-spark" id="xdS_qty"></div>
+            </div>
+            <div class="xd-kpi k-indigo" data-k="countries">
+              <div class="xd-kpi-top"><div class="xd-kpi-art" data-art="countries"></div><em id="xdG_countries" class="xd-growth">—</em></div>
+              <span class="xd-kpi-lbl">Export Countries</span>
+              <strong id="xdV_countries">0</strong>
+              <small class="xd-kpi-unit" id="xdU_countries">from registered clients</small>
+              <div class="xd-spark" id="xdS_countries"></div>
+            </div>
+            <div class="xd-kpi k-gold" data-k="value">
+              <div class="xd-kpi-top"><div class="xd-kpi-art" data-art="value"></div><em id="xdG_value" class="xd-growth">—</em></div>
+              <span class="xd-kpi-lbl">Total Export Value</span>
+              <strong id="xdV_value">0</strong>
+              <small class="xd-kpi-unit" id="xdU_value">accepted quotations</small>
+              <div class="xd-spark" id="xdS_value"></div>
             </div>
           </div>
 
@@ -27864,7 +28022,9 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
   // one pass over every record → totals for one year (or ALL)
   function aggregate(year, F) {
     const cmap = clientCountryMap();
-    const A = { qty: {}, val: {}, mQty: {}, mVal: {}, countries: new Map(), customers: new Set(), plastic: 0, mCountries: [], mCustomers: [] };
+    const A = { qty: {}, val: {}, mQty: {}, mVal: {}, countries: new Map(), customers: new Set(), plastic: 0, mCountries: [], mCustomers: [],
+                dQty: { foam: 0, mattress: 0, pillows: 0 }, dPlastic: 0, dMatPcs: 0, dPilPcs: 0, mD: { foam: Array(12).fill(0), mattress: Array(12).fill(0), pillows: Array(12).fill(0), plastic: Array(12).fill(0), pilPcs: Array(12).fill(0) } };
+    const done = o => /deliver/i.test(String(o.status || '')) || Number(o.progress || 0) >= 100;
     PROD.forEach(p => { A.qty[p.k] = 0; A.val[p.k] = 0; A.mQty[p.k] = Array(12).fill(0); A.mVal[p.k] = Array(12).fill(0); });
     for (let i = 0; i < 12; i++) { A.mCountries.push(new Set()); A.mCustomers.push(new Set()); }
     const pass = (rec, client, ctry, d) => {
@@ -27887,12 +28047,21 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
       const kg = toKgNum(mat ? (o.mattressKg || o.foamKg) : o.foamKg);
       A.plastic += toKgNum(o.plasticKg);
       touch(mat ? 'mattress' : 'foam', kg, 0, o.client, ctry, d);
+      if (done(o)) {
+        const m = Math.max(0, Math.min(11, d.month || 0)), pk = toKgNum(o.plasticKg);
+        A.dQty[mat ? 'mattress' : 'foam'] += kg; A.mD[mat ? 'mattress' : 'foam'][m] += kg; A.dPlastic += pk; A.mD.plastic[m] += pk;
+        if (mat) A.dMatPcs += Number(o.sheets) || 0;
+      }
     });
     XD.pillows.forEach(o => {
       const d = period({ reqDate: o.reqDate, expDate: o.expDate, ordNo: o.ordNo }), ctry = countryOf(o, cmap);
       if (!pass(o, o.client, ctry, d)) return;
       A.plastic += Number(o.plasticKg) || 0;
-      touch('pillows', Number(o.pillowKg) || 0, conv(o.orderValue, o.currency), o.client, ctry, d);
+      touch('pillows', Number(o.pillowKg) || 0, 0, o.client, ctry, d);     // value comes only from accepted quotations
+      if (done(o)) {
+        const m = Math.max(0, Math.min(11, d.month || 0)), kg = Number(o.pillowKg) || 0, pk = Number(o.plasticKg) || 0, pcs = Number(o.pieces) || 0;
+        A.dQty.pillows += kg; A.mD.pillows[m] += kg; A.dPlastic += pk; A.mD.plastic[m] += pk; A.dPilPcs += pcs; A.mD.pilPcs[m] += pcs;
+      }
     });
     // value of Foam / Mattress = quotations accepted by the client (prices in their own currency → converted)
     XD.quotes.forEach(q => {
@@ -27901,6 +28070,18 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
       if (!pass(q, q.clientName, ctry, d)) return;
       const k = /pillow/i.test(q.category) ? 'pillows' : (/mattress/i.test(q.category) || /^MQ|MATT/i.test(String(q.quoNo)) ? 'mattress' : 'foam');
       touch(k, 0, conv(q.total, q.currency), q.clientName, ctry, d);
+    });
+    A.dTot = A.dQty.foam + A.dQty.mattress + A.dQty.pillows;
+    // registered clients & their countries (Clients sheet), up to the end of the selected year
+    A.regClients = 0; A.regCountries = new Set(); A.regByCountry = new Map();
+    (typeof getVisibleClients === 'function' ? getVisibleClients() : []).forEach(c => {
+      if (F.client !== 'ALL' && norm(c.name) !== norm(F.client)) return;
+      const ctry = xdCountryName(c.country);
+      if (F.country !== 'ALL' && norm(ctry) !== norm(F.country)) return;
+      const ry = /(\d{4})/.exec(String(c.firstRegistered || '')); 
+      if (year !== 'ALL' && ry && Number(ry[1]) > Number(year)) return;
+      A.regClients++;
+      if (ctry) { A.regCountries.add(ctry); A.regByCountry.set(ctry, (A.regByCountry.get(ctry) || 0) + 1); }
     });
     A.totQty = PROD.reduce((s, p) => s + A.qty[p.k], 0);
     A.totVal = PROD.reduce((s, p) => s + A.val[p.k], 0);
@@ -27920,7 +28101,7 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
   function growth(id, now, prev, show) {
     const el = $(id); if (!el) return;
     if (!show) { el.className = 'xd-growth flat'; el.textContent = '— all years'; return; }
-    if (!prev) { el.className = 'xd-growth flat'; el.textContent = now ? '● new vs last year' : '—'; return; }
+    if (!prev) { el.className = 'xd-growth flat'; el.textContent = now ? '● new' : '—'; el.title = 'nothing last year to compare'; return; }
     const g = (now - prev) / prev * 100;
     el.className = 'xd-growth' + (g < 0 ? ' down' : '');
     el.textContent = (g < 0 ? '↓ ' : '↑ +') + Math.abs(g).toFixed(1).replace(/\.0$/, '') + '%';
@@ -27958,44 +28139,64 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
       const lbl = XD.metric === 'value' ? fmtMoney(vals[i]) : (vals[i] >= 10 ? vals[i].toFixed(1) : vals[i].toFixed(2)) + ' T';
       bars += `<g class="xd-cyl" style="animation-delay:${i * 120}ms">
         <ellipse cx="${cx}" cy="${B}" rx="${rx + 8}" ry="${ry + 4}" fill="${p.glow}" opacity=".35" filter="url(#xdBlur)"/>
-        <rect x="${cx - rx}" y="${top}" width="${bw}" height="${h}" fill="url(#xdCyl${i})"/>
         <ellipse cx="${cx}" cy="${B}" rx="${rx}" ry="${ry}" fill="${p.c2}"/>
-        <ellipse cx="${cx}" cy="${top}" rx="${rx}" ry="${ry}" fill="${p.c1}"/><ellipse cx="${cx - rx * .25}" cy="${top - 2}" rx="${rx * .45}" ry="${ry * .35}" fill="#fff" opacity=".35"/>
+        <rect x="${cx - rx}" y="${top}" width="${bw}" height="${h}" fill="url(#xdCyl${i})"/>
+        <path d="M${cx - rx} ${B} A${rx} ${ry} 0 0 0 ${cx + rx} ${B}" fill="${p.c2}"/>
+        <rect x="${cx - rx + 2}" y="${top}" width="3" height="${h}" fill="url(#xdEdge)" opacity=".75"/>
+        <rect x="${cx + rx - 5}" y="${top}" width="3" height="${h}" fill="url(#xdEdge)" opacity=".55"/>
+        <rect x="${cx - rx * .42}" y="${top + 4}" width="${bw * .14}" height="${Math.max(0, h - 8)}" rx="${bw * .07}" fill="#fff" opacity=".22"/>
+        <ellipse cx="${cx}" cy="${top}" rx="${rx}" ry="${ry}" fill="${p.c1}" stroke="rgba(255,255,255,.75)" stroke-width="1.6"/>
+        <ellipse cx="${cx}" cy="${top}" rx="${rx * .78}" ry="${ry * .62}" fill="${p.c2}" opacity=".35"/>
+        <ellipse cx="${cx - rx * .3}" cy="${top - 3}" rx="${rx * .38}" ry="${ry * .3}" fill="#fff" opacity=".5"/>
       </g>
       <text x="${cx}" y="${top - 20}" fill="#fff" font-size="21" font-weight="800" text-anchor="middle">${esc(lbl)}</text>
       ${productIcon(p.k, cx, B + 18)}
       <text x="${cx}" y="${B + 72}" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">${p.name}</text>`;
     });
     const defs = PROD.map((p, i) => `<linearGradient id="xdCyl${i}" x1="0" x2="1"><stop offset="0" stop-color="${p.c2}"/><stop offset=".35" stop-color="${p.c1}"/><stop offset=".65" stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></linearGradient>`).join('');
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Products performance"><defs>${defs}<filter id="xdBlur"><feGaussianBlur stdDeviation="8"/></filter></defs>
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Products performance"><defs>${defs}<linearGradient id="xdEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient><filter id="xdBlur"><feGaussianBlur stdDeviation="8"/></filter></defs>
       <text transform="translate(14 ${T + ch / 2}) rotate(-90)" fill="#dbe7ff" font-size="14" font-weight="700" text-anchor="middle">${yLbl}</text>${g}
       <line x1="${L}" y1="${B}" x2="${W - 10}" y2="${B}" stroke="rgba(147,197,253,.4)"/>${bars}</svg>`;
   }
   function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p * 1.2; }
   function shortNum(v) { const a = Math.abs(v); return a >= 1e6 ? (v / 1e6).toFixed(a >= 1e7 ? 0 : 1) + 'M' : a >= 1e3 ? (v / 1e3).toFixed(a >= 1e4 ? 0 : 1) + 'K' : (a >= 10 ? Math.round(v) : v.toFixed(1)); }
+  // 3D donut (tilted ring with depth + gloss), centred in the card
   function renderDonut(A) {
     const el = $('xdDonut'); if (!el) return;
     const useVal = XD.metric === 'value' && A.totVal > 0;
     const vals = PROD.map(p => useVal ? A.val[p.k] : A.qty[p.k]);
     const tot = vals.reduce((a, b) => a + b, 0);
-    const R = 92, r = 56, C = 110;
-    let a0 = -Math.PI / 2, segs = '', labels = '';
-    vals.forEach((v, i) => {
-      const f = tot ? v / tot : 1 / 3, a1 = a0 + f * Math.PI * 2, p = PROD[i];
-      if (f > 0.0005) {
-        const big = a1 - a0 > Math.PI ? 1 : 0, x = (a, rad) => C + rad * Math.cos(a), y = (a, rad) => C + rad * Math.sin(a);
-        const d = f >= 0.9999 ? `M${C} ${C - R}A${R} ${R} 0 1 1 ${C - 0.01} ${C - R}L${C - 0.01} ${C - r}A${r} ${r} 0 1 0 ${C} ${C - r}Z`
-          : `M${x(a0, R)} ${y(a0, R)}A${R} ${R} 0 ${big} 1 ${x(a1, R)} ${y(a1, R)}L${x(a1, r)} ${y(a1, r)}A${r} ${r} 0 ${big} 0 ${x(a0, r)} ${y(a0, r)}Z`;
-        segs += `<path d="${d}" fill="url(#xdDg${i})" stroke="#071636" stroke-width="2" style="animation:xdRise .6s ${i * 120}ms ease both"><title>${p.name}: ${(f * 100).toFixed(1)}%</title></path>`;
-        const am = (a0 + a1) / 2;
-        if (f > 0.04) labels += `<text x="${x(am, (R + r) / 2)}" y="${y(am, (R + r) / 2) + 5}" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">${(f * 100).toFixed(1)}%</text>`;
-      }
-      a0 = a1;
+    const W = 320, H = 230, C = W / 2, CY = 100, R = 132, r = 70, k = .56, D = 26;
+    const pt = (a, rad, dy) => [C + rad * Math.cos(a), CY + rad * k * Math.sin(a) + (dy || 0)];
+    const seg = (a0, a1, dy) => {
+      const n = Math.max(6, Math.ceil((a1 - a0) / 0.06)), o = [], inn = [];
+      for (let t = 0; t <= n; t++) { const a = a0 + (a1 - a0) * t / n; o.push(pt(a, R, dy)); inn.push(pt(a, r, dy)); }
+      return 'M' + o.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'L' + inn.reverse().map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + 'Z';
+    };
+    const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16); const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v * f)); return 'rgb(' + c.join(',') + ')'; };
+    let a0 = -Math.PI / 2, sides = '', tops = '', labels = '';
+    const segs = [];
+    vals.forEach((v, i) => { const f = tot ? v / tot : 1 / 3; segs.push({ i, f, a0, a1: a0 + f * Math.PI * 2 }); a0 += f * Math.PI * 2; });
+    // depth: stacked layers from the bottom up
+    for (let d = D; d > 0; d -= 2) segs.forEach(sg => { if (sg.f > 0.0005) sides += `<path d="${seg(sg.a0, sg.a1, d)}" fill="${shade(PROD[sg.i].c2, .55 + .25 * (1 - d / D))}"/>`; });
+    segs.forEach(sg => {
+      if (sg.f <= 0.0005) return;
+      const p = PROD[sg.i];
+      tops += `<path d="${seg(sg.a0, sg.a1, 0)}" fill="url(#xdDg${sg.i})" stroke="rgba(255,255,255,.35)" stroke-width="1"><title>${p.name}: ${(sg.f * 100).toFixed(1)}%</title></path>`;
+      const am = (sg.a0 + sg.a1) / 2, q = pt(am, (R + r) / 2, 0);
+      if (sg.f > 0.035) labels += `<text x="${q[0].toFixed(1)}" y="${(q[1] + 5).toFixed(1)}" fill="#fff" font-size="16" font-weight="900" text-anchor="middle" style="paint-order:stroke" stroke="rgba(2,10,35,.55)" stroke-width="3">${(sg.f * 100).toFixed(1)}%</text>`;
     });
     const defs = PROD.map((p, i) => `<linearGradient id="xdDg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></linearGradient>`).join('');
-    const center = useVal ? fmtMoney(tot) : fmtTons(tot).replace(' Tons', 'T');
-    el.innerHTML = `<svg viewBox="0 0 220 220"><defs>${defs}</defs>${segs}${labels}<circle cx="${C}" cy="${C}" r="${r - 3}" fill="#061331"/><text x="${C}" y="${C + 2}" fill="#fff" font-size="22" font-weight="900" text-anchor="middle">${esc(center)}</text><text x="${C}" y="${C + 22}" fill="#dbe7ff" font-size="13" font-weight="700" text-anchor="middle">Total</text></svg>
-      <div class="xd-legend">${PROD.map(p => `<div><i style="background:${p.c1};color:${p.glow}"></i>${p.name}</div>`).join('')}</div>`;
+    const center = useVal ? fmtMoney(tot) : fmtTons(tot).replace(' Tons', ' T');
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="xd-donut3d"><defs>${defs}<radialGradient id="xdDgGloss" cx="40%" cy="20%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <filter id="xdDgShadow"><feGaussianBlur stdDeviation="9"/></filter></defs>
+      <ellipse cx="${C}" cy="${CY + D + 18}" rx="${R * .95}" ry="${R * k * .45}" fill="#000" opacity=".45" filter="url(#xdDgShadow)"/>
+      <g class="xd-donut-spin">${sides}${tops}<ellipse cx="${C}" cy="${CY}" rx="${R}" ry="${R * k}" fill="url(#xdDgGloss)" pointer-events="none"/></g>
+      <ellipse cx="${C}" cy="${CY}" rx="${r - 2}" ry="${(r - 2) * k}" fill="#061331"/>
+      ${labels}
+      <text x="${C}" y="${CY + 4}" fill="#fff" font-size="21" font-weight="900" text-anchor="middle">${esc(center)}</text>
+      <text x="${C}" y="${CY + 22}" fill="#bfdbfe" font-size="11.5" font-weight="700" text-anchor="middle">Total</text></svg>
+      <div class="xd-legend row">${PROD.map((p, i) => `<div><i style="background:${p.c1};color:${p.glow}"></i>${p.name}<b>${tot ? (vals[i] / tot * 100).toFixed(1) : '0.0'}%</b></div>`).join('')}</div>`;
   }
   function renderTrend(A) {
     const el = $('xdTrend'); if (!el) return;
@@ -28036,8 +28237,12 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
   }
   function renderTopList(A) {
     const el = $('xdTopList'); if (!el) return;
-    const tot = [...A.countries.values()].reduce((s, c) => s + c.kg, 0);
-    const cs = [...A.countries.entries()].sort((a, b) => b[1].kg - a[1].kg);
+    let tot = [...A.countries.values()].reduce((s, c) => s + c.kg, 0);
+    let cs = [...A.countries.entries()].sort((a, b) => b[1].kg - a[1].kg);
+    if (!tot && A.regByCountry.size) {                       // no shipments yet → share of registered clients
+      cs = [...A.regByCountry.entries()].map(([c, n]) => [c, { kg: n }]).sort((a, b) => b[1].kg - a[1].kg);
+      tot = cs.reduce((s, c) => s + c[1].kg, 0);
+    }
     const top = cs.slice(0, 4), rest = cs.slice(4).reduce((s, c) => s + c[1].kg, 0);
     const pct = v => tot ? (v / tot * 100).toFixed(1) + '%' : '0%';
     const flag = n => { const iso = xdIso2(n); return iso ? `<img src="https://flagcdn.com/w40/${iso}.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="xd-flag"><i class="ti ti-world"></i></span>'; };
@@ -28073,30 +28278,45 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
       const feats = G.land.features.filter(f => f.properties.name !== 'Antarctica');
       const proj = d3.geoEquirectangular().fitExtent([[4, 4], [W - 4, H - 4]], { type: 'FeatureCollection', features: feats });
       const path = d3.geoPath(proj);
-      const tot = [...A.countries.values()].reduce((s, c) => s + c.kg, 0) || 1;
-      const active = new Set([...A.countries.keys()].map(norm));
-      const countries = feats.map(f => `<path d="${path(f)}" fill="${active.has(norm(f.properties.name)) ? 'url(#xdLandHot)' : 'url(#xdLand)'}" stroke="rgba(147,197,253,.35)" stroke-width=".5"><title>${esc(f.properties.name)}</title></path>`).join('');
+      // markets = registered clients' countries (+ any country with shipments)
+      const mk = new Map();
+      A.regByCountry.forEach((n, c) => mk.set(c, { clients: n, kg: 0 }));
+      A.countries.forEach((v, c) => { const m = mk.get(c) || { clients: 0, kg: 0 }; m.kg = v.kg; mk.set(c, m); });
+      const active = new Set([...mk.keys()].map(norm));
+      const maxC = Math.max(1, ...[...mk.values()].map(m => m.clients || 0));
+      const countries = feats.map(f => { const on = active.has(norm(f.properties.name)) || active.has(norm(xdGeoAlias(f.properties.name)));
+        return `<path d="${path(f)}" fill="${on ? 'url(#xdLandHot)' : 'url(#xdLand)'}" stroke="${on ? '#bfdbfe' : 'rgba(147,197,253,.45)'}" stroke-width="${on ? .9 : .45}"${on ? ' class="xd-land-on"' : ''}><title>${esc(f.properties.name)}</title></path>`; }).join('');
       const eg = proj(EGYPT);
-      let arcs = '', dots = '';
-      [...A.countries.entries()].forEach(([name, c], i) => {
+      let arcs = '', dots = '', tags = '';
+      const placed = [];
+      const list = [...mk.entries()].sort((a, b) => (b[1].clients - a[1].clients) || (b[1].kg - a[1].kg));
+      list.forEach(([name, m], i) => {
         const f = G.byName.get(norm(name)) || G.byName.get(norm(xdGeoAlias(name)));
         if (!f) return;
         const p = proj(d3.geoCentroid(f));
         if (!p || !isFinite(p[0])) return;
-        const r = 3.5 + Math.sqrt(c.kg / tot) * 9;
+        const r = 4 + Math.sqrt((m.clients || 1) / maxC) * 7;
         if (norm(name) !== 'egypt') {
-          const mx = (eg[0] + p[0]) / 2, my = Math.min(eg[1], p[1]) - Math.abs(p[0] - eg[0]) * .25 - 14;
-          arcs += `<path class="xd-arc" d="M${eg[0]} ${eg[1]}Q${mx} ${my} ${p[0]} ${p[1]}" fill="none" stroke="url(#xdArc)" stroke-width="1.4" style="animation-delay:${i * 90}ms"/>`;
+          const dx = p[0] - eg[0], dy = p[1] - eg[1], dist = Math.hypot(dx, dy) || 1;
+          const ex = p[0] - dx / dist * (r + 3), ey = p[1] - dy / dist * (r + 3);           // the arrow stops at the dot
+          const mx = (eg[0] + ex) / 2, my = Math.min(eg[1], ey) - Math.abs(ex - eg[0]) * .28 - 16;
+          arcs += `<path d="M${eg[0].toFixed(1)} ${eg[1].toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="url(#xdArc)" stroke-width="2" marker-end="url(#xdArrow)" class="xd-arc" style="animation-delay:${i * 90}ms" filter="url(#xdGlowA)"/>`;
         }
-        dots += `<circle cx="${p[0]}" cy="${p[1]}" r="${r * 2.2}" fill="url(#xdDot)" class="xd-dot-glow" style="animation-delay:${i * 150}ms"/><circle cx="${p[0]}" cy="${p[1]}" r="${Math.max(2.5, r * .55)}" fill="#fff7d6"><title>${esc(name)}: ${(c.kg / tot * 100).toFixed(1)}%</title></circle>`;
+        dots += `<circle cx="${p[0]}" cy="${p[1]}" r="${r * 2.6}" fill="url(#xdDot)" class="xd-dot-glow" style="animation-delay:${i * 150}ms"/><circle cx="${p[0]}" cy="${p[1]}" r="${Math.max(3, r * .6)}" fill="#fff7d6" stroke="#f59e0b" stroke-width="1.2"><title>${esc(name)}: ${m.clients || 0} client(s)</title></circle>`;
+        const free = !placed.some(q => Math.abs(q[0] - p[0]) < 70 && Math.abs(q[1] - p[1]) < 20);
+        if (i < 8 && free) placed.push(p);
+        if (i < 8 && free) tags += `<g transform="translate(${p[0] + 8},${p[1] - 9})"><rect x="0" y="-11" rx="6" height="17" width="${String(name).length * 6.2 + 26}" fill="rgba(2,10,35,.78)" stroke="rgba(253,230,138,.6)"/><text x="6" y="2" fill="#fde68a" font-size="10.5" font-weight="800">${esc(name)} · ${m.clients || 0}</text></g>`;
       });
-      dots += `<circle cx="${eg[0]}" cy="${eg[1]}" r="16" fill="url(#xdDot)" class="xd-dot-glow"/><circle cx="${eg[0]}" cy="${eg[1]}" r="5" fill="#fff"><title>Egypt — Foam Industries (Badr City)</title></circle>`;
+      dots += `<circle cx="${eg[0]}" cy="${eg[1]}" r="20" fill="url(#xdDot)" class="xd-dot-glow"/><circle cx="${eg[0]}" cy="${eg[1]}" r="6" fill="#fff" stroke="#fbbf24" stroke-width="2"><title>Egypt — Foam Industries (Badr City)</title></circle>`;
       el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Export markets map"><defs>
-        <linearGradient id="xdLand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e4fb8"/><stop offset="1" stop-color="#13358a"/></linearGradient>
-        <linearGradient id="xdLandHot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
-        <radialGradient id="xdDot"><stop offset="0" stop-color="#fde68a" stop-opacity="1"/><stop offset=".35" stop-color="#f59e0b" stop-opacity=".75"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
-        <linearGradient id="xdArc" x1="0" x2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#fb923c" stop-opacity=".5"/></linearGradient></defs>
-        <g filter="drop-shadow(0 0 6px rgba(59,130,246,.6))">${countries}</g>${arcs}${dots}</svg>`;
+        <linearGradient id="xdLand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fe0"/><stop offset="1" stop-color="#1c4fb8"/></linearGradient>
+        <linearGradient id="xdLandHot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+        <radialGradient id="xdDot"><stop offset="0" stop-color="#fff7d6" stop-opacity="1"/><stop offset=".3" stop-color="#fbbf24" stop-opacity=".85"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+        <linearGradient id="xdArc" x1="0" x2="1"><stop offset="0" stop-color="#fff7d6"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+        <marker id="xdArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#fbbf24"/></marker>
+        <filter id="xdGlowMap" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="xdGlowA"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <g filter="url(#xdGlowMap)" class="xd-land">${countries}</g>${arcs}${dots}${tags}</svg>`;
     }).catch(() => { el.innerHTML = '<div class="xd-map-wait"><i class="ti ti-world-off" style="animation:none"></i> World map needs the internet (cdn.jsdelivr.net)</div>'; });
   }
   function startGlobe() {
@@ -28122,34 +28342,77 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     }).catch(() => {});
   }
 
+
+  // glossy animated illustrations for the KPI cards (same spirit as the reference picture)
+  const ART = {
+    clients: `<svg viewBox="0 0 80 80"><defs><linearGradient id="aCl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5f3fc"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs>
+      <g class="a-bob"><circle cx="28" cy="27" r="9" fill="url(#aCl)" opacity=".75"/><path d="M12 58c0-10 7-17 16-17s16 7 16 17z" fill="url(#aCl)" opacity=".75"/></g>
+      <g class="a-bob d2"><circle cx="52" cy="27" r="9" fill="url(#aCl)" opacity=".75"/><path d="M36 58c0-10 7-17 16-17s16 7 16 17z" fill="url(#aCl)" opacity=".75"/></g>
+      <g class="a-pop"><circle cx="40" cy="31" r="11" fill="url(#aCl)"/><path d="M20 66c0-12 9-20 20-20s20 8 20 20z" fill="url(#aCl)"/><circle cx="36" cy="27" r="3.5" fill="#fff" opacity=".6"/></g></svg>`,
+    foam: `<svg viewBox="0 0 80 80"><defs><linearGradient id="aFo" x1="0" x2="1"><stop offset="0" stop-color="#bfdbfe"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+      ${[0, 1, 2].map(i => `<g class="a-stack" style="animation-delay:${i * .25}s"><path d="M10 ${50 - i * 13} L40 ${40 - i * 13} L70 ${50 - i * 13} L40 ${60 - i * 13} Z" fill="${['#fde68a', '#f8fafc', '#93c5fd'][i]}"/><path d="M10 ${50 - i * 13} L40 ${60 - i * 13} L40 ${67 - i * 13} L10 ${57 - i * 13} Z" fill="${['#f59e0b', '#cbd5e1', '#3b82f6'][i]}"/><path d="M40 ${60 - i * 13} L70 ${50 - i * 13} L70 ${57 - i * 13} L40 ${67 - i * 13} Z" fill="${['#d97706', '#94a3b8', '#1d4ed8'][i]}"/></g>`).join('')}</svg>`,
+    mattress: `<svg viewBox="0 0 80 80"><g class="a-bounce"><path d="M8 38 L42 26 L74 36 L40 50 Z" fill="#ddd6fe"/><path d="M8 38 L40 50 L40 62 L8 50 Z" fill="#8b5cf6"/><path d="M40 50 L74 36 L74 48 L40 62 Z" fill="#6d28d9"/>
+      <g fill="#a78bfa">${[0, 1, 2, 3].map(i => `<circle cx="${22 + i * 10}" cy="${36 + (i % 2) * 3}" r="1.6"/>`).join('')}</g><path d="M8 44 L40 56" stroke="#c4b5fd" stroke-width="1"/></g></svg>`,
+    pillows: `<svg viewBox="0 0 80 80"><defs><radialGradient id="aPi" cx="40%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bbf7d0"/></radialGradient></defs>
+      <g class="a-squish"><path d="M10 42 C4 26 18 16 30 22 C40 14 54 14 64 22 C76 20 78 36 72 44 C76 56 62 62 52 58 C42 64 26 64 16 58 C6 60 4 50 10 42 Z" fill="url(#aPi)" stroke="#86efac" stroke-width="2"/>
+      <path d="M20 36 C32 44 48 44 60 36" stroke="#86efac" stroke-width="2" fill="none"/></g></svg>`,
+    plastic: `<svg viewBox="0 0 80 80"><defs><linearGradient id="aPl" x1="0" x2="1"><stop offset="0" stop-color="#fecdd3"/><stop offset=".5" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></linearGradient></defs>
+      <rect x="16" y="24" width="40" height="34" rx="4" fill="url(#aPl)" opacity=".85"/><path d="M56 30 L70 36 L70 62 L56 56 Z" fill="#fda4af" opacity=".7" class="a-wave"/>
+      <g class="a-spin" style="transform-origin:16px 41px"><ellipse cx="16" cy="41" rx="7" ry="17" fill="#fecdd3"/><ellipse cx="16" cy="41" rx="2.5" ry="6" fill="#9f1239"/></g>
+      <path d="M22 30 L50 30" stroke="#fff" stroke-opacity=".55" stroke-width="2"/></svg>`,
+    qty: `<svg viewBox="0 0 80 80"><defs><linearGradient id="aBx1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+      <g class="a-bounce"><path d="M12 28 L40 16 L68 28 L40 40 Z" fill="url(#aBx1)"/><path d="M12 28 L40 40 L40 70 L12 58 Z" fill="#f59e0b"/><path d="M40 40 L68 28 L68 58 L40 70 Z" fill="#d97706"/>
+      <path d="M26 22 L54 34 L54 44" stroke="#fef3c7" stroke-width="4" fill="none"/><path d="M12 28 L40 40 L68 28" stroke="#fff" stroke-opacity=".5" fill="none"/></g></svg>`,
+    countries: `<svg viewBox="0 0 80 80"><defs><radialGradient id="aGl" cx="35%" cy="30%"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#6d28d9"/></radialGradient></defs>
+      <circle cx="40" cy="40" r="28" fill="url(#aGl)" opacity=".25"/><circle cx="40" cy="40" r="28" fill="none" stroke="#a78bfa" stroke-width="3.5"/>
+      <g class="a-globe"><ellipse cx="40" cy="40" rx="12" ry="28" fill="none" stroke="#a78bfa" stroke-width="3"/><ellipse cx="40" cy="40" rx="22" ry="28" fill="none" stroke="#a78bfa" stroke-width="1.5" opacity=".6"/></g>
+      <path d="M12 40 H68 M16 26 H64 M16 54 H64" stroke="#a78bfa" stroke-width="3" fill="none"/></svg>`,
+    value: `<svg viewBox="0 0 80 80"><defs><linearGradient id="aSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs>
+      <g class="a-rock"><rect x="34" y="16" width="4" height="12" fill="#bfdbfe"/><rect x="26" y="26" width="26" height="12" rx="2" fill="url(#aSh)"/><rect x="30" y="30" width="5" height="4" fill="#dbeafe"/><rect x="39" y="30" width="5" height="4" fill="#dbeafe"/>
+      <path d="M8 40 H72 L62 56 H18 Z" fill="url(#aSh)"/><path d="M12 44 H68" stroke="#dbeafe" stroke-width="2"/></g>
+      <path class="a-wave" d="M4 62 q6 -5 12 0 t12 0 t12 0 t12 0 t12 0 t12 0" stroke="#60a5fa" stroke-width="3" fill="none"/></svg>`
+  };
+  XD.paintArt = function () { document.querySelectorAll('.xd-kpi-art[data-art]').forEach(el => { if (!el.dataset.done && ART[el.dataset.art]) { el.innerHTML = ART[el.dataset.art]; el.dataset.done = '1'; } }); };
+
   // ---------- main render ----------
   window.xdRender = function (force) {
     const wrap = $('xdWrap'); if (!wrap) return;
     const F = filters();
     const A = aggregate(F.year, F);
-    const sig = JSON.stringify([F, XD.cur, XD.metric, A.qty, A.val, A.countries.size, A.customers.size, [...A.countries.keys()].join('|'), XD.fx.rates, wrap.clientWidth > 760]);
+    const sig = JSON.stringify([F, XD.cur, XD.metric, A.qty, A.val, A.dQty, A.dPlastic, A.dPilPcs, A.regClients, [...A.regByCountry.entries()], [...A.countries.keys()].join('|'), XD.fx.rates, wrap.clientWidth > 760]);
     if (!force && sig === XD.lastSig) return;
     XD.lastSig = sig;
     const P = F.year !== 'ALL' ? aggregate(String(Number(F.year) - 1), F) : null;
     const showG = F.year !== 'ALL';
-    setText('xdKValue', fmtMoney(A.totVal)); growth('xdKValueG', A.totVal, P && P.totVal, showG);
-    setText('xdKQty', fmtTons(A.totQty)); growth('xdKQtyG', A.totQty, P && P.totQty, showG);
-    setText('xdKCountries', String(A.countries.size)); growth('xdKCountriesG', A.countries.size, P && P.countries.size, showG);
-    setText('xdKCustomers', String(A.customers.size)); growth('xdKCustomersG', A.customers.size, P && P.customers.size, showG);
+    const T = kg => kg / 1000, tons = kg => { const t = T(kg); return t >= 100 ? Math.round(t).toLocaleString() : t >= 10 ? t.toFixed(1) : t.toFixed(2); };
+    const K = {
+      clients: [String(A.regClients), A.regClients, P && P.regClients, 'registered clients'],
+      foam: [tons(A.dQty.foam), A.dQty.foam, P && P.dQty.foam, 'Tons · 100% delivered'],
+      mattress: [tons(A.dQty.mattress), A.dQty.mattress, P && P.dQty.mattress, 'Tons · 100% delivered' + (A.dMatPcs ? ' · ' + A.dMatPcs.toLocaleString() + ' pcs' : '')],
+      pillows: [A.dPilPcs.toLocaleString(), A.dPilPcs, P && P.dPilPcs, 'pcs · ' + tons(A.dQty.pillows) + ' Tons · 100% delivered'],
+      plastic: [tons(A.dPlastic), A.dPlastic, P && P.dPlastic, 'Tons · 100% delivered'],
+      qty: [tons(A.dTot), A.dTot, P && P.dTot, 'Tons · Foam + Mattress + Pillows'],
+      countries: [String(A.regCountries.size), A.regCountries.size, P && P.regCountries.size, 'from registered clients'],
+      value: [fmtMoney(A.totVal), A.totVal, P && P.totVal, 'accepted quotations · ' + XD.cur]
+    };
+    Object.keys(K).forEach(k => { setText('xdV_' + k, K[k][0]); growth('xdG_' + k, K[k][1], K[k][2], showG); setText('xdU_' + k, K[k][3]); });
     const mSum = key => Array.from({ length: 12 }, (_, i) => PROD.reduce((s, p) => s + A[key][p.k][i], 0));
-    const mv = mSum('mVal'), mq = mSum('mQty');
-    spark('xdSValue', mv.slice(-8)); spark('xdSQty', mq.slice(-8));
-    spark('xdSCountries', A.mCountries.map(s => s.size).slice(-8)); spark('xdSCustomers', A.mCustomers.map(s => s.size).slice(-8));
+    spark('xdS_value', mSum('mVal').slice(-8));
+    spark('xdS_foam', A.mD.foam.slice(-8)); spark('xdS_mattress', A.mD.mattress.slice(-8)); spark('xdS_pillows', A.mD.pilPcs.slice(-8));
+    spark('xdS_plastic', A.mD.plastic.slice(-8));
+    spark('xdS_qty', Array.from({ length: 12 }, (_, i) => A.mD.foam[i] + A.mD.mattress[i] + A.mD.pillows[i]).slice(-8));
+    spark('xdS_countries', A.mCountries.map(s => s.size).slice(-8)); spark('xdS_clients', A.mCustomers.map(s => s.size).slice(-8));
     renderProducts(A); renderDonut(A); renderTrend(A); renderInsights(A, P, F); renderTopList(A); renderMap(A);
-    setText('xdMarketsSub', F.country === 'ALL' ? 'share of export quantity' : F.country);
+    setText('xdMarketsSub', F.country !== 'ALL' ? F.country : (A.totQty ? 'share of export quantity · arrows → client countries' : 'share of registered clients'));
     const foot = $('xdFoot');
     if (foot) {
       const R = (XD.fx && XD.fx.rates) || {};
-      foot.innerHTML = `<span><i class="ti ti-info-circle"></i> Value = quotations accepted by the client + pillow orders · Quantity = Foam + Mattress + Pillows (plastic ${fmtTons(A.plastic)} not included)</span>` +
+      foot.innerHTML = `<span><i class="ti ti-info-circle"></i> Cards: quantities of 100% delivered orders · Value = quotations accepted by the client · Charts: all orders in the period</span>` +
         `<span>1 USD = ${(+R.EUR || 0).toFixed(4)} EUR · ${(+R.EGP || 0).toFixed(2)} EGP${XD.fx.updatedAt ? ' · rates ' + esc(XD.fx.updatedAt) : ' · default rates'}</span>`;
     }
     const ic = $('xdCurIco'); if (ic) ic.className = 'ti ' + (XD.cur === 'EUR' ? 'ti-currency-euro' : XD.cur === 'EGP' ? 'ti-currency-pound' : 'ti-currency-dollar');
     startGlobe();
+    XD.paintArt();
   };
   function fillCountries() {
     const sel = $('xdCountryFilter'); if (!sel) return;
@@ -28200,7 +28463,7 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     window.updateDashboard = function () {
       let r; try { r = _upd.apply(this, arguments); } catch (e) { console.warn('legacy dashboard', e); }
       const pg = document.getElementById('page-dashboard');
-      if (pg && pg.classList.contains('active')) { try { XD.init(); fillCountries(); xdRender(); } catch (e) { console.warn('xdRender', e); } }
+      if (pg && pg.classList.contains('active')) { document.body.classList.add('xd-on'); try { XD.init(); fillCountries(); xdRender(); } catch (e) { console.warn('xdRender', e); } }
       if (!XD.loaded && !XD.loading) XD.load().then(() => { try { fillCountries(); xdRender(); } catch (e) {} });
       return r;
     };
@@ -28315,6 +28578,7 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
   const _go = window.goPage;
   window.goPage = function (id) {
     const r = _go.apply(this, arguments);
+    try { const pg = document.getElementById('page-dashboard'); document.body.classList.toggle('xd-on', !!(pg && pg.classList.contains('active'))); } catch (e) {}
     if (id === 'orders-pillows') { plRender(); plLoad(false); }
     return r;
   };
