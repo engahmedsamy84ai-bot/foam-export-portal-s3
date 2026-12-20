@@ -640,6 +640,7 @@ body.net-online .net-pill.online{
 
 .err-msg{
   display:none;
+  flex-wrap:wrap;
   align-items:center;
   gap:8px;
   background:rgba(254,226,226,0.95);
@@ -8929,6 +8930,7 @@ document.addEventListener('DOMContentLoaded', function(){
       <div class="err-msg" id="loginErr">
         <i class="ti ti-alert-circle"></i>
         <span>Incorrect username or password.</span>
+        <button class="btn-outline" id="loginTakeoverBtn" type="button" onclick="doLogin({takeOver:true})" style="display:none;width:100%;justify-content:center;min-height:38px;border-radius:11px;font-size:11.5px;margin-top:6px"><i class="ti ti-device-mobile"></i><span>Take over on this device &middot; خد الجلسة على الجهاز ده</span></button>
       </div>
 
       <div id="signinPane">
@@ -12521,6 +12523,7 @@ function updateInternetStatusLED() {
 
 let serverDataRev = '';
 let syncCheckInFlight = false;
+let sessionRefused = false;      // this page lost the account to another device: it never polls again
 
 function hasLocalDiffChanges() {
   if (typeof isClientSelfAccount !== 'undefined' && isClientSelfAccount && !(myPerms && myPerms.admin)) {
@@ -13128,9 +13131,13 @@ function showLoginError(res) {
   const err = document.getElementById('loginErr');
   if (!err) return;
   const span = err.querySelector('span');
+  const takeBtn = document.getElementById('loginTakeoverBtn');
+  if (takeBtn) takeBtn.style.display = (res && res.inUse) ? 'inline-flex' : 'none';
   const max = Number(res && res.maxAttempts) || 5;
   let msg = 'Incorrect username or password.';
-  if (res && res.locked) {
+  if (res && res.inUse) {
+    msg = 'This account is open on another device right now. Only one session per account is allowed. · الحساب مفتوح في مكان آخر. تقدر تاخد الجلسة على الجهاز ده.';
+  } else if (res && res.locked) {
     msg = 'Too many wrong attempts. Sign-in is blocked for 15 minutes.';
   } else if (res && typeof res.remaining === 'number') {
     const left = Math.max(0, Number(res.remaining));
@@ -13146,7 +13153,8 @@ function showLoginError(res) {
   if (pass && !(res && res.locked)) { try { pass.focus(); } catch (e) {} }
 }
 
-async function doLogin() {
+async function doLogin(opts) {
+  const takeOver = !!(opts && opts.takeOver);
   const u = document.getElementById('loginUser').value.trim();
   const p = document.getElementById('loginPass').value.trim();
   const err = document.getElementById('loginErr');
@@ -13157,10 +13165,11 @@ async function doLogin() {
   }
   let loginRes;
   try {
-    loginRes = await api('login', { username: u, password: p }, false);
+    loginRes = await api('login', { username: u, password: p, takeOver: takeOver }, false);
   } catch (e) {
     const pl = (e && e.payload) || {};
-    loginRes = { ok: false, error: e.message, remaining: pl.remaining, maxAttempts: pl.maxAttempts, locked: pl.locked };
+    // keep the whole server answer: inUse is what turns on the take-over button
+    loginRes = Object.assign({}, pl, { ok: false, error: e.message, remaining: pl.remaining, maxAttempts: pl.maxAttempts, locked: pl.locked, inUse: pl.inUse === true });
   }
   if (!loginRes.ok) {
     if (!/Wrong/.test(loginRes.error)) showToast(loginRes.error, 'error');
@@ -13168,6 +13177,9 @@ async function doLogin() {
     return;
   }
   err.style.display = 'none';
+  const _takeBtn = document.getElementById('loginTakeoverBtn');
+  if (_takeBtn) _takeBtn.style.display = 'none';
+  if (loginRes.tookOver) showToast('You took the session on this device. The other device was signed out. · خدت الجلسة على الجهاز ده، والجهاز التاني خرج', 'success');
 
   if (!localStorage.getItem('foam_bio') && await bioSupported()) {
     if (confirm('Enable fingerprint / Face ID sign-in on this device?\n\nNext time you can use your fingerprint or Face ID instead of typing the password.')) {
@@ -15034,6 +15046,14 @@ function showAuthTab(tab) {
   document.getElementById('loginErr').style.display = 'none';
 }
 showAuthTab('login');
+/* the page that lost the account comes back here: say so and offer the take-over straight away */
+(function showRefusedHint(){
+  try{
+    if (sessionStorage.getItem('foam_session_refused') !== '1') return;
+    sessionStorage.removeItem('foam_session_refused');
+    showLoginError({ inUse: true });
+  }catch(e){}
+})();
 (function initLoginBoxDynamics() {
   const box = document.querySelector('#loginPage .login-box');
   if (!box) return;
@@ -18383,10 +18403,16 @@ async function api(action, payload = {}, needsSession = true, retried = false) {
   const data = await res.json().catch(() => ({ ok: false, error: 'Invalid server response.' }));
   if (!data.ok) {
     if (data.error === 'ACCOUNT_IN_USE') {
+      // this page is the one that lost the account: stop every poll first, so nothing it sends can
+      // keep the other session's claim alive, then say what happened and offer the take-over
+      sessionRefused = true;
+      if (pollHandle) { try { clearInterval(pollHandle); } catch (e) {} pollHandle = null; }
+      if (typeof chatState !== 'undefined' && chatState && chatState.heartbeatTimer) { try { clearInterval(chatState.heartbeatTimer); } catch (e) {} chatState.heartbeatTimer = null; }
       try { localStorage.removeItem('foam_bio_session'); sessionStorage.removeItem('foam_tab_session'); } catch (e) {}
       sessionToken = null;
-      showToast('This account is already online on another device — only one session per account is allowed. · الحساب مفتوح في مكان آخر', 'error');
-      setTimeout(() => location.reload(), 2500);
+      try { sessionStorage.setItem('foam_session_refused', '1'); } catch (e) {}
+      showToast('This account was opened on another device, so this page stopped. · الحساب اتفتح على جهاز تاني، الصفحة دي وقفت', 'error');
+      setTimeout(() => location.reload(), 1800);
     }
     if (data.error === 'SESSION_EXPIRED') {
       localStorage.removeItem('foam_bio_session');
