@@ -7964,7 +7964,7 @@ html:root #page-recordorder .ro-excel-grid thead th.ro-freeze-col-b{
   box-shadow:0 10px 24px rgba(4,14,36,0.34);
 }
 /* the online pill moves 2.5 cm right of where it sat; where the screen has no room left it stops
-   12 px short of the edge instead of being clipped (the row now spans the whole screen) */
+   8 px short of the edge instead of being clipped (the row now spans the whole screen) */
 @media (min-width: 601px){
   #loginPage .login-top-status{
     align-self:flex-start;          /* the row now runs edge to edge, so the offset is the screen's */
@@ -7972,7 +7972,7 @@ html:root #page-recordorder .ro-excel-grid thead th.ro-freeze-col-b{
     width:calc(100% + 44px);
     margin-left:-22px;
     box-sizing:border-box;
-    padding-right:max(12px, calc(50vw - 754.49px));
+    padding-right:max(8px, calc(50vw - 754.49px));
   }
 }
 
@@ -8317,10 +8317,13 @@ html:root #page-recordorder .ro-excel-grid thead th.ro-freeze-col-b{
   background:rgba(255,255,255,0.80);
   border:1px solid rgba(255,255,255,0.95);
 }
-/* the developer badge sits 1 cm to the right of where it originally was; on phones it stays as it
-   was, centred, so it can never be pushed off the screen */
+/* the developer badge sits 1.5 cm to the left of where it originally was. Where the screen runs out
+   of room it stops 8 px from the left edge instead of being clipped; on phones it stays as it was,
+   centred, so it can never be pushed off the screen */
 @media (min-width: 601px){
-  #loginPage .dev-signature{margin-left:1cm}
+  #loginPage .dev-signature{
+    margin-left:max(-1.5cm, calc(8px - max(22px, (100vw - 1320px) / 2)));
+  }
 }
 
 @media (max-width: 960px){
@@ -28627,7 +28630,7 @@ function resolveClientDupe(choice) {
 .login-intro.is-leaving{animation:introIntroOut .30s ease both}
 @keyframes introIntroOut{to{opacity:0;transform:translateY(-8px)}}
 
-/* the mark, with a soft halo breathing around it on a three second cycle */
+/* the mark, with a soft halo breathing around it; the Login control cycles every second */
 .login-intro-hit{
   display:flex;flex-direction:column;align-items:center;gap:22px;
   background:none;border:0;padding:0;cursor:pointer;
@@ -28656,7 +28659,7 @@ function resolveClientDupe(choice) {
   border:1px solid rgba(255,255,255,0.46);
   -webkit-backdrop-filter:blur(7px) saturate(120%);backdrop-filter:blur(7px) saturate(120%);
   box-shadow:0 10px 26px rgba(8,28,62,0.16), inset 0 1px 0 rgba(255,255,255,0.4);
-  animation:introGlassPulse 3s ease-in-out infinite;
+  animation:introGlassPulse 1s ease-in-out infinite;
   transition:transform .2s cubic-bezier(0.16,1,0.3,1), background .2s ease;
 }
 .login-intro-hit:hover .login-intro-login{transform:translateY(-1px);background:rgba(22,83,200,0.18)}
