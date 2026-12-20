@@ -1207,6 +1207,7 @@ body.net-online .net-pill.online{
 .mb-ord-choice .ch-ico{width:24px;height:24px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
 .mb-ord-choice.foam .ch-ico{background:#dbeafe;color:#1d4ed8}
 .mb-ord-choice.mattress .ch-ico{background:#ede9fe;color:#6d28d9}
+.mb-ord-choice.pillows .ch-ico{background:#dcfce7;color:#15803d}
 
 .kpi-ico,.as-ico,.pl-icon,.msg-ico{transition:transform .24s cubic-bezier(0.34,1.56,0.64,1), box-shadow .24s ease}
 .kpi:hover .kpi-ico,.pl-item:hover .pl-icon,.msg-card:hover .msg-ico{transform:scale(1.14) rotate(-6deg);box-shadow:0 6px 14px rgba(15,23,42,0.14)}
@@ -5976,6 +5977,118 @@ html.wl-lock,html.wl-lock body{overflow:hidden !important;height:100%;overscroll
 @keyframes roScaleGlow{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.45)}50%{box-shadow:0 0 0 7px rgba(16,185,129,0)}}
 @keyframes roScaleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media (max-width:760px){#page-recordorder .ro-scale-live,#page-recordorder .ro-scale-settings{grid-column:auto}}
+
+/* ═══ EXPORT ANALYTICS DASHBOARD (r18) — dark navy glass, like the reference picture ═══ */
+#page-dashboard > .page-header,#page-dashboard > .dash-welcome{display:none!important}
+.xd-wrap{position:relative;border-radius:24px;padding:22px 22px 16px;color:#e6efff;overflow:hidden;isolation:isolate;
+  background:radial-gradient(1200px 500px at 80% -10%,rgba(37,99,235,.35),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(14,165,233,.22),transparent 60%),linear-gradient(160deg,#061331 0%,#0a1f4d 45%,#071636 100%);
+  box-shadow:0 30px 70px rgba(2,8,30,.45),inset 0 0 0 1px rgba(96,165,250,.18);font-family:inherit}
+.xd-wrap::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background:repeating-linear-gradient(115deg,transparent 0 60px,rgba(59,130,246,.05) 60px 61px),radial-gradient(2px 2px at 20% 30%,rgba(147,197,253,.5),transparent),radial-gradient(2px 2px at 70% 80%,rgba(147,197,253,.4),transparent)}
+.xd-head{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:18px;position:relative;min-height:96px}
+.xd-titles{flex:1 1 auto;min-width:260px}
+@media (min-width:1200px){.xd-title{white-space:nowrap}}
+.xd-title{margin:0;font-size:38px;line-height:1.05;font-weight:900;letter-spacing:.2px;color:#fff;text-shadow:0 4px 24px rgba(59,130,246,.45)}
+.xd-title span{background:linear-gradient(90deg,#fcd34d,#f59e0b,#fde68a,#f59e0b);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:xdGold 5s linear infinite}
+.xd-subtitle{margin-top:6px;font-size:21px;font-weight:600;color:#dbe7ff;letter-spacing:.3px}
+.xd-filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-right:130px;flex:1 1 420px}
+.xd-sel,#xdFilters .sel-wrap{background:rgba(8,24,64,.75)!important;border:1px solid rgba(96,165,250,.45)!important;color:#e6efff!important;width:auto!important;min-width:0!important;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:12px;background:rgba(8,24,64,.75);border:1px solid rgba(96,165,250,.45);
+  box-shadow:inset 0 0 18px rgba(37,99,235,.18),0 6px 16px rgba(2,8,30,.35);color:#e6efff}
+.xd-sel i,#xdFilters .sel-wrap i{font-size:19px;color:#93c5fd}
+.xd-sel select,#xdFilters .sel-wrap select{background:transparent!important;border:none!important;box-shadow:none!important;color:#fff!important;font:700 15px inherit;height:40px;outline:none;cursor:pointer;padding-right:4px}
+.xd-sel select option,#xdFilters .sel-wrap select option{background:#0a1f4d;color:#fff}
+.xd-icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid rgba(96,165,250,.45);background:rgba(8,24,64,.75);color:#fcd34d;font-size:20px;cursor:pointer;transition:transform .2s}
+.xd-icon-btn:hover{transform:rotate(180deg)}
+.xd-globe{position:absolute;right:-6px;top:-10px;width:124px;height:124px;border-radius:50%;filter:drop-shadow(0 0 22px rgba(59,130,246,.65))}
+.xd-globe svg{width:100%;height:100%;display:block}
+.xd-globe-fallback{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:70px;color:#60a5fa;
+  background:radial-gradient(circle at 35% 30%,#3b82f6,#1e3a8a 60%,#0b1a40);animation:xdSpin 20s linear infinite}
+.xd-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.xd-kpi{position:relative;display:flex;align-items:center;gap:14px;min-height:138px;padding:18px 16px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(145deg,rgba(17,40,100,.85),rgba(8,22,60,.9));border:1px solid var(--xd-c,#3b82f6);box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 12px 30px rgba(2,8,30,.4),0 0 26px -6px var(--xd-c,#3b82f6);
+  animation:xdRise .6s ease both;transition:transform .25s}
+.xd-kpi:hover{transform:translateY(-4px)}
+.xd-kpi:nth-child(2){animation-delay:.08s}.xd-kpi:nth-child(3){animation-delay:.16s}.xd-kpi:nth-child(4){animation-delay:.24s}
+.xd-kpi.k-blue{--xd-c:#3b82f6}.xd-kpi.k-amber{--xd-c:#f59e0b;background:linear-gradient(145deg,rgba(60,35,10,.75),rgba(12,22,55,.9))}
+.xd-kpi.k-violet{--xd-c:#8b5cf6;background:linear-gradient(145deg,rgba(45,25,110,.8),rgba(12,22,60,.9))}.xd-kpi.k-green{--xd-c:#22c55e;background:linear-gradient(145deg,rgba(10,70,55,.8),rgba(8,28,50,.9))}
+.xd-kpi-ico{flex:0 0 74px;height:74px;display:flex;align-items:center;justify-content:center;font-size:56px;color:var(--xd-c);filter:drop-shadow(0 0 14px var(--xd-c));animation:xdFloat 3.2s ease-in-out infinite}
+.xd-kpi.k-amber .xd-kpi-ico{color:#fbbf24}.xd-kpi.k-green .xd-kpi-ico{color:#a3e635}
+.xd-kpi-txt{display:flex;flex-direction:column;min-width:0;flex:1;z-index:1}
+.xd-kpi-lbl{font-size:16px;font-weight:600;color:#e6efff}
+.xd-kpi-txt strong{font-size:33px;line-height:1.15;font-weight:900;color:#fff;white-space:nowrap;letter-spacing:.3px;font-variant-numeric:tabular-nums}
+.xd-growth{font-style:normal;font-size:15px;font-weight:800;color:#4ade80;margin-top:2px}
+.xd-growth.down{color:#f87171}.xd-growth.flat{color:#93c5fd}
+.xd-spark{position:absolute;right:14px;bottom:14px;display:flex;align-items:flex-end;gap:4px;height:56px;opacity:.95}
+.xd-spark i{display:block;width:9px;border-radius:2px 2px 0 0;background:linear-gradient(180deg,var(--xd-c),rgba(0,0,0,0));background:linear-gradient(180deg,color-mix(in srgb,var(--xd-c) 100%,#fff 0%),color-mix(in srgb,var(--xd-c) 55%,transparent));
+  transform-origin:bottom;animation:xdGrow .8s ease both;box-shadow:0 0 8px -1px var(--xd-c)}
+.xd-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;margin-bottom:16px}
+.xd-row3{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.3fr) minmax(0,.95fr);gap:16px}
+.xd-card{position:relative;border-radius:18px;padding:16px 16px 12px;background:linear-gradient(160deg,rgba(14,36,92,.78),rgba(7,20,56,.86));
+  border:1px solid rgba(96,165,250,.32);box-shadow:inset 0 0 30px rgba(37,99,235,.12),0 14px 34px rgba(2,8,30,.4);animation:xdRise .7s ease both;min-width:0}
+.xd-card-head{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:#fff;margin-bottom:8px;padding-bottom:9px;border-bottom:1px solid rgba(96,165,250,.16)}
+.xd-card-head > i{font-size:24px;color:#60a5fa;filter:drop-shadow(0 0 8px #3b82f6)}
+.xd-card-head small{margin-left:auto;font-size:12px;font-weight:600;color:#93c5fd}
+.xd-toggle{margin-left:auto;display:flex;padding:3px;border-radius:10px;background:rgba(2,10,35,.6);border:1px solid rgba(96,165,250,.3)}
+.xd-toggle button{border:none;background:transparent;color:#bfdbfe;font:700 12.5px inherit;padding:6px 12px;border-radius:8px;cursor:pointer}
+.xd-toggle button.on{background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;box-shadow:0 0 12px rgba(59,130,246,.6)}
+.xd-stage{position:relative;width:100%;min-height:290px}
+.xd-stage svg,.xd-donut-wrap svg,.xd-map svg{display:block;width:100%;height:auto;overflow:visible}
+.xd-markets{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px;align-items:center}
+.xd-map{position:relative;min-height:280px;display:flex;align-items:center;justify-content:center}
+.xd-map-wait{color:#93c5fd;font-weight:700}.xd-map-wait i{animation:xdSpin 1s linear infinite;display:inline-block}
+.xd-toplist{border-radius:14px;padding:8px 12px;background:rgba(2,10,35,.45);border:1px solid rgba(96,165,250,.22)}
+.xd-top-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(96,165,250,.12);font-size:14px;font-weight:600;color:#fff;animation:xdRise .5s ease both}
+.xd-top-item:last-child{border-bottom:none}
+.xd-top-item img,.xd-top-item .xd-flag{width:30px;height:20px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.25);flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:18px;color:#60a5fa;background:#0b2560}
+.xd-top-item span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xd-top-item b{font-weight:700;color:#e6efff;font-variant-numeric:tabular-nums}
+.xd-donut-wrap{display:flex;align-items:center;gap:14px;min-height:250px}
+.xd-donut-wrap > svg{flex:0 0 58%;max-width:250px}
+.xd-legend{display:flex;flex-direction:column;gap:16px}
+.xd-legend div{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:#fff}
+.xd-legend i{width:16px;height:16px;border-radius:50%;flex-shrink:0;box-shadow:0 0 10px currentColor}
+.xd-insights{display:flex;flex-direction:column;gap:2px}
+.xd-ins{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid rgba(96,165,250,.14);animation:xdRise .6s ease both}
+.xd-ins:last-child{border-bottom:none}
+.xd-ins-ico{flex:0 0 54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;color:#fff;box-shadow:0 0 18px -2px var(--c),inset 0 -6px 12px rgba(0,0,0,.25);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 70%)}
+.xd-ins-ico i{animation:xdPulse 2.4s ease-in-out infinite}
+.xd-ins p{margin:0;font-size:14.5px;line-height:1.4;color:#e6efff}
+.xd-ins p b{color:#fff}
+.xd-foot{margin-top:12px;font-size:11.5px;color:#93c5fd;display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.xd-fx-modal{position:fixed;inset:0;z-index:9000;background:rgba(2,8,30,.55);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+.xd-fx-box{width:min(360px,92vw);border-radius:18px;padding:20px;background:linear-gradient(160deg,#0e2a6b,#071636);border:1px solid rgba(96,165,250,.45);color:#e6efff;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.xd-fx-title{font-size:18px;font-weight:800;margin-bottom:6px}
+.xd-fx-box p{margin:6px 0 10px;color:#bfdbfe}
+.xd-fx-box label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;font-weight:700}
+.xd-fx-box input{width:150px;height:38px;border-radius:10px;border:1px solid rgba(96,165,250,.5);background:rgba(2,10,35,.6);color:#fff;font:800 15px inherit;text-align:center}
+.xd-fx-box small{display:block;color:#93c5fd;margin-top:6px}
+.xd-fx-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.xd-btn{height:38px;padding:0 14px;border-radius:10px;border:none;cursor:pointer;font:800 13px inherit;color:#fff;background:linear-gradient(135deg,#2563eb,#0ea5e9);display:inline-flex;align-items:center;gap:6px}
+.xd-btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.xd-tip{position:absolute;pointer-events:none;z-index:5;padding:7px 10px;border-radius:9px;background:rgba(2,10,35,.92);border:1px solid rgba(96,165,250,.5);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;transform:translate(-50%,-115%)}
+.xd-line{stroke-dasharray:2000;stroke-dashoffset:2000;animation:xdDraw 1.6s ease forwards}
+.xd-arc{stroke-dasharray:6 7;animation:xdFlow 1.4s linear infinite}
+.xd-dot-glow{animation:xdBlink 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.xd-cyl{transform-box:fill-box;transform-origin:bottom;animation:xdGrow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xdGold{to{background-position:200% center}}
+@keyframes xdSpin{to{transform:rotate(360deg)}}
+@keyframes xdRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes xdGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes xdFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes xdPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes xdDraw{to{stroke-dashoffset:0}}
+@keyframes xdFlow{to{stroke-dashoffset:-26}}
+@keyframes xdBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.5)}}
+@media (prefers-reduced-motion:reduce){.xd-wrap *{animation:none!important}}
+@media (max-width:1250px){.xd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.xd-row2{grid-template-columns:1fr}.xd-row3{grid-template-columns:1fr 1fr}.xd-row3 > :last-child{grid-column:1/-1}}
+@media (max-width:760px){.xd-wrap{padding:14px;border-radius:18px}.xd-title{font-size:26px}.xd-subtitle{font-size:15px}.xd-filters{margin-right:0;display:grid;grid-template-columns:1fr 1fr;width:100%;flex-basis:100%}#xdFilters .sel-wrap,.xd-sel{width:100%!important;min-width:0!important}#xdFilters .sel-wrap select,.xd-sel select{width:100%;min-width:0}.xd-icon-btn{width:100%}.xd-titles{padding-right:76px}.xd-globe{width:70px;height:70px;top:-4px}
+  .xd-kpis,.xd-row3{grid-template-columns:1fr}.xd-kpi{min-height:112px}.xd-kpi-txt strong{font-size:27px}.xd-kpi-ico{flex-basis:54px;font-size:42px}.xd-markets{grid-template-columns:1fr}.xd-map{min-height:180px}.xd-card-head{font-size:17px}}
+/* Pillow orders page */
+#page-orders-pillows .pt-ico{background:linear-gradient(135deg,#dcfce7,#86efac);color:#15803d}
+.nav-item[data-page="orders-pillows"] .nav-ico{background:linear-gradient(135deg,#dcfce7,#86efac);color:#15803d}
+.nav-item[data-page="orders-pillows"] .nav-ico i{animation:navIcoPulse 2.6s ease-in-out infinite}
+.pl-st{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;background:#e0e7ff;color:#3730a3}
+.pl-st.s-shipped{background:#dbeafe;color:#1d4ed8}.pl-st.s-delivered{background:#dcfce7;color:#15803d}.pl-st.s-ready{background:#fef3c7;color:#b45309}.pl-st.s-in{background:#ede9fe;color:#6d28d9}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -8497,6 +8610,7 @@ window.PAGE_BG_MAP = {
   clientrequests:'cust',
   'orders-foam':'orders',
   'orders-mattress':'orders',
+  'orders-pillows':'orders',
   recordorder:'orders',
   myorder:'orders',
   neworder:'orders',
@@ -9167,6 +9281,9 @@ document.addEventListener('DOMContentLoaded', function(){
                 <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-bed"></i></span><span>Mattress</span></div>
                 <span class="nav-badge sub-badge" id="mattressOrdNavBadge">0</span>
               </div>
+              <div class="nav-item nav-subitem" data-page="orders-pillows" onclick="goPage('orders-pillows')">
+                <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-cloud"></i></span><span>Pillows</span></div>
+              </div>
             </div>
           </div>
         </div>
@@ -9368,6 +9485,96 @@ document.addEventListener('DOMContentLoaded', function(){
 
       <!-- ── PAGE 1: DASHBOARD ── -->
       <div class="page active" id="page-dashboard">
+        <!-- ═══ EXPORT ANALYTICS DASHBOARD (r18) — same look as the reference picture ═══ -->
+        <div class="xd-wrap" id="xdWrap">
+          <div class="xd-head">
+            <div class="xd-titles">
+              <h1 class="xd-title">Export Analytics <span>Dashboard</span></h1>
+              <div class="xd-subtitle">Foam - Mattresses - Pillows</div>
+            </div>
+            <div class="xd-filters" id="xdFilters">
+              <div class="xd-sel"><i class="ti ti-world"></i><select id="xdCountryFilter" onchange="xdRender()"><option value="ALL">All Countries</option></select></div>
+              <div class="xd-sel"><i class="ti ti-currency-dollar" id="xdCurIco"></i><select id="xdCurrency" onchange="xdSetCurrency(this.value)"><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="EGP">EGP ج.م</option></select></div>
+              <button type="button" class="xd-icon-btn" id="xdFxBtn" title="Currency rates · أسعار العملات" onclick="xdOpenFx()"><i class="ti ti-arrows-exchange"></i></button>
+            </div>
+            <div class="xd-globe" id="xdGlobe" aria-hidden="true"><div class="xd-globe-fallback"><i class="ti ti-world"></i></div></div>
+          </div>
+
+          <div class="xd-kpis">
+            <div class="xd-kpi k-blue">
+              <div class="xd-kpi-ico"><i class="ti ti-ship"></i></div>
+              <div class="xd-kpi-txt"><span class="xd-kpi-lbl">Total Exports Value</span><strong id="xdKValue">$0</strong><em id="xdKValueG" class="xd-growth">—</em></div>
+              <div class="xd-spark" id="xdSValue"></div>
+            </div>
+            <div class="xd-kpi k-amber">
+              <div class="xd-kpi-ico"><i class="ti ti-package"></i></div>
+              <div class="xd-kpi-txt"><span class="xd-kpi-lbl">Total Quantity</span><strong id="xdKQty">0 Tons</strong><em id="xdKQtyG" class="xd-growth">—</em></div>
+              <div class="xd-spark" id="xdSQty"></div>
+            </div>
+            <div class="xd-kpi k-violet">
+              <div class="xd-kpi-ico"><i class="ti ti-world"></i></div>
+              <div class="xd-kpi-txt"><span class="xd-kpi-lbl">Export Countries</span><strong id="xdKCountries">0</strong><em id="xdKCountriesG" class="xd-growth">—</em></div>
+              <div class="xd-spark" id="xdSCountries"></div>
+            </div>
+            <div class="xd-kpi k-green">
+              <div class="xd-kpi-ico"><i class="ti ti-heart-handshake"></i></div>
+              <div class="xd-kpi-txt"><span class="xd-kpi-lbl">Total Customers</span><strong id="xdKCustomers">0</strong><em id="xdKCustomersG" class="xd-growth">—</em></div>
+              <div class="xd-spark" id="xdSCustomers"></div>
+            </div>
+          </div>
+
+          <div class="xd-row2">
+            <div class="xd-card" id="xdCardProducts">
+              <div class="xd-card-head"><i class="ti ti-chart-bar"></i><span>Products Performance</span>
+                <div class="xd-toggle" id="xdMetricToggle">
+                  <button type="button" class="on" data-m="value" onclick="xdSetMetric('value')">Value</button>
+                  <button type="button" data-m="qty" onclick="xdSetMetric('qty')">Tons</button>
+                </div>
+              </div>
+              <div class="xd-stage" id="xdProducts"></div>
+            </div>
+            <div class="xd-card" id="xdCardMarkets">
+              <div class="xd-card-head"><i class="ti ti-map-pin"></i><span>Export Markets</span><small id="xdMarketsSub">share of export quantity</small></div>
+              <div class="xd-markets">
+                <div class="xd-map" id="xdMap"><div class="xd-map-wait"><i class="ti ti-loader-2"></i> Loading world map…</div></div>
+                <div class="xd-toplist" id="xdTopList"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="xd-row3">
+            <div class="xd-card">
+              <div class="xd-card-head"><i class="ti ti-chart-pie-2"></i><span>Share of Products</span></div>
+              <div class="xd-donut-wrap" id="xdDonut"></div>
+            </div>
+            <div class="xd-card">
+              <div class="xd-card-head"><i class="ti ti-trending-up"></i><span>Monthly Export Trend</span><small id="xdTrendUnit"></small></div>
+              <div class="xd-stage" id="xdTrend"></div>
+            </div>
+            <div class="xd-card">
+              <div class="xd-card-head"><i class="ti ti-trophy"></i><span>Key Insights</span></div>
+              <div class="xd-insights" id="xdInsights"></div>
+            </div>
+          </div>
+          <div class="xd-foot" id="xdFoot"></div>
+        </div>
+
+        <!-- currency rates (admin) -->
+        <div class="xd-fx-modal" id="xdFxModal" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+          <div class="xd-fx-box">
+            <div class="xd-fx-title"><i class="ti ti-arrows-exchange"></i> Currency rates · أسعار العملات</div>
+            <p>1 US Dollar equals:</p>
+            <label>EUR € <input type="number" id="xdFxEUR" step="0.0001" min="0"></label>
+            <label>EGP ج.م <input type="number" id="xdFxEGP" step="0.01" min="0"></label>
+            <small id="xdFxInfo"></small>
+            <div class="xd-fx-btns">
+              <button type="button" class="xd-btn ghost" onclick="document.getElementById('xdFxModal').style.display='none'">Close</button>
+              <button type="button" class="xd-btn" id="xdFxSave" onclick="xdSaveFx()"><i class="ti ti-device-floppy"></i> Save rates</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="dashLegacy" style="display:none">
         <div class="page-header">
           <div>
             <div class="page-title"><span class="pt-ico dash"><i class="ti ti-layout-dashboard"></i></span><span>Dashboard</span></div>
@@ -9530,6 +9737,7 @@ document.addEventListener('DOMContentLoaded', function(){
             </table>
           </div>
         </div>
+        </div><!-- /dashLegacy -->
       </div>
 
       <!-- ── PAGE 2: CLIENTS DATA ── -->
@@ -10402,6 +10610,32 @@ document.addEventListener('DOMContentLoaded', function(){
             </table>
           </div>
         </div>
+      </div>
+
+      <!-- ── PAGE: PILLOW ORDERS (r18, new sheet "Pillows") ── -->
+      <div class="page" id="page-orders-pillows">
+        <div class="page-header">
+          <div>
+            <div class="page-title"><span class="pt-ico"><i class="ti ti-cloud"></i></span><span>Pillow Orders · طلبيات المخدات</span></div>
+            <div class="page-sub">Pillows export orders — saved in Google Sheets (sheet "Pillows") and Google Drive (FOAM_INDUSTRIES/Pillows).</div>
+          </div>
+          <div class="header-btn-group">
+            <div class="sel-wrap"><i class="ti ti-calendar"></i><select id="plYear" onchange="plRender()"><option value="ALL">All years</option></select></div>
+            <div class="search-box" style="min-width:200px"><i class="ti ti-search"></i><input type="text" id="plSearch" placeholder="Search client / order…" oninput="plRender()"></div>
+            <button class="btn-outline" type="button" onclick="plLoad(true)"><i class="ti ti-refresh"></i>Refresh</button>
+            <button class="btn-blue" type="button" id="plAddBtn" onclick="plOpen()"><i class="ti ti-plus"></i>New pillow order</button>
+          </div>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-top"><span class="kpi-label">Pillow orders</span><div class="kpi-ico indigo"><i class="ti ti-file-invoice"></i></div></div><div class="kpi-val indigo" id="plKOrders">0</div><div class="kpi-unit">orders</div></div>
+          <div class="kpi"><div class="kpi-top"><span class="kpi-label">Pieces</span><div class="kpi-ico cyan"><i class="ti ti-stack-2"></i></div></div><div class="kpi-val" id="plKPcs">0</div><div class="kpi-unit">pillows</div></div>
+          <div class="kpi"><div class="kpi-top"><span class="kpi-label">Weight</span><div class="kpi-ico emerald"><i class="ti ti-weight"></i></div></div><div class="kpi-val emerald" id="plKKg">0</div><div class="kpi-unit">KG</div></div>
+          <div class="kpi"><div class="kpi-top"><span class="kpi-label">Value</span><div class="kpi-ico amber"><i class="ti ti-coins"></i></div></div><div class="kpi-val amber" id="plKVal">0</div><div class="kpi-unit" id="plKValUnit">USD</div></div>
+        </div>
+        <div class="tbl-wrap"><div class="tbl-scroll"><table>
+          <thead><tr><th>Order No.</th><th>Client</th><th>Destination</th><th>Order date</th><th>Export date</th><th>Pieces</th><th>Pillow KG</th><th>Plastic KG</th><th>Unit price</th><th>Value</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="plRows"><tr><td colspan="12" style="text-align:center;color:var(--ink-4)">Loading…</td></tr></tbody>
+        </table></div></div>
       </div>
 
       <!-- ── PAGE: CLIENT ORDER REQUESTS (ADMIN / STAFF) ── -->
@@ -12035,6 +12269,7 @@ document.addEventListener('DOMContentLoaded', function(){
   <div class="mb-orders-popup" id="mobileOrdersPopup">
     <button type="button" class="mb-ord-choice foam" onclick="closeMobileOrdersMenu();goPage('orders-foam')"><span class="ch-ico"><i class="ti ti-layers-intersect"></i></span><span>Foam</span></button>
     <button type="button" class="mb-ord-choice mattress" onclick="closeMobileOrdersMenu();goPage('orders-mattress')"><span class="ch-ico"><i class="ti ti-bed"></i></span><span>Mattress</span></button>
+    <button type="button" class="mb-ord-choice pillows" onclick="closeMobileOrdersMenu();goPage('orders-pillows')"><span class="ch-ico"><i class="ti ti-cloud"></i></span><span>Pillows</span></button>
   </div>
 
 </div><!-- /appShell -->
@@ -12092,6 +12327,35 @@ document.addEventListener('DOMContentLoaded', function(){
     <button type="button" class="cw-attach-btn" title="Upload file in chat" onclick="document.getElementById('chatWidgetFileInput').click()"><i class="ti ti-paperclip"></i></button>
     <textarea class="cw-input" id="chatWidgetInput" rows="1" placeholder="Ask AI about your orders or message staff…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChatMsg('widget');}"></textarea>
     <button type="button" class="cw-send-btn" id="chatWidgetSendBtn" title="Send" onclick="sendChatMsg('widget')"><i class="ti ti-send"></i></button>
+  </div>
+</div>
+
+<!-- ═══ MODAL: Pillow order (r18) ═══ -->
+<div class="modal" id="plModal">
+  <div class="modal-box" style="max-width:640px">
+    <div class="modal-head">
+      <div class="modal-title"><i class="ti ti-cloud"></i><span id="plModalTitle">New pillow order</span></div>
+      <button class="modal-close" type="button" onclick="document.getElementById('plModal').classList.remove('open')">×</button>
+    </div>
+    <div class="form-grid">
+      <div><label>Order No.</label><input class="fi" id="plNo" readonly placeholder="PORD-…  (given on save)"></div>
+      <div><label>Client *</label><input class="fi" id="plClient" list="plClientList" placeholder="Client name"><datalist id="plClientList"></datalist></div>
+      <div><label>Destination country</label><input class="fi" id="plDest" placeholder="e.g. Germany"></div>
+      <div><label>Status</label><select class="fi" id="plStatus"><option>New</option><option>In production</option><option>Ready</option><option>Shipped</option><option>Delivered</option></select></div>
+      <div><label>Order date</label><input class="fi" type="date" id="plReq"></div>
+      <div><label>Export date</label><input class="fi" type="date" id="plExp"></div>
+      <div><label>Pieces</label><input class="fi" type="number" min="0" step="1" id="plPcs" oninput="plCalc()"></div>
+      <div><label>Pillow weight KG</label><input class="fi" type="number" min="0" step="0.01" id="plKg"></div>
+      <div><label>Plastic KG</label><input class="fi" type="number" min="0" step="0.01" id="plPlastic"></div>
+      <div><label>Currency</label><select class="fi" id="plCur" onchange="plCalc()"><option>USD</option><option>EUR</option><option>EGP</option></select></div>
+      <div><label>Unit price</label><input class="fi" type="number" min="0" step="0.01" id="plPrice" oninput="plCalc()"></div>
+      <div><label>Order value</label><input class="fi" type="number" min="0" step="0.01" id="plValue" placeholder="pieces × unit price"></div>
+      <div style="grid-column:1 / -1"><label>Notes</label><input class="fi" id="plNotes"></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+      <button class="btn-outline" type="button" onclick="document.getElementById('plModal').classList.remove('open')">Cancel</button>
+      <button class="btn-blue" type="button" id="plSaveBtn" onclick="plSave()"><i class="ti ti-device-floppy"></i>Save</button>
+    </div>
   </div>
 </div>
 
@@ -16505,7 +16769,7 @@ function computePageVisibility(me) {
   const showOrd = !!pageVisible.orders;
   const ordGrp = document.getElementById('ordersNavGroup');
   if (ordGrp) ordGrp.style.display = showOrd ? '' : 'none';
-  document.querySelectorAll('[data-page="orders-foam"],[data-page="orders-mattress"]').forEach(el => {
+  document.querySelectorAll('[data-page="orders-foam"],[data-page="orders-mattress"],[data-page="orders-pillows"]').forEach(el => {
     el.style.display = showOrd ? '' : 'none';
   });
   const writeOk = {
@@ -16554,7 +16818,7 @@ function applyPermissionsUIOnly(me) {
   const active = document.querySelector('.page.active');
   if (active && active.id) {
     const cur = active.id.replace(/^page-/, '');
-    const permCheckKey = (cur === 'orders-foam' || cur === 'orders-mattress') ? 'orders' : cur;
+    const permCheckKey = (cur === 'orders-foam' || cur === 'orders-mattress' || cur === 'orders-pillows') ? 'orders' : cur;
     if (pv[permCheckKey] === false) {
       goPage(firstVisibleLandingPage(pv));
     }
@@ -16829,7 +17093,7 @@ function goPage(id) {
   targetPage.classList.add('active');
   if (typeof setPageBackdrop === 'function') setPageBackdrop(id);
 
-  const isOrdPage = id === 'orders-foam' || id === 'orders-mattress';
+  const isOrdPage = id === 'orders-foam' || id === 'orders-mattress' || id === 'orders-pillows';
   const ordGrp = document.getElementById('ordersNavGroup');
   if (ordGrp && isOrdPage) ordGrp.classList.add('open');
 
@@ -27535,6 +27799,526 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.__roScaleParse = parseFrames;   // used by tests
+})();
+
+
+// ═══ EXPORT ANALYTICS DASHBOARD (r18) + PILLOW ORDERS ═══
+// Reads only: orders (Foam / Mattress), clients, accepted quotations, and the NEW sheets "Pillows" + "FxRates".
+(function () {
+  const XD = window.XD = { pillows: [], quotes: [], fx: { rates: { USD: 1, EUR: 0.86, EGP: 47.5 } }, loaded: false, loading: null,
+                          metric: 'value', cur: 'USD', geo: null, geoLoading: null, globeRaf: 0 };
+  try { XD.cur = localStorage.getItem('xd_cur') || 'USD'; XD.metric = localStorage.getItem('xd_metric') || 'value'; } catch (e) {}
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const PROD = [
+    { k: 'foam', name: 'Foam Sheets', c1: '#60a5fa', c2: '#1d4ed8', glow: '#3b82f6' },
+    { k: 'mattress', name: 'Mattresses', c1: '#fdba74', c2: '#ea580c', glow: '#f97316' },
+    { k: 'pillows', name: 'Pillows', c1: '#86efac', c2: '#16a34a', glow: '#22c55e' }
+  ];
+  const SYM = { USD: '$', EUR: '€', EGP: 'E£' };
+  const norm = s => String(s || '').trim().toLowerCase();
+
+  // ---------- data ----------
+  XD.load = async function (force) {
+    if (XD.loading && !force) return XD.loading;
+    XD.loading = (async () => {
+      try {
+        const r = await api('dashExtras', {}, true);
+        XD.pillows = Array.isArray(r.pillows) ? r.pillows : [];
+        XD.quotes = Array.isArray(r.quotes) ? r.quotes : [];
+        if (r.fx && r.fx.rates) XD.fx = r.fx;
+        XD.loaded = true;
+      } catch (e) { console.warn('dashExtras', e); }
+      finally { setTimeout(() => { XD.loading = null; }, 0); }
+    })();
+    return XD.loading;
+  };
+  function conv(amount, from) {
+    const R = (XD.fx && XD.fx.rates) || {};
+    const f = Number(R[String(from || 'USD').toUpperCase()]) || (String(from).toUpperCase() === 'USD' ? 1 : 0);
+    const t = Number(R[XD.cur]) || 1;
+    if (!f) return 0;
+    return (Number(amount) || 0) / f * t;
+  }
+  function period(o) { try { return resolveOrderPeriod(o); } catch (e) { return { year: String(new Date().getFullYear()), month: 0, approxMonth: true }; } }
+  function clientCountryMap() {
+    const m = new Map();
+    (typeof getVisibleClients === 'function' ? getVisibleClients() : []).forEach(c => m.set(norm(c.name), String(c.country || '').trim()));
+    return m;
+  }
+  function countryOf(rec, cmap) {
+    const byClient = cmap.get(norm(rec.client || rec.clientName));
+    if (byClient) return xdCountryName(byClient);
+    const d = String(rec.dest || '').split(/[\/,·-]/)[0].trim();
+    return d ? xdCountryName(d) : '';
+  }
+  function filters() {
+    return {
+      year: ($('dashYearFilter') || {}).value || String(new Date().getFullYear()),
+      month: ($('dashMonthFilter') || {}).value || 'ALL',
+      client: ($('dashClientFilter') || {}).value || 'ALL',
+      country: ($('xdCountryFilter') || {}).value || 'ALL'
+    };
+  }
+  // one pass over every record → totals for one year (or ALL)
+  function aggregate(year, F) {
+    const cmap = clientCountryMap();
+    const A = { qty: {}, val: {}, mQty: {}, mVal: {}, countries: new Map(), customers: new Set(), plastic: 0, mCountries: [], mCustomers: [] };
+    PROD.forEach(p => { A.qty[p.k] = 0; A.val[p.k] = 0; A.mQty[p.k] = Array(12).fill(0); A.mVal[p.k] = Array(12).fill(0); });
+    for (let i = 0; i < 12; i++) { A.mCountries.push(new Set()); A.mCustomers.push(new Set()); }
+    const pass = (rec, client, ctry, d) => {
+      if (F.client !== 'ALL' && norm(client) !== norm(F.client)) return false;
+      if (F.country !== 'ALL' && norm(ctry) !== norm(F.country)) return false;
+      if (year !== 'ALL' && String(d.year) !== String(year)) return false;
+      if (F.month !== 'ALL' && (d.approxMonth || d.month !== +F.month)) return false;
+      return true;
+    };
+    const touch = (k, kg, val, client, ctry, d) => {
+      const m = Math.max(0, Math.min(11, d.month || 0));
+      A.qty[k] += kg; A.mQty[k][m] += kg; A.val[k] += val; A.mVal[k][m] += val;
+      if (ctry) { const c = A.countries.get(ctry) || { kg: 0, val: 0 }; c.kg += kg; c.val += val; A.countries.set(ctry, c); A.mCountries[m].add(ctry); }
+      if (client) { A.customers.add(norm(client)); A.mCustomers[m].add(norm(client)); }
+    };
+    (typeof getVisibleOrders === 'function' ? getVisibleOrders() : []).forEach(o => {
+      const d = period(o), ctry = countryOf(o, cmap);
+      if (!pass(o, o.client, ctry, d)) return;
+      const mat = typeof isMattressOrder === 'function' && isMattressOrder(o);
+      const kg = toKgNum(mat ? (o.mattressKg || o.foamKg) : o.foamKg);
+      A.plastic += toKgNum(o.plasticKg);
+      touch(mat ? 'mattress' : 'foam', kg, 0, o.client, ctry, d);
+    });
+    XD.pillows.forEach(o => {
+      const d = period({ reqDate: o.reqDate, expDate: o.expDate, ordNo: o.ordNo }), ctry = countryOf(o, cmap);
+      if (!pass(o, o.client, ctry, d)) return;
+      A.plastic += Number(o.plasticKg) || 0;
+      touch('pillows', Number(o.pillowKg) || 0, conv(o.orderValue, o.currency), o.client, ctry, d);
+    });
+    // value of Foam / Mattress = quotations accepted by the client (prices in their own currency → converted)
+    XD.quotes.forEach(q => {
+      if (!/^accepted$/i.test(String(q.clientStatus || '').trim())) return;
+      const d = period({ reqDate: q.quoDate, ordNo: q.quoNo }), ctry = countryOf({ client: q.clientName }, cmap);
+      if (!pass(q, q.clientName, ctry, d)) return;
+      const k = /pillow/i.test(q.category) ? 'pillows' : (/mattress/i.test(q.category) || /^MQ|MATT/i.test(String(q.quoNo)) ? 'mattress' : 'foam');
+      touch(k, 0, conv(q.total, q.currency), q.clientName, ctry, d);
+    });
+    A.totQty = PROD.reduce((s, p) => s + A.qty[p.k], 0);
+    A.totVal = PROD.reduce((s, p) => s + A.val[p.k], 0);
+    return A;
+  }
+
+  // ---------- formatting ----------
+  const fmtMoney = v => {
+    const s = SYM[XD.cur] || '';
+    const a = Math.abs(v);
+    if (a >= 1e9) return s + (v / 1e9).toFixed(2) + 'B';
+    if (a >= 1e6) return s + (v / 1e6).toFixed(1) + 'M';
+    if (a >= 1e4) return s + (v / 1e3).toFixed(1) + 'K';
+    return s + Math.round(v).toLocaleString();
+  };
+  const fmtTons = kg => { const t = kg / 1000; return (t >= 100 ? Math.round(t).toLocaleString() : t >= 10 ? t.toFixed(1) : t.toFixed(2)) + ' Tons'; };
+  function growth(id, now, prev, show) {
+    const el = $(id); if (!el) return;
+    if (!show) { el.className = 'xd-growth flat'; el.textContent = '— all years'; return; }
+    if (!prev) { el.className = 'xd-growth flat'; el.textContent = now ? '● new vs last year' : '—'; return; }
+    const g = (now - prev) / prev * 100;
+    el.className = 'xd-growth' + (g < 0 ? ' down' : '');
+    el.textContent = (g < 0 ? '↓ ' : '↑ +') + Math.abs(g).toFixed(1).replace(/\.0$/, '') + '%';
+    el.title = 'vs last year · مقارنة بالسنة السابقة';
+  }
+  function spark(id, arr) {
+    const el = $(id); if (!el) return;
+    const mx = Math.max(1, ...arr);
+    el.innerHTML = arr.map((v, i) => `<i style="height:${Math.max(8, v / mx * 100)}%;animation-delay:${i * 40}ms"></i>`).join('');
+  }
+  function setText(id, t) { const e = $(id); if (e && e.textContent !== t) e.textContent = t; }
+
+  // ---------- charts ----------
+  function productIcon(k, x, y) {
+    if (k === 'foam') return `<g transform="translate(${x - 34},${y})"><path d="M0 14 L22 4 L68 10 L46 22 Z" fill="#d6cdbf"/><path d="M0 14 L46 22 L46 30 L0 22 Z" fill="#a89a85"/><path d="M46 22 L68 10 L68 18 L46 30 Z" fill="#8c7e6a"/><path d="M0 18 L46 26" stroke="#bcae98" stroke-width="1"/></g>`;
+    if (k === 'mattress') return `<g transform="translate(${x - 36},${y})"><path d="M2 12 L26 2 L72 8 L48 20 Z" fill="#cfe0ff"/><path d="M2 12 L48 20 L48 30 L2 22 Z" fill="#93b4ea"/><path d="M48 20 L72 8 L72 18 L48 30 Z" fill="#7895c8"/><g fill="#7da2e0">${[0, 1, 2, 3, 4].map(i => `<circle cx="${14 + i * 9}" cy="${10 + (i % 2) * 3}" r="1.2"/>`).join('')}</g></g>`;
+    return `<g transform="translate(${x - 32},${y})"><path d="M4 18 C0 6 10 0 20 4 C32 -2 46 -2 56 4 C66 2 66 14 62 20 C64 28 54 32 46 30 C36 34 22 34 12 30 C2 32 0 24 4 18 Z" fill="#f1f5ff" stroke="#c7d2fe" stroke-width="1.2"/><path d="M14 14 C26 20 40 20 52 14" stroke="#c7d2fe" fill="none"/></g>`;
+  }
+  function renderProducts(A) {
+    const el = $('xdProducts'); if (!el) return;
+    const vals = PROD.map(p => XD.metric === 'value' ? A.val[p.k] : A.qty[p.k] / 1000);
+    const mx = niceMax(Math.max(...vals, 0.0001));
+    const W = 560, H = 330, L = 74, B = 250, T = 30, ch = B - T;
+    const ticks = 6;
+    let g = '';
+    for (let i = 0; i <= ticks; i++) {
+      const y = B - ch * i / ticks, v = mx * i / ticks;
+      g += `<line x1="${L}" y1="${y}" x2="${W - 10}" y2="${y}" stroke="rgba(147,197,253,.14)"/><text x="${L - 10}" y="${y + 5}" fill="#dbe7ff" font-size="15" text-anchor="end">${XD.metric === 'value' ? shortNum(v) : (v >= 10 ? Math.round(v) : v.toFixed(1))}</text>`;
+    }
+    const yLbl = XD.metric === 'value' ? `Value (${XD.cur})` : 'Quantity (Tons)';
+    let bars = '';
+    const slot = (W - L - 20) / 3;
+    PROD.forEach((p, i) => {
+      const cx = L + slot * i + slot / 2, bw = Math.min(110, slot * .62), h = Math.max(4, vals[i] / mx * ch), top = B - h, rx = bw / 2, ry = 11;
+      const lbl = XD.metric === 'value' ? fmtMoney(vals[i]) : (vals[i] >= 10 ? vals[i].toFixed(1) : vals[i].toFixed(2)) + ' T';
+      bars += `<g class="xd-cyl" style="animation-delay:${i * 120}ms">
+        <ellipse cx="${cx}" cy="${B}" rx="${rx + 8}" ry="${ry + 4}" fill="${p.glow}" opacity=".35" filter="url(#xdBlur)"/>
+        <rect x="${cx - rx}" y="${top}" width="${bw}" height="${h}" fill="url(#xdCyl${i})"/>
+        <ellipse cx="${cx}" cy="${B}" rx="${rx}" ry="${ry}" fill="${p.c2}"/>
+        <ellipse cx="${cx}" cy="${top}" rx="${rx}" ry="${ry}" fill="${p.c1}"/><ellipse cx="${cx - rx * .25}" cy="${top - 2}" rx="${rx * .45}" ry="${ry * .35}" fill="#fff" opacity=".35"/>
+      </g>
+      <text x="${cx}" y="${top - 20}" fill="#fff" font-size="21" font-weight="800" text-anchor="middle">${esc(lbl)}</text>
+      ${productIcon(p.k, cx, B + 18)}
+      <text x="${cx}" y="${B + 72}" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">${p.name}</text>`;
+    });
+    const defs = PROD.map((p, i) => `<linearGradient id="xdCyl${i}" x1="0" x2="1"><stop offset="0" stop-color="${p.c2}"/><stop offset=".35" stop-color="${p.c1}"/><stop offset=".65" stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></linearGradient>`).join('');
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Products performance"><defs>${defs}<filter id="xdBlur"><feGaussianBlur stdDeviation="8"/></filter></defs>
+      <text transform="translate(14 ${T + ch / 2}) rotate(-90)" fill="#dbe7ff" font-size="14" font-weight="700" text-anchor="middle">${yLbl}</text>${g}
+      <line x1="${L}" y1="${B}" x2="${W - 10}" y2="${B}" stroke="rgba(147,197,253,.4)"/>${bars}</svg>`;
+  }
+  function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p * 1.2; }
+  function shortNum(v) { const a = Math.abs(v); return a >= 1e6 ? (v / 1e6).toFixed(a >= 1e7 ? 0 : 1) + 'M' : a >= 1e3 ? (v / 1e3).toFixed(a >= 1e4 ? 0 : 1) + 'K' : (a >= 10 ? Math.round(v) : v.toFixed(1)); }
+  function renderDonut(A) {
+    const el = $('xdDonut'); if (!el) return;
+    const useVal = XD.metric === 'value' && A.totVal > 0;
+    const vals = PROD.map(p => useVal ? A.val[p.k] : A.qty[p.k]);
+    const tot = vals.reduce((a, b) => a + b, 0);
+    const R = 92, r = 56, C = 110;
+    let a0 = -Math.PI / 2, segs = '', labels = '';
+    vals.forEach((v, i) => {
+      const f = tot ? v / tot : 1 / 3, a1 = a0 + f * Math.PI * 2, p = PROD[i];
+      if (f > 0.0005) {
+        const big = a1 - a0 > Math.PI ? 1 : 0, x = (a, rad) => C + rad * Math.cos(a), y = (a, rad) => C + rad * Math.sin(a);
+        const d = f >= 0.9999 ? `M${C} ${C - R}A${R} ${R} 0 1 1 ${C - 0.01} ${C - R}L${C - 0.01} ${C - r}A${r} ${r} 0 1 0 ${C} ${C - r}Z`
+          : `M${x(a0, R)} ${y(a0, R)}A${R} ${R} 0 ${big} 1 ${x(a1, R)} ${y(a1, R)}L${x(a1, r)} ${y(a1, r)}A${r} ${r} 0 ${big} 0 ${x(a0, r)} ${y(a0, r)}Z`;
+        segs += `<path d="${d}" fill="url(#xdDg${i})" stroke="#071636" stroke-width="2" style="animation:xdRise .6s ${i * 120}ms ease both"><title>${p.name}: ${(f * 100).toFixed(1)}%</title></path>`;
+        const am = (a0 + a1) / 2;
+        if (f > 0.04) labels += `<text x="${x(am, (R + r) / 2)}" y="${y(am, (R + r) / 2) + 5}" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">${(f * 100).toFixed(1)}%</text>`;
+      }
+      a0 = a1;
+    });
+    const defs = PROD.map((p, i) => `<linearGradient id="xdDg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.c1}"/><stop offset="1" stop-color="${p.c2}"/></linearGradient>`).join('');
+    const center = useVal ? fmtMoney(tot) : fmtTons(tot).replace(' Tons', 'T');
+    el.innerHTML = `<svg viewBox="0 0 220 220"><defs>${defs}</defs>${segs}${labels}<circle cx="${C}" cy="${C}" r="${r - 3}" fill="#061331"/><text x="${C}" y="${C + 2}" fill="#fff" font-size="22" font-weight="900" text-anchor="middle">${esc(center)}</text><text x="${C}" y="${C + 22}" fill="#dbe7ff" font-size="13" font-weight="700" text-anchor="middle">Total</text></svg>
+      <div class="xd-legend">${PROD.map(p => `<div><i style="background:${p.c1};color:${p.glow}"></i>${p.name}</div>`).join('')}</div>`;
+  }
+  function renderTrend(A) {
+    const el = $('xdTrend'); if (!el) return;
+    const useVal = XD.metric === 'value';
+    const series = PROD.map(p => (useVal ? A.mVal[p.k] : A.mQty[p.k].map(v => v / 1000)));
+    setText('xdTrendUnit', useVal ? XD.cur : 'Tons');
+    const mx = niceMax(Math.max(0.0001, ...series.flat()));
+    const W = 560, H = 290, L = 46, R = 14, T = 40, B = 250, w = W - L - R;
+    let grid = '';
+    for (let i = 0; i <= 5; i++) { const y = B - (B - T) * i / 5; grid += `<line x1="${L}" y1="${y}" x2="${W - R}" y2="${y}" stroke="rgba(147,197,253,.12)"/><text x="${L - 8}" y="${y + 5}" fill="#dbe7ff" font-size="14" text-anchor="end">${shortNum(mx * i / 5)}</text>`; }
+    const xs = i => L + w * i / 11;
+    let lines = '';
+    series.forEach((s, si) => {
+      const p = PROD[si];
+      const pts = s.map((v, i) => [xs(i), B - (v / mx) * (B - T)]);
+      lines += `<path class="xd-line" style="animation-delay:${si * 200}ms" d="${pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('')}" fill="none" stroke="${p.c1}" stroke-width="3" filter="url(#xdGlowL)"/>` +
+        pts.map((q, i) => `<circle cx="${q[0]}" cy="${q[1]}" r="5.5" fill="${p.c1}" stroke="#071636" stroke-width="2"><title>${p.name} · ${MONTHS[i]}: ${useVal ? fmtMoney(s[i]) : s[i].toFixed(2) + ' T'}</title></circle>`).join('');
+    });
+    const leg = PROD.map((p, i) => `<g transform="translate(${L + 110 + i * 130},14)"><circle r="6" cx="0" cy="0" fill="${p.c1}"/><text x="12" y="5" fill="#fff" font-size="14" font-weight="600">${p.name}</text></g>`).join('');
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H + 24}"><defs><filter id="xdGlowL"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${leg}${grid}${lines}
+      ${MONTHS.map((m, i) => `<text x="${xs(i)}" y="${B + 26}" fill="#dbe7ff" font-size="14" text-anchor="middle">${m}</text>`).join('')}</svg>`;
+  }
+  function renderInsights(A, P, F) {
+    const el = $('xdInsights'); if (!el) return;
+    const out = [];
+    const showG = F.year !== 'ALL';
+    if (showG && P) {
+      const now = A.totVal || A.totQty, prev = P.totVal || P.totQty, by = A.totVal ? 'exports value' : 'export quantity';
+      if (prev) { const g = (now - prev) / prev * 100; out.push({ c: g >= 0 ? '#16a34a' : '#dc2626', i: g >= 0 ? 'ti-chart-arrows-vertical' : 'ti-trending-down', t: `Total ${by} ${g >= 0 ? 'increased' : 'decreased'} by <b>${Math.abs(g).toFixed(1)}%</b> compared to last year.` }); }
+      else out.push({ c: '#16a34a', i: 'ti-chart-arrows-vertical', t: `First recorded exports in <b>${esc(F.year)}</b> — no data for ${Number(F.year) - 1} to compare.` });
+    }
+    const base = A.totVal > 0 && XD.metric === 'value' ? A.val : A.qty, tot = PROD.reduce((s, p) => s + base[p.k], 0);
+    if (tot) { const top = PROD.slice().sort((a, b) => base[b.k] - base[a.k])[0]; out.push({ c: '#7c3aed', i: 'ti-star-filled', t: `<b>${top.name}</b> remain the top product with <b>${(base[top.k] / tot * 100).toFixed(1)}%</b> share.` }); }
+    const cs = [...A.countries.entries()].sort((a, b) => b[1].kg - a[1].kg);
+    out.push({ c: '#ea580c', i: 'ti-world', t: `Our products reach <b>${A.countries.size}</b> ${A.countries.size === 1 ? 'country' : 'countries'} worldwide${cs[0] ? ' — top market: <b>' + esc(cs[0][0]) + '</b>' : ''}.` });
+    if (out.length < 3) out.push({ c: '#0284c7', i: 'ti-users', t: `<b>${A.customers.size}</b> customers ordered in this period.` });
+    el.innerHTML = out.slice(0, 3).map((x, i) => `<div class="xd-ins" style="animation-delay:${i * 100}ms"><div class="xd-ins-ico" style="--c:${x.c}"><i class="ti ${x.i}"></i></div><p>${x.t}</p></div>`).join('');
+  }
+  function renderTopList(A) {
+    const el = $('xdTopList'); if (!el) return;
+    const tot = [...A.countries.values()].reduce((s, c) => s + c.kg, 0);
+    const cs = [...A.countries.entries()].sort((a, b) => b[1].kg - a[1].kg);
+    const top = cs.slice(0, 4), rest = cs.slice(4).reduce((s, c) => s + c[1].kg, 0);
+    const pct = v => tot ? (v / tot * 100).toFixed(1) + '%' : '0%';
+    const flag = n => { const iso = xdIso2(n); return iso ? `<img src="https://flagcdn.com/w40/${iso}.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="xd-flag"><i class="ti ti-world"></i></span>'; };
+    el.innerHTML = (top.length ? top.map((c, i) => `<div class="xd-top-item" style="animation-delay:${i * 80}ms">${flag(c[0])}<span title="${esc(c[0])}">${esc(c[0])}</span><b>${pct(c[1].kg)}</b></div>`).join('') : '<div class="xd-top-item"><span>No shipments in this period</span></div>')
+      + (rest > 0 ? `<div class="xd-top-item"><span class="xd-flag"><i class="ti ti-world"></i></span><span>Others</span><b>${pct(rest)}</b></div>` : '');
+  }
+
+  // ---------- world map + globe (d3-geo + world-atlas from jsDelivr, loaded only for the dashboard) ----------
+  function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  XD.loadGeo = function () {
+    if (XD.geo) return Promise.resolve(XD.geo);
+    if (XD.geoLoading) return XD.geoLoading;
+    XD.geoLoading = (async () => {
+      if (!window.d3 || !window.d3.geoPath) {
+        await loadScript('https://cdn.jsdelivr.net/npm/d3-array@3.2.4/dist/d3-array.min.js');
+        await loadScript('https://cdn.jsdelivr.net/npm/d3-geo@3.1.1/dist/d3-geo.min.js');
+      }
+      if (!window.topojson) await loadScript('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js');
+      const world = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json')).json();
+      const land = topojson.feature(world, world.objects.countries);
+      const byName = new Map();
+      land.features.forEach(f => byName.set(norm(f.properties.name), f));
+      XD.geo = { land: land, byName: byName };
+      return XD.geo;
+    })().catch(e => { XD.geoLoading = null; throw e; });
+    return XD.geoLoading;
+  };
+  const EGYPT = [30.8, 26.8];
+  function renderMap(A) {
+    const el = $('xdMap'); if (!el) return;
+    XD.loadGeo().then(G => {
+      const W = 640, H = 330;
+      const feats = G.land.features.filter(f => f.properties.name !== 'Antarctica');
+      const proj = d3.geoEquirectangular().fitExtent([[4, 4], [W - 4, H - 4]], { type: 'FeatureCollection', features: feats });
+      const path = d3.geoPath(proj);
+      const tot = [...A.countries.values()].reduce((s, c) => s + c.kg, 0) || 1;
+      const active = new Set([...A.countries.keys()].map(norm));
+      const countries = feats.map(f => `<path d="${path(f)}" fill="${active.has(norm(f.properties.name)) ? 'url(#xdLandHot)' : 'url(#xdLand)'}" stroke="rgba(147,197,253,.35)" stroke-width=".5"><title>${esc(f.properties.name)}</title></path>`).join('');
+      const eg = proj(EGYPT);
+      let arcs = '', dots = '';
+      [...A.countries.entries()].forEach(([name, c], i) => {
+        const f = G.byName.get(norm(name)) || G.byName.get(norm(xdGeoAlias(name)));
+        if (!f) return;
+        const p = proj(d3.geoCentroid(f));
+        if (!p || !isFinite(p[0])) return;
+        const r = 3.5 + Math.sqrt(c.kg / tot) * 9;
+        if (norm(name) !== 'egypt') {
+          const mx = (eg[0] + p[0]) / 2, my = Math.min(eg[1], p[1]) - Math.abs(p[0] - eg[0]) * .25 - 14;
+          arcs += `<path class="xd-arc" d="M${eg[0]} ${eg[1]}Q${mx} ${my} ${p[0]} ${p[1]}" fill="none" stroke="url(#xdArc)" stroke-width="1.4" style="animation-delay:${i * 90}ms"/>`;
+        }
+        dots += `<circle cx="${p[0]}" cy="${p[1]}" r="${r * 2.2}" fill="url(#xdDot)" class="xd-dot-glow" style="animation-delay:${i * 150}ms"/><circle cx="${p[0]}" cy="${p[1]}" r="${Math.max(2.5, r * .55)}" fill="#fff7d6"><title>${esc(name)}: ${(c.kg / tot * 100).toFixed(1)}%</title></circle>`;
+      });
+      dots += `<circle cx="${eg[0]}" cy="${eg[1]}" r="16" fill="url(#xdDot)" class="xd-dot-glow"/><circle cx="${eg[0]}" cy="${eg[1]}" r="5" fill="#fff"><title>Egypt — Foam Industries (Badr City)</title></circle>`;
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Export markets map"><defs>
+        <linearGradient id="xdLand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e4fb8"/><stop offset="1" stop-color="#13358a"/></linearGradient>
+        <linearGradient id="xdLandHot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+        <radialGradient id="xdDot"><stop offset="0" stop-color="#fde68a" stop-opacity="1"/><stop offset=".35" stop-color="#f59e0b" stop-opacity=".75"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+        <linearGradient id="xdArc" x1="0" x2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#fb923c" stop-opacity=".5"/></linearGradient></defs>
+        <g filter="drop-shadow(0 0 6px rgba(59,130,246,.6))">${countries}</g>${arcs}${dots}</svg>`;
+    }).catch(() => { el.innerHTML = '<div class="xd-map-wait"><i class="ti ti-world-off" style="animation:none"></i> World map needs the internet (cdn.jsdelivr.net)</div>'; });
+  }
+  function startGlobe() {
+    const box = $('xdGlobe'); if (!box || XD.globeRaf) return;
+    XD.loadGeo().then(G => {
+      const S = 124, proj = d3.geoOrthographic().scale(S / 2 - 3).translate([S / 2, S / 2]).clipAngle(90), path = d3.geoPath(proj);
+      box.innerHTML = `<svg viewBox="0 0 ${S} ${S}"><defs><radialGradient id="xdSea" cx="35%" cy="30%"><stop offset="0" stop-color="#3b82f6"/><stop offset=".6" stop-color="#1e3a8a"/><stop offset="1" stop-color="#0b1a40"/></radialGradient>
+        <radialGradient id="xdShine" cx="30%" cy="25%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="${S / 2}" cy="${S / 2}" r="${S / 2 - 3}" fill="url(#xdSea)"/><path id="xdGlobeLand" fill="#60a5fa" stroke="#93c5fd" stroke-width=".3"/>
+        <circle cx="${S / 2}" cy="${S / 2}" r="${S / 2 - 3}" fill="url(#xdShine)"/><circle cx="${S / 2}" cy="${S / 2}" r="${S / 2 - 2}" fill="none" stroke="#93c5fd" stroke-opacity=".6"/></svg>`;
+      const land = box.querySelector('#xdGlobeLand');
+      let rot = -30, last = 0;
+      const tick = t => {
+        XD.globeRaf = requestAnimationFrame(tick);
+        const pg = document.getElementById('page-dashboard');
+        if (!pg || !pg.classList.contains('active') || document.hidden) return;
+        if (t - last < 50) return;                       // ~20 frames a second is enough
+        last = t; rot += 0.6;
+        proj.rotate([rot, -12]);
+        land.setAttribute('d', path(G.land));
+      };
+      XD.globeRaf = requestAnimationFrame(tick);
+    }).catch(() => {});
+  }
+
+  // ---------- main render ----------
+  window.xdRender = function (force) {
+    const wrap = $('xdWrap'); if (!wrap) return;
+    const F = filters();
+    const A = aggregate(F.year, F);
+    const sig = JSON.stringify([F, XD.cur, XD.metric, A.qty, A.val, A.countries.size, A.customers.size, [...A.countries.keys()].join('|'), XD.fx.rates, wrap.clientWidth > 760]);
+    if (!force && sig === XD.lastSig) return;
+    XD.lastSig = sig;
+    const P = F.year !== 'ALL' ? aggregate(String(Number(F.year) - 1), F) : null;
+    const showG = F.year !== 'ALL';
+    setText('xdKValue', fmtMoney(A.totVal)); growth('xdKValueG', A.totVal, P && P.totVal, showG);
+    setText('xdKQty', fmtTons(A.totQty)); growth('xdKQtyG', A.totQty, P && P.totQty, showG);
+    setText('xdKCountries', String(A.countries.size)); growth('xdKCountriesG', A.countries.size, P && P.countries.size, showG);
+    setText('xdKCustomers', String(A.customers.size)); growth('xdKCustomersG', A.customers.size, P && P.customers.size, showG);
+    const mSum = key => Array.from({ length: 12 }, (_, i) => PROD.reduce((s, p) => s + A[key][p.k][i], 0));
+    const mv = mSum('mVal'), mq = mSum('mQty');
+    spark('xdSValue', mv.slice(-8)); spark('xdSQty', mq.slice(-8));
+    spark('xdSCountries', A.mCountries.map(s => s.size).slice(-8)); spark('xdSCustomers', A.mCustomers.map(s => s.size).slice(-8));
+    renderProducts(A); renderDonut(A); renderTrend(A); renderInsights(A, P, F); renderTopList(A); renderMap(A);
+    setText('xdMarketsSub', F.country === 'ALL' ? 'share of export quantity' : F.country);
+    const foot = $('xdFoot');
+    if (foot) {
+      const R = (XD.fx && XD.fx.rates) || {};
+      foot.innerHTML = `<span><i class="ti ti-info-circle"></i> Value = quotations accepted by the client + pillow orders · Quantity = Foam + Mattress + Pillows (plastic ${fmtTons(A.plastic)} not included)</span>` +
+        `<span>1 USD = ${(+R.EUR || 0).toFixed(4)} EUR · ${(+R.EGP || 0).toFixed(2)} EGP${XD.fx.updatedAt ? ' · rates ' + esc(XD.fx.updatedAt) : ' · default rates'}</span>`;
+    }
+    const ic = $('xdCurIco'); if (ic) ic.className = 'ti ' + (XD.cur === 'EUR' ? 'ti-currency-euro' : XD.cur === 'EGP' ? 'ti-currency-pound' : 'ti-currency-dollar');
+    startGlobe();
+  };
+  function fillCountries() {
+    const sel = $('xdCountryFilter'); if (!sel) return;
+    const cmap = clientCountryMap(), set = new Set();
+    (typeof getVisibleOrders === 'function' ? getVisibleOrders() : []).forEach(o => { const c = countryOf(o, cmap); if (c) set.add(c); });
+    XD.pillows.forEach(o => { const c = countryOf(o, cmap); if (c) set.add(c); });
+    cmap.forEach(v => { if (v) set.add(xdCountryName(v)); });
+    const cur = sel.value, list = [...set].sort();
+    const html = '<option value="ALL">All Countries</option>' + list.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    if (sel.dataset.sig !== list.join('|')) { sel.innerHTML = html; sel.dataset.sig = list.join('|'); sel.value = list.includes(cur) ? cur : 'ALL'; }
+  }
+  window.xdSetCurrency = function (c) { XD.cur = ['USD', 'EUR', 'EGP'].includes(c) ? c : 'USD'; try { localStorage.setItem('xd_cur', XD.cur); } catch (e) {} xdRender(); };
+  window.xdSetMetric = function (m) {
+    XD.metric = m === 'qty' ? 'qty' : 'value'; try { localStorage.setItem('xd_metric', XD.metric); } catch (e) {}
+    document.querySelectorAll('#xdMetricToggle button').forEach(b => b.classList.toggle('on', b.dataset.m === XD.metric));
+    xdRender();
+  };
+  window.xdOpenFx = function () {
+    const R = (XD.fx && XD.fx.rates) || {};
+    $('xdFxEUR').value = R.EUR || ''; $('xdFxEGP').value = R.EGP || '';
+    const admin = !!(typeof myPerms !== 'undefined' && myPerms && myPerms.admin);
+    $('xdFxEUR').readOnly = $('xdFxEGP').readOnly = !admin;
+    $('xdFxSave').style.display = admin ? '' : 'none';
+    $('xdFxInfo').textContent = (XD.fx.updatedAt ? 'Last update: ' + XD.fx.updatedAt + (XD.fx.updatedBy ? ' by ' + XD.fx.updatedBy : '') : 'Default rates — please update them.') + (admin ? '' : ' · Only the admin can change the rates.');
+    $('xdFxModal').style.display = 'flex';
+  };
+  window.xdSaveFx = async function () {
+    const b = $('xdFxSave'); b.disabled = true;
+    try {
+      const r = await api('saveFxRates', { rates: { EUR: Number($('xdFxEUR').value), EGP: Number($('xdFxEGP').value) } }, true);
+      if (r.fx) XD.fx = r.fx;
+      $('xdFxModal').style.display = 'none';
+      showToast('✓ Currency rates saved (sheet FxRates)', 'success');
+      xdRender();
+    } catch (e) { showToast(e.message, 'error'); } finally { b.disabled = false; }
+  };
+  XD.init = function () {
+    const box = $('xdFilters'); if (!box || box.dataset.done) return;
+    box.dataset.done = '1';
+    // the existing filters (same IDs, same behaviour) move into the new header
+    ['dashClientFilter', 'dashYearFilter', 'dashMonthFilter'].forEach(id => { const s = $(id); const w = s && s.closest('.sel-wrap'); if (w) box.insertBefore(w, box.firstChild); });
+    const cur = $('xdCurrency'); if (cur) cur.value = XD.cur;
+    document.querySelectorAll('#xdMetricToggle button').forEach(b => b.classList.toggle('on', b.dataset.m === XD.metric));
+  };
+  // hook: every time the old dashboard refreshes, the new one does too
+  const _upd = window.updateDashboard;
+  if (typeof _upd === 'function') {
+    window.updateDashboard = function () {
+      let r; try { r = _upd.apply(this, arguments); } catch (e) { console.warn('legacy dashboard', e); }
+      const pg = document.getElementById('page-dashboard');
+      if (pg && pg.classList.contains('active')) { try { XD.init(); fillCountries(); xdRender(); } catch (e) { console.warn('xdRender', e); } }
+      if (!XD.loaded && !XD.loading) XD.load().then(() => { try { fillCountries(); xdRender(); } catch (e) {} });
+      return r;
+    };
+    try { updateDashboard = window.updateDashboard; } catch (e) {}
+  }
+  let resizeT = 0;
+  window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { const pg = $('page-dashboard'); if (pg && pg.classList.contains('active')) xdRender(true); }, 250); });
+  setInterval(() => { const pg = $('page-dashboard'); if (pg && pg.classList.contains('active') && !document.hidden) XD.load(true).then(() => { fillCountries(); xdRender(); }); }, 90000);
+})();
+
+// country names → one spelling, ISO-2 (flags) and world-atlas names
+(function () {
+  const ALIAS = { 'usa': 'United States', 'us': 'United States', 'united states of america': 'United States', 'america': 'United States', 'uk': 'United Kingdom', 'england': 'United Kingdom', 'great britain': 'United Kingdom', 'britain': 'United Kingdom',
+    'uae': 'United Arab Emirates', 'emirates': 'United Arab Emirates', 'ksa': 'Saudi Arabia', 'saudi': 'Saudi Arabia', 'kingdom of saudi arabia': 'Saudi Arabia', 'holland': 'Netherlands', 'the netherlands': 'Netherlands',
+    'deutschland': 'Germany', 'russia': 'Russia', 'russian federation': 'Russia', 'korea': 'South Korea', 'republic of korea': 'South Korea', 'czechia': 'Czech Republic', 'turkiye': 'Turkey', 'türkiye': 'Turkey',
+    'ivory coast': "Côte d'Ivoire", "cote d'ivoire": "Côte d'Ivoire", 'congo': 'Congo', 'drc': 'Dem. Rep. Congo', 'bosnia': 'Bosnia and Herzegovina', 'macedonia': 'North Macedonia', 'kosova': 'Kosovo',
+    'مصر': 'Egypt', 'السعودية': 'Saudi Arabia', 'الامارات': 'United Arab Emirates', 'الإمارات': 'United Arab Emirates', 'ليبيا': 'Libya', 'الكويت': 'Kuwait', 'قطر': 'Qatar', 'الأردن': 'Jordan', 'الاردن': 'Jordan', 'العراق': 'Iraq', 'المغرب': 'Morocco', 'تونس': 'Tunisia', 'الجزائر': 'Algeria', 'السودان': 'Sudan', 'ألبانيا': 'Albania', 'المانيا': 'Germany', 'ألمانيا': 'Germany' };
+  const GEO = { 'United States': 'United States of America', 'Czech Republic': 'Czechia', 'Bosnia and Herzegovina': 'Bosnia and Herz.', 'Dominican Republic': 'Dominican Rep.', 'Central African Republic': 'Central African Rep.', 'South Sudan': 'S. Sudan', 'North Macedonia': 'Macedonia' };
+  const ISO = { 'Albania': 'al', 'Algeria': 'dz', 'Angola': 'ao', 'Argentina': 'ar', 'Armenia': 'am', 'Australia': 'au', 'Austria': 'at', 'Azerbaijan': 'az', 'Bahrain': 'bh', 'Bangladesh': 'bd', 'Belgium': 'be', 'Bosnia and Herzegovina': 'ba', 'Brazil': 'br', 'Bulgaria': 'bg', 'Cameroon': 'cm', 'Canada': 'ca', 'Chad': 'td', 'Chile': 'cl', 'China': 'cn', 'Colombia': 'co', "Côte d'Ivoire": 'ci', 'Croatia': 'hr', 'Cyprus': 'cy', 'Czech Republic': 'cz', 'Denmark': 'dk', 'Djibouti': 'dj', 'Egypt': 'eg', 'Eritrea': 'er', 'Estonia': 'ee', 'Ethiopia': 'et', 'Finland': 'fi', 'France': 'fr', 'Georgia': 'ge', 'Germany': 'de', 'Ghana': 'gh', 'Greece': 'gr', 'Hungary': 'hu', 'India': 'in', 'Indonesia': 'id', 'Iran': 'ir', 'Iraq': 'iq', 'Ireland': 'ie', 'Italy': 'it', 'Japan': 'jp', 'Jordan': 'jo', 'Kazakhstan': 'kz', 'Kenya': 'ke', 'Kosovo': 'xk', 'Kuwait': 'kw', 'Latvia': 'lv', 'Lebanon': 'lb', 'Libya': 'ly', 'Lithuania': 'lt', 'Malaysia': 'my', 'Malta': 'mt', 'Mauritania': 'mr', 'Mexico': 'mx', 'Montenegro': 'me', 'Morocco': 'ma', 'Netherlands': 'nl', 'New Zealand': 'nz', 'Nigeria': 'ng', 'North Macedonia': 'mk', 'Norway': 'no', 'Oman': 'om', 'Pakistan': 'pk', 'Palestine': 'ps', 'Poland': 'pl', 'Portugal': 'pt', 'Qatar': 'qa', 'Romania': 'ro', 'Russia': 'ru', 'Saudi Arabia': 'sa', 'Senegal': 'sn', 'Serbia': 'rs', 'Slovakia': 'sk', 'Slovenia': 'si', 'Somalia': 'so', 'South Africa': 'za', 'South Korea': 'kr', 'Spain': 'es', 'Sudan': 'sd', 'Sweden': 'se', 'Switzerland': 'ch', 'Syria': 'sy', 'Tanzania': 'tz', 'Tunisia': 'tn', 'Turkey': 'tr', 'Uganda': 'ug', 'Ukraine': 'ua', 'United Arab Emirates': 'ae', 'United Kingdom': 'gb', 'United States': 'us', 'Uzbekistan': 'uz', 'Yemen': 'ye', 'Zambia': 'zm' };
+  window.xdCountryName = function (raw) {
+    const t = String(raw || '').trim(); if (!t) return '';
+    const a = ALIAS[t.toLowerCase()]; if (a) return a;
+    return t.replace(/\s+/g, ' ').replace(/\b([a-z])/g, (m, c) => c.toUpperCase());
+  };
+  window.xdIso2 = n => ISO[n] || '';
+  window.xdGeoAlias = n => GEO[n] || n;
+})();
+
+// ═══ PILLOW ORDERS page (sheet "Pillows") ═══
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const canEdit = () => { try { return !!(myPerms && myPerms.admin) || (typeof hasPageWrite === 'function' && hasPageWrite('orders')); } catch (e) { return false; } };
+  window.plLoad = async function (msg) {
+    await XD.load(true);
+    plRender();
+    if (msg) showToast('Pillow orders refreshed.', 'success');
+  };
+  window.plRender = function () {
+    const tb = $('plRows'); if (!tb) return;
+    const all = XD.pillows || [];
+    const ys = [...new Set(all.map(r => String(r.year || '')).filter(Boolean))].sort().reverse();
+    const ysel = $('plYear');
+    if (ysel && ysel.dataset.sig !== ys.join('|')) { const v = ysel.value; ysel.innerHTML = '<option value="ALL">All years</option>' + ys.map(y => `<option>${y}</option>`).join(''); ysel.dataset.sig = ys.join('|'); ysel.value = ys.includes(v) ? v : 'ALL'; }
+    const y = ysel ? ysel.value : 'ALL', q = String(($('plSearch') || {}).value || '').trim().toLowerCase();
+    const list = all.filter(r => (y === 'ALL' || String(r.year) === y) && (!q || (r.ordNo + ' ' + r.client + ' ' + r.dest).toLowerCase().includes(q)))
+      .sort((a, b) => String(b.ordNo).localeCompare(String(a.ordNo)));
+    const ed = canEdit();
+    const addB = $('plAddBtn'); if (addB) addB.style.display = ed ? '' : 'none';
+    const conv = (v, c) => { const R = (XD.fx && XD.fx.rates) || {}; const f = Number(R[c]) || 1; return (Number(v) || 0) / f; };
+    $('plKOrders').textContent = list.length;
+    $('plKPcs').textContent = list.reduce((s, r) => s + (Number(r.pieces) || 0), 0).toLocaleString();
+    $('plKKg').textContent = list.reduce((s, r) => s + (Number(r.pillowKg) || 0), 0).toLocaleString(undefined, { maximumFractionDigits: 2 });
+    $('plKVal').textContent = Math.round(list.reduce((s, r) => s + conv(r.orderValue, r.currency), 0)).toLocaleString();
+    $('plKValUnit').textContent = 'USD (converted)';
+    const stc = s => /deliver/i.test(s) ? 's-delivered' : /ship/i.test(s) ? 's-shipped' : /ready/i.test(s) ? 's-ready' : /prod/i.test(s) ? 's-in' : '';
+    tb.innerHTML = list.length ? list.map(r => `<tr>
+      <td><b>${esc(r.ordNo)}</b></td><td>${esc(r.client)}</td><td>${esc(r.dest)}</td><td>${esc(r.reqDate)}</td><td>${esc(r.expDate)}</td>
+      <td>${(Number(r.pieces) || 0).toLocaleString()}</td><td>${(Number(r.pillowKg) || 0).toLocaleString()}</td><td>${(Number(r.plasticKg) || 0).toLocaleString()}</td>
+      <td>${(Number(r.unitPrice) || 0).toLocaleString()} ${esc(r.currency)}</td><td><b>${(Number(r.orderValue) || 0).toLocaleString()} ${esc(r.currency)}</b></td>
+      <td><span class="pl-st ${stc(r.status)}">${esc(r.status || 'New')}</span></td>
+      <td style="white-space:nowrap">${ed ? `<button class="btn-outline" type="button" style="height:30px;padding:0 9px" onclick="plOpen('${esc(r.ordNo)}')"><i class="ti ti-edit"></i></button>
+        <button class="btn-outline" type="button" style="height:30px;padding:0 9px;color:#dc2626" onclick="plDelete('${esc(r.ordNo)}')"><i class="ti ti-trash"></i></button>` : '—'}</td></tr>`).join('')
+      : `<tr><td colspan="12" style="text-align:center;color:var(--ink-4);padding:22px">No pillow orders yet${ed ? ' — press “New pillow order”.' : '.'}</td></tr>`;
+  };
+  window.plCalc = function () {
+    const v = (Number($('plPcs').value) || 0) * (Number($('plPrice').value) || 0);
+    $('plValue').placeholder = v ? v.toFixed(2) + ' ' + $('plCur').value : 'pieces × unit price';
+  };
+  window.plOpen = function (no) {
+    if (!canEdit()) return;
+    const r = no ? (XD.pillows || []).find(x => x.ordNo === no) : null;
+    const today = new Date(); const iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+    const set = (id, v) => { $(id).value = v == null ? '' : v; };
+    set('plNo', r ? r.ordNo : ''); set('plClient', r ? r.client : ''); set('plDest', r ? r.dest : ''); set('plStatus', r ? (r.status || 'New') : 'New');
+    set('plReq', r ? /^\d{4}-\d{2}-\d{2}$/.test(r.reqDate) ? r.reqDate : '' : iso); set('plExp', r && /^\d{4}-\d{2}-\d{2}$/.test(r.expDate) ? r.expDate : '');
+    set('plPcs', r ? r.pieces : ''); set('plKg', r ? r.pillowKg : ''); set('plPlastic', r ? r.plasticKg : ''); set('plCur', r ? (r.currency || 'USD') : 'USD');
+    set('plPrice', r ? r.unitPrice : ''); set('plValue', r ? r.orderValue : ''); set('plNotes', r ? r.notes : '');
+    $('plModalTitle').textContent = r ? 'Edit pillow order · ' + r.ordNo : 'New pillow order';
+    const dl = $('plClientList');
+    if (dl) dl.innerHTML = (typeof getVisibleClients === 'function' ? getVisibleClients() : []).map(c => `<option value="${esc(c.name)}">`).join('');
+    plCalc();
+    $('plModal').classList.add('open');
+  };
+  window.plSave = async function () {
+    const b = $('plSaveBtn'); if (b.disabled) return;
+    const client = $('plClient').value.trim();
+    if (!client) { showToast('Client name is required.', 'error'); return; }
+    let dest = $('plDest').value.trim();
+    if (!dest) { const c = (typeof getVisibleClients === 'function' ? getVisibleClients() : []).find(x => String(x.name).trim().toLowerCase() === client.toLowerCase()); if (c) dest = c.country || ''; }
+    const rec = { ordNo: $('plNo').value.trim(), client: client, dest: dest, status: $('plStatus').value, reqDate: $('plReq').value, expDate: $('plExp').value,
+      pieces: $('plPcs').value, pillowKg: $('plKg').value, plasticKg: $('plPlastic').value, currency: $('plCur').value, unitPrice: $('plPrice').value,
+      orderValue: $('plValue').value, notes: $('plNotes').value.trim() };
+    b.disabled = true;
+    try {
+      const r = await api('savePillowOrder', { record: rec }, true);
+      XD.pillows = r.pillows || XD.pillows;
+      $('plModal').classList.remove('open');
+      showToast('✓ ' + r.record.ordNo + ' saved · Google Sheets "Pillows"', 'success');
+      plRender();
+      try { if (typeof updateDashboard === 'function') updateDashboard(); } catch (e) {}
+    } catch (e) { showToast(e.message, 'error'); } finally { b.disabled = false; }
+  };
+  window.plDelete = async function (no) {
+    if (!canEdit() || !confirm('Delete pillow order ' + no + '?')) return;
+    try {
+      const r = await api('deletePillowOrder', { ordNo: no }, true);
+      XD.pillows = r.pillows || XD.pillows.filter(x => x.ordNo !== no);
+      showToast('✓ ' + no + ' deleted', 'success'); plRender();
+    } catch (e) { showToast(e.message, 'error'); }
+  };
+  const _go = window.goPage;
+  window.goPage = function (id) {
+    const r = _go.apply(this, arguments);
+    if (id === 'orders-pillows') { plRender(); plLoad(false); }
+    return r;
+  };
+  try { goPage = window.goPage; } catch (e) {}
 })();
 
 // ═══ AI ORDER SHEET: Request Order → AI → Excel preview → Save (SSORD) → Quotation → client approves → Submit ═══
