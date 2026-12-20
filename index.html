@@ -7962,6 +7962,18 @@ html:root #page-recordorder .ro-excel-grid thead th.ro-freeze-col-b{
   color:#f8fbff;
   box-shadow:0 10px 24px rgba(4,14,36,0.34);
 }
+/* the online pill moves 2.5 cm right of where it sat; where the screen has no room left it stops
+   12 px short of the edge instead of being clipped (the row now spans the whole screen) */
+@media (min-width: 601px){
+  #loginPage .login-top-status{
+    align-self:flex-start;          /* the row now runs edge to edge, so the offset is the screen's */
+    max-width:none;
+    width:calc(100% + 44px);
+    margin-left:-22px;
+    box-sizing:border-box;
+    padding-right:max(12px, calc(50vw - 754.49px));
+  }
+}
 
 /* Center stage: Floating Glass Showcase Tiles + Main Frosted Login Card */
 #loginPage .login-center-wrap{
@@ -8303,6 +8315,11 @@ html:root #page-recordorder .ro-excel-grid thead th.ro-freeze-col-b{
 #loginPage .dev-signature{
   background:rgba(255,255,255,0.80);
   border:1px solid rgba(255,255,255,0.95);
+}
+/* the developer badge moves 2.5 cm to the right of where it sat; on phones it stays as it was,
+   centred, so it can never be pushed off the screen */
+@media (min-width: 601px){
+  #loginPage .dev-signature{margin-left:2.5cm}
 }
 
 @media (max-width: 960px){
@@ -8768,6 +8785,46 @@ document.addEventListener('DOMContentLoaded', function(){
   #bgPickerChip{height:30px;min-height:30px;padding:3px 6px 3px 3px;gap:5px}
   #bgPickerChip .pbp-ico{width:22px;height:22px;font-size:12px}
   #bgPickerChip .pbp-lbl{display:none}
+}
+/* reset affordance: same pill as the picker, built only while this page has a custom photo */
+#bgResetChip{
+  background:linear-gradient(135deg, rgba(255,255,255,0.96), rgba(236,253,245,0.94));
+  border:1px solid rgba(5,150,105,0.26);
+  color:#065f46;
+  padding:4px 13px 4px 4px;
+}
+#bgResetChip:hover{
+  border-color:rgba(5,150,105,0.50);
+  box-shadow:0 10px 22px rgba(5,150,105,0.20), inset 0 1px 0 rgba(255,255,255,0.95);
+}
+#bgResetChip[hidden]{display:none!important}
+#bgResetChip .pbp-ico{
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 32% 26%, #f0fdf4 0%, #6ee7b7 18%, #059669 58%, #064e3b 100%);
+  box-shadow:inset 0 0 5px rgba(2,6,23,.35), inset 0 1px 2px rgba(255,255,255,.6), 0 2px 7px rgba(5,150,105,.34);
+  color:#ffffff;
+}
+#bgResetChip .pbp-ico svg{width:14px;height:14px;display:block}
+#bgResetChip .pbp-lbl{font-weight:800;font-size:11.5px;line-height:1;letter-spacing:.01em}
+#bgResetChip.is-busy{pointer-events:none}
+#bgResetChip.is-busy .pbp-ico svg{animation:pbpSpin .85s linear infinite}
+@media(max-width:480px){
+  #bgResetChip{height:30px;min-height:30px;padding:3px 6px 3px 3px;gap:5px}
+  #bgResetChip .pbp-ico{width:22px;height:22px}
+  #bgResetChip .pbp-ico svg{width:12px;height:12px}
+  #bgResetChip .pbp-lbl{display:none}
+}
+/* narrower header rows: the reset button drops its word and keeps the icon, so the
+   logout button is never pushed off the edge */
+@media(max-width:1440px){
+  #bgResetChip .pbp-lbl{display:none}
+  #bgResetChip{padding:4px}
+}
+/* the header row is full on a phone, so the reset button does not get a pill there:
+   press-and-hold on the background chip does the same job (and says so, once) */
+@media(max-width:799px){
+  #bgResetChip{display:none!important}
 }
 /* the photo the user picked for this page, softened exactly like the built-in page photos */
 .global-backdrop .gb-user-layer{
@@ -27997,8 +28054,10 @@ function resolveClientDupe(choice) {
 
 <script id="pageBgPickerJS">
 /* ═══ per-page background photo — one source of truth: the server ═══
-   The admin picks a photo for the page in front of them. The browser shrinks it to 900 KB or
-   less, code.gs keeps the file in Drive and the page→file mapping in the Settings sheet, and
+   The admin picks a photo for the page in front of them. The browser keeps the photo at its own
+   pixel size and re-encodes it as WebP at the highest quality that fits the upload ceiling (JPEG
+   where WebP cannot be encoded), code.gs keeps the file in Drive and the page→file mapping in
+   the Settings sheet, and
    every user on every device then loads that page's photo from the backend.
    The browser keeps only a cache of what the server sent, keyed by the Drive file id, so a
    page is downloaded once and not again on every navigation. Nothing on the device is a
@@ -28016,8 +28075,14 @@ function resolveClientDupe(choice) {
   if(chipSeed)  chipSeed.remove();
   if(inputSeed) inputSeed.remove();
 
-  var MAX_BYTES = 900 * 1024;        // the same ceiling code.gs enforces on the server
-  var MAX_EDGE  = 1600;
+  var MAX_BYTES = 3 * 1024 * 1024;   // the same ceiling code.gs enforces (PAGE_BG_MAX_B64)
+  var QUALITIES = [1, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7];   // quality only: the pixels never change
+  var ENCODE    = (function(){       // WebP first: much smaller than JPEG at the same quality
+    try{
+      var c = document.createElement('canvas'); c.width = c.height = 1;
+      return c.toDataURL('image/webp').indexOf('image/webp') >= 0 ? 'image/webp' : 'image/jpeg';
+    }catch(e){ return 'image/jpeg'; }
+  })();
   var DB_NAME = 'foamPageBg', STORE = 'pageBgCache', DB = null, DB_BROKEN = false;
   var MAP_LS = 'foamPageBgMap';      // last mapping the server sent: only to paint sooner, never a source
   var map = null, mapAt = 0, mapBusy = null;
@@ -28026,13 +28091,35 @@ function resolveClientDupe(choice) {
   var currentPage = 'dashboard';
   var picked = false, suppressClick = false, savedTimer = null, pressTimer = null;
 
-  /* ---------- who is signed in ---------- */
+  /* ---------- who is signed in ----------
+     The admin identity reaches this build through five different doors, depending on how the
+     session started (fresh login, refresh, biometric sign-in, a permission refresh). The check
+     reads all of them, so the control cannot disappear because one of them was not set yet. */
   function isAdminSession(){
     try{ if(typeof sessionIsAdmin !== 'undefined' && sessionIsAdmin) return true; }catch(e){}
-    try{ if(typeof myPerms !== 'undefined' && myPerms && myPerms.admin) return true; }catch(e){}
+    try{
+      if(typeof myPerms !== 'undefined' && myPerms &&
+         (myPerms.admin || String(myPerms.title || '') === 'System Admin')) return true;
+    }catch(e){}
     try{
       var raw = sessionStorage.getItem('foam_tab_session');
-      if(raw){ var o = JSON.parse(raw); if(o && o.me && o.me.admin) return true; }
+      if(raw){ var o = JSON.parse(raw); if(o && o.me && (o.me.admin || String(o.me.title || '') === 'System Admin')) return true; }
+    }catch(e){}
+    try{
+      var braw = localStorage.getItem('foam_bio_session');
+      if(braw){ var b = JSON.parse(braw); if(b && b.me && (b.me.admin || String(b.me.title || '') === 'System Admin')) return true; }
+    }catch(e){}
+    try{
+      var uname = String((typeof currentLoggedUser !== 'undefined' && currentLoggedUser) || '').toLowerCase();
+      var users = (typeof systemUsers !== 'undefined' && Array.isArray(systemUsers)) ? systemUsers : [];
+      if(uname){
+        var keys = ['dash','clients','orders','users','production','packing','messages'];
+        for(var i=0;i<users.length;i++){
+          var u = users[i];
+          if(!u || String(u.username || '').toLowerCase() !== uname) continue;
+          for(var k=0;k<keys.length;k++){ if(String(u[keys[k]] || '').toLowerCase() === 'admin') return true; }
+        }
+      }
     }catch(e){}
     return false;
   }
@@ -28046,6 +28133,31 @@ function resolveClientDupe(choice) {
 
   /* ---------- chip states ---------- */
   function chipEl(){ return document.getElementById('bgPickerChip'); }
+  function resetChipEl(){ return document.getElementById('bgResetChip'); }
+  var RESET_CHIP_HTML = '<button type="button" class="tb-chip" id="bgResetChip" hidden'
+    + ' title="رجوع للخلفية الأصلية · Back to the original background" aria-label="Back to the original background">'
+    + '<span class="pbp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"'
+    + ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 12a8.6 8.6 0 1 0 2.9-6.4"/>'
+    + '<path d="M3.4 4.1v5h5"/></svg></span><span class="pbp-lbl">الأصل</span></button>';
+  var resetHinted = false;
+  function hintResetOnce(){
+    if(resetHinted) return;
+    resetHinted = true;
+    var touch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    if(!touch) return;
+    try{ if(localStorage.getItem('pbpResetHint') === '1') return; localStorage.setItem('pbpResetHint', '1'); }catch(e){ return; }
+    setTimeout(function(){
+      toast('للرجوع للخلفية الأصلية اضغط مطولاً على زر الخلفية · Press and hold the background button to go back to the original', 'info');
+    }, 1200);
+  }
+  /* the two chips always describe the background that is actually painted */
+  function syncChipState(){
+    var on = false;
+    try{ on = layer.classList.contains('on'); }catch(e){}
+    var c = chipEl(); if(c) c.classList.toggle('has-custom', on);
+    var r = resetChipEl(); if(r) r.hidden = !on;
+    if(on) hintResetOnce();
+  }
   function glyphEl(){ return document.getElementById('bgPickerGlyph'); }
   function setGlyph(cls){ var g = glyphEl(); if(g) g.className = 'ti ' + cls; }
   function setIdle(){ var c = chipEl(); if(c) c.classList.remove('is-busy','is-saved'); setGlyph('ti-photo'); }
@@ -28070,9 +28182,14 @@ function resolveClientDupe(choice) {
         if(anchor && anchor.parentNode) anchor.insertAdjacentHTML('afterend', CHIP_HTML + INPUT_HTML);
       }
       var c = chipEl();
-      if(c) c.hidden = false;
+      if(c){
+        c.hidden = false;
+        if(!resetChipEl()) c.insertAdjacentHTML('afterend', RESET_CHIP_HTML);
+      }
+      syncChipState();
     }else{
       var c2 = chipEl(); if(c2 && c2.parentNode) c2.parentNode.removeChild(c2);
+      var r2 = resetChipEl(); if(r2 && r2.parentNode) r2.parentNode.removeChild(r2);
       var f = document.getElementById('bgPickerFile'); if(f && f.parentNode) f.parentNode.removeChild(f);
     }
     return admin;
@@ -28156,16 +28273,14 @@ function resolveClientDupe(choice) {
 
   /* ---------- paint ---------- */
   function paint(url){
-    var c = chipEl();
     if(!url){
       layer.classList.remove('on');
       layer.style.backgroundImage = '';
-      if(c) c.classList.remove('has-custom');
-      return;
+    }else{
+      layer.style.backgroundImage = 'url("' + url + '")';
+      layer.classList.add('on');
     }
-    layer.style.backgroundImage = 'url("' + url + '")';
-    layer.classList.add('on');
-    if(c) c.classList.add('has-custom');
+    syncChipState();
   }
   function showBlob(page, rec, id){
     if(!rec || !rec.blob) return false;
@@ -28247,25 +28362,35 @@ function resolveClientDupe(choice) {
       try{
         var w0 = img.naturalWidth || img.width, h0 = img.naturalHeight || img.height;
         if(!w0 || !h0) return finish(null);
-        var scale = Math.min(1, MAX_EDGE / Math.max(w0, h0));
-        var q = 0.82, attempt = 0;
+        /* the photo keeps its own pixel size: only the quality setting may come down, and only
+           when the encoded file would not fit the ceiling the server accepts */
+        var cv = document.createElement('canvas');
+        cv.width = w0; cv.height = h0;
+        var ctx = cv.getContext('2d');
+        ctx.fillStyle = '#dfe8f3'; ctx.fillRect(0, 0, w0, h0);   // a transparent PNG keeps a light base
+        ctx.drawImage(img, 0, 0, w0, h0);
+        var attempt = 0;
+        /* a browser that cannot encode WebP hands back a PNG from toBlob: redo that one as JPEG */
+        function encode(quality, done){
+          if(!cv.toBlob){ done(dataURLtoBlob(cv.toDataURL(ENCODE, quality))); return; }
+          cv.toBlob(function(b){
+            if(b && ENCODE === 'image/webp' && !/webp/i.test(b.type || '')){
+              ENCODE = 'image/jpeg';
+              cv.toBlob(function(b2){ done(b2); }, 'image/jpeg', quality);
+              return;
+            }
+            done(b);
+          }, ENCODE, quality);
+        }
         function step(){
+          var q = QUALITIES[attempt] == null ? QUALITIES[QUALITIES.length - 1] : QUALITIES[attempt];
           attempt++;
-          var cw = Math.max(1, Math.round(w0 * scale)), ch = Math.max(1, Math.round(h0 * scale));
-          var cv = document.createElement('canvas');
-          cv.width = cw; cv.height = ch;
-          var ctx = cv.getContext('2d');
-          ctx.fillStyle = '#dfe8f3'; ctx.fillRect(0, 0, cw, ch);   // a transparent PNG keeps a light base
-          ctx.drawImage(img, 0, 0, cw, ch);
-          function handle(b){
+          encode(q, function(b){
             if(!b) return finish(null);
             if(b.size <= MAX_BYTES) return finish(b);
-            if(attempt >= 6) return finish(null, 'big');
-            if(q > 0.6){ q = Math.max(0.55, q - 0.08); return step(); }
-            scale = scale * 0.78; q = 0.72; return step();
-          }
-          if(cv.toBlob) cv.toBlob(handle, 'image/jpeg', q);
-          else handle(dataURLtoBlob(cv.toDataURL('image/jpeg', q)));
+            if(attempt >= QUALITIES.length) return finish(null, 'big');
+            step();
+          });
         }
         step();
       }catch(e){ finish(null); }
@@ -28334,7 +28459,7 @@ function resolveClientDupe(choice) {
       if(!blob){
         setIdle();
         toast(why === 'big'
-          ? 'الصورة كبيرة جداً حتى بعد الضغط · That photo is still too large after compressing. Please pick a smaller one.'
+          ? 'الصورة كبيرة جداً للرفع · That photo is larger than the upload limit even at the lowest quality. Please pick a smaller one or a lower-resolution copy.'
           : 'تعذر قراءة الصورة · Could not read that image', 'error');
         return;
       }
@@ -28352,10 +28477,24 @@ function resolveClientDupe(choice) {
   }
 
   function resetBg(){
-    if(!isAdminSession()) return;
+    if(!isAdminSession()){
+      toast('تغيير الخلفية للأدمن فقط · Only an admin can reset a page background', 'error');
+      return;
+    }
+    var page = currentPage || activeId();
+    var custom = false;
+    try{ custom = layer.classList.contains('on'); }catch(e){}
     var c = chipEl();
-    if(!c || !c.classList.contains('has-custom')) return;
-    var page = currentPage;
+    var r = resetChipEl();
+    if(c && c.classList.contains('is-busy')) return;
+    if(!custom && !(map && map[page])){
+      // nothing is set here: say so instead of doing nothing, and re-read the server in the background
+      toast('الصفحة دي على الخلفية الأصلية بالفعل · This page is already on the original background', 'info');
+      if(hasSession()) resolve(page, true);
+      return;
+    }
+    if(c){ c.classList.remove('is-saved'); c.classList.add('is-busy'); setGlyph('ti-loader-2'); }
+    if(r){ r.classList.add('is-busy'); }
     apiCall('resetPageBg', { page: page }).then(function(){
       return apiCall('getPageBgInfo', {});
     }).then(function(info){
@@ -28366,8 +28505,12 @@ function resolveClientDupe(choice) {
       if(blobs[page]){ try{ URL.revokeObjectURL(blobs[page].url); }catch(e){} delete blobs[page]; }
       cacheDel(page);
       paint(null);
+      setIdle();
+      if(r) r.classList.remove('is-busy');
       toast('رجعت الخلفية الأصلية لكل المستخدمين · Default background restored for every user', 'info');
     }).catch(function(e){
+      setIdle();
+      if(r) r.classList.remove('is-busy');
       var msg = String((e && e.message) || '');
       if(/only the admin/i.test(msg)) msg = 'الأدمن فقط · Only an admin can reset a page background.';
       else if(msg === 'still-set') msg = 'الخلفية لسه متسجلة · The background is still set on the server. Try again.';
@@ -28378,18 +28521,21 @@ function resolveClientDupe(choice) {
 
   /* ---------- interactions (delegated, so the chip can be rebuilt) ---------- */
   document.addEventListener('click', function(e){
-    var t = e.target && e.target.closest ? e.target.closest('#bgPickerChip') : null;
+    if(!e.target || !e.target.closest) return;
+    if(e.target.closest('#bgResetChip')){ e.preventDefault(); resetBg(); return; }
+    var t = e.target.closest('#bgPickerChip');
     if(t) openPicker(e);
   });
   document.addEventListener('change', function(e){
     if(e.target && e.target.id === 'bgPickerFile') onFile(e.target);
   });
   document.addEventListener('contextmenu', function(e){
-    var t = e.target && e.target.closest ? e.target.closest('#bgPickerChip') : null;
-    if(t){ e.preventDefault(); resetBg(); }
+    if(!e.target || !e.target.closest) return;
+    if(e.target.closest('#bgPickerChip') || e.target.closest('#bgResetChip')){ e.preventDefault(); resetBg(); }
   });
   document.addEventListener('touchstart', function(e){
-    var t = e.target && e.target.closest ? e.target.closest('#bgPickerChip') : null;
+    if(!e.target || !e.target.closest) return;
+    var t = e.target.closest('#bgPickerChip') || e.target.closest('#bgResetChip');
     if(!t) return;
     clearTimeout(pressTimer);
     pressTimer = setTimeout(function(){ suppressClick = true; resetBg(); }, 700);
@@ -28405,6 +28551,19 @@ function resolveClientDupe(choice) {
     if(Date.now() - mapAt < 60000) return;
     resolve(currentPage || activeId(), true);
   });
+
+  /* permissions are applied on every sign-in path (fresh login, restored tab, biometric login,
+     permission refresh). Re-gating there means a session that settles after this script ran
+     still gets its chips instead of waiting for a full reload. */
+  if(typeof window.applyPermissions === 'function' && !window.__pbpGateHooked){
+    window.__pbpGateHooked = true;
+    var origApplyPermissions = window.applyPermissions;
+    window.applyPermissions = function(me){
+      var out = origApplyPermissions.apply(this, arguments);
+      try{ gate(); if(hasSession()) resolve(currentPage || activeId(), false); }catch(e){}
+      return out;
+    };
+  }
 
   /* ---------- first paint ---------- */
   function activeId(){
