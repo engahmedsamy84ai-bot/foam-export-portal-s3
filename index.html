@@ -9131,7 +9131,6 @@ document.addEventListener('DOMContentLoaded', function(){
 
     <!-- SIDEBAR -->
     <div class="sidebar" id="sidebar">
-      <div class="fi-side-brand"><div class="fi-brand-mark"><i class="ti ti-waves-electric"></i></div><div><strong>FOAM INDUSTRIES</strong><span>EXPORT PORTAL</span></div></div>
       <nav class="nav">
         <div class="nav-section-lbl">Export Operations</div>
         <div class="nav-item active" data-page="dashboard" onclick="goPage('dashboard')">
@@ -9205,9 +9204,7 @@ document.addEventListener('DOMContentLoaded', function(){
         <div class="nav-item" data-page="users" onclick="goPage('users')">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-shield-lock"></i></span><span>User management</span></div>
         </div>
-      <div class="nav-section-lbl">Personal Workspace</div>
-        <div class="nav-item" data-page="mytools" onclick="goPage('mytools')"><div class="nav-item-left"><span class="nav-ico"><i class="ti ti-tool"></i></span><span>My Tools</span></div></div>
-        </nav>
+      </nav>
 
       <div class="drive-box" data-state="ok">
         <div class="drive-box-head">
@@ -9532,24 +9529,6 @@ document.addEventListener('DOMContentLoaded', function(){
               <tbody id="dashRecentClientsBody"></tbody>
             </table>
           </div>
-        </div>
-
-        <section class="fi-glass-card fi-currency-card" id="fiCurrencyAnalytics">
-          <div class="fi-section-head"><div><div class="fi-eyebrow">FINANCIAL OVERVIEW</div><h3><i class="ti ti-currency-dollar"></i> Export Value · USD / EUR / EGP</h3><p>Calculated only from saved order records that contain an actual total amount and currency.</p></div><button class="fi-refresh" type="button" onclick="fiRefreshCurrency(true)"><i class="ti ti-refresh"></i> Refresh rates</button></div>
-          <div class="fi-currency-grid"><div class="fi-money-tile usd"><span>USD · US Dollar</span><strong id="fiValueUSD">—</strong></div><div class="fi-money-tile eur"><span>EUR · Euro</span><strong id="fiValueEUR">—</strong></div><div class="fi-money-tile egp"><span>EGP · Egyptian Pound</span><strong id="fiValueEGP">—</strong></div></div>
-          <div class="fi-currency-foot"><span id="fiFxStatus">Exchange rates are loading…</span><span id="fiMoneyCoverage">No financial records counted yet.</span></div>
-        </section>
-      </div>
-
-      <div class="page" id="page-mytools">
-        <div class="page-header"><div><div class="page-title"><span class="pt-ico"><i class="ti ti-tool"></i></span><span>My Tools</span></div><div class="page-sub">Personal shortcuts to frequently used export operations.</div></div></div>
-        <div class="fi-tools-grid">
-          <button class="fi-tool-card" onclick="goPage('dashboard')"><i class="ti ti-chart-line"></i><strong>Export Dashboard</strong><span>KPIs, shipments and market analytics</span></button>
-          <button class="fi-tool-card" onclick="goPage('quotation')"><i class="ti ti-file-invoice"></i><strong>Quotation</strong><span>Create and review customer quotations</span></button>
-          <button class="fi-tool-card" onclick="goPage('orderrequest')"><i class="ti ti-clipboard-text"></i><strong>Order Requests</strong><span>Review incoming customer requests</span></button>
-          <button class="fi-tool-card" onclick="goPage('orders-foam')"><i class="ti ti-package"></i><strong>Foam Orders</strong><span>Open foam order records</span></button>
-          <button class="fi-tool-card" onclick="goPage('orders-mattress')"><i class="ti ti-bed"></i><strong>Mattress Orders</strong><span>Open mattress order records</span></button>
-          <button class="fi-tool-card" onclick="goPage('messages')"><i class="ti ti-messages"></i><strong>Messages & Alerts</strong><span>Customer chat and notifications</span></button>
         </div>
       </div>
 
@@ -13995,8 +13974,6 @@ function quotationHtml(meta) {
     '<table><thead><tr><th>Description</th><th>Dimensions</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     '<div class="total"><b>Total: ' + meta.currency + ' ' + meta.total.toFixed(2) + '</b></div>' +
     '</body></html>';
-
-</body></html>';
 }
 
 function currentQuoMeta(quoNo) {
@@ -14117,10 +14094,7 @@ async function submitQuotation(mode) {
     if (same.length) {
       const old = same[0];
       if (confirm('A quotation for “' + meta.client + '”' + (ref ? ' / order ' + ref : ' (same date)') + ' already exists: ' + old.quoNo +
-        '.
-
-OK = replace it (same number ' + old.quoNo + ')
-Cancel = save as a new quotation')) {
+        '.\n\nOK = replace it (same number ' + old.quoNo + ')\nCancel = save as a new quotation')) {
         setQuoEditing(old.quoNo);
         return submitQuotation(mode);
       }
@@ -14178,8 +14152,7 @@ Cancel = save as a new quotation')) {
 
 function newQuoClick() {
   const hasData = (document.getElementById('qtClient').value.trim() || quoItems().length);
-  if (hasData && !confirm('Start a new quotation? The fields will be cleared (saved quotations are kept).
-بدء عرض سعر جديد؟')) return;
+  if (hasData && !confirm('Start a new quotation? The fields will be cleared (saved quotations are kept).\nبدء عرض سعر جديد؟')) return;
   newQuotationForm();
   const b = document.getElementById('qtNewBtn');
   if (b) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
@@ -14198,11 +14171,9 @@ async function sendQuoToClient(quoNo) {
   }
   const q = (window.quoListCache || []).find(x => x.quoNo === no) || {};
   let m = {}; try { m = JSON.parse(q.meta || '{}'); } catch (e) {}
-  const email = prompt('Send quotation ' + no + ' to this e-mail:
-إرسال عرض السعر إلى الإيميل:', m.email || (document.getElementById('qtEmail') || {}).value || '');
+  const email = prompt('Send quotation ' + no + ' to this e-mail:\nإرسال عرض السعر إلى الإيميل:', m.email || (document.getElementById('qtEmail') || {}).value || '');
   if (email === null) return;
-  const msg = prompt('Message to the client (optional):
-رسالة للعميل (اختياري):', 'Dear customer, please find our quotation attached. You can accept it or ask for changes with the buttons in this e-mail.');
+  const msg = prompt('Message to the client (optional):\nرسالة للعميل (اختياري):', 'Dear customer, please find our quotation attached. You can accept it or ask for changes with the buttons in this e-mail.');
   if (msg === null) return;
   const btn = document.getElementById('qtSendBtn'); if (btn) btn.disabled = true;
   try {
@@ -14236,8 +14207,7 @@ function quoFinalBtn(q) {
 async function finalizeQuo(no) {
   const q = (window.quoListCache || []).find(x => x.quoNo === no) || {};
   if (!/Accepted/.test(String(q.clientStatus || ''))) { showToast('The client has not accepted ' + no + ' yet · العميل لم يوافق بعد', 'error'); return; }
-  if (!q.finalOrdNo && !confirm('Send the final order of ' + no + ' to Orders, Order Request, Production and Packing list?
-إرسال الأوردر النهائي إلى كل الصفحات؟')) return;
+  if (!q.finalOrdNo && !confirm('Send the final order of ' + no + ' to Orders, Order Request, Production and Packing list?\nإرسال الأوردر النهائي إلى كل الصفحات؟')) return;
   try {
     setSyncStatus('saving', 'Creating the final order…');
     const r = await api('finalizeQuotationOrder', { quoNo: no }, true);
@@ -14281,8 +14251,7 @@ function quoStatusBadge(q) {
   if (!st) return '';
   const c = /Accepted/.test(st) ? ['#dcfce7', '#15803d', 'ti-circle-check'] : (/Rejected/.test(st) ? ['#fee2e2', '#b91c1c', 'ti-circle-x'] :
     (/Changes/.test(st) ? ['#fef3c7', '#b45309', 'ti-edit-circle'] : (/Updated/.test(st) ? ['#e0e7ff', '#4338ca', 'ti-refresh'] : ['#e0f2fe', '#0369a1', 'ti-send'])));
-  const tip = [q.sentTo ? 'Sent to ' + q.sentTo + ' · ' + (q.sentAt || '') : '', q.repliedAt ? 'Answer: ' + st + ' · ' + q.repliedAt + (q.repliedBy ? ' · ' + q.repliedBy : '') : '', q.clientReply ? '“' + q.clientReply + '”' : ''].filter(Boolean).join('
-');
+  const tip = [q.sentTo ? 'Sent to ' + q.sentTo + ' · ' + (q.sentAt || '') : '', q.repliedAt ? 'Answer: ' + st + ' · ' + q.repliedAt + (q.repliedBy ? ' · ' + q.repliedBy : '') : '', q.clientReply ? '“' + q.clientReply + '”' : ''].filter(Boolean).join('\n');
   return '<span class="qt-status" title="' + fiEsc(tip) + '" style="background:' + c[0] + ';color:' + c[1] + '"><i class="ti ' + c[2] + '"></i>' + fiEsc(st) + '</span>';
 }
 
@@ -14880,9 +14849,7 @@ async function deleteOrder(ordNo) {
   const hit = findOrderRecord(ordNo);
   const order = hit ? hit.order : null;
   if (!order) return;
-  if (!confirm(`Delete order ${ordNo} (${order.client})?
-
-It is removed from the site and from Google Sheets. Its PDF is moved to Google Drive Trash.`)) return;
+  if (!confirm(`Delete order ${ordNo} (${order.client})?\n\nIt is removed from the site and from Google Sheets. Its PDF is moved to Google Drive Trash.`)) return;
   const linkedReqNo = String(order.reqNo || ((window.myReqMap && window.myReqMap[String(ordNo).trim().toUpperCase()]) ? window.myReqMap[String(ordNo).trim().toUpperCase()].reqNo : '') || '').trim();
   markOrderRecentlyDeleted(linkedReqNo, ordNo);
   setSyncStatus('saving', 'Deleting order…');
@@ -15587,8 +15554,7 @@ async function soXlsxToText(file) {
       if (line.trim()) out.push(line);
     });
   }
-  return out.join('
-');
+  return out.join('\n');
 }
 
 // ---------- built-in reader (used when the AI key is not set) ----------
@@ -15733,8 +15699,7 @@ function soParseLine(line) {
   return Object.assign(dims, { qty: qty || 1, density: density, weightKg: weight, foamCode: String(code).replace(/\s+/g, '').toUpperCase(), colour: soDetectColour(s), description: String(line || '').trim().slice(0, 120), confidence: conf, note: note });
 }
 function soParseTable(text) {
-  const rows = String(text || '').split(/\r?
-/).map(r => r.split(/\t|;|,(?=\S)/).map(x => x.trim()));
+  const rows = String(text || '').split(/\r?\n/).map(r => r.split(/\t|;|,(?=\S)/).map(x => x.trim()));
   const keys = { w: /^(w|width|عرض|العرض)/i, l: /^(l|length|len|طول|الطول)/i, t: /^(t|th|thk|thick|thickness|h|height|سمك|السمك|ارتفاع)/i, q: /^(qty|quantity|pcs|pieces|عدد|العدد|كمية|الكمية)/i, d: /^(d|density|كثافة|الكثافة)/i, c: /^(colou?r|لون|اللون)/i, k: /^(code|foam|item|نوع|الصنف)/i };
   for (let i = 0; i < Math.min(rows.length, 15); i++) {
     const map = {};
@@ -15760,15 +15725,13 @@ function soLocalParse(text) {
   text = soArDigits(text);
   const table = soParseTable(text);
   if (table && table.length) return table;
-  return String(text || '').split(/\r?
-|;(?=\s*\d)/).map(soParseLine).filter(Boolean);
+  return String(text || '').split(/\r?\n|;(?=\s*\d)/).map(soParseLine).filter(Boolean);
 }
 
 // ---------- analyse ----------
 // ═══ Reset: clear the file, the text, the AI reading and the standardized order → new order ═══
 function soResetAll() {
-  if (soItems().length && SO.dirty && !confirm('Clear this order and start a new one?
-مسح الأوردر الحالي وبدء أوردر جديد؟')) return;
+  if (soItems().length && SO.dirty && !confirm('Clear this order and start a new one?\nمسح الأوردر الحالي وبدء أوردر جديد؟')) return;
   SO.dirty = false;
   soNewOrder();
   const f = document.getElementById('soFile'); if (f) f.value = '';
@@ -19286,9 +19249,7 @@ function triggerReplaceFile(ordNo) {
 
 let uploadTarget = null;
 function chooseFileSource() {
-  const useCam = confirm('Take a photo with the camera?
-
-Press OK for Camera, or Cancel to choose a file.');
+  const useCam = confirm('Take a photo with the camera?\n\nPress OK for Camera, or Cancel to choose a file.');
   document.getElementById(useCam ? 'camInput' : 'anyFileInput').click();
 }
 
@@ -20646,8 +20607,7 @@ function getRoClientOrdersMap() {
       if (p && p.orderNo) parsedOrderNo = String(p.orderNo).trim();
     } catch (_) {}
     if (!parsedOrderNo && ro.notes) {
-      const nm = /Order\s*No\s*:\s*([^|
-]+)/i.exec(String(ro.notes));
+      const nm = /Order\s*No\s*:\s*([^|\n]+)/i.exec(String(ro.notes));
       if (nm) parsedOrderNo = nm[1].trim();
     }
     const linkedOrd = String(parsedHdr.imp_order || parsedOrderNo || code).trim();
@@ -20940,8 +20900,7 @@ function findSavedRecordOrderByCode(cleanOrder) {
       if (ord && ord === q) return true;
     } catch (_) {}
     if (ro.notes) {
-      const nm = /Order\s*No\s*:\s*([^|
-]+)/i.exec(String(ro.notes));
+      const nm = /Order\s*No\s*:\s*([^|\n]+)/i.exec(String(ro.notes));
       if (nm && nm[1].trim().toUpperCase() === q) return true;
     }
     return false;
@@ -23405,13 +23364,7 @@ try {
           showToast('⏳ ' + sheet.sordNo + ': the order is sent by WhatsApp after the client approves the quotation (now: ' + st + '). · يُرسل بعد موافقة العميل على عرض السعر', 'error');
           return;
         }
-        const text = `Hello Foam Industries Co.,
-Approved order ${sheet.sordNo}
-• Name: ${name}
-• Company: ${company}
-• Country: ${country}
-• Lines: ${sheet.itemsCount || ''} · Qty: ${sheet.totalQty || ''} · Total: ${sheet.currency || ''} ${sheet.total || ''}
-(Excel file attached)`;
+        const text = `Hello Foam Industries Co.,\nApproved order ${sheet.sordNo}\n• Name: ${name}\n• Company: ${company}\n• Country: ${country}\n• Lines: ${sheet.itemsCount || ''} · Qty: ${sheet.totalQty || ''} · Total: ${sheet.currency || ''} ${sheet.total || ''}\n(Excel file attached)`;
         try {
           showToast('Preparing the Excel file… · تجهيز ملف الإكسل', 'info');
           const x = await api('downloadSmartOrderFile', { sordNo: sheet.sordNo, kind: 'xlsx' }, true);
@@ -23426,8 +23379,7 @@ Approved order ${sheet.sordNo}
           const a = document.createElement('a');
           a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click();
           setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-          window.open(`https://wa.me/${num}?text=${encodeURIComponent(text + '
-→ ' + file.name)}`, '_blank', 'noopener');
+          window.open(`https://wa.me/${num}?text=${encodeURIComponent(text + '\n→ ' + file.name)}`, '_blank', 'noopener');
           showToast('✓ Excel downloaded — attach “' + file.name + '” in WhatsApp · أرفق الملف في واتساب', 'success');
           return;
         } catch (e) {
@@ -23941,9 +23893,7 @@ Approved order ${sheet.sordNo}
     window.purgeOrderLocallyEverywhere = purgeOrderLocallyEverywhere;
 
     async function deleteAdminOrderRequest(reqNo, ordNo) {
-      if (!confirm(`Delete Order Request ${reqNo}${ordNo ? ' & Order ' + ordNo : ''}?
-
-This removes the request, the linked order from Orders & My Order, all Google Drive files/folders, and deletes its number everywhere (Google Sheets, Drive & Site).`)) return;
+      if (!confirm(`Delete Order Request ${reqNo}${ordNo ? ' & Order ' + ordNo : ''}?\n\nThis removes the request, the linked order from Orders & My Order, all Google Drive files/folders, and deletes its number everywhere (Google Sheets, Drive & Site).`)) return;
       const purgedOrds = purgeOrderLocallyEverywhere(reqNo, ordNo);
       const hintOrd = String(ordNo || purgedOrds[0] || '').trim();
       refreshUI();
@@ -24042,9 +23992,7 @@ This removes the request, the linked order from Orders & My Order, all Google Dr
 
     // DELETE ORDER: removed from the site, Orders, My Order, Google Sheets and Google Drive (including its number)
     async function deleteMyOrderRequest(reqNo, ordNo) {
-      if (!confirm('Delete request ' + reqNo + ' and order ' + ordNo + '?
-
-It is removed from Request Order, Orders, My Order, Google Sheets and Google Drive.')) return;
+      if (!confirm('Delete request ' + reqNo + ' and order ' + ordNo + '?\n\nIt is removed from Request Order, Orders, My Order, Google Sheets and Google Drive.')) return;
       const purgedOrds = purgeOrderLocallyEverywhere(reqNo, ordNo);
       const hintOrd = String(ordNo || purgedOrds[0] || '').trim();
       refreshUI();
@@ -24924,10 +24872,8 @@ function buildLocalSmartAiReply(payload) {
     return {
       ok: true,
       reply: isAr
-        ? `🕒 ${ts}
-تم تحويلك الآن إلى ممثل الشركة (${rep}). يمكنك كتابة رسالتك وسيتم إرسالها وإشعار الشركة فوراً.`
-        : `🕒 ${ts}
-Transferring you to ${rep}. Write your message below to notify Company Staff directly.`,
+        ? `🕒 ${ts}\nتم تحويلك الآن إلى ممثل الشركة (${rep}). يمكنك كتابة رسالتك وسيتم إرسالها وإشعار الشركة فوراً.`
+        : `🕒 ${ts}\nTransferring you to ${rep}. Write your message below to notify Company Staff directly.`,
       handoffToHuman: true,
       handoffSummary: 'User asked to speak directly with company staff.',
       timestamp: ts,
@@ -24952,8 +24898,7 @@ Transferring you to ${rep}. Write your message below to notify Company Staff dir
       const parts = [`🕒 ${ts}`];
       if (o) {
         parts.push(isAr
-          ? `• الأوردر ${o.ordNo} (${o.category}) — الحالة: ${o.status} (${o.progress || 0}%)
-  الوجهة: ${o.dest || '-'} | الفوم: ${o.foamKg || 0} كجم | المراتب: ${o.mattressKg || 0} كجم | الإجمالي: ${o.grossKg || 0} كجم`
+          ? `• الأوردر ${o.ordNo} (${o.category}) — الحالة: ${o.status} (${o.progress || 0}%)\n  الوجهة: ${o.dest || '-'} | الفوم: ${o.foamKg || 0} كجم | المراتب: ${o.mattressKg || 0} كجم | الإجمالي: ${o.grossKg || 0} كجم`
           : `• Order ${o.ordNo} (${o.category}) — Status: ${o.status} (${o.progress || 0}%), Gross KG: ${o.grossKg || 0}`);
       }
       if (ro) {
@@ -24966,8 +24911,7 @@ Transferring you to ${rep}. Write your message below to notify Company Staff dir
           ? `• تفاصيل الشحنة ${cs.cordNo} — B/L: ${cs.blNo || '-'} | السفينة: ${cs.vessel || '-'} | ETA: ${cs.eta || '-'}`
           : `• Shipment ${cs.cordNo} — B/L: ${cs.blNo || '-'}, Vessel: ${cs.vessel || '-'}, ETA: ${cs.eta || '-'}`);
       }
-      return { ok: true, reply: parts.join('
-'), handoffToHuman: false, handoffSummary: '', timestamp: ts, model: 'local-portal-engine' };
+      return { ok: true, reply: parts.join('\n'), handoffToHuman: false, handoffSummary: '', timestamp: ts, model: 'local-portal-engine' };
     }
   }
 
@@ -24987,8 +24931,7 @@ Transferring you to ${rep}. Write your message below to notify Company Staff dir
     lines.push(`• Requests: ${sum.requestedOrdersCount || reqs.length} | Online Orders (RORDO): ${rordos.length} | Shipments: ${sum.completeShipmentsCount || ships.length}`);
     lines.push(`• Gross Weight: ${sum.totalGrossKg || 0} KG (Foam: ${sum.totalFoamKg || 0} KG, Mattress: ${sum.totalMattressKg || 0} KG)`);
   }
-  return { ok: true, reply: lines.join('
-'), handoffToHuman: false, handoffSummary: '', timestamp: ts, model: 'local-portal-engine' };
+  return { ok: true, reply: lines.join('\n'), handoffToHuman: false, handoffSummary: '', timestamp: ts, model: 'local-portal-engine' };
 }
 
 async function callChatAiApi(payload) {
@@ -25035,9 +24978,7 @@ function enqueueAiArchiveToServer(userText, aiReplyText, wantsHuman, handoffSumm
     try {
       if (wantsHuman) {
         const staffText = handoffSummary
-          ? `${userText}
-
-[AI Handoff Summary]: ${handoffSummary}`
+          ? `${userText}\n\n[AI Handoff Summary]: ${handoffSummary}`
           : userText;
         await api('sendChatMessage', {
           convId: chatState.convId || '',
@@ -26060,19 +26001,9 @@ function blkReportText(scope) {
   const rows = blkReportRows(scope), m = blkReportMeta(scope), t = blkReportTotals(rows);
   const lines = rows.slice(0, 40).map(r => '- ' + (r.blockCode || '') + ' ' + (r.itemName || '') + ' (' + (r.grade || '') + ') ' +
     r.lengthCm + 'x' + r.widthCm + 'x' + r.heightCm + ' cm: ' + (Number(r.qty) || 0) + ' blocks');
-  return 'Foam Industries – ' + m.title + '
-' + m.period + '
-
-Items: ' + t.items + '
-Total blocks: ' + t.qty +
-    '
-Total volume: ' + t.vol.toFixed(3) + ' m3
-Total weight: ' + t.kg.toFixed(1) + ' kg' + (lines.length ? '
-
-' + lines.join('
-') : '') +
-    (rows.length > 40 ? '
-… +' + (rows.length - 40) + ' more' : '');
+  return 'Foam Industries – ' + m.title + '\n' + m.period + '\n\nItems: ' + t.items + '\nTotal blocks: ' + t.qty +
+    '\nTotal volume: ' + t.vol.toFixed(3) + ' m3\nTotal weight: ' + t.kg.toFixed(1) + ' kg' + (lines.length ? '\n\n' + lines.join('\n') : '') +
+    (rows.length > 40 ? '\n… +' + (rows.length - 40) + ' more' : '');
 }
 function blkReportHtml(scope) {
   const rows = blkReportRows(scope), m = blkReportMeta(scope), t = blkReportTotals(rows);
@@ -26296,8 +26227,7 @@ async function downloadBlocksRangeBalances(btn, kind) {
     downloadPdfBase64(r.fileName, r.base64, r.mime);
     setSyncStatus('ok', 'Daily balances saved to Drive');
     showToast('تم تجهيز ' + r.fileName + ' — ' + r.days + ' يوم، ' + r.totalQty + ' بلوك — واتحفظ في فولدر على Drive', 'success');
-    if (r.folderUrl && confirm('تم حفظ التقرير في Google Drive.
-هل تريد فتح الفولدر الآن؟')) window.open(r.folderUrl, '_blank', 'noopener');
+    if (r.folderUrl && confirm('تم حفظ التقرير في Google Drive.\nهل تريد فتح الفولدر الآن؟')) window.open(r.folderUrl, '_blank', 'noopener');
   } catch (e) {
     setSyncStatus('error', 'Daily balances failed: ' + e.message);
     showToast('تعذر تجهيز تقرير الأرصدة: ' + e.message, 'error');
@@ -26691,8 +26621,7 @@ async function generateBlocksReport(saveToCloud = true) {
       });
       setSyncStatus('ok', 'Online · Report saved to Drive & Sheets');
       showToast('تم حفظ التقرير (Excel + PDF) تلقائياً في Google Drive و Google Sheets.', 'success');
-      if (r && r.folderUrl && confirm('تم حفظ التقرير في Google Drive & Google Sheets بنجاح.
-هل تريد فتح مجلد التقارير على Drive الآن؟')) {
+      if (r && r.folderUrl && confirm('تم حفظ التقرير في Google Drive & Google Sheets بنجاح.\nهل تريد فتح مجلد التقارير على Drive الآن؟')) {
         window.open(r.folderUrl, '_blank', 'noopener');
       }
     } catch (e) {
@@ -27023,8 +26952,7 @@ async function _deleteMsgs(ids, all) {
   }
 }
 window.deleteMessageItem = deleteMessageItem = async function (id) {
-  if (!await confirmDialog({ title: 'Delete this message?', text: 'It will be removed from the portal and from Google Sheets.
-سيتم حذف الرسالة نهائيًا من الموقع وجوجل شيت.' })) return;
+  if (!await confirmDialog({ title: 'Delete this message?', text: 'It will be removed from the portal and from Google Sheets.\nسيتم حذف الرسالة نهائيًا من الموقع وجوجل شيت.' })) return;
   await _deleteMsgs([id], false);
 };
 window.deleteAllMessages = deleteAllMessages = async function () {
@@ -27032,12 +26960,10 @@ window.deleteAllMessages = deleteAllMessages = async function () {
   if (msgSel.size) {
     const ids = [...msgSel];
     const isAll = ids.length === emailAuditLogs.length;
-    if (!await confirmDialog({ title: 'Delete ' + ids.length + ' selected message(s)?', text: 'This cannot be undone.
-لا يمكن التراجع عن الحذف.' })) return;
+    if (!await confirmDialog({ title: 'Delete ' + ids.length + ' selected message(s)?', text: 'This cannot be undone.\nلا يمكن التراجع عن الحذف.' })) return;
     return _deleteMsgs(ids, isAll);
   }
-  if (!await confirmDialog({ title: 'Delete ALL ' + emailAuditLogs.length + ' messages?', text: 'All messages will be cleared from the portal and Google Sheets.
-سيتم مسح كل الرسائل من الموقع وجوجل شيت.', ok: 'Yes, delete all · نعم، احذف الكل' })) return;
+  if (!await confirmDialog({ title: 'Delete ALL ' + emailAuditLogs.length + ' messages?', text: 'All messages will be cleared from the portal and Google Sheets.\nسيتم مسح كل الرسائل من الموقع وجوجل شيت.', ok: 'Yes, delete all · نعم، احذف الكل' })) return;
   await _deleteMsgs([], true);
 };
 
@@ -27271,8 +27197,7 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     }
     if (out.length) { S.buf = S.buf.slice(cut); return out; }
     // 3) plain text line: "ST,GS,+  12.50kg" / "wn0012.50kg" / "12.50"
-    const lines = S.buf.split(/[\r
-]+/);
+    const lines = S.buf.split(/[\r\n]+/);
     S.buf = lines.pop();
     lines.forEach(l => {
       if (/\bUS\b|\bMOTION\b/i.test(l)) { S.flag = 'US'; S.flagAt = Date.now(); }
@@ -27669,9 +27594,7 @@ async function aiUseApproved(sordNo) {
   const items = d.items || [];
   const spec = document.getElementById('orOrderSpec'), notes = document.getElementById('orderNotes');
   if (spec) spec.value = (r.sordNo + ' · ' + items.length + ' lines · ' + (r.totalQty || 0) + ' pcs · ' + (r.currency || '') + ' ' + (r.total || 0)).substring(0, 150);
-  if (notes) notes.value = items.map((it, i) => `${i + 1}) ${it.widthCm}x${it.lengthCm} cm × ${it.thicknessMm} mm${it.density ? ' · D' + it.density : ''}${it.colour ? ' · ' + it.colour : ''} · ${it.qty} pcs`).join('
-') + (r.notes ? '
-' + r.notes : '');
+  if (notes) notes.value = items.map((it, i) => `${i + 1}) ${it.widthCm}x${it.lengthCm} cm × ${it.thicknessMm} mm${it.density ? ' · D' + it.density : ''}${it.colour ? ' · ' + it.colour : ''} · ${it.qty} pcs`).join('\n') + (r.notes ? '\n' + r.notes : '');
   window.aiUsedSord = r.sordNo;
   window.aiLastApprovedSord = r.sordNo;      // WhatsApp can still send this approved sheet after Submit
   try {   // attach the Excel of the sheet as the order file
@@ -28877,24 +28800,6 @@ function resolveClientDupe(choice) {
       return { mark: { t: m.top, b: m.bottom, h: m.height }, login: { t: l.top, b: l.bottom, h: l.height } };
     }
   };
-})();
-</script>
-
-<style id="fi-neon-dashboard-enhancement">
-:root{--fi-navy:#06152f;--fi-blue:#087cff;--fi-cyan:#26d7ff}
-.fi-side-brand{display:flex;align-items:center;gap:11px;padding:17px 15px 19px;margin:0 10px 10px;border-bottom:1px solid rgba(91,177,255,.25);color:#eef8ff}.fi-brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#087cff,#19d8ff);box-shadow:0 0 22px #087cff88;font-size:24px}.fi-side-brand strong,.fi-side-brand span{display:block;letter-spacing:.08em}.fi-side-brand strong{font-size:11px}.fi-side-brand span{font-size:9px;color:#69caff;margin-top:4px}
-#page-dashboard{background:radial-gradient(ellipse at 15% 0%,#103d79 0,transparent 42%),linear-gradient(145deg,#04122b,#071d40 55%,#04132c);color:#eaf6ff;border-radius:20px;padding:18px;min-height:calc(100vh - 110px)}#page-dashboard .page-title,#page-dashboard .sec-title{color:#f3f9ff}#page-dashboard .page-sub{color:#9ec9ed}#page-dashboard .card,#page-dashboard .glass-panel,#page-dashboard .tbl-wrap,#page-dashboard .dc-card,#page-dashboard .fi-glass-card{background:rgba(7,29,64,.68)!important;border:1px solid rgba(70,164,255,.55)!important;box-shadow:0 10px 34px rgba(0,111,255,.12),inset 0 1px rgba(255,255,255,.08)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#eaf6ff}#page-dashboard .page-header{border-bottom:1px solid rgba(69,160,255,.28);padding-bottom:14px}#page-dashboard select{background:rgba(4,23,52,.88);color:#eaf6ff;border-color:#287bd0}#page-dashboard th{background:rgba(15,70,130,.55);color:#bfe5ff}#page-dashboard td{color:#e2f2ff;border-color:rgba(100,170,230,.15)}.fi-glass-card{margin:18px 0;padding:20px;border-radius:18px}.fi-section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}.fi-section-head h3{margin:4px 0;color:#f3f9ff;font-size:18px}.fi-section-head h3 i{color:#45caff}.fi-section-head p{margin:5px 0;color:#9fc5e6;font-size:12px}.fi-eyebrow{font-size:9px;letter-spacing:.2em;color:#46c8ff;font-weight:800}.fi-refresh{border:1px solid #3299ed;color:#c9edff;background:rgba(10,75,135,.4);border-radius:10px;padding:9px 12px;cursor:pointer}.fi-currency-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.fi-money-tile{padding:17px;border-radius:14px;background:linear-gradient(135deg,rgba(9,75,145,.55),rgba(7,24,55,.8));border:1px solid rgba(82,174,255,.38);min-width:0}.fi-money-tile span{display:block;color:#a9d5f5;font-size:11px}.fi-money-tile strong{display:block;margin-top:8px;color:#fff;font-size:clamp(20px,3vw,29px);overflow-wrap:anywhere}.fi-money-tile.eur{border-color:#9875ff88}.fi-money-tile.egp{border-color:#28dca788}.fi-currency-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#8fb7d9;font-size:10px;margin-top:12px}.fi-tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.fi-tool-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;padding:20px;border-radius:17px;border:1px solid rgba(72,165,255,.48);background:linear-gradient(145deg,rgba(8,46,94,.86),rgba(5,19,45,.88));color:#eaf6ff;cursor:pointer;box-shadow:0 8px 28px #006dff20;transition:.2s}.fi-tool-card:hover{transform:translateY(-3px);border-color:#32caff;box-shadow:0 12px 30px #007bff44}.fi-tool-card>i{font-size:26px;color:#40caff}.fi-tool-card strong{font-size:14px}.fi-tool-card span{font-size:11px;color:#9ec7e8;line-height:1.5}
-@media(max-width:700px){#page-dashboard{padding:12px;border-radius:14px}.fi-currency-grid{grid-template-columns:1fr}.fi-glass-card{padding:14px}.fi-section-head h3{font-size:16px}}
-</style>
-<script id="fi-currency-and-tools-enhancement">
-(function(){
- let fx={EUR:null,EGP:null,date:''};
- const fmt=(n,c)=>new Intl.NumberFormat('en-US',{style:'currency',currency:c,maximumFractionDigits:2}).format(n);
- function totals(){let usd=0,count=0,skip=0;let orders=[];try{orders=typeof getVisibleOrders==='function'?getVisibleOrders():[]}catch(e){}orders.forEach(o=>{let a=Number(o.totalAmount),c=String(o.currency||'USD').toUpperCase();if(!(a>0)){skip++;return}if(c==='USD')usd+=a;else if(c==='EUR'&&fx.EUR)usd+=a/fx.EUR;else if(c==='EGP'&&fx.EGP)usd+=a/fx.EGP;else{skip++;return}count++});return {usd,count,skip}}
- window.fiRenderCurrency=function(){let t=totals(),put=(id,v)=>{let e=document.getElementById(id);if(e)e.textContent=v};put('fiValueUSD',t.count?fmt(t.usd,'USD'):'—');put('fiValueEUR',t.count&&fx.EUR?fmt(t.usd*fx.EUR,'EUR'):'—');put('fiValueEGP',t.count&&fx.EGP?fmt(t.usd*fx.EGP,'EGP'):'—');put('fiFxStatus',fx.date?'Rates date · '+fx.date:'Exchange rates not loaded');put('fiMoneyCoverage',t.count+' priced records included · '+t.skip+' excluded (missing amount or currency)')};
- window.fiRefreshCurrency=async function(force){let e=document.getElementById('fiFxStatus');if(e)e.textContent='Updating exchange rates…';try{let r=await api('getFxRates',{force:!!force},true);if(!r||!r.rates)throw Error(r&&r.error||'Rates unavailable');fx={EUR:Number(r.rates.EUR),EGP:Number(r.rates.EGP),date:r.date||''}}catch(err){if(e)e.textContent='Rates unavailable: '+(err.message||'API error')}window.fiRenderCurrency()};
- const old=window.updateDashboard;if(typeof old==='function'&&!old.__fiWrapped){const w=function(){let r=old.apply(this,arguments);window.fiRenderCurrency();return r};w.__fiWrapped=true;window.updateDashboard=w}
- document.addEventListener('DOMContentLoaded',()=>window.fiRefreshCurrency(false));
 })();
 </script>
 </body>
