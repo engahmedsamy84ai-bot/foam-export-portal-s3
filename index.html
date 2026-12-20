@@ -9465,7 +9465,7 @@ document.addEventListener('DOMContentLoaded', function(){
           <div class="nav-item-left"><span class="nav-ico"><span style="font-size:14px;line-height:1">📦</span></span><span>Complete Shipment Details</span></div>
         </div>
         <div class="nav-item" data-page="blocks" onclick="goPage('blocks')" style="display:none">
-          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-box"></i></span><span>مخزن البلوكات</span></div>
+          <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-box"></i></span><span>Blocks Warehouse</span></div>
           <span class="nav-badge" id="blkNavBadge" style="display:none">0</span>
         </div>
         <div class="nav-item" data-page="messages" onclick="goPage('messages')">
@@ -11823,7 +11823,7 @@ document.addEventListener('DOMContentLoaded', function(){
             </div>
             <div>
               <div class="blk-hero-title">
-                <span>مخزن البلوكات — Sponge Blocks Warehouse</span>
+                <span>Blocks Warehouse — Sponge Blocks</span>
               </div>
             </div>
           </div>
@@ -16782,7 +16782,7 @@ const PERM_ROWS = [
   { key: 'packing',          label: 'Packing list',              icon: 'ti-clipboard-list',      letter: 'p' },
   { key: 'completeshipment', label: 'Complete Shipment Details', icon: 'ti-package-export',      letter: 's' },
   { key: 'tracking',         label: 'Shipment Tracking',         icon: 'ti-truck',               letter: 't' },
-  { key: 'blocks',           label: 'مخزن البلوكات (Blocks)',     icon: 'ti-box',                 letter: 'b' },
+  { key: 'blocks',           label: 'Blocks Warehouse',     icon: 'ti-box',                 letter: 'b' },
   { key: 'messages',         label: 'Messages',                  icon: 'ti-mail-bolt',           letter: 'm' },
   { key: 'users',            label: 'User management',           icon: 'ti-shield-lock',         letter: 'u' }
 ];
@@ -29892,6 +29892,980 @@ function resolveClientDupe(choice) {
     }
   };
 })();
+</script>
+
+<style id="v2Theme">
+/* ═══════════════════════════════════════════════════════════════════════
+   V2 · ONE DESIGN SYSTEM  (header + sidebar + every page background)
+   Palette: deep navy frame (#0A2240 → #0E3357), teal accent (#0E7490),
+   sand-gold highlight (#D8A441) on a cool paper ground (#F1F6FB).
+   The header, the sidebar and the dashboard panel are the same family,
+   so the frame reads as one object and the pages sit inside it.
+   ═══════════════════════════════════════════════════════════════════════ */
+:root{
+  --v2-navy:#0A2240;
+  --v2-navy-2:#0E3357;
+  --v2-navy-3:#081B33;
+  --v2-teal:#0E7490;
+  --v2-teal-2:#17A2B8;
+  --v2-gold:#D8A441;
+  --v2-paper:#F1F6FB;
+  --v2-ink:#0B1B33;
+  --v2-ink-2:#3C5069;
+  --v2-line:rgba(10,34,64,.10);
+  --v2-accent:var(--v2-teal);
+  --v2-accent-2:var(--v2-teal-2);
+}
+
+html,body{background:var(--v2-paper)!important}
+body.xd-on{background:#061331!important}
+html{color-scheme:light}
+
+/* ─────────── the page ground: soft aurora, fine grid, two shapes ─────────── */
+body:not(.xd-on) #globalBackdrop{
+  background:
+    linear-gradient(180deg,rgba(10,34,64,.13) 0px,rgba(10,34,64,.04) 110px,rgba(255,255,255,0) 240px),
+    linear-gradient(168deg,#D7E8F6 0%,#E9F3FB 42%,#DBEAF6 100%)!important;
+}
+#globalBackdrop > img,#globalBackdrop .gb-layer{display:none!important}
+#globalBackdrop::after{opacity:0!important}
+
+/* the moving colour field — this is the blur animation */
+body:not(.xd-on) #globalBackdrop::before{
+  content:'';position:absolute;inset:-8%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(42% 46% at 24% 14%,rgba(23,162,184,.42),rgba(23,162,184,0) 64%),
+    radial-gradient(40% 44% at 82% 20%,rgba(59,130,246,.30),rgba(59,130,246,0) 66%),
+    radial-gradient(44% 48% at 74% 86%,rgba(216,164,65,.14),rgba(216,164,65,0) 68%),
+    radial-gradient(42% 46% at 28% 90%,rgba(14,116,144,.22),rgba(14,116,144,0) 66%);
+  filter:blur(52px) saturate(132%);
+  animation:v2Aurora 38s ease-in-out infinite alternate,
+            v2Breath 17s ease-in-out infinite;
+  will-change:transform,filter;
+}
+@keyframes v2Aurora{
+  0%  {transform:translate3d(-2%,-1%,0) scale(1.02) rotate(0deg)}
+  50% {transform:translate3d(2%,2%,0) scale(1.08) rotate(3deg)}
+  100%{transform:translate3d(-1%,3%,0) scale(1.04) rotate(-2deg)}
+}
+@keyframes v2Breath{
+  0%,100%{filter:blur(48px) saturate(126%)}
+  50%    {filter:blur(66px) saturate(142%)}
+}
+/* the fine grid, so the blur has a surface to sit on */
+.v2-grid{
+  position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(rgba(10,34,64,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(10,34,64,.045) 1px,transparent 1px);
+  background-size:56px 56px,56px 56px;
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 0%,#000 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,0) 88%);
+  mask-image:radial-gradient(120% 90% at 50% 0%,#000 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,0) 88%);
+}
+/* two soft shapes drifting behind the glass */
+.v2-shape{position:absolute;z-index:1;pointer-events:none;border-radius:50%}
+.v2-shape-ring{
+  width:56vw;height:56vw;max-width:760px;max-height:760px;right:-12vw;top:-16vw;
+  border:1.5px solid rgba(14,116,144,.16);
+  box-shadow:inset 0 0 120px rgba(23,162,184,.10);
+  animation:v2DriftA 46s ease-in-out infinite alternate;
+}
+.v2-shape-band{
+  width:72vw;height:34vw;max-height:460px;left:-18vw;bottom:-14vw;border-radius:52% 48% 40% 60%;
+  background:linear-gradient(120deg,rgba(216,164,65,.12),rgba(14,116,144,.10) 55%,rgba(59,130,246,.08));
+  filter:blur(6px);
+  animation:v2DriftB 54s ease-in-out infinite alternate;
+}
+@keyframes v2DriftA{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-3vw,4vh,0) scale(1.06)}}
+@keyframes v2DriftB{0%{transform:translate3d(0,0,0) rotate(0)}100%{transform:translate3d(4vw,-3vh,0) rotate(6deg)}}
+
+/* ─────────── header: navy → teal, gold hairline at the seam ─────────── */
+.topbar{
+  position:relative;
+  background:linear-gradient(100deg,#081C33 0%,#0F3357 46%,#0E6B84 100%)!important;
+  border-bottom:none!important;
+  box-shadow:0 12px 30px rgba(6,22,44,.24),inset 0 -1px 0 rgba(255,255,255,.06)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.topbar::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,var(--v2-gold) 0%,#F0C56B 18%,var(--v2-teal-2) 52%,rgba(23,162,184,0) 92%);
+  opacity:.95;
+}
+.topbar-title .co-name{color:#FFFFFF}
+.topbar-title span.sub-portal{color:#8FD3E4}
+
+/* ─────────── sidebar: same navy family, teal active pill ─────────── */
+.sidebar{
+  background:linear-gradient(180deg,#0A2240 0%,#0D2B4E 42%,#081B33 100%)!important;
+  border-right:1px solid rgba(255,255,255,.07)!important;
+  border-radius:0 18px 18px 0!important;
+  box-shadow:12px 0 34px rgba(6,22,44,.18)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.sidebar .nav-section-lbl{color:rgba(255,255,255,.52)!important;letter-spacing:.14em}
+.sidebar .nav-item{color:#DCE9F8!important}
+.sidebar .nav-item:hover{background:rgba(255,255,255,.09)!important;color:#fff!important}
+.sidebar .nav-item.active{
+  background:linear-gradient(135deg,var(--v2-teal) 0%,var(--v2-teal-2) 100%)!important;
+  color:#fff!important;
+  box-shadow:0 10px 22px rgba(14,116,144,.42),inset 0 1px 0 rgba(255,255,255,.22)!important;
+}
+.sidebar .nav-subitem.active{background:linear-gradient(135deg,#0B5F78,#17A2B8)!important;color:#fff!important}
+
+/* ─────────── page chrome back to dark ink on the light ground ─────────── */
+.page > .page-header .page-title,
+.page > .page-header .page-title span{color:var(--v2-ink)!important}
+.page > .page-header .page-sub{color:var(--v2-ink-2)!important}
+.page > .sec-title,.page > .page-header .sec-title{color:var(--v2-ink)!important}
+.page-title{position:relative;padding-bottom:2px}
+.page > .page-header .page-title::after{
+  content:'';display:block;width:44px;height:3px;border-radius:3px;margin-top:5px;
+  background:linear-gradient(90deg,var(--v2-accent),var(--v2-gold));
+}
+html[dir=rtl] .page > .page-header .page-title::after{margin-left:auto;margin-right:0}
+
+/* cards and tables pick up the navy shadow instead of a grey one */
+.card,.tbl-wrap,.blkp-panel,.xd-fx-box{
+  box-shadow:0 12px 30px rgba(10,34,64,.09),0 1px 0 rgba(255,255,255,.9) inset!important;
+  border-color:rgba(255,255,255,.92)!important;
+}
+.sel-wrap,.fi,.badge,.chip{background-color:rgba(255,255,255,.92)}
+
+
+/* ─────────── RTL shell: sidebar moves to the right ─────────── */
+html[dir="rtl"] body{font-family:'Cairo','Plus Jakarta Sans','Inter',sans-serif}
+html[dir="rtl"] .topbar-title{text-align:right}
+html[dir="rtl"] .sidebar{
+  border-right:0!important;border-left:1px solid rgba(255,255,255,.07)!important;
+  border-radius:18px 0 0 18px!important;
+  box-shadow:-12px 0 34px rgba(6,22,44,.18)!important;
+}
+html[dir="rtl"] .sidebar .nav-item:hover{transform:translateX(-2px)}
+html[dir="rtl"] .nav-item-left > span:last-child{letter-spacing:0}
+html[dir="rtl"] .page,html[dir="rtl"] .page-header,html[dir="rtl"] .sec-title{text-align:right}
+html[dir="rtl"] table th,html[dir="rtl"] table td{text-align:right}
+html[dir="rtl"] table th,html[dir="rtl"] table td,html[dir="rtl"] .kpi-val,
+html[dir="rtl"] .num,html[dir="rtl"] .mono{unicode-bidi:plaintext}
+html[dir="rtl"] .topbar-actions{flex-direction:row-reverse}
+html[dir="rtl"] .page-header .header-btn-group{justify-content:flex-start}
+html[dir="rtl"] .blk-date-bar,html[dir="rtl"] .blk-sel-actions{direction:rtl}
+
+/* the language chip shows the target language, so it needs no extra width */
+#langChip .lang-lbl{min-width:44px;text-align:center}
+
+@media (prefers-reduced-motion: reduce){
+  #globalBackdrop::before,.v2-shape{animation:none!important}
+}
+
+/* ─────────── the light ground must win on every page, including the dashboard ─────────── */
+body{background:var(--v2-paper)!important}
+body:not(.xd-on) .content{background:transparent!important}
+/* ═══ the Dashboard page is frozen exactly as he uploaded it ═══ */
+body.xd-on{background:#061331!important}
+body.xd-on #globalBackdrop{background:linear-gradient(160deg,#0a1f4d 0%,#071636 55%,#061331 100%)!important}
+body.xd-on #globalBackdrop::before{display:none!important}
+body.xd-on .v2-grid,body.xd-on .v2-shape{display:none!important}
+body.xd-on .content{background:#061331!important}
+body.xd-on .topbar{background:linear-gradient(100deg,#081C33 0%,#0F3357 46%,#0E6B84 100%)!important}
+body.xd-on .sidebar{background:linear-gradient(180deg,#0A2240 0%,#0D2B4E 42%,#081B33 100%)!important}
+#appShell{background:transparent}
+
+/* the Blocks Warehouse hero bar joins the same family instead of the rainbow gradient */
+#page-blocks .blk-hero{
+  background:linear-gradient(118deg,#0A2240 0%,#10395F 44%,#0E7490 100%)!important;
+  background-size:100% 100%!important;
+  animation:none!important;
+  box-shadow:0 14px 34px rgba(6,22,44,.22)!important;
+}
+#page-blocks .blk-hero::after{opacity:.7}
+
+/* softer colour field: the blur is a ground, not a decoration */
+body:not(.xd-on) #globalBackdrop::before{opacity:.95}
+
+/* ─────────── RTL: the rail slides in from the right edge ─────────── */
+@media screen and (min-width:901px){
+  html[dir="rtl"] .sidebar{left:auto;right:0;transform:translateX(calc(var(--sidebar) - var(--sb-rail)))}
+  html[dir="rtl"] .sidebar:hover,html[dir="rtl"] .sidebar:focus-within{transform:translateX(0)}
+  html[dir="rtl"] .content{margin-left:0;margin-right:var(--sb-rail)}
+  html[dir="rtl"] .sidebar:hover ~ .content,
+  html[dir="rtl"] .sidebar:focus-within ~ .content{margin-right:var(--sidebar)}
+  html[dir="rtl"] .sidebar:not(:hover):not(:focus-within) .nav-item-left{transform:translateX(calc(-1 * (var(--sidebar) - var(--sb-rail))))}
+}
+
+html[dir="rtl"] .topbar::after{background:linear-gradient(270deg,var(--v2-gold) 0%,#F0C56B 18%,var(--v2-teal-2) 52%,rgba(23,162,184,0) 92%)}
+
+/* ─────────── Blocks Warehouse joins the shared ground ─────────── */
+#page-blocks::before{background-image:none!important;background-color:transparent!important}
+#page-blocks::after{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#page-blocks .blk-kpi,#page-blocks .blk-date-bar,#page-blocks .blk-form-card,
+#page-blocks .blk-card,#page-blocks .blk-preview-box,#page-blocks #blkTableSection,
+#page-blocks .blk-empty-state{
+  background:rgba(255,255,255,.80)!important;
+  border:1px solid rgba(255,255,255,.92)!important;
+  box-shadow:0 12px 30px rgba(10,34,64,.09),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(140%)!important;backdrop-filter:blur(14px) saturate(140%)!important;
+}
+#page-blocks .blk-card:hover{background:rgba(255,255,255,.90)!important}
+#page-blocks .blk-card-mid,#page-blocks .blk-stepper{background:rgba(241,246,251,.85)!important;border-color:rgba(10,34,64,.08)!important}
+#page-blocks .blk-date-bar .fi,#page-blocks .blk-date-bar .btn-outline{background:#fff!important;border-color:rgba(10,34,64,.12)!important}
+
+/* ═══ Arabic mode must not re-flow the frozen Dashboard page ═══
+   His analytics panel was built for LTR (the globe sits top-right, the filters
+   carry a 130px right margin, the title has no wrap). The shell mirrors around
+   it; the panel itself keeps its own direction so it renders exactly as his file. */
+html[dir="rtl"] #page-dashboard{direction:ltr}
+html[dir="rtl"] #page-dashboard .xd-wrap{direction:ltr;text-align:left}
+
+/* ═══ round 3 · the two contrast gaps the Arabic pass exposed ═══ */
+/* 1. his band titles were white because the strip behind them was coloured;
+      on the shared light ground the strip is gone, so the titles take ink. */
+.section-card-header h3,.section-card-header h3 *,
+.section-card-header h4,.section-card-header h4 *,
+.tbl-head h3,.tbl-head h3 *{color:#0b2545!important;-webkit-text-fill-color:#0b2545!important;text-shadow:none!important}
+
+/* 2. two pages were missing the blue column band, leaving white headers on a white card */
+#page-orders-pillows table thead tr,#page-smartorder table thead tr{
+  background:linear-gradient(90deg,#1e3a8a 0%,#2563eb 22%,#3b82f6 45%,#1d4ed8 70%,#1e3a8a 100%)!important;
+  background-size:200% 100%!important;animation:fxShift 26s linear infinite!important;
+  border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)!important}
+#page-orders-pillows table thead th,#page-smartorder table thead th{
+  background:transparent!important;background-image:none!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:900!important;
+  border:0!important;border-right:1px solid rgba(255,255,255,.42)!important;border-bottom:0!important;box-shadow:none!important}
+#page-orders-pillows table thead tr th:last-child,#page-smartorder table thead tr th:last-child{border-right:0!important}
+
+/* 3. the grade pills on Blocks Warehouse kept white type on a pale pill */
+#page-blocks .blk-grade-pill{color:#0b2545!important;-webkit-text-fill-color:#0b2545!important}
+/* his white-on-colour band titles are scoped with an id, so the override must carry one too */
+#page-orderrequest .section-card-header h3,#page-orderrequest .section-card-header h3 *,
+#page-tracking .section-card-header h3,#page-tracking .section-card-header h3 *{
+  color:#0b2545!important;-webkit-text-fill-color:#0b2545!important;text-shadow:none!important}
+
+</style>
+<script id="v2Fixes">
+/* ═══════════════════════════════════════════════════════════════════════
+   V2 · SHELL FIXES
+   1. the background's moving shapes (the CSS blur needs something to move)
+   2. one accent colour per page, so the frame stays the same and the page
+      still has its own identity
+   3. the background-change button is re-armed on every page, not only the
+      one the portal happened to open on
+   4. the Dashboard page is left exactly as he uploaded it - nothing here
+      touches it
+   ═══════════════════════════════════════════════════════════════════════ */
+(function () {
+  var ACCENTS = {
+    dashboard: ['#0E7490', '#17A2B8'],
+    clients: ['#1D4ED8', '#3B82F6'],
+    clientrequests: ['#7C3AED', '#8B5CF6'],
+    quotation: ['#B45309', '#D97706'],
+    orderrequest: ['#0369A1', '#0EA5E9'],
+    myorder: ['#0F766E', '#14B8A6'],
+    smartorder: ['#6D28D9', '#8B5CF6'],
+    orders: ['#1D4ED8', '#60A5FA'],
+    'orders-foam': ['#1D4ED8', '#60A5FA'],
+    'orders-mattress': ['#7C3AED', '#A78BFA'],
+    'orders-pillows': ['#047857', '#34D399'],
+    production: ['#B45309', '#F59E0B'],
+    packing: ['#0E7490', '#22D3EE'],
+    completeshipment: ['#C2410C', '#FB923C'],
+    recordorder: ['#047857', '#10B981'],
+    blocks: ['#0E7490', '#17A2B8'],
+    messages: ['#BE123C', '#F43F5E'],
+    users: ['#6D28D9', '#A855F7'],
+    tracking: ['#0E7490', '#22D3EE'],
+    neworder: ['#15803D', '#22C55E']
+  };
+
+  function paintShapes() {
+    var gb = document.getElementById('globalBackdrop');
+    if (!gb || gb.dataset.v2 === '1') return;
+    gb.dataset.v2 = '1';
+    var grid = document.createElement('div');
+    grid.className = 'v2-grid';
+    var ring = document.createElement('div');
+    ring.className = 'v2-shape v2-shape-ring';
+    var band = document.createElement('div');
+    band.className = 'v2-shape v2-shape-band';
+    gb.insertBefore(band, gb.firstChild);
+    gb.insertBefore(ring, gb.firstChild);
+    gb.appendChild(grid);
+  }
+
+  function setAccent(id) {
+    var a = ACCENTS[id] || ACCENTS.dashboard;
+    document.documentElement.style.setProperty('--v2-accent', a[0]);
+    document.documentElement.style.setProperty('--v2-accent-2', a[1]);
+    document.body.dataset.v2pg = id || '';
+  }
+
+  function armBackgroundButton(id) {
+    try { if (typeof window.__pbpSync === 'function') window.__pbpSync(id); } catch (e) { }
+  }
+
+  function onPage(id) {
+    if (!id) return;
+    setAccent(id);
+    armBackgroundButton(id);
+  }
+
+  /* the dashboard and the tables rewrite their own labels after a render; translate the last write */
+  function retranslateAfter(names) {
+    names.forEach(function (n) {
+      var f = window[n];
+      if (typeof f !== 'function' || f.__v2wrapped) return;
+      var wrapped = function () {
+        var out = f.apply(this, arguments);
+        setTimeout(function () { try { window.__v2Retranslate && window.__v2Retranslate(); } catch (e) { } }, 0);
+        return out;
+      };
+      wrapped.__v2wrapped = true;
+      window[n] = wrapped;
+      try { eval(n + ' = window[n]'); } catch (e) { }
+    });
+  }
+  function boot() {
+    retranslateAfter(['xdRender', 'updateDashboard', 'renderAllTables', 'renderBlocksWarehouse', 'fillCountries']);
+    paintShapes();
+    var active = document.querySelector('.page.active');
+    var id = active ? active.id.replace('page-', '') : 'dashboard';
+    onPage(id);
+    /* goPage is the single door every navigation goes through */
+    if (typeof window.goPage === 'function' && !window.__v2GoHooked) {
+      window.__v2GoHooked = true;
+      var orig = window.goPage;
+      window.goPage = function (id2) {
+        var out = orig.apply(this, arguments);
+        try { onPage(id2); } catch (e) { }
+        return out;
+      };
+      try { goPage = window.goPage; } catch (e) { }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+<script id="v2I18n">
+/* ═══════════════════════════════════════════════════════════════════════
+   V2 · ARABIC MODE
+   The العربية button flips the whole shell to RTL (sidebar to the right) and
+   translates the interface vocabulary through one dictionary below.
+   Only exact interface strings are replaced, so client names, order numbers,
+   amounts and dates stay exactly as the data has them.
+   ═══════════════════════════════════════════════════════════════════════ */
+(function () {
+  var DICT = {
+    /* ── sidebar / shell ── */
+    "Export Operations": "عمليات التصدير",
+    "Dashboard": "الرئيسية",
+    "Clients data": "بيانات العملاء",
+    "Order Request": "طلب أوردر",
+    "My Order": "أوردراتي",
+    "Quotation": "عروض الأسعار",
+    "Smart Order": "الأوردر الذكي",
+    "Orders": "الأوردرات",
+    "Foam": "إسفنج",
+    "Mattress": "مراتب",
+    "Pillows": "مخدات",
+    "Production": "الإنتاج",
+    "Record Order Online": "تسجيل أوردر أونلاين",
+    "Shipment Tracking": "تتبع الشحنة",
+    "New Order": "أوردر جديد",
+    "Packing list": "قائمة التعبئة",
+    "Complete Shipment Details": "بيانات الشحنة الكاملة",
+    "Messages": "الرسائل",
+    "User management": "إدارة المستخدمين",
+    "Other Pages": "صفحات أخرى",
+    "Google Drive Backup": "نسخة Google Drive",
+    "Sync to Drive Now": "مزامنة مع Drive الآن",
+    "Developed By :": "تم التطوير بواسطة :",
+    "Build S3 · Fast Sync": "إصدار S3 · مزامنة سريعة",
+    "Global Export Portal": "بوابة التصدير العالمية",
+    "Foam Industries Co.": "شركة صناعات الفوم",
+    "Foam Industries Export": "صناعات الفوم للتصدير",
+    "Client Chat": "شات العملاء",
+    "Online": "متصل",
+    "Offline": "غير متصل",
+    "Logout": "خروج",
+    "Online · Auto-Sync (10s)": "متصل · مزامنة تلقائية (10 ث)",
+    "Synced with Google Drive & Email Audit": "متزامن مع Google Drive ومراجعة الإيميل",
+
+    /* ── page headers ── */
+    "Interactive analytics for clients, exported Foam, Mattress & Plastic quantities (KG), and shipments.":
+      "تحليل تفاعلي للعملاء وكميات الإسفنج والمراتب والبلاستيك المصدَّرة (كجم) والشحنات.",
+    "Manage international client accounts, first registration dates, order statements, and Excel/PDF exports.":
+      "إدارة حسابات العملاء الدوليين وتواريخ أول تسجيل وبيانات الأوردرات وتصدير Excel و PDF.",
+    "Control team access roles and page-level permissions across the export portal.":
+      "تحكم في أدوار الفريق وصلاحيات كل صفحة في بوابة التصدير.",
+    "Manage Foam export purchase orders (FORD-YYYY-001).": "إدارة أوردرات تصدير الإسفنج (FORD-YYYY-001).",
+    "Manage Mattress export purchase orders (MORD-YYYY-001).": "إدارة أوردرات تصدير المراتب (MORD-YYYY-001).",
+    "Manage full client shipment records.": "إدارة سجلات شحنات العملاء بالكامل.",
+    "Pillows export orders — saved in Google Sheets (sheet \"Pillows\") and Google Drive (FOAM_INDUSTRIES/Pillows).":
+      "أوردرات تصدير المخدات — محفوظة في Google Sheets (شيت Pillows) و Google Drive (FOAM_INDUSTRIES/Pillows).",
+    "Orders on the factory floor: progress and production status (45% Foam Production, 68% Container Loading).":
+      "الأوردرات على أرض المصنع: التقدم وحالة الإنتاج (45% إنتاج الإسفنج، 68% تحميل الحاوية).",
+    "Interactive progress bar and animated foam factory logistics across Production, Loading, and Shipping.":
+      "شريط تقدم تفاعلي وحركة لوجستيات المصنع بين الإنتاج والتحميل والشحن.",
+    "Messages, Live Client Chat & Alerts": "الرسائل وشات العملاء المباشر والتنبيهات",
+    "Live Client Chat": "شات العملاء المباشر",
+    "Direct real-time client messaging & file sharing.": "مراسلة العملاء ومشاركة الملفات في الوقت الحقيقي.",
+    "Chat live with clients in real time and monitor email alerts.": "تواصل مع العملاء مباشرة وتابع تنبيهات الإيميل.",
+    "Submit your quotation directly or send your order specs instantly via WhatsApp.":
+      "اطلب عرض سعر مباشرة أو ابعت مواصفات أوردرك فوراً على واتساب.",
+
+    /* ── dashboard ── */
+    "Export Analytics": "تحليلات التصدير",
+    "Foam - Mattresses - Pillows": "إسفنج - مراتب - مخدات",
+    "All Countries": "كل الدول",
+    "All clients": "كل العملاء",
+    "All years": "كل السنوات",
+    "All months": "كل الشهور",
+    "Total Clients": "إجمالي العملاء",
+    "Total Foam": "إجمالي الإسفنج",
+    "Total Mattress": "إجمالي المراتب",
+    "Total Pillows": "إجمالي المخدات",
+    "Total Plastic": "إجمالي البلاستيك",
+    "Total Quantity": "إجمالي الكميات",
+    "Export Countries": "دول التصدير",
+    "Total Export Value": "إجمالي قيمة التصدير",
+    "registered": "مسجل",
+    "registered clients": "عميل مسجل",
+    "from registered clients": "من العملاء المسجلين",
+    "Products Performance": "أداء المنتجات",
+    "Export Markets": "أسواق التصدير",
+    "Share of Products": "توزيع المنتجات",
+    "Monthly Export Trend": "اتجاه التصدير الشهري",
+    "Key Insights": "أهم الملاحظات",
+    "Value": "القيمة",
+    "Tons": "طن",
+    "share of export quantity": "نسبة من كمية التصدير",
+    "share of registered clients": "نسبة من العملاء المسجلين",
+    "Loading world map…": "جارٍ تحميل خريطة العالم…",
+    "Clients by region": "العملاء حسب المنطقة",
+    "Active accounts by region": "الحسابات النشطة حسب المنطقة",
+    "Global": "عالمي",
+    "Clients export breakdown (KG)": "تفصيل تصدير العملاء (كجم)",
+    "Customer": "العميل",
+    "Contact": "التواصل",
+    "Last order": "آخر أوردر",
+    "Export Qty (KG)": "كمية التصدير (كجم)",
+    "Total 2026 volume (KG)": "إجمالي حجم 2026 (كجم)",
+    "1 US Dollar equals:": "1 دولار أمريكي يساوي:",
+    "Save rates": "حفظ الأسعار",
+    "Currency rates · أسعار العملات": "أسعار العملات",
+
+    /* ── tables / columns ── */
+    "Order No.": "رقم الأوردر",
+    "Order No": "رقم الأوردر",
+    "Order number": "رقم الأوردر",
+    "Client": "العميل",
+    "Clients": "العملاء",
+    "Client name": "اسم العميل",
+    "Client name *": "اسم العميل *",
+    "Country": "الدولة",
+    "Country *": "الدولة *",
+    "Mobile": "الموبايل",
+    "Email": "الإيميل",
+    "Status": "الحالة",
+    "Actions": "إجراءات",
+    "Actions (View / Edit / Del / Packing)": "إجراءات (عرض / تعديل / حذف / تعبئة)",
+    "Export date": "تاريخ التصدير",
+    "Export Date": "تاريخ التصدير",
+    "VAT No.": "الرقم الضريبي",
+    "Contact person": "مسؤول التواصل",
+    "Contact Person :": "مسؤول التواصل :",
+    "Plastic KG": "بلاستيك (كجم)",
+    "Plastic Weight (KG)": "وزن البلاستيك (كجم)",
+    "Unit price": "سعر الوحدة",
+    "Shipping cost": "تكلفة الشحن",
+    "Address": "العنوان",
+    "Address :": "العنوان :",
+    "Destination": "الوجهة",
+    "Destination country": "دولة الوجهة",
+    "KG": "كجم",
+    "kg": "كجم",
+    "Foam KG": "إسفنج (كجم)",
+    "Mattress KG": "مراتب (كجم)",
+    "Pillow KG": "مخدات (كجم)",
+    "Plastic KG (optional)": "بلاستيك (كجم) — اختياري",
+    "Foam KG (optional)": "إسفنج (كجم) — اختياري",
+    "Pieces": "قطع",
+    "Qty": "الكمية",
+    "Amount": "المبلغ",
+    "Currency": "العملة",
+    "Date": "التاريخ",
+    "Notes": "ملاحظات",
+    "Type": "النوع",
+    "Weight": "الوزن",
+    "Density": "الكثافة",
+    "Density kg/m³": "الكثافة كجم/م³",
+    "Colour": "اللون",
+    "Length (cm)": "الطول (سم)",
+    "Width": "العرض",
+    "Width (cm)": "العرض (سم)",
+    "Thickness (mm)": "السُمك (مم)",
+    "No. of Sheets": "عدد الألواح",
+    "No. of Rolls": "عدد اللفات",
+    "Sheets / Rolls": "ألواح / لفات",
+    "Package No.": "رقم الباكدج",
+    "Progress": "التقدم",
+    "Region": "المنطقة",
+    "Year": "السنة",
+    "Item": "الصنف",
+    "Price": "السعر",
+    "Subtotal": "الإجمالي الفرعي",
+    "Total": "الإجمالي",
+    "Net Weight": "الوزن الصافي",
+    "Gross Weight": "الوزن القائم",
+    "Description": "الوصف",
+    "Dimensions": "المقاسات",
+    "Delivery Date": "تاريخ التسليم",
+    "Request Date": "تاريخ الطلب",
+    "Order date": "تاريخ الأوردر",
+    "Order Status": "حالة الأوردر",
+    "Order Type": "نوع الأوردر",
+    "Order value": "قيمة الأوردر",
+    "Order ref.": "مرجع الأوردر",
+    "Shipment Stage": "مرحلة الشحنة",
+    "Stage": "المرحلة",
+    "Code": "الكود",
+    "Password": "كلمة المرور",
+    "Username": "اسم المستخدم",
+    "Job title": "المسمى الوظيفي",
+    "Last Modified": "آخر تعديل",
+    "Document Status": "حالة المستند",
+    "Active": "نشط",
+    "Inactive": "غير نشط",
+    "First Registered": "أول تسجيل",
+    "First registered": "أول تسجيل",
+    "Current users — 3": "المستخدمون الحاليون — 3",
+    "Page permissions": "صلاحيات الصفحات",
+    "Read only": "قراءة فقط",
+    "Read + write": "قراءة وكتابة",
+    "Full control": "تحكم كامل",
+    "All above + edit, update, and delete existing records": "كل ما سبق + تعديل وتحديث وحذف السجلات",
+    "Save permissions": "حفظ الصلاحيات",
+    "Add new user": "إضافة مستخدم جديد",
+    "Add user": "إضافة مستخدم",
+    "Save user": "حفظ المستخدم",
+    "Add client": "إضافة عميل",
+    "Add new client": "إضافة عميل جديد",
+    "Save client": "حفظ العميل",
+    "Save client data": "حفظ بيانات العميل",
+    "Company Name *": "اسم الشركة *",
+    "Client Full Name *": "اسم العميل بالكامل *",
+    "Email Address *": "البريد الإلكتروني *",
+    "Mobile / WhatsApp *": "الموبايل / واتساب *",
+    "Destination Country / Port": "دولة / ميناء الوصول",
+    "City / Destination Port": "المدينة / ميناء الوصول",
+
+    /* ── statuses ── */
+    "Pending": "قيد الانتظار",
+    "In production": "قيد الإنتاج",
+    "Production": "الإنتاج",
+    "Ready": "جاهز",
+    "Shipped": "تم الشحن",
+    "Delivered": "تم التسليم",
+    "Completed": "مكتمل",
+    "Complete": "مكتمل",
+    "Order Confirmed": "تم تأكيد الأوردر",
+    "Submitted": "تم الإرسال",
+    "Scheduled": "مجدول",
+    "New": "جديد",
+    "None": "لا شيء",
+    "All statuses": "كل الحالات",
+    "All Types (Foam & Mattress)": "كل الأنواع (إسفنج ومراتب)",
+    "All Regions": "كل المناطق",
+    "All Clients": "كل العملاء",
+
+    /* ── buttons / actions ── */
+    "Save": "حفظ",
+    "Save setting": "حفظ الإعداد",
+    "Save Data": "حفظ البيانات",
+    "Save details": "حفظ البيانات",
+    "Save pricing": "حفظ الأسعار",
+    "Cancel": "إلغاء",
+    "Reset": "إرجاع",
+    "Reset Form": "تفريغ النموذج",
+    "Delete": "حذف",
+    "Delete Order": "حذف الأوردر",
+    "Close": "إغلاق",
+    "Add item": "إضافة صنف",
+    "Add line": "إضافة سطر",
+    "Add product": "إضافة منتج",
+    "Refresh": "تحديث",
+    "Search": "بحث",
+    "Select all": "تحديد الكل",
+    "Upload File": "رفع ملف",
+    "Browse File": "اختيار ملف",
+    "Download PDF": "تحميل PDF",
+    "Download Excel": "تحميل Excel",
+    "Download XLSX": "تحميل XLSX",
+    "Export PDF": "تصدير PDF",
+    "Export Excel": "تصدير Excel",
+    "Print Preview": "معاينة الطباعة",
+    "Send": "إرسال",
+    "Send to client": "إرسال للعميل",
+    "Send request": "إرسال الطلب",
+    "Send code": "إرسال الكود",
+    "Update status": "تحديث الحالة",
+    "UPDATE STATUS": "تحديث الحالة",
+    "Modify": "تعديل",
+    "Modify Order": "تعديل الأوردر",
+    "Remove": "حذف",
+    "Clear": "تفريغ",
+    "Generate": "إنشاء",
+    "Attach": "إرفاق",
+    "Dismiss": "تجاهل",
+    "Retry now": "إعادة المحاولة",
+    "Change password": "تغيير كلمة المرور",
+    "Reset Password": "إعادة تعيين كلمة المرور",
+    "Forget Password · نسيت كلمة المرور؟": "نسيت كلمة المرور؟",
+    "Back to sign in": "رجوع لتسجيل الدخول",
+    "Take Photo (Camera)": "تصوير (الكاميرا)",
+    "Settings": "الإعدادات",
+    "Home": "الرئيسية",
+    "Other": "أخرى",
+    "From": "من",
+    "To": "إلى",
+    "English": "English",
+    "Arabic": "العربية",
+
+    "View data, download reports, and monitor assigned pages": "عرض البيانات وتحميل التقارير ومتابعة الصفحات المسموح بها",
+    "View, download, and add/upload new records in assigned pages": "عرض وتحميل وإضافة ورفع سجلات جديدة في الصفحات المسموح بها",
+    "All above + edit, update, and delete existing records": "كل ما سبق + تعديل وتحديث وحذف السجلات الحالية",
+    "Order settings (admin)": "إعدادات الأوردرات (أدمن)",
+    "Order Request Showcase Photos & Moving Bar (admin)": "صور طلب الأوردر والشريط المتحرك (أدمن)",
+    "Add User": "إضافة مستخدم",
+    "Save Showcase & Bar Texts": "حفظ صور العرض ونصوص الشريط",
+    "Upload Image 1": "رفع الصورة 1",
+    "Upload Image 2": "رفع الصورة 2",
+    "Moving Bar Text 1": "نص الشريط 1",
+    "Moving Bar Text 2": "نص الشريط 2",
+    "Moving Bar Text 3": "نص الشريط 3",
+    "Moving Bar Text 4": "نص الشريط 4",
+    "Foam Showcase Image 1": "صورة عرض الإسفنج 1",
+    "Foam Showcase Image 2": "صورة عرض الإسفنج 2",
+    "Report Email (inventory reports)": "إيميل التقارير (تقارير المخزن)",
+    "Blocks reports (Email)": "تقارير البلوكات (إيميل)",
+    "Blocks reports (WhatsApp)": "تقارير البلوكات (واتساب)",
+    "Next Foam Order No.": "رقم أوردر الإسفنج التالي",
+    "Next Mattress Order No.": "رقم أوردر المراتب التالي",
+    "Next Quotation Foam Number": "رقم عرض سعر الإسفنج التالي",
+    "Next Quotation Mattress Number": "رقم عرض سعر المراتب التالي",
+    "Next Request Order Number": "رقم طلب الأوردر التالي",
+    "Next Complete Order No.": "رقم الشحنة الكاملة التالي",
+    "SORD · Next Smart Order No.": "رقم الأوردر الذكي التالي",
+    "SSORD · Next Client Smart Order No.": "رقم أوردر العميل الذكي التالي",
+    "WhatsApp number": "رقم الواتساب",
+    "Send report · Email": "إرسال التقرير · إيميل",
+    "Send report · WhatsApp": "إرسال التقرير · واتساب",
+    "Last: None": "آخر: لا شيء",
+
+    /* ── months ── */
+    "January": "يناير", "February": "فبراير", "March": "مارس", "April": "أبريل",
+    "May": "مايو", "June": "يونيو", "July": "يوليو", "August": "أغسطس",
+    "September": "سبتمبر", "October": "أكتوبر", "November": "نوفمبر", "December": "ديسمبر",
+
+    /* ── empty states / misc ── */
+    "No orders yet.": "لا توجد أوردرات بعد.",
+    "No saved quotations yet.": "لا توجد عروض أسعار محفوظة بعد.",
+    "No client order requests yet.": "لا توجد طلبات أوردر من العملاء بعد.",
+    "No complete shipment details saved yet.": "لا توجد بيانات شحنات محفوظة بعد.",
+    "No online orders recorded yet.": "لا توجد أوردرات أونلاين مسجلة بعد.",
+    "No file selected": "لم يتم اختيار ملف",
+    "Loading…": "جارٍ التحميل…",
+    "Loading Container...": "جارٍ تحميل الحاوية...",
+    "Search by FORD, MORD, RORD, or CORD order number.": "ابحث برقم أوردر FORD أو MORD أو RORD أو CORD.",
+    "Swipe the table left / right to see all columns": "اسحب الجدول يميناً أو يساراً لرؤية كل الأعمدة",
+    "Hover or tap any month for the full breakdown": "مرّر على أي شهر لعرض التفصيل الكامل",
+    "Orders — 0 total": "الأوردرات — 0 إجمالي",
+    "Total Order Requests": "إجمالي طلبات الأوردر",
+    "Orders Summary": "ملخص الأوردرات",
+    "Registered clients": "العملاء المسجلون",
+    "Order via WhatsApp": "اطلب عبر واتساب",
+    "Chat on WhatsApp": "تواصل على واتساب",
+    "Talk to Staff": "تحدث مع الفريق",
+    "Instant price": "سعر فوري",
+    "Order Statement / Item Summary (بيان الأوردر)": "بيان الأوردر",
+    "Save & Sync (Sheets + Drive PDF & Excel)": "حفظ ومزامنة (Sheets + Drive PDF و Excel)",
+    "Save · Sheets & Drive": "حفظ · Sheets و Drive",
+    "Save Price · Sheets & Drive": "حفظ السعر · Sheets و Drive",
+    "Auto-synced · Google Sheets & Drive": "مزامنة تلقائية · Google Sheets و Drive",
+    "Save to Packing (PDF & XLSM)": "حفظ في التعبئة (PDF و XLSM)",
+    "Send to Packing List ·": "إرسال إلى قائمة التعبئة ·",
+    "Request Quotation · اطلب عرض سعر": "اطلب عرض سعر",
+    "New Client Registration · تسجيل عميل جديد": "تسجيل عميل جديد"
+  };
+
+  /* the long tail: page copy, help text, dialogs, placeholders (dict_more.json) */
+  var EXTRA = { "By": "بواسطة", "ms": "مللي ثانية", "/kg": "/كجم", "AI…": "الذكاء الاصطناعي…", "Odd": "فردي", "The": "الـ", "0 kg": "0 كجم", "Baud": "معدل النقل", "Even": "زوجي", "FOAM": "إسفنج", "Flow": "التدفق", "Mode": "الوضع", "-- KG": "-- كجم", "Drive": "Drive", "Excel": "Excel", "Free:": "متاح:", "Lines": "الأسطر", "ORDER": "أوردر", "Order": "أوردر", "Paid:": "مدفوع:", "Press": "اضغط", "Users": "المستخدمون", "Year:": "السنة:", "admin": "أدمن", "/ship.": "/شحنة.", "Africa": "أفريقيا", "Blocks": "بلوكات", "Date :": "التاريخ :", "Europe": "أوروبا", "In the": "في", "Manual": "يدوي", "Parity": "التوازي", "STATUS": "الحالة", "Volume": "الحجم", "inside": "داخل", "or per": "أو لكل", "orders": "أوردرات", "B/L No.": "رقم البوليصة", "Client:": "العميل:", "Command": "الأمر", "Email :": "الإيميل :", "Germany": "ألمانيا", "New Quo": "عرض سعر جديد", "ORD NO.": "رقم الأوردر", "Packing": "التعبئة", "Quo PDF": "عرض PDF", "Re-read": "إعادة القراءة", "pillows": "مخدات", "0 orders": "0 أوردر", "BL No: —": "رقم البوليصة: —", "COM port": "منفذ COM", "CORD NO.": "رقم الشحنة", "CORD No.": "رقم الشحنة", "Client *": "العميل *", "Coverage": "التغطية", "Exporter": "المُصدِّر", "MOBILE :": "الموبايل :", "New User": "مستخدم جديد", "Open the": "افتح", "Quo Xlsx": "عرض Xlsx", "RORD NO.": "رقم طلب الأوردر", "Re-price": "إعادة التسعير", "Requests": "الطلبات", "SORD No.": "رقم الأوردر الذكي", "Shipping": "الشحن", "VAT No :": "الرقم الضريبي :", "WhatsApp": "واتساب", "Check the": "راجع", "DOCUMENTS": "المستندات", "Data bits": "بتات البيانات", "Dimension": "المقاس", "Foam code": "كود الإسفنج", "Incoterms": "شروط التسليم (Incoterms)", "New Entry": "إدخال جديد", "Price per": "السعر لكل", "Stop bits": "بتات التوقف", "Total qty": "إجمالي الكمية", "Volume m³": "الحجم م³", "Weight kg": "الوزن كجم", "AhmeD SamY": "أحمد سامي", "Bridge URL": "رابط الجسر", "Connection": "الاتصال", "Groq first": "Groq أولاً", "INDUSTRIES": "للصناعات", "New Client": "عميل جديد", "Not saved.": "لم يتم الحفظ.", "ORDER NO :": "رقم الأوردر :", "ORDER TYPE": "نوع الأوردر", "Order File": "ملف الأوردر", "Order No :": "رقم الأوردر :", "Progress %": "نسبة التقدم %", "RORDO Code": "كود RORDO", "Recipient:": "المستلم:", "Username *": "اسم المستخدم *", "Web Site :": "الموقع :", "AI settings": "إعدادات الذكاء الاصطناعي", "Active Pkgs": "الباكدجات النشطة", "Change Logo": "تغيير اللوجو", "Drive Files": "ملفات Drive", "Foam (FORD)": "إسفنج (FORD)", "Foam Orders": "أوردرات الإسفنج", "KG exported": "كجم مصدَّرة", "Manual Save": "حفظ يدوي", "Middle East": "الشرق الأوسط", "NO OF ROLLS": "عدد اللفات", "Request No.": "رقم الطلب", "Sea Freight": "الشحن البحري", "Stable ± KG": "ثبات ± كجم", "Staff only:": "للفريق فقط:", "Update Time": "وقت التحديث", "Valid until": "صالح حتى", "68% Complete": "68% مكتمل", "AI Assistant": "المساعد الذكي", "Account Info": "بيانات الحساب", "B/L & VESSEL": "البوليصة والسفينة", "Claude first": "Claude أولاً", "Company logo": "لوجو الشركة", "EXPORT / ETA": "التصدير / الوصول", "Foam Shipped": "إسفنج تم شحنه", "Latest order": "آخر أوردر", "Min. load KG": "أقل حمولة كجم", "NO OF BLOCKS": "عدد البلوكات", "NO OF SHEETS": "عدد الألواح", "New password": "كلمة مرور جديدة", "New · SORD-…": "جديد · SORD-…", "No of Sheets": "عدد الألواح", "Package No.:": "رقم الباكدج:", "Packing Time": "وقت التعبئة", "Product name": "اسم المنتج", "REQUEST DATE": "تاريخ الطلب", "Record Order": "تسجيل أوردر", "Refresh Chat": "تحديث الشات", "Report Scope": "نطاق التقرير", "Request date": "تاريخ الطلب", "Total Orders": "إجمالي الأوردرات", "Total Sheets": "إجمالي الألواح", "foam in 2026": "إسفنج في 2026", "latest entry": "آخر إدخال", "Client report": "تقرير العميل", "Company Staff": "فريق الشركة", "Customer name": "اسم العميل", "Drive Folder:": "مجلد Drive:", "Edit client ·": "تعديل العميل ·", "Editing Order": "تعديل الأوردر", "Last frame: —": "آخر قراءة: —", "Mistral first": "Mistral أولاً", "NO OF MATTERS": "عدد المراتب", "Permissions ·": "الصلاحيات ·", "Pillow orders": "أوردرات المخدات", "Print delay s": "تأخير الطباعة ث", "Quotation No.": "رقم عرض السعر", "Smart Pricing": "التسعير الذكي", "Total foam KG": "إجمالي إسفنج كجم", "100% Delivered": "100% تم التسليم", "Latest Request": "آخر طلب", "Net / Gross KG": "صافي / قائم كجم", "New Foam Order": "أوردر إسفنج جديد", "Official Email": "الإيميل الرسمي", "PACKING REPORT": "تقرير التعبئة", "Quotation date": "تاريخ عرض السعر", "SHEETS / ROLLS": "ألواح / لفات", "Shipping Notes": "ملاحظات الشحن", "Total Gross KG": "إجمالي الوزن القائم", "Active Dispatch": "شحنات جارية", "All months 2026": "كل شهور 2026", "Company details": "بيانات الشركة", "Customer Name :": "اسم العميل :", "Download a copy": "تحميل نسخة", "Foam Production": "إنتاج الإسفنج", "Mattress (MORD)": "مراتب (MORD)", "Mattress Orders": "أوردرات المراتب", "NET WEIGHT (KG)": "الوزن الصافي (كجم)", "Order Details ·": "تفاصيل الأوردر ·", "Plastic Shipped": "بلاستيك تم شحنه", "Production Line": "خط الإنتاج", "Save Foam Order": "حفظ أوردر الإسفنج", "Total weight KG": "إجمالي الوزن كجم", "Vessel / Voyage": "السفينة / الرحلة", "Which AI to use": "أي ذكاء اصطناعي نستخدم", "all orders (KG)": "كل الأوردرات (كجم)", "no requests yet": "لا توجد طلبات بعد", "Blocks Warehouse": "Blocks Warehouse", "ChatGPT, Claude.": "ChatGPT و Claude.", "Client & Contact": "العميل والتواصل", "Confirm password": "تأكيد كلمة المرور", "Delete All Audit": "حذف كل السجل", "Importer / Buyer": "المستورد / المشتري", "Mattress Shipped": "مراتب تم شحنها", "NET / GROSS (KG)": "صافي / قائم (كجم)", "New pillow order": "أوردر مخدات جديد", "Official Website": "الموقع الرسمي", "OpenRouter first": "OpenRouter أولاً", "Order No. (Auto)": "رقم الأوردر (تلقائي)", "Pillow weight KG": "وزن المخدات كجم", "Saved Quotations": "عروض الأسعار المحفوظة", "Test Email Alert": "تجربة تنبيه الإيميل", "Total plastic KG": "إجمالي بلاستيك كجم", "What the AI read": "ما قرأه الذكاء الاصطناعي", "mattress in 2026": "مراتب في 2026", "3. Ocean Shipping": "3. الشحن البحري", "Cargo Description": "وصف البضاعة", "Command / polling": "الأمر / الاستقصاء", "Container Loading": "تحميل الحاوية", "Container loading": "تحميل الحاوية", "Country of Origin": "بلد المنشأ", "FORD (Foam Order)": "FORD (أوردر إسفنج)", "Foam Support Team": "فريق دعم الإسفنج", "GROSS WEIGHT (KG)": "الوزن القائم (كجم)", "Generates & saves": "ينشئ ويحفظ", "Gross Weight (KG)": "الوزن القائم (كجم)", "Official Registry": "السجل الرسمي", "Order date & time": "تاريخ ووقت الأوردر", "Quantity Column :": "عمود الكمية :", "Rolled Foam Sheet": "لفة إسفنج", "Rolled Foam Stock": "رصيد اللفات", "Send to Quotation": "إرسال إلى عرض السعر", "Username or email": "اسم المستخدم أو الإيميل", "Verified Exporter": "مُصدِّر معتمد", "shipments in 2026": "شحنات في 2026", "2026 Export Ledger": "سجل التصدير 2026", "= per cubic metre.": "= للمتر المكعب.", "Active Year Folder": "مجلد السنة النشط", "Consignee (Client)": "المرسل إليه (العميل)", "Date · last update": "التاريخ · آخر تحديث", "Hardware (RTS/CTS)": "الهاردوير (RTS/CTS)", "New Mattress Order": "أوردر مراتب جديد", "Online — Connected": "متصل — الاتصال يعمل", "Print package no.:": "طباعة رقم الباكدج:", "Recorded Shipments": "الشحنات المسجلة", "Saved Smart Orders": "الأوردرات الذكية المحفوظة", "Standardized order": "أوردر مُوحَّد", "Vessel / Container": "السفينة / الحاوية", "WhatsApp Scan File": "ملف واتساب ممسوح", "“What the AI read”": "«ما قرأه الذكاء الاصطناعي»", "+ Message a client…": "+ راسل عميلاً…", "15% Order Confirmed": "15% تم تأكيد الأوردر", "45% Foam Production": "45% إنتاج الإسفنج", "Active: 0 / 30 Pkgs": "النشط: 0 / 30 باكدج", "Attached Order File": "ملف الأوردر المرفق", "Continuous (stream)": "مستمر (تدفق)", "FOAM INDUSTRIES CO.": "شركة صناعات الفوم", "GitHub Models first": "GitHub Models أولاً", "Google Gemini first": "Google Gemini أولاً", "Last Request Order:": "آخر طلب أوردر:", "Next Complete Order": "رقم الشحنة الكاملة التالي", "PLASTIC WEIGHT (KG)": "وزن البلاستيك (كجم)", "Packing Year Folder": "مجلد سنة التعبئة", "Price-list currency": "عملة قائمة الأسعار", "Shipped / Delivered": "تم الشحن / تم التسليم", "Statement Generator": "منشئ البيان", "Year Folder (Drive)": "مجلد السنة (Drive)", "Your client details": "بيانات عميلك", "accepted quotations": "عروض أسعار مقبولة", "Auto-fill from Order": "تعبئة تلقائية من الأوردر", "Client Conversations": "محادثات العملاء", "Confirm new password": "تأكيد كلمة المرور الجديدة", "Consignee (Client) *": "المرسل إليه (العميل) *", "Copy To Next Package": "نسخ إلى الباكدج التالي", "Customer & Order No.": "العميل ورقم الأوردر", "Customer Excel / CSV": "إكسل / CSV العميل", "Drive Folder & Files": "مجلد وملفات Drive", "Foam Net Weight (KG)": "صافي وزن الإسفنج (كجم)", "Foam Requests (FORD)": "طلبات الإسفنج (FORD)", "Submit Order Request": "إرسال طلب الأوردر", "active factory lines": "خطوط إنتاج نشطة", "pcs · 100% delivered": "قطعة · 100% مسلّمة", "68% Container Loading": "68% تحميل الحاوية", "Auto · Sheets & Drive": "تلقائي · Sheets و Drive", "Complete Shipment No.": "رقم الشحنة الكاملة", "Create client account": "إنشاء حساب عميل", "Email Security Alerts": "تنبيهات أمان الإيميل", "How to place an order": "إزاي تعمل أوردر", "MORD (Mattress Order)": "MORD (أوردر مراتب)", "New Complete Shipment": "شحنة كاملة جديدة", "Select a conversation": "اختر محادثة", "Tons · 100% delivered": "طن · 100% مسلّمة", "WhatsApp / Text Paste": "واتساب / لصق نص", "linked to Foam Orders": "مرتبط بأوردرات الإسفنج", "Active Representative:": "المندوب النشط:", "All Registered Clients": "كل العملاء المسجلين", "Assigned automatically": "يُخصص تلقائياً", "ChatGPT (OpenAI) first": "ChatGPT (OpenAI) أولاً", "Email notifications on": "تنبيهات الإيميل مفعّلة", "Exporting Company Name": "اسم شركة التصدير", "Specifications / Notes": "المواصفات / ملاحظات", "across saved shipments": "في كل الشحنات المحفوظة", "active export accounts": "حسابات تصدير نشطة", "Add / refresh COM ports": "إضافة / تحديث منافذ COM", "Container Number & Type": "رقم ونوع الحاوية", "Estimated Arrival (ETA)": "الوصول المتوقع (ETA)", "Polyurethane Foam Block": "بلوك إسفنج بولي يوريثان", "Send Full Log via Email": "إرسال السجل الكامل بالإيميل", "page and scroll down to": "الصفحة وانزل لتحت", "— no port allowed yet —": "— لا يوجد منفذ مسموح بعد —", "Bill of Lading (B/L No.)": "بوليصة الشحن (B/L)", "Country / Mobile / Email": "الدولة / الموبايل / الإيميل", "Export Mobile / WhatsApp": "موبايل التصدير / واتساب", "Foam Order (Auto · FORD)": "أوردر إسفنج (تلقائي · FORD)", "Handwritten Photo Upload": "رفع صورة بخط اليد", "Mattress Requests (MORD)": "طلبات المراتب (MORD)", "Polyurethane Foam Blocks": "بلوكات إسفنج بولي يوريثان", "Sheets / Rolls & Weights": "ألواح / لفات وأوزان", "Shipping / Customs Notes": "ملاحظات الشحن / الجمارك", "Total Registered Clients": "إجمالي العملاء المسجلين", "resets 001 each new year": "يبدأ من 001 كل سنة", "synced in Sheets & Drive": "متزامن في Sheets و Drive", "1. Order & Client Linking": "1. ربط الأوردر بالعميل", "Client Order Requests — 0": "طلبات أوردر العملاء — 0", "Complete Order No. (CORD)": "رقم الشحنة الكاملة (CORD)", "Control · Manage · Export": "تحكم · إدارة · تصدير", "Exporting Company Details": "بيانات شركة التصدير", "High-Resilience Foam Slab": "لوح إسفنج عالي المرونة", "Order No. (FORD / MORD) *": "رقم الأوردر (FORD / MORD) *", "Packing/<Year>/<OrderNo>/": "Packing/<السنة>/<رقم الأوردر>/", "WhatsApp number (reports)": "رقم واتساب (التقارير)", "linked to Mattress Orders": "مرتبط بأوردرات المراتب", "loading & awaiting vessel": "جارٍ التحميل وفي انتظار السفينة", "Custom Cut Industrial Foam": "إسفنج صناعي مقصوص", "Direct (Chrome Web Serial)": "مباشر (Chrome Web Serial)", "PU BLOCKS • ROLLS • SHEETS": "بلوكات • لفات • ألواح", "Read & standardize with AI": "اقرأ ووحّد بالذكاء الاصطناعي", "Recorded Online Orders — 0": "الأوردرات المسجلة أونلاين — 0", "(under the quotation form).": "(تحت فورم عرض السعر).", "Foam Export Purchase Orders": "أوردرات تصدير الإسفنج", "Live Foam Shipment Tracking": "تتبع شحنات الإسفنج مباشرة", "Assigned Prefix & Order List": "البادئة وقائمة الأوردرات المخصصة", "Complete Shipments — 0 total": "الشحنات الكاملة — 0 إجمالي", "Mattress Order (Auto · MORD)": "أوردر مراتب (تلقائي · MORD)", "Order Type (for numeric No.)": "نوع الأوردر (للرقم)", "submitted from Order Request": "مُرسل من طلب الأوردر", "Client Details & Order Upload": "بيانات العميل ورفع الأوردر", "Foam Industries Export © 2026": "صناعات الفوم للتصدير © 2026", "Order Type (Auto Numbering) *": "نوع الأوردر (ترقيم تلقائي) *", "— Select order to auto-fill —": "— اختر أوردر للتعبئة التلقائية —", "3. Dates, Quantities & Weights": "3. التواريخ والكميات والأوزان", "CIF — Cost, Insurance & Freight": "CIF — التكلفة والتأمين والشحن", "Incorrect username or password.": "اسم المستخدم أو كلمة المرور غير صحيحة.", "Mattress Export Purchase Orders": "أوردرات تصدير المراتب", "Automated Email Security Monitor": "مراقب أمان الإيميل التلقائي", "Blocks Warehouse — Sponge Blocks": "Blocks Warehouse — Sponge Blocks", "Disorganized client spreadsheets": "ملفات عملاء غير منظمة", "Tons · Foam + Mattress + Pillows": "طن · إسفنج + مراتب + مخدات", "Factory & Industrial Zone Address": "عنوان المصنع والمنطقة الصناعية", "for download on the Packing page.": "للتحميل في صفحة التعبئة.", "registered in Google Sheet (Foam)": "مسجل في Google Sheet (إسفنج)", "turns the order into a quotation.": "يحول الأوردر إلى عرض سعر.", "Click or Drag to Upload Order File": "اضغط أو اسحب لرفع ملف الأوردر", "Sign in with Fingerprint / Face ID": "الدخول بالبصمة / التعرف على الوجه", "Quick copy-pasted messages & quotes": "رسائل وعروض جاهزة للنسخ", "Select Existing Order (Orders Page)": "اختر أوردراً موجوداً (صفحة الأوردرات)", "WhatsApp number (with country code)": "رقم واتساب (بكود الدولة)", "How to add shipping costs and prices": "إزاي تضيف تكاليف الشحن والأسعار", "Period: All months 2026 · Page 1 of 1": "الفترة: كل شهور 2026 · صفحة 1 من 1", "Upload Order File (PO / Foam Specs) *": "رفع ملف الأوردر (PO / مواصفات) *", "registered in Google Sheet (Mattress)": "مسجل في Google Sheet (مراتب)", "Drop the photo here or click to choose": "اسحب الصورة هنا أو اضغط للاختيار", "Foam Industries Co. (Badr City, Egypt)": "شركة صناعات الفوم (مدينة بدر، مصر)", "Master Clients Directory · Page 1 of 1": "دليل العملاء الرئيسي · صفحة 1 من 1", "Create Your Order & Get Instant Pricing": "اعمل أوردرك واحصل على سعر فوري", "Paper note, workshop pad, delivery slip": "ورقة بخط اليد أو إذن تسليم", "Select a quotation from the list above.": "اختر عرض سعر من القائمة بالأعلى.", "FOAM INDUSTRIES PRODUCTION & EXPORT LINE": "خط إنتاج وتصدير صناعات الفوم", "Polyurethane Foam Blocks & Rolled Sheets": "بلوكات إسفنج بولي يوريثان ولفات", "Press Save Data to save to Sheets & Drive": "اضغط حفظ البيانات للحفظ في Sheets و Drive", "Sheets: 0 | Net: 0.00 KG | Gross: 0.00 KG": "ألواح: 0 | صافي: 0.00 كجم | قائم: 0.00 كجم", "Width (cm) × Length (cm) × Thickness (mm)": "العرض (سم) × الطول (سم) × السُمك (مم)", "WhatsApp PDF document scan or scanned page": "ملف PDF من واتساب أو صفحة ممسوحة", "Foam Industries — Global Export Portal (S3)": "صناعات الفوم — بوابة التصدير العالمية (S3)", "✅ Quotation request submitted successfully!": "✅ تم إرسال طلب عرض السعر بنجاح!", "Stage 2: Foam Roll & Block Container Loading": "المرحلة 2: تحميل لفافات وبلوكات الإسفنج", "· Logs logins, logouts, signups & new orders": "· يسجل الدخول والخروج والتسجيل والأوردرات الجديدة", "Pick a client on the left or start a new chat": "اختر عميلاً من القائمة أو ابدأ محادثة جديدة", "Upload the file or paste the text, then press": "ارفع الملف أو الصق النص ثم اضغط", "/FOAM_INDUSTRIES/Production · Packing · Orders": "/FOAM_INDUSTRIES/الإنتاج · التعبئة · الأوردرات", "Auto after last Foam Order (FORD) → Foam Orders": "تلقائي بعد آخر أوردر إسفنج (FORD) ← أوردرات الإسفنج", "Copy Item / Dimension / Qty to the next package": "نسخ الصنف / المقاس / الكمية للباكدج التالي", "box. If a number is wrong, correct it and press": "المربع. لو فيه رقم غلط صححه واضغط", "Auto — free first, switch automatically when busy": "تلقائي — الأسرع أولاً والتبديل عند الانشغال", "Gemini, OpenRouter, Groq, Mistral, GitHub Models.": "Gemini و OpenRouter و Groq و Mistral و GitHub Models.", "= for the whole shipment (e.g. a 20 ft container) ·": "= للشحنة كلها (مثلاً كونتينر 20 قدم) ·", "Choose the shipping method from the coloured cards.": "اختر طريقة الشحن من الكروت الملونة.", "Convert Customer Orders to Standardized Excel Sheet": "تحويل أوردرات العملاء إلى إكسل موحد", "Foam / Mattress Specifications / Dimensions / Notes": "مواصفات / مقاسات / ملاحظات الإسفنج والمراتب", "PDF, Excel, Word, JPG and other files are accepted.": "نقبل PDF و Excel و Word و JPG وغيرها.", "Monthly Shipments (Foam, Mattress vs Plastic) - 2026": "الشحنات الشهرية (إسفنج ومراتب مقابل بلاستيك) - 2026", "· price list & shipping cost used by Smart Order (AI)": "· قائمة الأسعار وتكلفة الشحن المستخدمة في التسعير الذكي", "2. Shipping, B/L & Container Details (Shown to Client)": "2. بيانات الشحن والبوليصة والحاوية (تظهر للعميل)", "button clears everything so you can start a new order.": "الزرار بيمسح كل حاجة عشان تبدأ أوردر جديد.", "Global Export Portal — Official Client Orders Statement": "بوابة التصدير العالمية — بيان أوردرات العميل الرسمي", "KG shipped per month · tap a month for the full breakdown": "كجم مشحونة شهرياً · اضغط على أي شهر للتفصيل", "(admin only · keys are stored on the server and never shown again)": "(للأدمن فقط · المفاتيح محفوظة على السيرفر ولا تظهر مرة أخرى)", "JPG · PNG · HEIC — you can also take a photo with the phone camera": "JPG · PNG · HEIC — وتقدر تصور بكاميرا الموبايل", "Upload your order file. An order number is assigned automatically.": "ارفع ملف الأوردر ويتم تخصيص رقم أوردر تلقائياً.", "cards, type the cost under each shipping type and choose the unit:": "الكروت، اكتب التكلفة تحت كل نوع شحن واختر الوحدة:", ". Prices are saved in Google Sheets and Drive and you get an email.": ". الأسعار بتتحفظ في Google Sheets و Drive ويوصلك إيميل.", "Foam Industries Co. · Global Export Portal · Developed By : AhmeD SamY": "شركة صناعات الفوم · بوابة التصدير العالمية · تم التطوير بواسطة : أحمد سامي", "Global Export Portal — Master All Clients Directory & Registration Report": "بوابة التصدير العالمية — الدليل الرئيسي لكل العملاء وتقرير التسجيل", "Supports PDF, XLSX, CSV, DOCX, or Images (Camera or Computer/Mobile File)": "يدعم PDF و XLSX و CSV و DOCX أو الصور (كاميرا أو ملف)", "Continuous polyurethane foaming, curing, and precision block/roll cutting.": "رغوة بولي يوريثان مستمرة، تعتيق، وتقطيع دقيق للبلوكات واللفات.", "Export departure from Egyptian port, live transit, and destination arrival.": "خروج الشحنة من الميناء المصري، الترانزيت المباشر، والوصول.", "Forklift loading of wrapped foam rolls & blocks into 40' HC export container.": "تحميل لفافات وبلوكات الإسفنج بفورك ليفت داخل كونتينر 40 قدم.", "with total quantities, foam code/density, and colour, ready for instant export.": "بإجمالي الكميات وكود وكثافة الإسفنج واللون، جاهزة للتصدير فوراً.", "AI reads the order, converts the sizes and matches each line to your price list.": "الذكاء الاصطناعي يقرأ الأوردر ويحوّل المقاسات ويطابق كل سطر مع قائمة أسعارك.", "Choose a client, prepare the quotation, then preview/print it or save it as PDF.": "اختر عميلاً، جهّز عرض السعر، ثم عاينه أو اطبعه أو احفظه PDF.", "Enter the code from the email, then choose a new password (at least 8 characters).": "أدخل الكود من الإيميل ثم اختر كلمة مرور جديدة (8 أحرف على الأقل).", ": the order gets its number, the Excel and PDF files are saved and an email is sent.": ": الأوردر بياخد رقمه وملفات Excel و PDF بتتحفظ ويتبعت إيميل.", "— correct any wrong digit / word, then press Re-read · صحّح أي رقم غلط واضغط إعادة القراءة": "— صحّح أي رقم أو كلمة غلط ثم اضغط إعادة القراءة", "No lines yet — choose a source above and press “Read & standardize with AI”, or add lines manually.": "لا توجد سطور بعد — اختر مصدراً بالأعلى واضغط «اقرأ ووحّد بالذكاء الاصطناعي» أو أضف السطور يدوياً.", "Add one or more keys. If a model is busy or stopped, the next model / company is used automatically.": "أضف مفتاحاً أو أكثر. لو الموديل مشغول أو متوقف يتم استخدام الموديل التالي تلقائياً.", "Changes appear live in Order Request (images & moving conveyor bar) and save to Google Sheets & Drive.": "التغييرات تظهر فوراً في طلب الأوردر (الصور والشريط المتحرك) وتتحفظ في Google Sheets و Drive.", "— saving will remove the old Drive files and recreate them with the exact same name & latest timestamp.": "— الحفظ سيمسح ملفات Drive القديمة وينشئها بنفس الاسم وبأحدث توقيت.", "Send the weight to the computer when it is stable (Manual mode: fills Gross / Net of the selected package)": "أرسل الوزن للكمبيوتر عند ثباته (الوضع اليدوي: يملأ القائم/الصافي للباكدج المحدد)", "Pillows export orders — saved in Google Sheets (sheet \"Pillows\") and Google Drive (FOAM_INDUSTRIES/Pillows).": "أوردرات تصدير المخدات — محفوظة في Google Sheets (شيت Pillows) و Google Drive (FOAM_INDUSTRIES/Pillows).", "Prices are calculated automatically from the price list. If you change a unit price by hand, your price is kept.": "الأسعار تُحسب تلقائياً من قائمة الأسعار. لو غيرت سعر الوحدة يدوياً، سعرك هو اللي يتطبق.", "In the products table, enter the foam code (D25…), density, colour and price, and choose whether the price is per": "في جدول المنتجات اكتب كود الإسفنج (D25…) والكثافة واللون والسعر، واختر إذا السعر لكل", "Client-submitted order requests (RORD) automatically assigned after the last Foam (FORD) or Mattress (MORD) order.": "طلبات الأوردر من العملاء (RORD) تُخصص تلقائياً بعد آخر أوردر إسفنج (FORD) أو مراتب (MORD).", "Your orders with Complete Shipment Details (CORD), B/L & vessel info, quantities, PDF/Excel files and live status.": "أوردراتك مع بيانات الشحنة الكاملة (CORD) والبوليصة والسفينة والكميات وملفات PDF/Excel والحالة المباشرة.", "Track container dimensions, net Foam & Plastic weights (KG), and shipping status (88% Sea Freight, 100% Delivered).": "تابع مقاسات الحاوية وصافي أوزان الإسفنج والبلاستيك (كجم) وحالة الشحن (88% شحن بحري، 100% تسليم).", "Choose where the order comes from: a handwritten photo, a WhatsApp PDF scan, an Excel/CSV file, or a pasted message.": "اختر مصدر الأوردر: صورة بخط اليد، ملف PDF من واتساب، ملف Excel/CSV، أو رسالة ملصوقة.", "Enter your username or the email on your account. A 6-digit code will be sent to that email, and the admin will be notified.": "أدخل اسم المستخدم أو إيميل حسابك. سيُرسل كود من 6 أرقام على هذا الإيميل وسيتم إبلاغ الأدمن.", "In Smart Order, tap a shipping card. For a container, type how many containers under the card; the cost is added to the final price.": "في الأوردر الذكي اضغط على كارت الشحن. للكونتينر اكتب عدد الكونتينرات تحت الكارت، والتكلفة تُضاف للسعر النهائي.", "Check the table: width and length in cm, thickness in mm, quantity, density and colour. A yellow line means the AI is not sure. On a phone, swipe the table left and right.": "راجع الجدول: العرض والطول بالسم، السُمك بالمم، الكمية والكثافة واللون. السطر الأصفر معناه أن الذكاء الاصطناعي غير متأكد. على الموبايل اسحب الجدول يميناً ويساراً.", "Upload your customer's handwritten order note/photo, WhatsApp scan file (PDF/image), or messy Excel sheet. Our system automatically identifies and standardizes dimensions into:": "ارفع ورقة/صورة أوردر العميل بخط اليد أو ملف واتساب (PDF/صورة) أو ملف إكسل غير منظم. النظام يتعرف على المقاسات ويوحّدها تلقائياً إلى:", "Bars": "أعمدة", "Donut": "دائري", "MM/YYYY": "شهر/سنة", "AI status": "حالة الذكاء الاصطناعي", "Full Name": "الاسم بالكامل", "Share bar": "شريط النسب", "Sync Chat": "مزامنة الشات", "Close Chat": "إغلاق الشات", "Send reply": "إرسال الرد", "Trend area": "اتجاه زمني", "Toggle Menu": "إظهار/إخفاء القائمة", "dd MMM yyyy": "يوم شهر سنة", "6-digit code": "كود من 6 أرقام", "Grouped bars": "أعمدة مجمعة", "Search order": "بحث عن أوردر", "Stacked bars": "أعمدة متراكبة", "e.g. Germany": "مثال: ألمانيا", "8+ characters": "8 أحرف على الأقل", "Email address": "البريد الإلكتروني", "Mobile number": "رقم الموبايل", "Repeat password": "تكرار كلمة المرور", "Switch language": "تغيير اللغة", "e.g. ahmed.samy": "مثال: ahmed.samy", "e.g. 18 Dec 2026": "مثال: 18 ديسمبر 2026", "e.g. DE123456789": "مثال: DE123456789", "Enter Order No...": "أدخل رقم الأوردر...", "Live Support Chat": "الدعم المباشر", "Mobile Navigation": "قائمة الموبايل", "Region chart type": "نوع رسم المناطق", "e.g. M. Schneider": "مثال: م. شنايدر", "client@company.com": "client@company.com", "Active user profile": "بيانات المستخدم النشط", "Attach file to chat": "إرفاق ملف للمحادثة", "Enter your password": "أدخل كلمة المرور", "Upload file in chat": "رفع ملف في المحادثة", "e.g. AlphaFoam GmbH": "مثال: AlphaFoam GmbH", "e.g. MAEU-948271045": "مثال: MAEU-948271045", "e.g. ahmed@foam.com": "مثال: ahmed@foam.com", "pieces × unit price": "القطع × سعر الوحدة", "reports@company.com": "reports@company.com", "Shipments chart type": "نوع رسم الشحنات", "e.g. info@client.com": "مثال: info@client.com", "Foam Showcase Photo 1": "صورة عرض الإسفنج 1", "Foam Showcase Photo 2": "صورة عرض الإسفنج 2", "OEKO-TEX Standard 100": "OEKO-TEX Standard 100", "Restore default photo": "إرجاع الصورة الافتراضية", "Show or hide password": "إظهار أو إخفاء كلمة المرور", "Open Live Support Chat": "فتح الدعم المباشر", "Search client / order…": "ابحث عن عميل / أوردر…", "e.g. Export Specialist": "مثال: أخصائي تصدير", "your username or email": "اسم المستخدم أو الإيميل", "Client Data Sync Status": "حالة مزامنة بيانات العميل", "Choose a client username": "اختر اسم مستخدم العميل", "Foam Industries Co. Logo": "لوجو شركة صناعات الفوم", "Password (8+ characters)": "كلمة المرور (8 أحرف على الأقل)", "e.g. Hamburg / Jebel Ali": "مثال: هامبورج / جبل علي", "Search SORD no. or client": "ابحث برقم SORD أو العميل", "e.g. Horizon Foam Imports": "مثال: Horizon Foam Imports", "Apply the price list again": "تطبيق قائمة الأسعار مرة أخرى", "e.g. Hamburg Port, Germany": "مثال: ميناء هامبورج، ألمانيا", "Change this page background": "تغيير خلفية هذه الصفحة", "Delivery notes, AI remarks…": "ملاحظات التسليم وملاحظات الذكاء الاصطناعي…", "Search order no. or client…": "ابحث برقم الأوردر أو العميل…", "Enter your username or email": "أدخل اسم المستخدم أو الإيميل", "e.g. Hauptstraße 12, Hamburg": "مثال: Hauptstraße 12، هامبورج", "Start new order / reset sheet": "أوردر جديد / تفريغ الشيت", "Rolled foam stock in warehouse": "رصيد اللفات في المخزن", "e.g. MV OCEAN HORIZON / V.402E": "مثال: MV OCEAN HORIZON / V.402E", "e.g. Germany, UAE, Saudi Arabia": "مثال: ألمانيا، الإمارات، السعودية", "Scale settings · إعدادات الميزان": "إعدادات الميزان", "Search a client or open the list": "ابحث عن عميل أو افتح القائمة", "Foam Industries Live Support Chat": "دعم صناعات الفوم المباشر", "Live Internet Connectivity Status": "حالة الاتصال بالإنترنت", "Search FORD / order no. or client…": "ابحث برقم FORD أو الأوردر أو العميل…", "Search MORD / order no. or client…": "ابحث برقم MORD أو الأوردر أو العميل…", "Search by order no., client, date…": "ابحث برقم الأوردر أو العميل أو التاريخ…", "Global Container Shipping Logistics": "لوجستيات شحن الحاويات العالمية", "e.g. FORD-2026-001 or MORD-2026-001": "مثال: FORD-2026-001 أو MORD-2026-001", "Active Packages Counter & Live Totals": "عداد الباكدجات النشطة والإجماليات المباشرة", "Type reply to client… (Enter to send)": "اكتب رداً للعميل… (Enter للإرسال)", "e.g. MSKU-4829104 (1 × 40' High Cube)": "مثال: MSKU-4829104 (1 × 40 قدم هاي كيوب)", "Order ref. — SORD / RORD / FORD / MORD": "مرجع الأوردر — SORD / RORD / FORD / MORD", "Save to Google Sheets and Google Drive": "الحفظ في Google Sheets و Google Drive", "Connected to the server (click to sync)": "متصل بالسيرفر (اضغط للمزامنة)", "Foam Industries Showroom & Global Export": "معرض صناعات الفوم والتصدير العالمي", "Ask AI about your orders or message staff…": "اسأل الذكاء الاصطناعي عن أوردراتك أو راسل الفريق…", "Save and download the PDF to this computer": "حفظ وتحميل PDF على هذا الجهاز", "Auto-synced with Google Sheets & Google Drive": "مزامنة تلقائية مع Google Sheets و Google Drive", "Polyurethane foam blocks stacked in warehouse": "بلوكات إسفنج بولي يوريثان في المخزن", "Search by registered mobile, email or user name": "ابحث بالموبايل أو الإيميل أو اسم المستخدم المسجل", "Search RORDO No., Order No., Customer, or specs…": "ابحث برقم RORDO أو الأوردر أو العميل أو المواصفات…", "e.g. Foam Blocks D28 / Spring Mattresses 120×200": "مثال: بلوكات D28 / مراتب سوست 120×200", "Type or select client name (e.g. AlphaFoam GmbH)…": "اكتب أو اختر اسم العميل (مثال: AlphaFoam GmbH)…", "Save and download the Excel (XLSX) to this computer": "حفظ وتحميل Excel (XLSX) على هذا الجهاز", "Enter FORD, MORD, RORD, or CORD (e.g. FORD-2026-001)": "أدخل FORD أو MORD أو RORD أو CORD (مثال: FORD-2026-001)", "Manual ↔ Automatic weighing from the scale XK3190-T9": "وزن يدوي ↔ تلقائي من الميزان XK3190-T9", "Click or drag along the bar to adjust shipment progress": "اضغط أو اسحب على الشريط لتعديل تقدم الشحنة", "Search CORD No., Order No., Client, B/L No., or Vessel…": "ابحث برقم CORD أو الأوردر أو العميل أو البوليصة أو السفينة…", "Search RORD, FORD, MORD, client, email, mobile, or file…": "ابحث بـ RORD أو FORD أو MORD أو العميل أو الإيميل أو الموبايل أو الملف…", "Connect the scale · click again to choose another COM port": "وصّل الميزان · اضغط مرة أخرى لاختيار منفذ COM آخر", "Search by ORD or RORD (e.g. ORD-2026-001 or RORD-2026-001)…": "ابحث برقم ORD أو RORD (مثال: ORD-2026-001 أو RORD-2026-001)…", "Choose what the quantity column counts: Sheets, Blocks or Matters": "اختر ما يحسبه عمود الكمية: ألواح أو بلوكات أو مراتب", "Container seal no., customs remarks, tracking notes visible to client…": "رقم سيل الحاوية وملاحظات الجمارك والتتبع الظاهرة للعميل…", "Allow another COM port (the browser asks once, then it stays in this list)": "السماح بمنفذ COM آخر (المتصفح يسأل مرة واحدة ثم يبقى في القائمة)", "Specify foam type, density, roll thickness, block dimensions, Incoterms...": "حدد نوع الإسفنج والكثافة وسُمك اللفة ومقاسات البلوك وشروط التسليم...", "e.g. High-Density Foam Blocks D28 · 500 Sheets or Bonnell Spring Mattresses 120×200": "مثال: بلوكات D28 عالية الكثافة · 500 لوح أو مراتب سوست بونيل 120×200", "Paste the customer's WhatsApp message or order text here… e.g. 200x100x5 cm D25 blue — 40 pcs 190*90*10 D30 white 25 قطعة": "الصق رسالة واتساب العميل أو نص الأوردر هنا… مثال: 200x100x5 سم D25 أزرق — 40 قطعة 190*90*10 D30 أبيض 25 قطعة", "Sent to": "أُرسل إلى", "Saved as": "تم الحفظ باسم", "Foam Team": "فريق الإسفنج", "Full Year": "السنة كاملة", "Full edit": "تعديل كامل", "View Order": "عرض الأوردر", "Attach File": "إرفاق ملف", "Company Rep": "مندوب الشركة", "Export Desk": "مكتب التصدير", "Foam Sheets": "ألواح إسفنج", "Save as PDF": "حفظ كـ PDF", "Team member": "عضو الفريق", "Year Folder": "مجلد السنة", "print delay": "تأخير الطباعة", "Copy package": "نسخ الباكدج", "Good evening": "مساء الخير", "Good morning": "صباح الخير", "Last update:": "آخر تحديث:", "Load failed:": "فشل التحميل:", "Report ready": "التقرير جاهز", "Save failed:": "فشل الحفظ:", "Select all (": "تحديد الكل (", "Send failed:": "فشل الإرسال:", "Server error": "خطأ في السيرفر", "Smart Order:": "الأوردر الذكي:", "Sync failed:": "فشل المزامنة:", "System Admin": "أدمن النظام", "Total blocks": "إجمالي البلوكات", "Unselect all": "إلغاء تحديد الكل", "Are you sure?": "متأكد؟", "Client Portal": "بوابة العميل", "Customer Name": "اسم العميل", "MADE IN EGYPT": "صنع في مصر", "Message sent.": "تم إرسال الرسالة.", "Net Weight KG": "الوزن الصافي كجم", "Not connected": "غير متصل", "Not saved yet": "لم يُحفظ بعد", "Print failed:": "فشلت الطباعة:", "Print package": "طباعة الباكدج", "Ready to Ship": "جاهز للشحن", "Request sent.": "تم إرسال الطلب.", "Reset failed:": "فشل الإرجاع:", "Saving order…": "جارٍ حفظ الأوردر…", "Total volume:": "إجمالي الحجم:", "exports value": "قيمة التصدير", "AI & Live Chat": "الذكاء الاصطناعي والدعم المباشر", "Delete failed:": "فشل الحذف:", "Delete request": "حذف الطلب", "Export Manager": "مدير التصدير", "Foam Quotation": "عرض سعر إسفنج", "Good afternoon": "طاب يومك", "Mattress Order": "أوردر مراتب", "Quotation Sent": "تم إرسال عرض السعر", "Report failed:": "فشل التقرير:", "Saving client…": "جارٍ حفظ العميل…", "Send quotation": "إرسال عرض السعر", "Showcase Image": "صورة العرض", "Smart pricing:": "التسعير الذكي:", "System Monitor": "مراقب النظام", "Upload failed:": "فشل الرفع:", "Uploading PDF…": "جارٍ رفع PDF…", "Company Support": "دعم الشركة", "Could not save:": "تعذر الحفظ:", "Could not send:": "تعذر الإرسال:", "Deleting block…": "جارٍ حذف البلوك…", "Deleting order…": "جارٍ حذف الأوردر…", "Gross Weight KG": "الوزن القائم كجم", "Making the PDF…": "جارٍ تجهيز PDF…", "Message failed:": "فشل إرسال الرسالة:", "Packing failed:": "فشلت التعبئة:", "Refresh failed:": "فشل التحديث:", "Replace failed:": "فشل الاستبدال:", "Report WhatsApp": "تقرير واتساب", "Saved Locally ✓": "تم الحفظ محلياً ✓", "Saving details…": "جارٍ حفظ البيانات…", "Unsaved changes": "تغييرات لم تُحفظ", "Workspace ready": "مساحة العمل جاهزة", "export quantity": "كمية التصدير", "send the weight": "أرسل الوزن", "✓ Pillows order": "✓ أوردر مخدات", "Download failed:": "فشل التحميل:", "EGP rate not set": "سعر الجنيه غير محدد", "EUR rate not set": "سعر اليورو غير محدد", "Message deleted.": "تم حذف الرسالة.", "No file attached": "لا يوجد ملف مرفق", "Order not saved:": "الأوردر لم يُحفظ:", "Smart Order (AI)": "الأوردر الذكي (AI)", "Transfer failed:": "فشل النقل:", "Uploading order…": "جارٍ رفع الأوردر…", "download failed:": "فشل التحميل:", "Changes requested": "مطلوب تعديلات", "Chat send failed:": "فشل إرسال الرسالة:", "Could not delete:": "تعذر الحذف:", "Delete selected (": "حذف المحدد (", "Deleting message…": "جارٍ حذف الرسالة…", "Export Specialist": "أخصائي تصدير", "Final order sent:": "تم إرسال الأوردر النهائي:", "Foam AI Assistant": "مساعد الإسفنج الذكي", "No lines to send.": "لا توجد سطور للإرسال.", "Order No. updated": "تم تحديث رقم الأوردر", "Pillows Quotation": "عرض سعر مخدات", "Saving changes...": "جارٍ حفظ التغييرات...", "Saving quotation…": "جارٍ حفظ عرض السعر…", "Client Live Chat ·": "شات العميل المباشر ·", "Could not request:": "تعذر الطلب:", "Export Coordinator": "منسق التصدير", "Export markets map": "خريطة أسواق التصدير", "Mattress Quotation": "عرض سعر مراتب", "Online · Live Sync": "متصل · مزامنة مباشرة", "Permissions saved.": "تم حفظ الصلاحيات.", "Print this package": "طباعة هذا الباكدج", "The text is empty.": "النص فارغ.", "All changes saved ✓": "تم حفظ كل التغييرات ✓", "Company logo saved.": "تم حفظ لوجو الشركة.", "Delete pillow order": "حذف أوردر المخدات", "Deleting quotation…": "جارٍ حذف عرض السعر…", "Edit pillow order ·": "تعديل أوردر المخدات ·", "Final order failed:": "فشل الأوردر النهائي:", "Invalid image file.": "ملف صورة غير صالح.", "Quotation Requested": "تم طلب عرض السعر", "Ready for New Order": "جاهز لأوردر جديد", "Save Mattress Order": "حفظ أوردر المراتب", "Saving Smart Order…": "جارٍ حفظ الأوردر الذكي…", "Choose a file first.": "اختر ملفاً أولاً.", "Could not load data:": "تعذر تحميل البيانات:", "Could not save user:": "تعذر حفظ المستخدم:", "Delete this message?": "حذف هذه الرسالة؟", "Please log in first.": "سجّل الدخول أولاً.", "Products performance": "أداء المنتجات", "Saving your version…": "جارٍ حفظ نسختك…", "Sponge Blocks Report": "تقرير بلوكات الإسفنج", "Syncing with server…": "جارٍ المزامنة مع السيرفر…", "restored to default.": "تم الرجوع للافتراضي.", "selected message(s)?": "رسالة محددة؟", "server not reachable": "السيرفر غير متاح", "All messages deleted.": "تم حذف كل الرسائل.", "Client file in Drive:": "ملف العميل في Drive:", "Client name (company)": "اسم العميل (الشركة)", "Conversation deleted.": "تم حذف المحادثة.", "Order Request (Staff)": "طلب أوردر (الفريق)", "Report archive error:": "خطأ في أرشفة التقرير:", "Saving order request…": "جارٍ حفظ طلب الأوردر…", "Trying to save again…": "محاولة حفظ أخرى…", "Uploading order file…": "جارٍ رفع ملف الأوردر…", "accepted quotations ·": "عروض أسعار مقبولة ·", "Add at least one item.": "أضف صنفاً واحداً على الأقل.", "Choose a client first.": "اختر عميلاً أولاً.", "Company Representative": "مندوب الشركة", "Could not delete user:": "تعذر حذف المستخدم:", "Deleting all messages…": "جارٍ حذف كل الرسائل…", "Enter the client name.": "أدخل اسم العميل.", "Excel download failed:": "فشل تحميل Excel:", "Mattress KG (optional)": "مراتب كجم (اختياري)", "New order: client list": "أوردر جديد: قائمة العملاء", "Online · Block deleted": "متصل · تم حذف البلوك", "Saving report contact…": "جارٍ حفظ جهة التقرير…", "Saving showcase texts…": "جارٍ حفظ نصوص العرض…", "Self-Registered Client": "عميل مسجل ذاتياً", "The sheet looks empty.": "الشيت يبدو فارغاً.", "Write a message first.": "اكتب رسالة أولاً.", "Client account created.": "تم إنشاء حساب العميل.", "Could not save pricing:": "تعذر حفظ الأسعار:", "IndexedDB not available": "التخزين المحلي غير متاح", "Please select a client.": "اختر عميلاً.", "Smart Orders refreshed.": "تم تحديث الأوردرات الذكية.", "Sponge Blocks Inventory": "جرد بلوكات الإسفنج", "Syncing Sheets & Drive…": "جارٍ مزامنة Sheets و Drive…", "Uploading packing file…": "جارٍ رفع ملف التعبئة…", "saved to Drive & Sheets": "محفوظ في Drive و Sheets", "AI & Live Support Chat ·": "الذكاء الاصطناعي والدعم المباشر ·", "Client name is required.": "اسم العميل مطلوب.", "Could not read the file.": "تعذر قراءة الملف.", "Could not read the file:": "تعذر قراءة الملف:", "Excel library not loaded": "مكتبة Excel غير محملة", "Invalid server response.": "رد غير صالح من السيرفر.", "Packing transfer failed:": "فشل نقل التعبئة:", "Pillow orders refreshed.": "تم تحديث أوردرات المخدات.", "Please enter a username.": "أدخل اسم المستخدم.", "Resetting Showcase Image": "جارٍ إرجاع صورة العرض", "Stage 0: Order Confirmed": "المرحلة 0: تم تأكيد الأوردر", "Uploading Showcase Image": "جارٍ رفع صورة العرض", "XLSX generation warning:": "تنبيه إنشاء XLSX:", "Could not delete request:": "تعذر حذف الطلب:", "Creating the final order…": "جارٍ إنشاء الأوردر النهائي…", "Draft kept on this device": "نسخة محفوظة على هذا الجهاز", "Offline · working locally": "غير متصل · العمل محلياً", "Online · Fast Live (3.5s)": "متصل · مزامنة سريعة (3.5 ث)", "Syncing Sheets & Drive...": "جارٍ مزامنة Sheets و Drive...", "Refreshing order requests…": "جارٍ تحديث طلبات الأوردر…", "Saving it as a new client…": "جارٍ حفظه كعميل جديد…", "These keys were NOT saved:": "هذه المفاتيح لم تُحفظ:", "Using the existing client.": "تم استخدام العميل الموجود.", "4. SHIPPING / CUSTOMS NOTES": "4. ملاحظات الشحن / الجمارك", "Active accounts by region ·": "الحسابات النشطة حسب المنطقة ·", "Connecting to the PC bridge": "جارٍ الاتصال بجسر الكمبيوتر", "Could not delete the order:": "تعذر حذف الأوردر:", "Could not send the request:": "تعذر إرسال الطلب:", "Could not update the order:": "تعذر تحديث الأوردر:", "Next Smart Order No. (SORD)": "رقم الأوردر الذكي التالي (SORD)", "PDF saved & status updated.": "تم حفظ PDF وتحديث الحالة.", "Unable to reach AI service.": "تعذر الوصول لخدمة الذكاء الاصطناعي.", "Add at least one line first.": "أضف سطراً واحداً على الأقل.", "Attach the order file first.": "أرفق ملف الأوردر أولاً.", "Could not prepare the Excel:": "تعذر تجهيز Excel:", "Export date cannot be empty.": "تاريخ التصدير مطلوب.", "File is too big (max 18 MB).": "الملف كبير جداً (الحد 18 ميجا).", "Foam Order No. (Auto · FORD)": "رقم أوردر الإسفنج (تلقائي · FORD)", "No connection to the server.": "لا يوجد اتصال بالسيرفر.", "Recording today's inventory…": "جارٍ تسجيل جرد اليوم…", "Reloaded the server version.": "تم تحميل نسخة السيرفر.", "Send to Packing (PDF & XLSM)": "إرسال إلى التعبئة (PDF و XLSM)", "Standard Foam Export Inquiry": "استفسار تصدير إسفنج قياسي", "The portal API is not ready.": "واجهة البوابة غير جاهزة.", "Client portal · بوابة العملاء": "بوابة العملاء", "Daily balances saved to Drive": "تم حفظ الأرصدة اليومية في Drive", "Exported Master Clients Excel": "تم تصدير إكسل العملاء الرئيسي", "Foam Industries Export Portal": "بوابة تصدير صناعات الفوم", "Unable to sync chat messages.": "تعذر مزامنة رسائل الشات.", "Your details have been saved.": "تم حفظ بياناتك.", "Building inventory report PDF…": "جارٍ تجهيز تقرير الجرد PDF…", "Building selected-date report…": "جارٍ تجهيز تقرير التاريخ المحدد…", "Could not read the image file.": "تعذر قراءة ملف الصورة.", "Could not save showcase texts:": "تعذر حفظ نصوص العرض:", "Data saved locally in browser.": "تم حفظ البيانات محلياً في المتصفح.", "Downloading from Google Drive…": "جارٍ التحميل من Google Drive…", "File size must be under 12 MB.": "حجم الملف يجب أن يكون أقل من 12 ميجا.", "Remove the selected AI key(s)?": "حذف مفاتيح الذكاء الاصطناعي المحددة؟", "All sheet data cleared & reset.": "تم تفريغ كل بيانات الشيت.", "Could not read the client data:": "تعذر قراءة بيانات العميل:", "Deleting order request & files…": "جارٍ حذف طلب الأوردر والملفات…", "No table to export on this page": "لا يوجد جدول للتصدير في هذه الصفحة", "Record Order cloud save failed:": "فشل حفظ تسجيل الأوردر على السحابة:", "Saving block to Sheets & Drive…": "جارٍ حفظ البلوك في Sheets و Drive…", "The two passwords do not match.": "كلمتا المرور غير متطابقتين.", "Auto-Saving to Sheets & Drive...": "حفظ تلقائي في Sheets و Drive...", "Email (password reset goes here)": "الإيميل (كود الاستعادة يصل هنا)", "Fingerprint setup was cancelled.": "تم إلغاء إعداد البصمة.", "Mattress Order No. (Auto · MORD)": "رقم أوردر المراتب (تلقائي · MORD)", "The client name cannot be empty.": "اسم العميل لا يمكن أن يكون فارغاً.", "message(s) could not be deleted.": "رسالة تعذر حذفها.", "uploaded to Google Drive & Site.": "تم رفعها إلى Google Drive والموقع.", "Manual Test Email Alert Triggered": "تم إرسال تنبيه إيميل تجريبي", "No .txt transcript generated yet.": "لا يوجد ملف نصي بعد.", "Paste the customer message first.": "الصق رسالة العميل أولاً.", "Saving Complete Shipment Details…": "جارٍ حفظ بيانات الشحنة الكاملة…", "Sign in with your password first.": "سجّل الدخول بكلمة المرور أولاً.", "The packing list is not ready yet": "قائمة التعبئة غير جاهزة بعد", "No sheet found in this Excel file.": "لا يوجد شيت في ملف الإكسل هذا.", "Prices updated from the price list.": "تم تحديث الأسعار من قائمة الأسعار.", "Select a client conversation first.": "اختر محادثة عميل أولاً.", "Allow pop-ups to print / save as PDF": "اسمح بالنوافذ المنبثقة للطباعة أو الحفظ PDF", "Packing file saved & status updated.": "تم حفظ ملف التعبئة وتحديث الحالة.", "Please enter your username or email.": "أدخل اسم المستخدم أو الإيميل.", "The server did not confirm the save.": "السيرفر لم يؤكد الحفظ.", "Allow pop-ups to print the quotation.": "اسمح بالنوافذ المنبثقة لطباعة عرض السعر.", "Report sent · saved in Sheets & Drive": "تم إرسال التقرير · محفوظ في Sheets و Drive", "Session expired. Please log in again.": "انتهت الجلسة. سجّل الدخول مرة أخرى.", "saved to Google Sheets, Drive & Site.": "تم الحفظ في Google Sheets و Drive والموقع.", "AI is reading the order… (up to 1 min)": "الذكاء الاصطناعي يقرأ الأوردر… (حتى دقيقة)", "Client saved in Google Sheets & Drive:": "تم حفظ العميل في Google Sheets و Drive:", "Internet connection restored (Online).": "رجع الاتصال بالإنترنت (متصل).", "The XLSM packing list is not ready yet": "ملف التعبئة XLSM غير جاهز بعد", "You do not have access to Smart Order.": "ليس لديك صلاحية الأوردر الذكي.", "Excel reader (JSZip) is not loaded yet.": "قارئ Excel غير محمل بعد.", "Online · Report saved to Drive & Sheets": "متصل · التقرير محفوظ في Drive و Sheets", "Selected report saved to Drive & Sheets": "تم حفظ التقرير المحدد في Drive و Sheets", "The last save did not reach the server.": "آخر حفظ لم يصل للسيرفر.", "No internet connection · working locally": "لا يوجد إنترنت · العمل محلياً", "Save the order first (read-only access).": "احفظ الأوردر أولاً (صلاحية قراءة فقط).", "Choose Accept, Request changes or Reject.": "اختر قبول أو طلب تعديل أو رفض.", "Could not mark the request as downloaded:": "تعذر تعليم الطلب كمُحمَّل:", "Enter an order number to see its progress": "أدخل رقم أوردر لعرض تقدمه", "Order number was already taken — saved as": "رقم الأوردر كان مستخدماً — تم الحفظ كـ", "Reply to selected client… (Enter to send)": "رد على العميل المحدد… (Enter للإرسال)", "Server took too long to answer (timeout).": "السيرفر تأخر في الرد (انتهاء المهلة).", "You have read-only access to Smart Order.": "لديك صلاحية قراءة فقط للأوردر الذكي.", "Archiving report to Google Drive & Sheets…": "جارٍ أرشفة التقرير في Google Drive و Sheets…", "Download the order file sent by the client": "تحميل ملف الأوردر المُرسل من العميل", "Foam Industries Co. — Global Export Portal": "شركة صناعات الفوم — بوابة التصدير العالمية", "Keep at least one material series visible.": "أبقِ سلسلة مادة واحدة على الأقل ظاهرة.", "Offline — waiting for internet connection.": "غير متصل — في انتظار الإنترنت.", "Please enter both Client name and Country.": "أدخل اسم العميل والدولة.", "Enter or select a Consignee (Client) first.": "أدخل أو اختر المرسل إليه (العميل) أولاً.", "Portal Security & Email Monitor Initialized": "تم تشغيل مراقب أمان البوابة والإيميل", "Switched to direct Company Staff messaging.": "تم التحويل لمراسلة فريق الشركة مباشرة.", "The file has no sheet named \"Packing List\".": "الملف لا يحتوي شيت باسم Packing List.", "The password must be at least 8 characters.": "كلمة المرور 8 أحرف على الأقل.", "Connected to the internet · live sync active": "متصل بالإنترنت · المزامنة المباشرة تعمل", "Some changes on this page are not saved yet.": "فيه تغييرات في الصفحة لم تُحفظ بعد.", "Stage 1: Foam Production & Precision Cutting": "المرحلة 1: إنتاج الإسفنج والتقطيع الدقيق", "The New order form is missing from the page.": "فورم الأوردر الجديد غير موجود في الصفحة.", "You do not have access to the Quotation page.": "ليس لديك صلاحية صفحة عروض الأسعار.", "Settings saved to Google Sheets, Drive & Site.": "تم حفظ الإعدادات في Google Sheets و Drive والموقع.", "That shipment number was just taken — saved as": "رقم الشحنة كان مستخدماً — تم الحفظ كـ", "deleted from Request Order, Orders & My Order.": "تم الحذف من طلب الأوردر والأوردرات وأوردراتي.", "left before sign-in is blocked for 15 minutes.": "محاولة متبقية قبل حظر الدخول 15 دقيقة.", "FOAM INDUSTRIES CO. — COMPLETE SHIPMENT DETAILS": "شركة صناعات الفوم — بيانات الشحنة الكاملة", "Message Company Staff directly… (Enter to send)": "راسل فريق الشركة مباشرة… (Enter للإرسال)", "Today's inventory PDF · saved to Drive & Sheets": "جرد اليوم PDF · محفوظ في Drive و Sheets", "Ask AI about your orders or say \"talk to staff\"…": "اسأل الذكاء الاصطناعي عن أوردراتك أو اكتب «talk to staff»…", "Final order — available after the client accepts": "الأوردر النهائي — بعد قبول العميل", "This cannot be undone. لا يمكن التراجع عن الحذف.": "لا يمكن التراجع عن الحذف.", "User asked to speak directly with company staff.": "المستخدم طلب التحدث مع فريق الشركة مباشرة.", "Set the WhatsApp number in User management first.": "اضبط رقم الواتساب في إدارة المستخدمين أولاً.", "Auto-save watchdog: cleared a stuck in-flight flag.": "الحفظ التلقائي: تم إصلاح حالة عالقة.", "Completed: Foam Shipment Arrived at Destination Port": "مكتمل: شحنة الإسفنج وصلت ميناء الوصول", "Completed: Foam Shipment Delivered": "مكتمل: شحنة الإسفنج تم تسليمها", "Fingerprint / Face ID check was cancelled or failed.": "تم إلغاء أو فشل التحقق بالبصمة / الوجه.", "If the account exists, a code was sent to its email.": "لو الحساب موجود تم إرسال كود على إيميله.", "Manual · the scale is only shown, nothing is written": "يدوي · الميزان للعرض فقط ولا يكتب شيئاً", "Drop the customer Excel / CSV here or click to choose": "اسحب ملف العميل Excel / CSV هنا أو اضغط للاختيار", "Start a new Smart Order? Unsaved changes will be lost.": "تبدأ أوردر ذكي جديد؟ التغييرات غير المحفوظة ستضيع.", "Your request was sent. Waiting for the admin approval.": "تم إرسال طلبك. في انتظار موافقة الأدمن.", "Ask AI about orders/clients or switch to Company Staff…": "اسأل عن الأوردرات والعملاء أو حوّل لفريق الشركة…", "Enter the code and a password of at least 8 characters.": "أدخل الكود وكلمة مرور من 8 أحرف على الأقل.", "Password changed. Please sign in with the new password.": "تم تغيير كلمة المرور. سجّل الدخول بالجديدة.", "Fingerprint / Face ID sign-in is enabled on this device.": "الدخول بالبصمة / الوجه مفعّل على هذا الجهاز.", "FOAM INDUSTRIES CO. — RECORD ORDER ONLINE (PACKING SHEET)": "شركة صناعات الفوم — تسجيل أوردر أونلاين (شيت التعبئة)", "Fill in all the fields (password: 8 characters at least).": "املأ كل الحقول (كلمة المرور 8 أحرف على الأقل).", "Please fill in all the fields (including the country).": "املأ كل الحقول (بما فيها الدولة).", "Stage 3: Vessel Departed — International Shipping": "المرحلة 3: السفينة تحركت — الشحن الدولي", "PDF document scan or scanned image": "ملف PDF أو صورة ممسوحة", "Building daily balances": "جارٍ تجهيز الأرصدة اليومية", "Building today's inventory": "جارٍ تجهيز جرد اليوم", "Continued Previous Session": "متابعة الجلسة السابقة", "Manual mode · الوضع اليدوي": "الوضع اليدوي", "Online · Live Sync (2s)": "متصل · مزامنة مباشرة (2 ث)", "Online · Saved Block #": "متصل · تم حفظ البلوك #", "Next Client Smart Order No. (SSORD)": "رقم أوردر العميل الذكي التالي (SSORD)", "Not saved:": "لم يُحفظ:", "PDF failed:": "فشل PDF:", "Pending VAT": "ضريبة معلقة", "Logo failed:": "فشل اللوجو:", "Sending your": "جارٍ إرسال", "new key(s) ·": "مفتاح جديد ·", "these orders": "هذه الأوردرات", "✅ Request No:": "✅ رقم الطلب:", "✓ Final order": "✓ الأوردر النهائي", "foam quotation": "عرض سعر إسفنج", "mattress quotation": "عرض سعر مراتب", "foam order": "أوردر إسفنج", "foam sheet": "شيت إسفنج", "mattress order": "أوردر مراتب", "order request…": "طلب أوردر…", "· order weight": "· وزن الأوردر", "Net Weight (KG)": "الوزن الصافي (كجم)", "— also deleted:": "— وتم حذف أيضاً:", "KG — printing in": "كجم — جارٍ الطباعة في", "Retrying save… (": "إعادة محاولة الحفظ… (", "m3 Total weight:": "م3 إجمالي الوزن:", "· qty from weight": "· الكمية من الوزن", "In Ocean Transit...": "في الترانزيت البحري...", "· Sending to staff…": "· جارٍ الإرسال للفريق…", "⚠ Scale read error:": "⚠ خطأ في قراءة الميزان:", "✓ Scale connected ·": "✓ الميزان متصل ·", "🆕 New Smart Order:": "🆕 أوردر ذكي جديد:", "pcs · all orders ·": "قطعة · كل الأوردرات ·", "Tons · all orders ·": "طن · كل الأوردرات ·", "copy item": "نسخ الصنف", "Delete ALL": "حذف الكل", "com port": "منفذ COM", "data bits": "بتات البيانات", "stop bits": "بتات التوقف", "last frame": "آخر قراءة", "Last frame:": "آخر قراءة:", "this order": "هذا الأوردر", "Order No:": "رقم الأوردر:", "· Order No:": "· رقم الأوردر:", "— all years": "— كل السنوات", "A client named \"": "يوجد عميل باسم \"", "A quotation for “": "عرض سعر لـ «", "\" already exists.": "\" موجود بالفعل.", "No client conversations yet.": "لا توجد محادثات عملاء بعد.", "Select a client above to start chatting.": "اختر عميلاً من الأعلى لبدء المحادثة.", "No messages yet. Ask AI about your orders or attach a file below!": "لا توجد رسائل بعد. اسأل الذكاء الاصطناعي عن أوردراتك أو أرفق ملفاً بالأسفل!", "Offline — leave a message and it will be delivered to admin.": "غير متصل — اترك رسالة وسيتم إيصالها للأدمن.", "Client conversations": "محادثات العملاء" };
+  Object.keys(EXTRA).forEach(function (k) { DICT[k] = EXTRA[k]; });
+
+  /* round 3: the status chips and file actions that stayed English on the live pages */
+  var MORE2 = {
+    "sea freight & delivered": "الشحن البحري والمسلّم",
+    "Download PDF": "تحميل PDF",
+    "Download XLSX": "تحميل XLSX",
+    "Order Confirmed": "أوردر مؤكد",
+    "Delivered": "تم التسليم",
+    "In production": "قيد الإنتاج",
+    "Shipped": "تم الشحن",
+    "Sea Freight": "الشحن البحري",
+    "Container Loading": "تحميل الحاوية",
+    "Foam Production": "إنتاج الإسفنج",
+    "Foam Loading": "تحميل الإسفنج",
+    "Waiting": "في الانتظار",
+    "Select all": "تحديد الكل",
+    "Delete All Audit": "حذف كل السجل",
+    "Write": "كتابة",
+    "Read": "قراءة",
+    "Export Sales": "مبيعات التصدير",
+    "Production Manager": "مدير الإنتاج",
+    "Accounting": "المحاسبة",
+    "Auto": "تلقائي",
+    "Added": "مضاف",
+    "Withdrawn": "مسحوب",
+    "Returned": "مرتجع",
+    "Blocks Warehouse — Sponge Blocks": "Blocks Warehouse — بلوكات إسفنج",
+    "Drop the photo here or click to choose": "اسحب الصورة هنا أو اضغط للاختيار",
+    "JPG · PNG · HEIC — you can also take a photo with the phone camera": "JPG · PNG · HEIC — تقدر كمان تصوّر بكاميرا الموبايل",
+    "Foam Industries AI & Live Support": "دعم صناعات الفوم المباشر والذكاء الاصطناعي",
+    "— Select order to auto-fill —": "— اختر أوردر لتعبئة البيانات تلقائياً —",
+    "Pc Bridge (Scale_Bridge.Py)": "جسر الكمبيوتر (Scale_Bridge.Py)",
+    "Clients by region": "العملاء حسب المنطقة",
+    "Global": "عالمي",
+    "Europe": "أوروبا",
+    "Middle East": "الشرق الأوسط",
+    "Africa": "أفريقيا",
+    "Other": "أخرى",
+    "clients": "عميل",
+    "All Clients": "كل العملاء",
+    "Foam KG": "إسفنج (كجم)",
+    "Mattress KG": "مراتب (كجم)",
+    "Plastic KG": "بلاستيك (كجم)",
+    "Download": "تحميل"
+};
+  Object.keys(MORE2).forEach(function (k) { DICT[k] = MORE2[k]; });
+
+  var MORE3 = {"Download File": "تحميل الملف", "Download Order": "تحميل الأوردر", "Packing PDF": "تعبئة PDF", "Packing XLSX": "تعبئة XLSX", "Record Order Online": "تسجيل أوردر أونلاين", "Upload": "رفع"};
+  Object.keys(MORE3).forEach(function (k) { DICT[k] = MORE3[k]; });
+
+  var MORE4 = {"AI not set · built-in reader": "الذكاء الاصطناعي غير مُفعّل · قارئ داخلي", "How to use Smart Order": "طريقة استخدام الأوردر الذكي", "Choose Foam or Mattress for its own running number": "اختر الإسفنج أو المراتب لرقم تشغيل مستقل", "MOBILE :": "موبايل :", "Email :": "إيميل :", "MOBILE": "موبايل"};
+  Object.keys(MORE4).forEach(function (k) { DICT[k] = MORE4[k]; });
+
+  var RULES = [
+    [/^All months (\d{4})$/, function (m) { return 'كل شهور ' + m[1]; }],
+    [/^(\d+) orders?$/, function (m) { return m[1] + ' أوردر'; }],
+    [/^(\d+) clients?$/, function (m) { return m[1] + ' عميل'; }],
+    [/^(\d+) pcs$/, function (m) { return m[1] + ' قطعة'; }],
+    [/^Tons · 100% delivered$/, function () { return 'طن · أوردرات مكتملة 100%'; }],
+    [/^pcs · (.*) Tons · 100% delivered$/, function (m) { return 'قطعة · ' + m[1] + ' طن · مكتملة 100%'; }],
+    [/^Tons · Foam \+ Mattress \+ Pillows$/, function () { return 'طن · إسفنج + مراتب + مخدات'; }],
+    [/^accepted quotations · (.*)$/, function (m) { return 'عروض أسعار مقبولة · ' + m[1]; }],
+    [/^Tons · all orders$/, function () { return 'طن · كل الأوردرات'; }],
+    [/^Tons · all orders · (.*) delivered$/, function (m) { return 'طن · الكل · مسلّم ' + m[1]; }],
+    [/^Tons · all orders · (.*) delivered · (.*) pcs$/, function (m) { return 'طن · الكل · مسلّم ' + m[1] + ' · ' + m[2] + ' قطعة'; }],
+    [/^pcs · all orders · (.*) Tons$/, function (m) { return 'قطعة · الكل · ' + m[1] + ' طن'; }],
+    [/^accepted quotations · (\d+)\/(\d+) · (.*)$/, function (m) { return 'عروض مقبولة · ' + m[1] + ' من ' + m[2] + ' · ' + m[3]; }],
+    [/^→ Auto to Foam Orders$/, function () { return '→ أوردرات الفوم التلقائية'; }],
+    [/^Last: (.*)$/, function (m) { return 'آخر: ' + m[1]; }],
+    [/^Period: (.*)$/, function (m) { return 'الفترة: ' + m[1]; }],
+    [/^Page (\d+) of (\d+)$/, function (m) { return 'صفحة ' + m[1] + ' من ' + m[2]; }],
+    [/^(\d+) kg$/, function (m) { return m[1] + ' كجم'; }],
+    [/^Offline — leave a message and it will be delivered to (.*)\.$/, function (m) { return 'غير متصل — اترك رسالة وسيتم إيصالها إلى ' + m[1] + '.'; }],
+    [/^Online — Connected$/, function () { return 'متصل — الاتصال يعمل'; }],
+    [/^USD \$/, function () { return 'دولار $'; }],
+    [/^EUR €/, function () { return 'يورو €'; }],
+    [/^EGP ج\.م/, function () { return 'جنيه ج.م'; }],
+    [/^(\d+)% Complete$/, function (m) { return 'مكتمل ' + m[1] + '%'; }],
+    [/^(\d+)% Sea Freight$/, function (m) { return m[1] + '% الشحن البحري'; }],
+    [/^(\d+)% Foam Production$/, function (m) { return m[1] + '% إنتاج الإسفنج'; }],
+    [/^(\d+)% Container Loading$/, function (m) { return m[1] + '% تحميل الحاوية'; }],
+    [/^(\d+)\. Foam Production$/, function (m) { return m[1] + '. إنتاج الإسفنج'; }],
+    [/^(\d+)\. Foam Loading$/, function (m) { return m[1] + '. تحميل الإسفنج'; }],
+    [/^(\d+)\. Sea Freight$/, function (m) { return m[1] + '. الشحن البحري'; }],
+    [/^(\d+)\. Container Loading$/, function (m) { return m[1] + '. تحميل الحاوية'; }],
+    [/^Orders — (\d+) total$/, function (m) { return 'الأوردرات — ' + m[1] + ' إجمالي'; }],
+    [/^Client Order Requests — (\d+)$/, function (m) { return 'طلبات العملاء — ' + m[1]; }],
+    [/^Recorded Online Orders — (\d+) of (\d+)$/, function (m) { return 'أوردرات أونلاين مسجلة — ' + m[1] + ' من ' + m[2]; }],
+    [/^Complete Shipments — (\d+) shown \((\d+) total\)$/, function (m) { return 'شحنات مكتملة — ' + m[1] + ' ظاهرة (' + m[2] + ' إجمالي)'; }],
+    [/^Current users — (\d+)$/, function (m) { return 'المستخدمون الحاليون — ' + m[1]; }],
+    [/^Full Year (\d{4})$/, function (m) { return 'سنة ' + m[1] + ' كاملة'; }],
+    [/^Client: (.+) · Period: (.*) · Page (\d+) of (\d+)$/, function (m) { return 'العميل: ' + m[1] + ' · الفترة: ' + m[2] + ' · صفحة ' + m[3] + ' من ' + m[4]; }],
+    [/^● Offline$/, function () { return '● غير متصل'; }],
+    [/^[—–-]\s*Leave a message and it will be delivered to (.+?)\.?$/, function (m) { return '— اترك رسالة وسيتم إيصالها إلى ' + m[1]; }],
+    [/^Leave a message and it will be delivered to (.+?)\.?$/, function (m) { return 'اترك رسالة وسيتم إيصالها إلى ' + m[1]; }],
+    [/^Leave a message and it will be delivered to$/, function () { return 'اترك رسالة وسيتم إيصالها إلى'; }],
+    [/^Client Synced \(#(\d+)\)$/, function (m) { return 'تمت مزامنة العميل (#' + m[1] + ')'; }],
+    [/^Not saved yet · Last save: (.*)$/, function (m) { return 'لم يُحفظ بعد · آخر حفظ: ' + m[1]; }],
+    [/^(Dash|Quot|Smart|Req|RecOrd|Ship|Track|Users):(Full|Read|Write)$/, function (m) {
+      var names = {Dash:'الرئيسية',Quot:'العروض',Smart:'الذكي',Req:'الطلبات',RecOrd:'تسجيل أوردر',Ship:'الشحنة',Track:'التتبع',Users:'المستخدمون'};
+      var lv = {Full:'كامل',Read:'قراءة',Write:'كتابة'};
+      return names[m[1]] + ': ' + lv[m[2]];
+    }]
+  ];
+
+  var LOWER = {};
+  Object.keys(DICT).forEach(function (k) { LOWER[k.toLowerCase()] = DICT[k]; });
+
+  var MODE = 'en';
+  var orig = new WeakMap();       // text node -> original english
+  var origAttr = new WeakMap();   // element -> {attr: original}
+  var ATTRS = ['placeholder', 'title', 'aria-label'];
+  var busy = false, pending = null;
+
+  function key(s) { return String(s).replace(/\s+/g, ' ').trim(); }
+  function translate(s) {
+    var k = key(s);
+    if (!k) return null;
+    if (DICT[k]) return DICT[k];
+    var lk = LOWER[k.toLowerCase()];
+    if (lk) return lk;
+    for (var i = 0; i < RULES.length; i++) {
+      var m = k.match(RULES[i][0]);
+      if (m) return RULES[i][1](m);
+    }
+    return null;
+  }
+  function wrap(original, t) {
+    var lead = (original.match(/^\s*/) || [''])[0];
+    var trail = (original.match(/\s*$/) || [''])[0];
+    return lead + t + trail;
+  }
+  function skipNode(n) {
+    var p = n.parentNode;
+    if (!p || !p.nodeName) return true;
+    var tag = p.nodeName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA') return true;
+    /* the Dashboard page stays exactly as he uploaded it: never translated, in either mode */
+    if (p.closest && p.closest('[data-no-i18n],#page-dashboard')) return true;
+    return false;
+  }
+  function apply(root) {
+    if (!root || !root.nodeType) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) { if (!skipNode(n)) nodes.push(n); }
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      if (!node.nodeValue || !node.nodeValue.trim()) continue;
+      if (MODE === 'ar') {
+        var base = orig.get(node);
+        if (base === undefined) { base = node.nodeValue; orig.set(node, base); }
+        var t = translate(base);
+        if (t && node.nodeValue !== wrap(base, t)) node.nodeValue = wrap(base, t);
+      } else {
+        var o = orig.get(node);
+        if (o !== undefined && node.nodeValue !== o) node.nodeValue = o;
+      }
+    }
+    var els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[title],[aria-label]') : [];
+    for (var j = 0; j < els.length; j++) {
+      var el = els[j];
+      if (el.closest && el.closest('[data-no-i18n],#page-dashboard')) continue;
+      var store = origAttr.get(el);
+      if (!store) { store = {}; origAttr.set(el, store); }
+      for (var a = 0; a < ATTRS.length; a++) {
+        var at = ATTRS[a];
+        if (!el.hasAttribute(at)) continue;
+        if (MODE === 'ar') {
+          if (store[at] === undefined) store[at] = el.getAttribute(at);
+          var tt = translate(store[at]);
+          if (tt) el.setAttribute(at, tt);
+        } else if (store[at] !== undefined) {
+          el.setAttribute(at, store[at]);
+        }
+      }
+    }
+  }
+
+  /* phone numbers and e-mail addresses are LTR runs: inside an RTL line the
+     bidi algorithm reorders "+90 532 448 7711" into "7711 448 532 90+", so the
+     run gets its own isolate and reads exactly as the data has it. */
+  function isolate(root) {
+    if (MODE !== 'ar' || !root || !root.nodeType) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), n, list = [];
+    while ((n = w.nextNode())) {
+      if (!n.nodeValue) continue;
+      var p = n.parentNode;
+      if (!p || !p.nodeName || p.nodeName === 'BDI' || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE') continue;
+      if (p.closest && p.closest('[data-no-i18n],#page-dashboard')) continue;
+      var t = n.nodeValue.trim();
+      if (!t || t.length > 80) continue;
+      var phone = /^\+?[\d][\d\s\-().]{6,}$/.test(t);
+      var mail = /^\S+@\S+\.\S+$/.test(t);
+      var both = /^\+?[\d][\d\s\-().]{5,}·\s*\S+@\S+\.\S+$/.test(t);
+      if (phone || mail || both) list.push(n);
+    }
+    for (var i = 0; i < list.length; i++) {
+      var node = list[i], b = document.createElement('bdi');
+      b.setAttribute('dir', 'ltr');
+      node.parentNode.replaceChild(b, node);
+      b.appendChild(node);
+    }
+  }
+  function run() {
+    if (busy) { pending = true; return; }
+    busy = true;
+    try { apply(document.body); } catch (e) { }
+    try { isolate(document.body); } catch (e) { }
+    busy = false;
+    if (pending) { pending = false; setTimeout(run, 40); }
+  }
+  function label(mode) {
+    var l = document.getElementById('langChipLbl');
+    if (l) l.textContent = mode === 'ar' ? 'English' : 'العربية';
+    var c = document.getElementById('langChip');
+    if (c) {
+      c.title = mode === 'ar' ? 'Switch to English / الرجوع للإنجليزية' : 'Switch to Arabic / التحويل للعربية';
+      c.setAttribute('aria-label', mode === 'ar' ? 'Switch to English' : 'Switch to Arabic');
+    }
+  }
+  function setMode(mode, silent) {
+    MODE = mode === 'ar' ? 'ar' : 'en';
+    var html = document.documentElement;
+    html.setAttribute('lang', MODE === 'ar' ? 'ar' : 'en');
+    html.setAttribute('dir', MODE === 'ar' ? 'rtl' : 'ltr');
+    document.body.classList.toggle('lang-ar', MODE === 'ar');
+    label(MODE);
+    run();
+    try { localStorage.setItem('foam_lang', MODE); } catch (e) { }
+    if (MODE === 'ar' && !silent) setTimeout(run, 150);
+  }
+  window.__v2SetLang = setMode;
+  window.__v2Retranslate = run;
+
+  /* the chip is inert in the uploaded build — this is the handler it was waiting for */
+  document.addEventListener('click', function (e) {
+    var chip = e.target && e.target.closest && e.target.closest('#langChip');
+    if (!chip) return;
+    e.preventDefault();
+    setMode(MODE === 'ar' ? 'en' : 'ar');
+  });
+
+  /* anything the portal renders later (tables, toasts, modals) is translated too */
+  var mo = new MutationObserver(function (muts) {
+    if (MODE !== 'ar') return;
+    for (var i = 0; i < muts.length; i++) {
+      if (muts[i].type === 'childList' && muts[i].addedNodes.length) { run(); return; }
+    }
+  });
+
+  function boot() {
+    var saved = 'en';
+    try { saved = localStorage.getItem('foam_lang') || 'en'; } catch (e) { }
+    label('en');
+    mo.observe(document.body, { childList: true, subtree: true });
+    if (saved === 'ar') setMode('ar', true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
 </script>
 </body>
 </html>
