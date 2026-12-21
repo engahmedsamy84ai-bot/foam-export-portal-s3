@@ -2910,7 +2910,7 @@ body,button,input,select,textarea{font-family:'Inter',system-ui,sans-serif}
 .no-wide-f{grid-column:1 / -1}
 @media (max-width:900px){.no-grid,.no-form{grid-template-columns:1fr}}
 /* Packing list: ultra-compact text & layout so all columns fit without horizontal scrollbar */
-#page-packing .tbl-scroll{overflow-x:visible}
+#page-packing .tbl-scroll{overflow-x:auto}   /* the last column (Progress + its dropdown) must stay reachable */
 #page-packing table{min-width:0 !important;width:100%;table-layout:auto}
 #page-packing table th{font-size:8.5px !important;padding:6px 4px !important;letter-spacing:0 !important;white-space:normal !important;line-height:1.2}
 #page-packing table td{font-size:9.5px !important;padding:5px 4px !important;white-space:normal !important;line-height:1.25}
@@ -9134,6 +9134,111 @@ document.addEventListener('DOMContentLoaded', function(){
 
 </head>
 <body>
+<script id="v6StagePct">
+/* ═══════════════════════════════════════════════════════════════════════════════
+   V6 · STAGE PERCENTAGE — his number, his choice
+   Every order keeps four independent percentages: Order, Order Request, Production,
+   Packing. A confirmed order starts at 15 in all four (the server writes that in
+   Code.gs). After that the number changes only when he picks 45 / 68 / 88 / 100 from
+   that stage's own dropdown — never from a download, never from a refresh, never from
+   a save that re-derives it out of the status.
+   (The old V5 block that rewrote `progress` from the status on every single save is gone.)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+(function () {
+  var CHOICES = [45, 68, 88, 100];
+  var START = 15;
+  var KEYS = { order: 1, request: 1, production: 1, packing: 1 };
+  var NAMES = {
+    order: ['Order', 'الأوردر'],
+    request: ['Order Request', 'طلب الأوردر'],
+    production: ['Production', 'الإنتاج'],
+    packing: ['Packing', 'التعبئة']
+  };
+
+  function rtl() { try { return document.documentElement.getAttribute('dir') === 'rtl'; } catch (e) { return false; } }
+  function nm(k) { var p = NAMES[k] || ['', '']; return rtl() ? p[1] : p[0]; }
+  function mapOf(o) {
+    var m = {};
+    try { m = JSON.parse(String((o && o.stagePct) || '') || '{}') || {}; } catch (e) { m = {}; }
+    return m;
+  }
+
+  /* the number for one stage: what he picked, or — for a row that predates the dropdown —
+     the percentage the status has always meant, so no old order changes its look */
+  window.stagePctOf = function (o, key) {
+    var v = Number(mapOf(o)[key]);
+    if (v === START || CHOICES.indexOf(v) >= 0) return v;
+    try {
+      if (o && o.status && typeof stagePercent === 'function' && typeof normalizeStage === 'function') {
+        var p = Number(stagePercent(normalizeStage(o.status)));
+        if (isFinite(p)) return p;
+      }
+    } catch (e) { }
+    return START;
+  };
+
+  window.stagePctSelectHtml = function (o, key, disabled) {
+    if (!o || !KEYS[key]) return '';
+    var cur = stagePctOf(o, key);
+    /* 15 is not a choice: it comes from the confirm step, so it is shown as the current value
+       of a fresh order and cannot be picked again */
+    var head = CHOICES.indexOf(cur) >= 0 ? '' : '<option value="' + cur + '" selected disabled>' + cur + '%</option>';
+    var opts = CHOICES.map(function (v) {
+      return '<option value="' + v + '"' + (cur === v ? ' selected' : '') + '>' + v + '%</option>';
+    }).join('');
+    return '<select class="stage-pct-sel" data-stage="' + key + '"' + (disabled ? ' disabled' : '') +
+      ' onchange="setOrderStagePct(\'' + String(o.ordNo || '').replace(/['"\\]/g, '') + '\',\'' + key + '\',this.value)"' +
+      ' title="نسبة المرحلة · Stage percentage">' + head + opts + '</select>';
+  };
+
+  function rerender() {
+    ['renderOrdersTable', 'renderProductionTable', 'renderPackingTable', 'renderAdminOrderRequests'].forEach(function (fn) {
+      try { if (typeof window[fn] === 'function') window[fn](); } catch (e) { }
+    });
+  }
+  window.__rerenderStagePages = rerender;
+
+  window.setOrderStagePct = async function (ordNo, key, value) {
+    var v = Number(value);
+    if (!KEYS[key] || CHOICES.indexOf(v) < 0) { rerender(); return; }
+    var hit = (typeof findOrderRecord === 'function') ? findOrderRecord(ordNo) : null;
+    var o = hit ? hit.order : null;
+    if (!o) return;
+    var before = String(o.stagePct || '');
+    var m = mapOf(o);
+    m[key] = v;
+    o.stagePct = JSON.stringify(m);
+    if (typeof serverBaseline !== 'undefined' && serverBaseline[hit.table]) serverBaseline[hit.table].set(String(o.ordNo), JSON.stringify(o));
+    rerender();
+    try {
+      await api('setOrderStagePct', { ordNo: o.ordNo, stage: key, pct: v });
+      if (typeof setSyncStatus === 'function') setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
+      if (typeof showToast === 'function') showToast(nm(key) + ' → ' + v + '%', 'success');
+    } catch (e) {
+      o.stagePct = before;
+      rerender();
+      if (typeof showToast === 'function') showToast((e && e.message) || 'Save failed', 'error');
+    }
+  };
+
+  function css() {
+    if (document.getElementById('stagePctCss')) return;
+    var st = document.createElement('style');
+    st.id = 'stagePctCss';
+    st.textContent = '.stage-pct-sel{-webkit-appearance:none;appearance:none;display:inline-block;vertical-align:middle;'
+      + 'padding:0 11px 0 3px;margin:0;font-family:inherit;font-size:10px;font-weight:900;line-height:1.6;width:auto;min-width:0;'
+      + 'border:1px solid rgba(10,34,64,.22);border-radius:5px;background:#fff;color:#0A2240;cursor:pointer;'
+      + 'background-image:linear-gradient(45deg,transparent 50%,#0A2240 50%),linear-gradient(135deg,#0A2240 50%,transparent 50%);'
+      + 'background-position:calc(100% - 7px) 55%,calc(100% - 4px) 55%;background-size:3px 3px,3px 3px;background-repeat:no-repeat}'
+      + '.stage-pct-sel:hover{border-color:#0E7490;background-color:#f0f9ff}'
+      + '.stage-pct-sel:focus{outline:2px solid rgba(14,116,144,.30);border-color:#0E7490}'
+      + '.stage-pct-sel[disabled]{opacity:.6;cursor:default}'
+      + '.pg .stage-pct-sel,.st-anim .stage-pct-sel{max-width:56px}';
+    (document.head || document.documentElement).appendChild(st);
+  }
+  css();
+})();
+</script>
 
 <!-- Toast Container -->
 <div class="toast-wrap" id="toastWrap"></div>
@@ -14101,18 +14206,18 @@ async function doRequestAccess() {
 }
 
 const STAGES = [
-  { name: 'Order Confirmed', pct: 20 },
-  { name: 'Foam Production', pct: 40 },
-  { name: 'Container Loading', pct: 60 },
-  { name: 'Sea Freight', pct: 80 },
+  { name: 'Order Confirmed', pct: 15 },
+  { name: 'Foam Production', pct: 45 },
+  { name: 'Container Loading', pct: 68 },
+  { name: 'Sea Freight', pct: 88 },
   { name: 'Delivered', pct: 100 }
 ];
 const PRODUCTION_STAGES = [
-  { name: 'Foam Production', pct: 40 },
-  { name: 'Container Loading', pct: 60 }
+  { name: 'Foam Production', pct: 45 },
+  { name: 'Container Loading', pct: 68 }
 ];
 const PACKING_STAGES = [
-  { name: 'Sea Freight', pct: 80 },
+  { name: 'Sea Freight', pct: 88 },
   { name: 'Delivered', pct: 100 }
 ];
 const LEGACY_STAGE = {
@@ -14133,7 +14238,11 @@ function stagePercent(status) {
 
 // Automatically derives order status from Production and Packing List data
 function deriveAutoOrderStatus(order) {
-  const hasPackingFile = Boolean(order.packingLink || order.packingXlsxLink || order.packingPdfLink || order.packingName);
+  /* A PDF that is only a report built FROM the workbook is not a production step: the final-order
+     PDF is attached at creation and the Packing PDF button builds one on download. Counting it here
+     pushed every freshly confirmed order straight to Container Loading. The workbook itself
+     (packingLink / packingXlsxLink / packingName) and the totals still move the stage. */
+  const hasPackingFile = Boolean(order.packingLink || order.packingXlsxLink || order.packingName);
   const hasPackingTotals = (Number(order.sheets) || 0) > 0 || (Number(order.rolls) || 0) > 0 || (Number(order.grossKg) || 0) > 0;
   const currentNorm = normalizeStage(order.status);
 
@@ -14222,19 +14331,23 @@ const STAGE_COLOR = {
   'Delivered': '#059669'
 };
 
-function statusAnimHtml(stage) {
-  const pct = stagePercent(stage);
+function statusAnimHtml(stage, pctOverride, pctSelect) {
+  const ov = Number(pctOverride);
+  const pct = (pctOverride !== undefined && pctOverride !== null && pctOverride !== '' && isFinite(ov)) ? ov : stagePercent(stage);
   const c = STAGE_COLOR[stage] || '#64748b';
-  return '<div class="st-anim" style="--c:' + c + ';--w:' + pct + '%" onclick="replayStatusAnim(this)" title="' + pct + '% ' + stage + ' — click to replay">' +
+  const replay = pctSelect ? '' : ' onclick="replayStatusAnim(this)" title="' + pct + '% ' + stage + ' — click to replay"';
+  return '<div class="st-anim" style="--c:' + c + ';--w:' + pct + '%"' + replay + '>' +
     '<div class="st-anim-top"><span class="st-dot"></span><span>' + stage + '</span>' +
-    '<span class="st-pct"><span class="st-num" data-to="' + pct + '">0</span>%</span></div>' +
+    (pctSelect ? pctSelect : '<span class="st-pct"><span class="st-num" data-to="' + pct + '">0</span>%</span>') +
+    '</div>' +
     '<div class="st-bar"><div class="st-fill"></div></div></div>';
 }
 
-function progressGraphicHtml(stage, pct) {
+function progressGraphicHtml(stage, pct, pctSelect) {
   const c = STAGE_COLOR[stage] || '#1d4ed8';
-  return '<div class="pg" style="--c:' + c + ';--w:' + pct + '%" onclick="replayStatusAnim(this)" title="' + pct + '% ' + stage + ' — click to replay">' +
-    '<div class="pg-top"><span>' + stage + '</span><span class="pg-pct"><span class="st-num" data-to="' + pct + '">0</span>%</span></div>' +
+  const replay = pctSelect ? '' : ' onclick="replayStatusAnim(this)" title="' + pct + '% ' + stage + ' — click to replay"';
+  return '<div class="pg" style="--c:' + c + ';--w:' + pct + '%"' + replay + '>' +
+    '<div class="pg-top"><span>' + stage + '</span>' + (pctSelect ? pctSelect : '<span class="pg-pct"><span class="st-num" data-to="' + pct + '">0</span>%</span>') + '</div>' +
     '<div class="pg-track"><div class="pg-fill"></div></div>' +
     '<div class="pg-ticks"><span>0</span>' + STAGES.map(x => '<span>' + x.pct + '</span>').join('') + '</div></div>';
 }
@@ -14668,9 +14781,12 @@ async function sendQuoToClient(quoNo) {
 function quoStatus4(q) {
   const st = String(q.clientStatus || '');
   let k = '';
-  if (/Accepted/.test(st)) k = 'Accept'; else if (/Rejected/.test(st)) k = 'Reject'; else if (/Changes|Updated/.test(st)) k = 'Editing'; else if (q.sentAt || st) k = 'Pending';
+  /* both Confirm buttons (Online and Manual) create the final order, so the row reads Confirmed
+     from then on instead of Pending — whatever way the acceptance came in */
+  if (q.finalOrdNo) k = 'Confirmed';
+  else if (/Accepted/.test(st)) k = 'Accept'; else if (/Rejected/.test(st)) k = 'Reject'; else if (/Changes|Updated/.test(st)) k = 'Editing'; else if (q.sentAt || st) k = 'Pending';
   if (!k) return '';
-  const col = { Accept: '#16a34a', Reject: '#dc2626', Editing: '#d97706', Pending: '#2563eb' }[k];
+  const col = { Confirmed: '#15803d', Accept: '#16a34a', Reject: '#dc2626', Editing: '#d97706', Pending: '#2563eb' }[k];
   return '<span class="qt-st4" style="--c:' + col + '">' + k + '</span>';
 }
 function quoFinalBtn(q) {
@@ -14726,6 +14842,9 @@ function fxExport(pageId, fmt) {
 function quoStatusBadge(q) {
   const st = String(q.clientStatus || '');
   if (!st) return '';
+  if (q.finalOrdNo) {
+    return '<span class="qt-status" title="' + fiEsc('Final order ' + q.finalOrdNo + (q.finalAt ? ' · ' + q.finalAt : '')) + '" style="background:#dcfce7;color:#15803d"><i class="ti ti-circle-check"></i>Confirmed</span>';
+  }
   const c = /Accepted/.test(st) ? ['#dcfce7', '#15803d', 'ti-circle-check'] : (/Rejected/.test(st) ? ['#fee2e2', '#b91c1c', 'ti-circle-x'] :
     (/Changes/.test(st) ? ['#fef3c7', '#b45309', 'ti-edit-circle'] : (/Updated/.test(st) ? ['#e0e7ff', '#4338ca', 'ti-refresh'] : ['#e0f2fe', '#0369a1', 'ti-send'])));
   const tip = [q.sentTo ? 'Sent to ' + q.sentTo + ' · ' + (q.sentAt || '') : '', q.repliedAt ? 'Answer: ' + st + ' · ' + q.repliedAt + (q.repliedBy ? ' · ' + q.repliedBy : '') : '', q.clientReply ? '“' + q.clientReply + '”' : ''].filter(Boolean).join('\n');
@@ -15496,7 +15615,7 @@ function renderProductionTable() {
         ${o.packingPdfName ? `<span style="font-size:10.5px;color:var(--ink-4)">PDF: ${o.packingPdfName}</span><br>` : ''}
         ${canWriteProd ? `<button class="btn-outline" type="button" onclick="triggerPackingUpload('${o.ordNo}')" style="padding:4px 10px;font-size:11.5px;margin-top:4px"><i class="ti ti-upload"></i>Upload</button>` : ''}
       </td>
-      <td>${progressGraphicHtml(curStage, pct)}</td>
+      <td>${progressGraphicHtml(curStage, stagePctOf(o, 'production'), stagePctSelectHtml(o, 'production', !canWriteProd))}</td>
       <td>
         <select class="fi" style="padding:5px 8px;font-size:11.5px;width:auto" ${canFullProd ? '' : 'disabled'} onchange="updateOrderStatus('${o.ordNo}', this.value)">
           ${extraStage}
@@ -18305,7 +18424,7 @@ function renderOrdersCategoryBlock(cfg) {
           : o.expDate}</td>
         <td><button class="btn-outline" type="button" onclick="downloadOrder('${o.ordNo}')" title="Download the order file sent by the client" style="padding:5px 12px;font-size:11.5px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap"><i class="ti ti-file-download"></i>Download File</button></td>
         <td><div class="odl-row">${(hasPageWrite('orders') || hasPageWrite('packing')) ? `<button class="btn-outline" type="button" onclick="triggerReplaceFile('${o.ordNo}')" style="padding:5px 12px;font-size:11.5px"><i class="ti ti-upload"></i>Upload File</button>` : ''}${orderDocPairHtml(o.ordNo, reqNoVal)}</div></td>
-        <td>${statusAnimHtml(curStatus)}</td>
+        <td>${statusAnimHtml(curStatus, stagePctOf(o, 'order'), stagePctSelectHtml(o, 'order', !canEditOrd))}</td>
         <td>${canFullOrd ? `<button class="btn-outline" type="button" onclick="deleteOrder('${o.ordNo}')" style="padding:5px 12px;font-size:11.5px;color:#e11d48;border-color:#fecdd3"><i class="ti ti-trash"></i>Delete</button>` : ''}</td>
       </tr>
     `;
@@ -18420,7 +18539,7 @@ function renderPackingTable() {
           ${PACKING_STAGES.map(x => `<option value="${fiEsc(x.name)}" ${curStage === x.name ? 'selected' : ''}>${x.pct}% ${x.name}</option>`).join('')}
         </select>
       </td>
-      <td>${progressGraphicHtml(curStage, pct)}</td>
+      <td>${progressGraphicHtml(curStage, stagePctOf(o, 'packing'), stagePctSelectHtml(o, 'packing', !canFullPack))}</td>
     </tr>
   `;
   }).join('');
@@ -23673,9 +23792,9 @@ try {
 
     function setTrackingStage(phase) {
       const presets = {
-        1: { overall: 40, title: 'Stage 1: Foam Production & Precision Cutting', prod: { pct: 40, state: 'active', badge: 'Foaming & Cutting...' }, load: { pct: 0, state: 'pending', badge: 'Waiting' }, ship: { pct: 0, state: 'pending', badge: 'Scheduled' } },
-        2: { overall: 60, title: 'Stage 2: Foam Roll & Block Container Loading', prod: { pct: 100, state: 'completed', badge: 'Completed' }, load: { pct: 65, state: 'active', badge: 'Loading Container...' }, ship: { pct: 0, state: 'pending', badge: 'Scheduled' } },
-        3: { overall: 80, title: 'Stage 3: Vessel Departed — International Shipping', prod: { pct: 100, state: 'completed', badge: 'Completed' }, load: { pct: 100, state: 'completed', badge: 'Completed' }, ship: { pct: 64, state: 'active', badge: 'In Ocean Transit...' } },
+        1: { overall: 45, title: 'Stage 1: Foam Production & Precision Cutting', prod: { pct: 45, state: 'active', badge: 'Foaming & Cutting...' }, load: { pct: 0, state: 'pending', badge: 'Waiting' }, ship: { pct: 0, state: 'pending', badge: 'Scheduled' } },
+        2: { overall: 68, title: 'Stage 2: Foam Roll & Block Container Loading', prod: { pct: 100, state: 'completed', badge: 'Completed' }, load: { pct: 65, state: 'active', badge: 'Loading Container...' }, ship: { pct: 0, state: 'pending', badge: 'Scheduled' } },
+        3: { overall: 88, title: 'Stage 3: Vessel Departed — International Shipping', prod: { pct: 100, state: 'completed', badge: 'Completed' }, load: { pct: 100, state: 'completed', badge: 'Completed' }, ship: { pct: 64, state: 'active', badge: 'In Ocean Transit...' } },
         4: { overall: 100, title: 'Completed: Foam Shipment Arrived at Destination Port', prod: { pct: 100, state: 'completed', badge: 'Completed' }, load: { pct: 100, state: 'completed', badge: 'Completed' }, ship: { pct: 100, state: 'completed', badge: 'Delivered' } }
       };
       const d = presets[phase];
@@ -24264,7 +24383,7 @@ try {
           <td style="max-width:210px;white-space:normal;font-size:11px;line-height:1.35">${notes}</td>
           <td>${r.createdAt || '—'}</td>
           <td><div class="odl-row">${fileHtml}</div><div class="odl-row" style="margin-top:4px">${orderDocPairHtml(r.ordNo || '', r.reqNo || '')}</div></td>
-          <td>${statusAnimHtml(stage)}</td>
+          <td>${statusAnimHtml(stage, ord ? stagePctOf(ord, 'request') : undefined, ord ? stagePctSelectHtml(ord, 'request', !(hasPageWrite('orders') || hasPageWrite('packing') || !!sessionIsAdmin)) : '')}</td>
           <td>${delBtn}</td>
         </tr>`;
       }).join('');
@@ -31091,7 +31210,7 @@ html[dir="rtl"] #loginPage *{text-align:inherit}
   function manualBtn(no) {
     return '<button class="btn-outline qt-manual" type="button" data-quo="' + esc(no) + '" onclick="moOrder(\'' + esc(no) + '\')" title="' +
       esc(L('Send this quotation\'s final order now — no online acceptance needed', 'ابعت الأوردر النهائي للعرض ده حالاً — من غير انتظار موافقة أونلاين')) +
-      '" data-name="' + esc(L('Manual Quotation', 'عرض سعر يدوي')) + '"><i class="ti ti-pencil-plus"></i></button>';
+      '" data-name="' + esc(L('Manual Confirm', 'تأكيد يدوي')) + '"><i class="ti ti-pencil-plus"></i></button>';
   }
   function wrapRocket() {
     if (!window.quoFinalBtn || window.quoFinalBtn.__v3wrapped) return;
@@ -31099,7 +31218,7 @@ html[dir="rtl"] #loginPage *{text-align:inherit}
     var wrapped = function (q) {
       var html = base(q);
       /* the rocket keeps its icon, its guard and its blink — it only gains its name */
-      html = html.replace('<button class="btn-outline qt-final ', '<button data-name="' + esc(L('Online Order', 'أوردر أونلاين')) + '" class="btn-outline qt-final ');
+      html = html.replace('<button class="btn-outline qt-final ', '<button data-name="' + esc(L('Online Confirm', 'تأكيد أونلاين')) + '" class="btn-outline qt-final ');
       return '<span class="qt-ordpair">' + html + manualBtn(q.quoNo) + '</span>';
     };
     wrapped.__v3wrapped = true;
@@ -31506,39 +31625,6 @@ html[dir="rtl"] #loginPage *{text-align:inherit}
   window.addEventListener('scroll', hide, true);
 })();
 </script>
-<script id="v5StageProgress">
-/* Progress comes from the status, never from a stored number.
-   Every order save now carries the derived percentage, so an old row is corrected
-   the next time it is saved — without rewriting the sheet in bulk. */
-(function () {
-  var TABLES = { Orders: 1, Foam: 1, Mattress: 1 };
-  function fix(rec) {
-    try {
-      if (rec && rec.status && typeof stagePercent === 'function') {
-        var p = stagePercent(rec.status);
-        if (p) rec.progress = p;
-      }
-    } catch (e) { }
-  }
-  function wrap() {
-    if (!window.api || window.api.__stages) return;
-    var orig = window.api;
-    var w = function (action, payload) {
-      try {
-        if (action === 'upsert' && payload && payload.record && TABLES[payload.table]) fix(payload.record);
-        else if (action === 'batchSave' && payload && payload.ops && payload.ops.length) {
-          payload.ops.forEach(function (op) { if (op && op.record && TABLES[op.table]) fix(op.record); });
-        }
-      } catch (e) { }
-      return orig.apply(this, arguments);
-    };
-    w.__stages = true;
-    window.api = w;
-  }
-  wrap();
-  setTimeout(wrap, 600);
-  setTimeout(wrap, 2000);
-})();
-</script>
+<!-- V5 progress re-stamp removed: no save derives a percentage from the status any more. -->
 </body>
 </html>
