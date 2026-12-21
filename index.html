@@ -9534,11 +9534,9 @@ document.addEventListener('DOMContentLoaded', function(){
             <div class="nav-submenu-inner">
               <div class="nav-item nav-subitem" data-page="orders-foam" onclick="goPage('orders-foam')">
                 <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-layers-intersect"></i></span><span>Foam</span></div>
-                <span class="nav-badge sub-badge" id="foamOrdNavBadge">0</span>
               </div>
               <div class="nav-item nav-subitem" data-page="orders-mattress" onclick="goPage('orders-mattress')">
                 <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-bed"></i></span><span>Mattress</span></div>
-                <span class="nav-badge sub-badge" id="mattressOrdNavBadge">0</span>
               </div>
               <div class="nav-item nav-subitem" data-page="orders-pillows" onclick="goPage('orders-pillows')">
                 <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-cloud"></i></span><span>Pillows</span></div>
@@ -9548,14 +9546,12 @@ document.addEventListener('DOMContentLoaded', function(){
         </div>
         <div class="nav-item" data-page="clientrequests" onclick="goPage('clientrequests')">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-clipboard-check"></i></span><span>Order Request</span></div>
-          <span class="nav-badge" id="reqOrdNavBadge" style="display:none">0</span>
         </div>
         <div class="nav-item" data-page="production" onclick="goPage('production')">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-settings-automation"></i></span><span>Production</span></div>
         </div>
         <div class="nav-item" id="navRecordOrderItem" data-page="recordorder" onclick="goPage('recordorder')">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-clipboard-plus"></i></span><span>Record Order Online</span></div>
-          <span class="nav-badge" id="rordoNavBadge" style="display:none">0</span>
         </div>
         <div class="nav-item" data-page="tracking" onclick="goPage('tracking')" style="display:none">
           <div class="nav-item-left"><span class="nav-ico"><i class="ti ti-truck"></i></span><span>Shipment Tracking</span></div>
@@ -11917,6 +11913,23 @@ document.addEventListener('DOMContentLoaded', function(){
 
       <!-- ── PAGE: SPONGE BLOCKS WAREHOUSE (مخزن البلوكات) ── -->
       <div class="page" id="page-blocks">
+        <div class="blk-hero">
+          <div class="blk-hero-left">
+            <div class="blk-hero-cube" aria-hidden="true">
+              <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+                <polygon points="32,6 56,19 32,32 8,19" fill="#fde047" stroke="#ffffff" stroke-width="2"/>
+                <polygon points="8,19 32,32 32,57 8,44" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+                <polygon points="56,19 32,32 32,57 56,44" fill="#db2777" stroke="#ffffff" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="blk-hero-title">
+                <span>Blocks Warehouse — Sponge Blocks</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
           <div class="blk-hero-actions">
             <button class="blk-btn-primary" type="button" data-write="blocks" onclick="toggleBlkFormCard(true)"><i class="ti ti-plus"></i><span>إضافة بلوك جديد</span></button>
             <button class="blk-dl-btn blk-dl-xls" id="blkDlXlsBtn" type="button" onclick="downloadBlocksDailyReport('xlsx', this)" title="تحميل جرد اليوم Excel (بآخر القيم المسجلة) + حفظ تلقائي في Drive وGoogle Sheets">
@@ -11955,23 +11968,6 @@ document.addEventListener('DOMContentLoaded', function(){
             </button>
             <input type="file" id="blkBgFile" accept="image/*" style="display:none" onchange="blkBgPick(this)">
           </div>
-
-        <div class="blk-hero">
-          <div class="blk-hero-left">
-            <div class="blk-hero-cube" aria-hidden="true">
-              <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
-                <polygon points="32,6 56,19 32,32 8,19" fill="#fde047" stroke="#ffffff" stroke-width="2"/>
-                <polygon points="8,19 32,32 32,57 8,44" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
-                <polygon points="56,19 32,32 32,57 56,44" fill="#db2777" stroke="#ffffff" stroke-width="2"/>
-              </svg>
-            </div>
-            <div>
-              <div class="blk-hero-title">
-                <span>Blocks Warehouse — Sponge Blocks</span>
-              </div>
-            </div>
-          </div>
-        </div>
 
         <!-- Animated KPIs -->
         <div class="blk-kpis">
@@ -15119,6 +15115,7 @@ async function downloadOrderDoc(ordNo, kind, reqNo) {
     const name = r.name || (ordNo + (kind === 'xlsx' ? '.xlsx' : '.pdf'));
     const mime = r.mime || (kind === 'xlsx' ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : 'application/pdf');
     downloadPdfBase64(name, r.base64, mime);
+    try { ordSeenMark(ordNo, curOrdPageKey()); } catch (e) {}
     showToast('✓ ' + name, 'success');
   } catch (e) {
     showToast(label + ' download failed: ' + e.message, 'error');
@@ -15560,6 +15557,7 @@ async function downloadServerFile(ordNo, kind, asDownload) {
     } else if (w) {
       w.location = url;
     }
+    try { ordSeenMark(ordNo, curOrdPageKey()); } catch (e) {}
   } catch (e) {
     if (w) w.close();
     showToast('Download failed: ' + e.message, 'error');
@@ -19572,6 +19570,8 @@ function applyServerSyncData(r) {
   if (Array.isArray(r.data.RecordOrdersOnline)) {
     recordOrdersOnlineList = r.data.RecordOrdersOnline;
   }
+  if (Array.isArray(r.data.OrderSeenBase)) { try { ordSeenBaseApply(r.data.OrderSeenBase); } catch (e) {} }
+  if (Array.isArray(r.data.OrderSeen)) { try { ordSeenApply(r.data.OrderSeen); } catch (e) {} }
   if (Array.isArray(r.data.BlocksWarehouse)) {
     blocksWarehouseList = r.data.BlocksWarehouse;
     if (typeof blkReapplyPending === 'function') blkReapplyPending();   // never let an older server copy undo a fresh +1/-1
@@ -22789,6 +22789,7 @@ async function downloadRecordOrderItem(rordoNo, kind) {
     showToast(`Downloading ${kind.toUpperCase()} for ${rordoNo}…`, 'info');
     const r = await api('downloadRecordOrderFile', { rordoNo: rordoNo, kind: kind || 'pdf' }, true);
     downloadPdfBase64(r.name, r.base64, r.mime || 'application/octet-stream');
+    try { ordSeenMark(rordoNo, 'recordorder'); } catch (e) {}
   } catch (e) {
     showToast('Download failed: ' + (e && e.message ? e.message : e), 'error');
   }
@@ -31726,7 +31727,128 @@ html[dir="rtl"] #loginPage *{text-align:inherit}
   accent-color:var(--royal);cursor:pointer;flex:0 0 auto}
 .perm-table td.perm-cols-cell label span{flex:1 1 auto;min-width:0;white-space:normal}
 #addUserModal .perm-table td.perm-cols-cell label{font-size:10.5px}
+
+/* ═══ batch 4: quotation confirm pair in one row with its neighbours ═══ */
+.qt-ordpair{vertical-align:middle;align-items:center;gap:4px;position:relative;top:-3px}
+.qt-ordpair>.qt-final,.qt-ordpair>.qt-manual{box-sizing:border-box;height:20px;min-height:0;margin:0;
+  padding:0 5px;display:inline-flex;align-items:center;justify-content:center;line-height:1;
+  font-size:14px;vertical-align:middle}
+.qt-ordpair>.qt-final i,.qt-ordpair>.qt-manual i{font-size:14px;line-height:1}
+.qt-ordpair>.qt-manual:hover,.qt-ordpair>.qt-manual:active{transform:none}
+
+/* ═══ batch 4: Blocks Warehouse — red title bar on top, action row under it ═══ */
+#page-blocks .blk-hero{
+  background:linear-gradient(125deg,#b91c1c 0%,#ef4444 32%,#f97316 62%,#dc2626 100%);
+  background-size:240% 240%;
+  box-shadow:0 14px 34px rgba(185,28,28,.28);
+  flex-direction:column;align-items:stretch;justify-content:flex-start;
+  margin-bottom:10px;
+}
+#page-blocks .blk-hero-actions{width:100%;margin:0 0 12px}
 </style>
 
+
+<style id="newOrderCounters">
+/* ═══ batch 4: the new-order count — a small dot on the page icon in the sidebar ═══ */
+.nav-item .nav-ico{position:relative}
+.nav-dot{position:absolute;top:-7px;inset-inline-end:-7px;width:18px;height:18px;box-sizing:border-box;
+  display:flex;align-items:center;justify-content:center;padding:0;line-height:1;border-radius:999px;
+  background:#ef4444;color:#fff;font-size:11px;font-weight:900;letter-spacing:0;
+  border:2px solid #0b2340;box-shadow:0 2px 6px rgba(239,68,68,.40);
+  font-family:'Inter','Cairo',Arial,sans-serif;z-index:3}
+.nav-dot[hidden]{display:none!important}
+</style>
+<script id="newOrderCountersJs">
+/* ═══ NEW-ORDER COUNTERS (r21) ═══
+   One count per page, shown as a small dot on that page's icon in the sidebar.
+   A new order raises it on all five pages; downloading that order's file on a page marks it
+   seen there, so only that page's number drops. The server keeps the record. */
+(function () {
+  var PAGES = [
+    { key: 'orderrequest', navSel: '.nav-item[data-page="clientrequests"]' },
+    { key: 'orders',       navSel: '#ordersMenuTrigger' },
+    { key: 'packing',      navSel: '.nav-item[data-page="packing"]' },
+    { key: 'production',   navSel: '.nav-item[data-page="production"]' },
+    { key: 'recordorder',  navSel: '#navRecordOrderItem' }
+  ];
+  window.__ordSeen = new Set();
+  window.__ordSeenBase = new Set();
+
+  function norm(v) { return String(v == null ? '' : v).trim().toUpperCase(); }
+
+  function ordKeyList(page) {
+    var out = [];
+    function push(arr) { (arr || []).forEach(function (o) { var n = norm(o && (o.ordNo || o.rordoNo)); if (n) out.push(n); }); }
+    if (page === 'recordorder') {
+      push(recordOrdersOnlineList);
+    } else {
+      push(foamOrdersList); push(mattressOrdersList); push(packingOrders);
+      try { push(window.XD && XD.pillows); } catch (e) {}
+    }
+    return out.filter(function (v, i, a) { return a.indexOf(v) === i; });
+  }
+
+  window.ordNewCount = function (page) {
+    var seen = window.__ordSeen, base = window.__ordSeenBase;
+    return ordKeyList(page).filter(function (k) { return !base.has(k) && !seen.has(k + '|' + page); }).length;
+  };
+
+  window.curOrdPageKey = function () {
+    var act = document.querySelector('.page.active');
+    var id = act ? act.id : '';
+    if (id === 'page-clientrequests') return 'orderrequest';
+    if (id === 'page-orders-foam' || id === 'page-orders-mattress' || id === 'page-orders-pillows') return 'orders';
+    if (id === 'page-production') return 'production';
+    if (id === 'page-packing') return 'packing';
+    if (id === 'page-recordorder') return 'recordorder';
+    return '';
+  };
+
+  function ensureDot(navSel, key) {
+    var item = document.querySelector(navSel); if (!item) return null;
+    var ico = item.querySelector('.nav-ico'); if (!ico) return null;
+    var el = ico.querySelector('.nav-dot[data-key="' + key + '"]');
+    if (!el) {
+      el = document.createElement('span');
+      el.className = 'nav-dot';
+      el.setAttribute('data-key', key);
+      el.textContent = '0';
+      ico.appendChild(el);
+    }
+    return el;
+  }
+
+  window.renderNewOrderBadges = function () {
+    PAGES.forEach(function (p) {
+      var n = 0;
+      try { n = window.ordNewCount(p.key); } catch (e) { return; }
+      var el = ensureDot(p.navSel, p.key); if (!el) return;
+      el.textContent = String(n);
+      el.hidden = n <= 0;
+      el.title = n + (n === 1 ? ' new order' : ' new orders') + ' not opened yet on this page';
+    });
+  };
+
+  window.ordSeenMark = function (ordNo, page) {
+    var no = norm(ordNo), pg = String(page || '').trim().toLowerCase();
+    if (!no || !pg) return;
+    var key = no + '|' + pg;
+    if (window.__ordSeen.has(key)) return;
+    window.__ordSeen.add(key);
+    try { window.renderNewOrderBadges(); } catch (e) {}
+    try { api('markOrderSeen', { ordNo: no, page: pg }).catch(function () {}); } catch (e) {}
+  };
+
+  window.ordSeenApply = function (list) {
+    window.__ordSeen = new Set((Array.isArray(list) ? list : []).map(norm));
+    try { window.renderNewOrderBadges(); } catch (e) {}
+  };
+  window.ordSeenBaseApply = function (list) {
+    window.__ordSeenBase = new Set((Array.isArray(list) ? list : []).map(norm));
+  };
+
+  setTimeout(function () { try { window.renderNewOrderBadges(); } catch (e) {} }, 1500);
+})();
+</script>
 </body>
 </html>
