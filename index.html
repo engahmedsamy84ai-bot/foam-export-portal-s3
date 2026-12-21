@@ -10815,13 +10815,14 @@ document.addEventListener('DOMContentLoaded', function(){
               <thead>
                 <tr>
                   <th>Order No.</th>
+                  <th>Date &amp; Time</th>
                   <th>Client</th>
                   <th>Destination</th>
                   <th>Export date</th>
                   <th class="js-ordcol">ORDER</th>
                   <th class="js-ordcol">Modify Order</th>
                   <th>Status</th>
-                  <th>Delete Order</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody id="foamOrdersTableBody"></tbody>
@@ -10891,13 +10892,14 @@ document.addEventListener('DOMContentLoaded', function(){
               <thead>
                 <tr>
                   <th>Order No.</th>
+                  <th>Date &amp; Time</th>
                   <th>Client</th>
                   <th>Destination</th>
                   <th>Export date</th>
                   <th class="js-ordcol">ORDER</th>
                   <th class="js-ordcol">Modify Order</th>
                   <th>Status</th>
-                  <th>Delete Order</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody id="mattressOrdersTableBody"></tbody>
@@ -10927,7 +10929,7 @@ document.addEventListener('DOMContentLoaded', function(){
           <div class="kpi"><div class="kpi-top"><span class="kpi-label">Value</span><div class="kpi-ico amber"><i class="ti ti-coins"></i></div></div><div class="kpi-val amber" id="plKVal">0</div><div class="kpi-unit" id="plKValUnit">USD</div></div>
         </div>
         <div class="tbl-wrap"><div class="tbl-scroll"><table>
-          <thead><tr><th>Order No.</th><th>Client</th><th>Destination</th><th>Order date</th><th>Export date</th><th>Pieces</th><th>Pillow KG</th><th>Plastic KG</th><th>Unit price</th><th>Value</th><th>Status</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Order No.</th><th>Date &amp; Time</th><th>Client</th><th>Destination</th><th>Order date</th><th>Export date</th><th>Pieces</th><th>Pillow KG</th><th>Plastic KG</th><th>Unit price</th><th>Value</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody id="plRows"><tr><td colspan="12" style="text-align:center;color:var(--ink-4)">Loading…</td></tr></tbody>
         </table></div></div>
       </div>
@@ -14346,7 +14348,7 @@ function progressGraphicHtml(stage, pct, pctSelect, hidePct) {
   return '<div class="pg" style="--c:' + c + ';--w:' + pct + '%"' + replay + '>' +
     '<div class="pg-top"><span>' + stage + '</span>' + (pctSelect ? pctSelect : (hidePct ? '' : '<span class="pg-pct"><span class="st-num" data-to="' + pct + '">0</span>%</span>')) + '</div>' +
     '<div class="pg-track"><div class="pg-fill"></div></div>' +
-    '<div class="pg-ticks"><span>0</span>' + STAGES.map(x => '<span>' + x.pct + '</span>').join('') + '</div></div>';
+    '<div class="pg-ticks"><span>0</span><span>45</span><span>68</span><span>88</span><span>100</span></div></div>';
 }
 
 function countUp(el) {
@@ -15597,7 +15599,7 @@ function renderProductionTable() {
       ? `<option value="${curStage}" selected>${pct}% ${curStage}</option>`
       : '';
     return `
-    <tr>
+    <tr${(window.rowNewClass ? rowNewClass(o.ordNo, 'production') : '')}>
       <td class="ord-no">${fiEsc(o.ordNo)}</td>
       <td>${fiEsc(o.client)}</td>
       <td>${fmtDate(o.expDate)}</td>
@@ -18431,20 +18433,21 @@ function renderOrdersCategoryBlock(cfg) {
       ? `${reqBadge}<input class="fi" type="text" value="${escAttr(specVal)}" placeholder="بيان الأوردر / Specs…" title="${escAttr(specVal || 'Enter order details')}" style="padding:4px 7px;font-size:11.5px;min-width:170px;max-width:260px" onchange="updateOrderSpec('${escAttr(o.ordNo)}', this.value)">`
       : `${reqBadge}<div style="font-size:11.5px;max-width:250px;white-space:normal;line-height:1.35">${escAttr(specVal || '—')}</div>`;
     return `
-      <tr>
+      <tr${(window.rowNewClass ? rowNewClass(o.ordNo, 'orders') : '')}>
         <td class="ord-no">${fiEsc(o.ordNo)}</td>
+        <td class="ord-dt">${(window.orderStampCell ? orderStampCell(o) : '—')}</td>
         <td>${fiEsc(o.client)}</td>
         <td>${fiEsc(o.dest)}</td>
         <td>${canFullOrd
           ? `<input class="fi" type="date" value="${isoFromDisplay(o.expDate)}" style="padding:5px 8px;font-size:11.5px;width:150px" onchange="updateExportDate('${o.ordNo}', this.value)">`
           : o.expDate}</td>
         <td class="js-ordcol"><button class="btn-outline" type="button" onclick="downloadOrder('${o.ordNo}')" title="Download the order file sent by the client" style="padding:5px 12px;font-size:11.5px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap"><i class="ti ti-file-download"></i>Download File</button></td>
-        <td class="js-ordcol"><div class="odl-row">${(hasPageWrite('orders') || hasPageWrite('packing')) ? `<button class="btn-outline" type="button" onclick="triggerReplaceFile('${o.ordNo}')" style="padding:5px 12px;font-size:11.5px"><i class="ti ti-upload"></i>Upload File</button>` : ''}${orderDocPairHtml(o.ordNo, reqNoVal)}</div></td>
+        <td class="js-ordcol"><div class="odl-row">${(hasPageWrite('orders') || hasPageWrite('packing')) ? `<button class="btn-outline" type="button" onclick="triggerReplaceFile('${o.ordNo}')" style="padding:5px 12px;font-size:11.5px"><i class="ti ti-upload"></i>Upload File</button>` : ''}</div></td>
         <td>${statusAnimHtml(curStatus, stagePctOf(o, 'order'))}</td>
-        <td>${canFullOrd ? `<button class="btn-outline" type="button" onclick="deleteOrder('${o.ordNo}')" style="padding:5px 12px;font-size:11.5px;color:#e11d48;border-color:#fecdd3"><i class="ti ti-trash"></i>Delete</button>` : ''}</td>
+        <td>${(window.orderActBtnsHtml ? orderActBtnsHtml(o.ordNo, cfg.category, canFullOrd, canFullOrd, reqNoVal) : '')}</td>
       </tr>
     `;
-  }).join('') : `<tr><td colspan="8">No ${cfg.category.toLowerCase()} orders yet.</td></tr>`;
+  }).join('') : `<tr><td colspan="9">No ${cfg.category.toLowerCase()} orders yet.</td></tr>`;
   runStatusCounters(tbody);
 }
 
@@ -18537,7 +18540,7 @@ function renderPackingTable() {
       ? `<option value="${curStage}" selected>${pct}% ${curStage}</option>`
       : '';
     return `
-    <tr>
+    <tr${(window.rowNewClass ? rowNewClass(o.ordNo, 'packing') : '')}>
       <td class="ord-no">${fiEsc(o.ordNo)}</td>
       <td>${fiEsc(o.client)}</td>
       <td>${fmtDate(o.reqDate)}</td>
@@ -24393,7 +24396,7 @@ try {
         const delBtn = canDel
           ? `<button class="icon-btn del" type="button" onclick="deleteAdminOrderRequest('${r.reqNo}','${r.ordNo || ''}')" title="Delete order request, linked order, files &amp; number"><i class="ti ti-trash"></i></button>`
           : '—';
-        return `<tr>
+        return `<tr${(window.rowNewClass ? rowNewClass(r.ordNo || r.reqNo, 'orderrequest') : '')}>
           <td><strong style="color:var(--royal)">${fiEsc(r.reqNo)}</strong></td>
           <td class="ord-no">${r.ordNo || '—'}</td>
           <td>${typeBadge}</td>
@@ -28738,14 +28741,13 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     $('plKVal').textContent = Math.round(list.reduce((s, r) => s + conv(r.orderValue, r.currency), 0)).toLocaleString();
     $('plKValUnit').textContent = 'USD (converted)';
     const stc = s => /deliver/i.test(s) ? 's-delivered' : /ship/i.test(s) ? 's-shipped' : /ready/i.test(s) ? 's-ready' : /prod/i.test(s) ? 's-in' : '';
-    tb.innerHTML = list.length ? list.map(r => `<tr>
-      <td><b>${esc(r.ordNo)}</b></td><td>${esc(r.client)}</td><td>${esc(r.dest)}</td><td>${esc(r.reqDate)}</td><td>${esc(r.expDate)}</td>
+    tb.innerHTML = list.length ? list.map(r => `<tr${(window.rowNewClass ? rowNewClass(r.ordNo, 'orders') : '')}>
+      <td><b>${esc(r.ordNo)}</b></td><td class="ord-dt">${(window.orderStampCell ? orderStampCell(r) : '—')}</td><td>${esc(r.client)}</td><td>${esc(r.dest)}</td><td>${esc(r.reqDate)}</td><td>${esc(r.expDate)}</td>
       <td>${(Number(r.pieces) || 0).toLocaleString()}</td><td>${(Number(r.pillowKg) || 0).toLocaleString()}</td><td>${(Number(r.plasticKg) || 0).toLocaleString()}</td>
       <td>${(Number(r.unitPrice) || 0).toLocaleString()} ${esc(r.currency)}</td><td><b>${(Number(r.orderValue) || 0).toLocaleString()} ${esc(r.currency)}</b></td>
       <td><span class="pl-st ${stc(r.status)}">${esc(r.status || 'New')}</span></td>
-      <td style="white-space:nowrap">${ed ? `<button class="btn-outline" type="button" style="height:30px;padding:0 9px" onclick="plOpen('${esc(r.ordNo)}')"><i class="ti ti-edit"></i></button>
-        <button class="btn-outline" type="button" style="height:30px;padding:0 9px;color:#dc2626" onclick="plDelete('${esc(r.ordNo)}')"><i class="ti ti-trash"></i></button>` : '—'}</td></tr>`).join('')
-      : `<tr><td colspan="12" style="text-align:center;color:var(--ink-4);padding:22px">No pillow orders yet${ed ? ' — press “New pillow order”.' : '.'}</td></tr>`;
+      <td style="white-space:nowrap">${ed ? `<div class="ord-act-row"><button class="btn-outline ord-act ord-act-edit" type="button" onclick="plOpen('${esc(r.ordNo)}')" title="Edit this pillow order"><i class="ti ti-pencil ico-anim-edit"></i><span>Edit</span></button><button class="btn-outline btn-pdf-anim ord-act" type="button" onclick="downloadOrderDoc('${esc(r.ordNo)}','pdf','')" title="Download this order as PDF"><i class="ti ti-file-type-pdf ico-anim-pdf"></i><span>PDF</span></button><button class="btn-outline btn-xlsx-anim ord-act" type="button" onclick="downloadOrderDoc('${esc(r.ordNo)}','xlsx','')" title="Download this order as Excel"><i class="ti ti-file-spreadsheet ico-anim-xlsx"></i><span>Excel</span></button><button class="btn-outline ord-act ord-act-del" type="button" onclick="plDelete('${esc(r.ordNo)}')" title="Delete this pillow order"><i class="ti ti-trash"></i><span>Delete</span></button></div>` : '—'}</td></tr>`).join('')
+      : `<tr><td colspan="13" style="text-align:center;color:var(--ink-4);padding:22px">No pillow orders yet${ed ? ' — press “New pillow order”.' : '.'}</td></tr>`;
   };
   window.plCalc = function () {
     const v = (Number($('plPcs').value) || 0) * (Number($('plPrice').value) || 0);
@@ -31306,7 +31308,14 @@ html[dir="rtl"] #loginPage *{text-align:inherit}
   style();
 
   var foCat = 'Foam', foRows = [], plRows = [];
-  function blankFo() { return { desc: '', w: '', l: '', t: '', size: '', qty: '', code: '', density: '', colour: '', vol: '', volT: '', wt: '', volE: false, volTE: false, wtE: false }; }
+  function blankFo() { return { desc: '', w: '', l: '', t: '', size: '', qty: '', code: '', density: '', colour: '', vol: '', volT: '', wt: '', volE: false, volTE: false, wtE: false, densityE: false }; }
+  // The density of a foam line: the number inside the foam code (D28 → 28, HD-35 → 35)
+  function codeDensity(code) {
+    var m = String(code == null ? '' : code).match(/(\d{1,3}(?:\.\d+)?)/);
+    if (!m) return 0;
+    var v = parseFloat(m[1]);
+    return (isFinite(v) && v >= 4 && v <= 200) ? v : 0;
+  }
 
   function foamCols() {
     return [
@@ -31441,6 +31450,15 @@ html[dir="rtl"] #loginPage *{text-align:inherit}
         r.vol = (w && l && t) ? r2(w * l * t / 1000000) : '';
       }
       if (!r.volTE) r.volT = (n(r.vol) && qty) ? r2(n(r.vol) * qty) : '';
+      // density: weight ÷ volume. He never types it — it comes from the weight he types, or from the foam code
+      if (r.wtE && n(r.wt) && n(r.volT)) {
+        r.density = String(r2(n(r.wt) / n(r.volT)));
+        r.densityE = true;
+      } else if (!r.densityE) {
+        var fromCode = codeDensity(r.code);
+        if (fromCode) r.density = String(fromCode);
+      }
+      // the weight: volume × density, filled in for him
       if (!r.wtE) r.wt = (n(r.volT) && n(r.density)) ? r2(n(r.volT) * n(r.density)) : '';
     });
   }
@@ -31495,10 +31513,12 @@ html[dir="rtl"] #loginPage *{text-align:inherit}
     if (k === 'vol') r.volE = !!String(t.value).trim();
     if (k === 'volT') r.volTE = !!String(t.value).trim();
     if (k === 'wt') r.wtE = !!String(t.value).trim();
+    if (k === 'density') r.densityE = !!String(t.value).trim();
+    if (k === 'code' && !r.densityE) r.wtE = false;
     recalcFo();
     var tr = t.closest('tr');
     if (tr) {
-      ['vol', 'volT', 'wt'].forEach(function (kk) {
+      ['vol', 'volT', 'wt', 'density'].forEach(function (kk) {
         var inp = tr.querySelector('input[data-k="' + kk + '"]');
         if (!inp) return;
         if (document.activeElement !== inp) inp.value = r[kk];
@@ -31850,5 +31870,263 @@ html[dir="rtl"] #loginPage *{text-align:inherit}
   setTimeout(function () { try { window.renderNewOrderBadges(); } catch (e) {} }, 1500);
 })();
 </script>
+<script id="batch5">
+/* ═══ BATCH 5 · date & time column, row actions (Edit / PDF / Excel), new-row flash ═══ */
+(function () {
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONS_L = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function isRtl() { try { return document.documentElement.getAttribute('dir') === 'rtl'; } catch (e) { return false; } }
+  function L(en, ar) { return isRtl() ? ar : en; }
+
+  /* ── 1. the date and time the order was created ─────────────────────── */
+  window.orderStampCell = function (o) {
+    if (!o) return '<span class="ord-dt-na">—</span>';
+    var d = null, hasTime = false;
+    var raw = String(o.createdAt || '').trim();
+    var m = raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+    if (m) {
+      d = new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+      hasTime = m[4] !== undefined;
+    }
+    if (!d) {
+      var s = String(o.reqDate || o.orderDate || '').trim();
+      var m2 = s.match(/^(\d{1,2}) ([A-Za-z]{3,}) (\d{4})(?:,?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?)?/);
+      if (m2) {
+        var mi = MONS_L.indexOf(String(m2[2]).toLowerCase().slice(0, 3));
+        if (mi >= 0) {
+          var hh = m2[4] !== undefined ? +m2[4] : 0;
+          if (m2[7]) hh = (hh % 12) + (/p/i.test(m2[7]) ? 12 : 0);
+          d = new Date(+m2[3], mi, +m2[1], hh, +(m2[5] || 0), +(m2[6] || 0));
+          hasTime = m2[4] !== undefined;
+        }
+      }
+    }
+    if (!d || isNaN(d.getTime())) return '<span class="ord-dt-na">—</span>';
+    var out = '<span class="ord-dt-day">' + DAYS[d.getDay()] + '</span>'
+      + '<span class="ord-dt-main">' + p2(d.getDate()) + ' ' + MONS[d.getMonth()] + ' ' + d.getFullYear() + '</span>';
+    if (hasTime) out += '<span class="ord-dt-time">' + p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()) + '</span>';
+    return out;
+  };
+
+  /* ── 2. the row action buttons, in one line, before Delete ──────────── */
+  function safeNo(v) { return String(v == null ? '' : v).replace(/'/g, '').replace(/\\/g, ''); }
+  window.orderActBtnsHtml = function (ordNo, cat, canEdit, canDelete, reqNo) {
+    var no = safeNo(ordNo), rq = safeNo(reqNo || '');
+    var h = '<div class="ord-act-row">';
+    if (canEdit) {
+      h += '<button class="btn-outline ord-act ord-act-edit" type="button" title="' + L('Edit this order', 'تعديل الأوردر') + '"'
+        + ' onclick="openEditOrder(\'' + no + '\',\'' + safeNo(cat) + '\')"><i class="ti ti-pencil ico-anim-edit"></i><span>Edit</span></button>';
+    }
+    h += '<button class="btn-outline btn-pdf-anim ord-act" type="button" title="' + L('Download this order as PDF', 'تنزيل الأوردر PDF') + '"'
+      + ' onclick="downloadOrderDoc(\'' + no + '\',\'pdf\',\'' + rq + '\')"><i class="ti ti-file-type-pdf ico-anim-pdf"></i><span>PDF</span></button>';
+    h += '<button class="btn-outline btn-xlsx-anim ord-act" type="button" title="' + L('Download this order as Excel', 'تنزيل الأوردر Excel') + '"'
+      + ' onclick="downloadOrderDoc(\'' + no + '\',\'xlsx\',\'' + rq + '\')"><i class="ti ti-file-spreadsheet ico-anim-xlsx"></i><span>Excel</span></button>';
+    if (canDelete) {
+      h += '<button class="btn-outline ord-act ord-act-del" type="button" title="' + L('Delete this order', 'حذف الأوردر') + '"'
+        + ' onclick="deleteOrder(\'' + no + '\')"><i class="ti ti-trash"></i><span>Delete</span></button>';
+    }
+    return h + '</div>';
+  };
+
+  /* ── 3. the new-order row flash ─────────────────────────────────────── */
+  window.rowNewClass = function (ordNo, page) {
+    try {
+      var k = String(ordNo || '').trim().toUpperCase();
+      if (!k || !page) return '';
+      var base = window.__ordSeenBase, seen = window.__ordSeen;
+      if (!base || !base.size) return '';          // the baseline has not arrived yet: nothing is "new"
+      if (base.has(k)) return '';
+      if (seen && seen.has(k + '|' + page)) return '';
+      return ' class="is-new-row" data-new-for="' + page + '"';
+    } catch (e) { return ''; }
+  };
+
+  window.__rerenderOrderRows = function () {
+    try {
+      var act = document.querySelector('.page.active');
+      var id = act ? act.id : '';
+      if (id === 'page-orders-foam' || id === 'page-orders-mattress') { if (typeof renderOrdersTable === 'function') renderOrdersTable(); }
+      else if (id === 'page-orders-pillows') { if (window.plRender) window.plRender(); }
+      else if (id === 'page-production') { if (typeof renderProductionTable === 'function') renderProductionTable(); }
+      else if (id === 'page-packing') { if (typeof renderPackingTable === 'function') renderPackingTable(); }
+      else if (id === 'page-clientrequests') { if (typeof renderAdminOrderRequests === 'function') renderAdminOrderRequests(); }
+      if (window.renderNewOrderBadges) window.renderNewOrderBadges();
+    } catch (e) { }
+  };
+
+  /* the download is the only thing that clears the flash on that row */
+  if (typeof window.downloadOrderDoc === 'function' && !window.downloadOrderDoc.__b5) {
+    var _dlDoc = window.downloadOrderDoc;
+    var w = async function () {
+      var out = await _dlDoc.apply(this, arguments);
+      setTimeout(function () { window.__rerenderOrderRows(); }, 80);
+      return out;
+    };
+    w.__b5 = true;
+    window.downloadOrderDoc = w;
+  }
+
+  /* ── 4. Edit: the same order window, filled with the order ──────────── */
+  window.__editing = null;
+  function isoOf(v) {
+    var s = String(v || '').trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    var m = s.match(/^(\d{1,2}) ([A-Za-z]{3,}) (\d{4})/);
+    if (!m) return '';
+    var mi = MONS_L.indexOf(String(m[2]).toLowerCase().slice(0, 3));
+    if (mi < 0) return '';
+    return m[3] + '-' + p2(mi + 1) + '-' + p2(+m[1]);
+  }
+  function setVal(id, v) { var el = document.getElementById(id); if (el) el.value = v == null ? '' : v; }
+
+  window.openEditOrder = function (ordNo, cat) {
+    var isMat = String(cat || '').toLowerCase() === 'mattress';
+    var list = isMat ? (typeof mattressOrdersList !== 'undefined' ? mattressOrdersList : []) : (typeof foamOrdersList !== 'undefined' ? foamOrdersList : []);
+    var o = (list || []).find(function (x) { return String(x && x.ordNo || '').trim().toUpperCase() === String(ordNo || '').trim().toUpperCase(); });
+    if (!o) { showToast('Order not found — refresh the page and try again.', 'error'); return; }
+    window.__editing = { ordNo: o.ordNo, cat: isMat ? 'Mattress' : 'Foam', rec: o };
+    openAddOrderModal(isMat ? 'Mattress' : 'Foam');
+    setVal('noNumber', o.ordNo);
+    var noInp = document.getElementById('noNumber'); if (noInp) noInp.readOnly = true;
+    setVal('noClient', o.client || '');
+    setVal('noReqDate', isoOf(o.reqDate));
+    setVal('noExpDate', isoOf(o.expDate));
+    setVal('noMainKg', isMat ? (o.mattressKg || o.foamKg || '') : (o.foamKg || ''));
+    setVal('noPlasticKg', o.plasticKg || '');
+    setVal('noOrderSpec', o.orderSpec || '');
+    var t = document.getElementById('addOrderModalTitle');
+    if (t) t.innerHTML = '<i class="ti ti-pencil"></i><span>' + L('Edit ', 'تعديل ') + (isMat ? 'Mattress' : 'Foam') + ' ' + L('Order', 'أوردر') + ' · ' + o.ordNo + '</span>';
+    var lbl = document.getElementById('noNumberLabel'); if (lbl) lbl.textContent = L('Order No.', 'رقم الأوردر');
+    var sv = document.getElementById('noSaveBtnText'); if (sv) sv.textContent = L('Save Changes', 'حفظ التعديلات');
+    var btn = document.querySelector('#addOrderModal .btn-blue');
+    if (btn) { btn.setAttribute('onclick', 'saveEditedOrder()'); }
+    var grid = document.getElementById('ogWrap');
+    if (grid) {
+      var hint = grid.querySelector('.og-hint');
+      if (hint) hint.textContent = L('Leave the lines empty to keep the order statement exactly as it is', 'سيب البنود فاضية لو مش عايز تغيّر بيان الأوردر');
+    }
+  };
+
+  window.saveEditedOrder = async function () {
+    var ed = window.__editing;
+    if (!ed) return;
+    var o = ed.rec || {};
+    var isMat = ed.cat === 'Mattress';
+    var client = document.getElementById('noClient') ? document.getElementById('noClient').value : o.client;
+    if (!client) { showToast('Please select a client.', 'error'); return; }
+    var rec = Object.assign({}, o);
+    rec.ordNo = o.ordNo;
+    rec.client = client;
+    var rd = document.getElementById('noReqDate'), xd = document.getElementById('noExpDate');
+    var fmtD = (typeof fmtDate === 'function') ? fmtDate : function (v) { return v; };
+    if (rd && rd.value) rec.reqDate = fmtD(rd.value);
+    if (xd && xd.value) rec.expDate = fmtD(xd.value);
+    var kg = parseFloat((document.getElementById('noMainKg') || {}).value || '0') || 0;
+    if (isMat) { rec.mattressKg = kg; } else { rec.foamKg = kg; }
+    rec.plasticKg = parseFloat((document.getElementById('noPlasticKg') || {}).value || '0') || 0;
+    var spec = ((document.getElementById('noOrderSpec') || {}).value || '').trim();
+    if (spec) rec.orderSpec = spec;
+    var fp = String(o._fp || '');
+    var btn = document.querySelector('#addOrderModal .btn-blue');
+    if (btn) btn.disabled = true;
+    try {
+      var r = await api('upsert', { table: ed.cat, record: rec, fp: fp });
+      if (r && r.ok === false && r.error === 'EDIT_CONFLICT') {
+        showToast('This order was changed somewhere else — reload and edit it again.', 'error');
+        return;
+      }
+      var saved = (r && r.record) ? Object.assign({}, o, r.record) : rec;
+      var list = isMat ? mattressOrdersList : foamOrdersList;
+      var i = (list || []).findIndex(function (x) { return String(x.ordNo || '').toUpperCase() === String(o.ordNo).toUpperCase(); });
+      if (i >= 0) list[i] = saved; else if (list) list.push(saved);
+      if (typeof serverBaseline !== 'undefined' && serverBaseline[ed.cat]) serverBaseline[ed.cat].set(String(saved.ordNo), JSON.stringify(saved));
+      closeOrderModal();
+      if (typeof renderOrdersTable === 'function') renderOrdersTable();
+      if (typeof renderProductionTable === 'function') renderProductionTable();
+      if (typeof renderPackingTable === 'function') renderPackingTable();
+      if (typeof updateDashboard === 'function') updateDashboard();
+      showToast(L('Order ' + saved.ordNo + ' updated.', 'تم تعديل الأوردر ' + saved.ordNo), 'success');
+    } catch (e) {
+      showToast('Save failed: ' + e.message, 'error');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  };
+
+  function closeOrderModal() {
+    var m = document.getElementById('addOrderModal');
+    if (m) m.classList.remove('open');
+    var btn = document.querySelector('#addOrderModal .btn-blue');
+    if (btn) btn.setAttribute('onclick', 'saveNewOrder()');
+    var noInp = document.getElementById('noNumber'); if (noInp) noInp.readOnly = false;
+    var sv = document.getElementById('noSaveBtnText'); if (sv) sv.textContent = L('Save Order', 'حفظ الأوردر');
+    window.__editing = null;
+  }
+  window.__closeOrderModal = closeOrderModal;
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (window.__editing && t.closest('#addOrderModal') && (t.closest('.modal-close') || (t.tagName === 'BUTTON' && /Cancel|إلغاء/i.test(t.textContent || '')))) {
+      setTimeout(closeOrderModal, 0);
+    }
+  });
+
+  /* ── 5. the look ────────────────────────────────────────────────────── */
+  function css() {
+    if (document.getElementById('batch5Css')) return;
+    var st = document.createElement('style');
+    st.id = 'batch5Css';
+    st.textContent = ''
+      + '.ord-dt{white-space:nowrap;line-height:1.25}'
+      + '.ord-dt .ord-dt-day{display:block;font-size:10px;font-weight:900;color:#0E7490;letter-spacing:.02em}'
+      + '.ord-dt .ord-dt-main{display:block;font-size:11.5px;font-weight:800;color:#0B1B33}'
+      + '.ord-dt .ord-dt-time{display:block;font-size:10.5px;font-weight:700;color:#475569;font-variant-numeric:tabular-nums}'
+      + '.ord-dt-na{color:#94a3b8}'
+      + '.ord-act-row{display:flex;align-items:center;gap:3px;flex-wrap:nowrap}'
+      + '#page-orders-foam .tbl-scroll .btn-outline:not(.ord-act),#page-orders-mattress .tbl-scroll .btn-outline:not(.ord-act){padding:4px 9px!important;font-size:10.5px!important}'
+      + '.ord-act-row .ti{font-size:12px}'
+      + '#page-orders-foam .st-anim,#page-orders-mattress .st-anim{min-width:0;width:auto;padding:4px 3px}'
+      + '#page-orders-foam .st-anim-top,#page-orders-mattress .st-anim-top{font-size:10px;gap:3px}'
+      + '#page-orders-foam .st-anim .st-pct,#page-orders-mattress .st-anim .st-pct{font-size:10px}'
+      + '#page-orders-foam .st-anim .st-dot,#page-orders-mattress .st-anim .st-dot{width:7px;height:7px}'
+      + '#page-orders-foam table th,#page-orders-foam table td,#page-orders-mattress table th,#page-orders-mattress table td{padding-left:6px!important;padding-right:6px!important}'
+      + '#page-orders-foam table td input[type=date],#page-orders-mattress table td input[type=date]{width:108px!important;padding:4px 5px!important;font-size:10.5px!important}'
+      + '#page-orders-foam .ord-dt,#page-orders-mattress .ord-dt{min-width:92px}'
+      + '#page-orders-pillows table th,#page-orders-pillows table td{padding-left:5px!important;padding-right:5px!important;font-size:11px}'
+      + '#page-orders-pillows .btn-outline:not(.ord-act){padding:4px 8px!important;font-size:10.5px!important}'
+      + '#page-orders-pillows .ord-dt{min-width:92px}'
+      + '#page-orders-pillows .pl-st{font-size:10px;padding:2px 7px}'
+      + '#page-orders-pillows .ord-act{padding:2px 3px!important;font-size:9.5px!important}'
+      + '#page-orders-pillows .ord-act-row{gap:2px}'
+      + '#page-orders-pillows table th,#page-orders-pillows table td{padding-left:3px!important;padding-right:3px!important}'
+      + '#page-orders-pillows table th{padding-top:6px!important;padding-bottom:6px!important}'
+      + '.ord-act{padding:3px 5px!important;font-size:10px!important;display:inline-flex;align-items:center;gap:2px;white-space:nowrap;line-height:1.15}'
+      + 'transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease}'
+      + '.ord-act:hover{transform:translateY(-2px);box-shadow:0 7px 16px rgba(10,34,64,.16)}'
+      + '.ord-act:active{transform:translateY(0) scale(.97)}'
+      + '.ord-act-edit i{color:#0E7490}'
+      + '.ord-act-edit:hover{background:#ecfeff;border-color:#0E7490;color:#0E7490}'
+      + '.ord-act-edit:hover i{transform:rotate(-8deg) scale(1.14)}'
+      + '.ord-act-del{color:#e11d48;border-color:#fecdd3}'
+      + '.ord-act-del:hover{background:#fff1f2;color:#be123c;border-color:#fda4af}'
+      + '.ord-act-edit i{transition:transform .22s ease}'
+      + 'tr.is-new-row>td{animation:b5RowBlink 1.15s steps(1,end) infinite}'
+      + 'tr.is-new-row>td:first-child{box-shadow:inset 3px 0 0 #ef4444}'
+      + 'tr.is-new-row>td:last-child::after{content:"NEW";display:inline-flex;align-items:center;justify-content:center;'
+      + 'margin-inline-start:6px;padding:1px 6px;border-radius:999px;background:#ef4444;color:#fff;'
+      + 'font:900 9.5px/1.7 Inter,Cairo,Arial,sans-serif;letter-spacing:.06em;vertical-align:middle;'
+      + 'box-shadow:0 2px 6px rgba(239,68,68,.38);animation:b5NewPulse 1.15s ease-in-out infinite}'
+      + '@keyframes b5NewPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.75}}'
+      + '@keyframes b5RowBlink{0%,49%{background-color:#fef08a}50%,100%{background-color:transparent}}'
+      + '@media (prefers-reduced-motion:reduce){tr.is-new-row>td{animation:none;background-color:#fef9c3}}'
+      + '@media print{tr.is-new-row>td{animation:none!important;background-color:transparent!important}}';
+    document.head.appendChild(st);
+  }
+  css();
+})();
+</script>
+
 </body>
 </html>
