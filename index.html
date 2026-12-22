@@ -11167,8 +11167,12 @@ document.addEventListener('DOMContentLoaded', function(){
                 <div class="ro-scale-live" id="roScaleLive">
                   <div class="ro-scale-ico" id="roScaleIco"><i class="ti ti-scale"></i></div>
                   <div class="ro-scale-read">
-                    <strong id="roScaleWeight">-- KG</strong>
+                    <strong id="roScaleWeight" style="direction:ltr">-- KG</strong>
+                    <span id="roScaleCorrTag" style="display:none;align-self:flex-start;margin-top:4px;font-size:9.5px;font-weight:800;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:1px 7px;direction:ltr"></span>
+                    <span id="roScaleSrc" style="display:none;align-self:flex-start;margin-top:4px;font-size:9.5px;font-weight:800;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:1px 7px;direction:ltr;max-width:100%;box-sizing:border-box;white-space:normal"></span>
                     <span id="roScaleStatus">Scale not connected · الميزان غير متصل</span>
+                    <span id="roScaleSettle" style="display:none;margin-top:5px;font-size:11px;font-weight:800;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:7px;padding:2px 8px;direction:ltr;max-width:100%;box-sizing:border-box;white-space:normal;line-height:1.35"></span>
+                    <small id="roScaleProof" style="display:none;margin-top:5px;padding:3px 6px;border-radius:6px;background:rgba(255,255,255,.9);border:1px solid rgba(148,163,184,.55);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;line-height:1.35;color:#334155;direction:ltr;text-align:left;white-space:pre-line;word-break:break-all;max-width:100%;box-sizing:border-box"></small>
                   </div>
                   <span class="ro-scale-count" id="roScaleCount" style="display:none">5</span>
                 </div>
@@ -11180,7 +11184,7 @@ document.addEventListener('DOMContentLoaded', function(){
                   </div>
                 </div>
                 <div class="ro-scale-settings" id="roScaleSettings" style="display:none">
-                  <label>Connection <select id="roScaleSrc" onchange="roScaleSaveCfg()" style="width:190px"><option value="serial">Direct (Chrome Web Serial)</option><option value="bridge">PC bridge (scale_bridge.py)</option></select></label>
+                  <label>Connection <select id="roScaleSrc" onchange="roScaleSaveCfg()" style="width:230px"><option value="auto">Auto — PC bridge, then Web Serial</option><option value="bridge">PC bridge only (scale_bridge.py)</option><option value="serial">Direct only (Chrome Web Serial)</option></select></label>
                   <label>COM port <select id="roScalePortSel" onchange="roScalePickPort(this.value)" style="min-width:190px"><option value="">— no port allowed yet —</option></select></label>
                   <label class="ro-scale-chk" style="gap:6px"><button type="button" class="ro-scale-mini" style="width:24px;height:24px;min-width:24px" onclick="roScaleRefreshPorts(true)" title="Allow another COM port (the browser asks once, then it stays in this list)"><i class="ti ti-plus"></i></button> Add / refresh COM ports</label>
                   <label>Baud <select id="roScaleBaud" onchange="roScaleSaveCfg()"><option>1200</option><option>2400</option><option>4800</option><option selected>9600</option><option>19200</option><option>38400</option></select></label>
@@ -11191,9 +11195,11 @@ document.addEventListener('DOMContentLoaded', function(){
                   <label>Mode <select id="roScaleMode" onchange="roScaleSaveCfg()" style="width:150px"><option value="continuous">Continuous (stream)</option><option value="poll">Command / polling</option></select></label>
                   <label>Command <input type="text" id="roScaleCmd" value="W" onchange="roScaleSaveCfg()" style="width:54px;height:28px;border:1px solid #cbd5e1;border-radius:7px;text-align:center;font-weight:800"> + CR · every <input type="number" id="roScalePollMs" step="50" min="100" value="300" onchange="roScaleSaveCfg()"> ms</label>
                   <label>Bridge URL <input type="text" id="roScaleBridge" value="http://127.0.0.1:8899" onchange="roScaleSaveCfg()" style="width:170px;height:28px;border:1px solid #cbd5e1;border-radius:7px;padding:0 6px;font-weight:700"></label>
+                  <label title="Correction: if the weight comes out ten times too big put 10 here, if ten times too small put 0.1 · تصحيح الوزن">Correction ÷ <input type="number" id="roScaleCorr" step="0.1" min="0.01" value="1" onchange="roScaleSaveCfg()"></label>
                   <label>Min. load KG <input type="number" id="roScaleMin" step="0.1" min="0" value="1" onchange="roScaleSaveCfg()"></label>
                   <label>Stable ± KG <input type="number" id="roScaleTol" step="0.01" min="0" value="0.05" onchange="roScaleSaveCfg()"></label>
-                  <label>Print delay s <input type="number" id="roScaleDelay" step="1" min="1" value="5" onchange="roScaleSaveCfg()"></label>
+                  <label>Settle time s <input type="number" id="roScaleSettle" step="0.5" min="0.3" value="1.5" onchange="roScaleSaveCfg()"></label>
+                  <label>Report delay s <input type="number" id="roScaleDelay" step="1" min="0" value="0" onchange="roScaleSaveCfg()"></label>
                   <label class="ro-scale-chk"><input type="checkbox" id="roScaleSend" checked onchange="roScaleSaveCfg()"> Send the weight to the computer when it is stable (Manual mode: fills Gross / Net of the selected package)</label>
                   <label class="ro-scale-chk"><input type="checkbox" id="roScaleCopy" checked onchange="roScaleSaveCfg()"> Copy Item / Dimension / Qty to the next package</label>
                   <small id="roScaleRaw">Last frame: —</small>
@@ -27712,11 +27718,12 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
 })();
 
 
-// ═══ WEIGHING SCALE XK3190-T9 (RS232) for Record Order Online ═══
+// ═══ WEIGHING SCALE XK3190-D9 (RS232) for Record Order Online ═══
 // Manual  = everything works exactly as before.
 // Automatic = reads the scale through Web Serial (Chrome / Edge on a computer, USB-RS232 cable):
-//   stable weight → Gross weight → Net = Gross − Plastic weight → wait 5 s → print the package →
-//   go to the next package → wait until the package is taken off the scale → next one …
+//   settled weight (every frame inside ±tol for `settle` s) → Gross → Net = Gross − Plastic →
+//   the package report is produced by itself, once → next package → wait until the package is
+//   taken off the scale → next one … Nothing here writes to Sheets; only Save Data does.
 (function () {
   const LS = 'foam_ro_scale_cfg', LSP = 'foam_ro_plastic_kg';
   const S = { mode: 'manual', port: null, reader: null, reading: false, buf: '', w: null, hist: [], state: 'idle',
@@ -27725,13 +27732,15 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
   const $ = id => document.getElementById(id);
   function cfg() {
     let c = {}; try { c = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) {}
-    return { src: c.src === 'bridge' ? 'bridge' : 'serial', baud: Number(c.baud) || 9600, bits: Number(c.bits) === 7 ? 7 : 8,
+    return { src: (c.src === 'bridge' || c.src === 'serial') ? c.src : 'auto', baud: Number(c.baud) || 9600, bits: Number(c.bits) === 7 ? 7 : 8,
              parity: ['even', 'odd'].includes(c.parity) ? c.parity : 'none', stop: Number(c.stop) === 2 ? 2 : 1,
              flow: c.flow === 'hardware' ? 'hardware' : 'none', mode: c.mode === 'poll' ? 'poll' : 'continuous',
              cmd: c.cmd != null ? String(c.cmd) : 'W', pollMs: Math.max(100, Number(c.pollMs) || 300),
              bridge: String(c.bridge || 'http://127.0.0.1:8899').replace(/\/+$/, ''),
+             corr: Number(c.corr) > 0 ? Number(c.corr) : 1,
              min: c.min != null ? Number(c.min) : 1, tol: c.tol != null ? Number(c.tol) : 0.05,
-             delay: Number(c.delay) || 5, copy: c.copy !== false, send: c.send !== false, port: String(c.port || '') };
+             settle: c.settle != null ? Math.min(10, Math.max(0.3, Number(c.settle) || 1.5)) : 1.5,
+             delay: c.delay != null ? Math.max(0, Number(c.delay) || 0) : 0, copy: c.copy !== false, send: c.send !== false, port: String(c.port || '') };
   }
   window.roScaleSaveCfg = function () {
     const v = id => ($(id) || {}).value;
@@ -27739,8 +27748,10 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     const c = { port: old.port || '', src: v('roScaleSrc'), baud: Number(v('roScaleBaud')) || 9600, bits: Number(v('roScaleBits')) || 8, parity: v('roScaleParity'),
                 stop: Number(v('roScaleStop')) || 1, flow: v('roScaleFlow'), mode: v('roScaleMode'), cmd: v('roScaleCmd'),
                 pollMs: Number(v('roScalePollMs')) || 300, bridge: v('roScaleBridge'),
+                corr: Number(v('roScaleCorr')) > 0 ? Number(v('roScaleCorr')) : 1,
                 min: Number(v('roScaleMin')) || 0, tol: Number(v('roScaleTol')) || 0.05,
-                delay: Math.max(1, Number(v('roScaleDelay')) || 5), copy: !!($('roScaleCopy') || {}).checked, send: !!($('roScaleSend') || {}).checked };
+                settle: Math.min(10, Math.max(0.3, Number(v('roScaleSettle')) || 1.5)),
+                delay: Math.max(0, Number(v('roScaleDelay')) || 0), copy: !!($('roScaleCopy') || {}).checked, send: !!($('roScaleSend') || {}).checked };
     try { localStorage.setItem(LS, JSON.stringify(c)); } catch (e) {}
     const n = cfg();
     const needReconnect = ['src', 'baud', 'bits', 'parity', 'stop', 'flow', 'mode', 'cmd', 'pollMs', 'bridge'].some(k => old[k] !== n[k]);
@@ -27817,7 +27828,50 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
   function showWeight() {
     const e = $('roScaleWeight'); if (!e) return;
     e.textContent = S.w == null ? '-- KG' : S.w.toFixed(2) + ' KG';
+    const tag = $('roScaleCorrTag');
+    if (tag) {
+      const corr = S.port ? (S.port.bridge ? (S.bridgeCorr || 1) : (cfg().corr || 1)) : 1;
+      if (!S.port || Math.abs(corr - 1) < 1e-9) { tag.style.display = 'none'; }
+      else {
+        const f = 1 / corr;
+        tag.style.display = 'inline-block';
+        tag.textContent = 'correction ×' + (Math.round(f * 1000) / 1000) + ' active' + (S.port.bridge ? ' (bridge)' : '');
+      }
+    }
+    const chip = $('roScaleSrc');
+    if (chip) {
+      if (!S.port) { chip.style.display = 'none'; }
+      else {
+        chip.style.display = 'inline-block';
+        chip.textContent = S.srcLabel || (S.port.bridge ? 'PC bridge' : 'Web Serial');
+      }
+    }
     const live = $('roScaleLive'); if (live) { live.classList.toggle('on', !!S.port); live.classList.toggle('stable', isStable()); }
+  }
+  // Raw proof line: the parsed value, how the decimals were derived, the last bytes as hex,
+  // and the two counters kept apart (bytes received vs frames parsed). A wrong decimal is
+  // then visible next to the number instead of silently wrong.
+  function showRaw() {
+    // always-visible proof under the weight: the bytes that arrived and how the number was derived
+    const el = $('roScaleProof');
+    if (el) {
+      if (!S.rx) { el.style.display = 'none'; }
+      else {
+        el.style.display = 'block';
+        const corrNow = S.port && S.port.bridge ? (S.bridgeCorr || 1) : (cfg().corr || 1);
+        const rawTxt = (S.rawVal != null && Math.abs(corrNow - 1) > 1e-9) ? ' · raw ' + Number(S.rawVal).toFixed(2) : '';
+        el.textContent = (S.chunkHex || '—') + '\n' + (S.lastFrame || 'no frame parsed') + rawTxt + '\n' + (S.rx || 0) + ' B · ' + (S.parsed || 0) + ' frames';
+      }
+    }
+    const raw = $('roScaleRaw'); if (!raw) return;
+    raw.setAttribute('dir', 'ltr');
+    raw.style.textAlign = 'left';
+    const parts = [];
+    if (S.w != null) parts.push('→ ' + S.w.toFixed(2) + ' kg');
+    if (S.lastFrame) parts.push(S.lastFrame);
+    if (S.chunkHex) parts.push('RX ' + S.chunkHex);
+    parts.push((S.rx || 0) + ' B · ' + (S.parsed || 0) + ' frames');
+    raw.textContent = parts.join('  ·  ');
   }
   function curPkg() { return Math.max(1, parseInt(($('roPkgNoInput') || {}).value, 10) || 1); }
   function row(n) { return document.querySelector(`#page-recordorder tr.ro-pkg-row[data-pkg="${n}"]`); }
@@ -27826,57 +27880,99 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     if (S.mode === 'auto') { const r = row(curPkg()); if (r) r.classList.add('ro-scale-target'); }
   }
 
-  // ---- frame parser: STX frame (02 sign 6-digits decimals XOR XOR 03), "=" reversed frame, or plain ASCII ----
+  // ---- frame parser: XK3190-D9 continuous frame ----
+  // 12 bytes, ASCII, 9600 8N1 (10 bits per char: 1 start + 8 data + 1 stop):
+  //   [0] 0x02 STX   [1] sign + or -   [2..7] six weight digits, high order first
+  //   [8] decimal point position counted from the right (0-4)   [9][10] XOR high/low nibble as hex   [11] 0x03 ETX
+  //   XOR = byte1 ^ byte2 ^ ... ^ byte8, printed as two uppercase hex characters.
+  //   weight = digits / 10^dp.  The older "=" reversed frame and plain ASCII lines stay as fallbacks.
   function parseFrames(chunk) {
     S.buf += chunk;
-    if (S.buf.length > 600) S.buf = S.buf.slice(-300);
+    if (S.buf.length > 1200) S.buf = S.buf.slice(-600);
     const out = [];
-    let m;
-    // 1) STX frame: \x02 [+|-] dddddd p .. \x03   (XK3190 "continuous" mode)
-    const stx = /\x02([+\-\s])\s*(\d{6})(\d)[\s\S]{0,2}?\x03/g;
-    let cut = 0;
-    while ((m = stx.exec(S.buf))) {
-      const dec = Number(m[3]);
-      let v = Number(m[2]) / Math.pow(10, dec <= 4 ? dec : 0);
-      if (m[1] === '-') v = -v;
-      out.push(v); S.lastFrame = JSON.stringify(m[0]); cut = stx.lastIndex;
+    let i;
+    while ((i = S.buf.indexOf('\x02')) >= 0) {
+      if (S.buf.length < i + 12) { S.buf = S.buf.slice(i); break; }        // frame still arriving
+      const f = S.buf.substr(i, 12);
+      if (f.charAt(11) !== '\x03') { S.buf = S.buf.slice(i + 1); continue; }  // resync on the next 0x02
+      const sign = f.charAt(1), digits = f.substr(2, 6), dp = f.charAt(8);
+      if (!/^[+\- ]$/.test(sign) || !/^[0-9]{6}$/.test(digits) || !/^[0-4]$/.test(dp)) { S.buf = S.buf.slice(i + 1); continue; }
+      let x = 0; for (let k = 1; k <= 8; k++) x ^= f.charCodeAt(k);
+      const want = x.toString(16).toUpperCase().padStart(2, '0');
+      const got = (f.charAt(9) + f.charAt(10)).toUpperCase();
+      S.buf = S.buf.slice(i + 12);
+      S.rawHex = Array.prototype.map.call(f, c => c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0')).join(' ');
+      if (got !== want) { S.bad = (S.bad || 0) + 1; S.lastFrame = 'bad checksum ' + got + ' ≠ ' + want; continue; }
+      const dec = Number(dp);
+      let v = Number(digits) / Math.pow(10, dec);
+      if (sign === '-') v = -v;
+      S.lastFrame = sign + digits + ' · ' + dec + ' dp · chk ' + got;
+      out.push(v);
     }
-    if (out.length) { S.buf = S.buf.slice(cut); return out; }
-    // 2) "=" frame, digits sent in reverse order: "=05.2100" → 0012.50
+    if (out.length) return out;
+    let m;
+    // 2) "=" frame, digits sent in reverse order: "=05.2100" -> 0012.50
     const eq = /=([0-9.\-]{6,8})/g;
+    let cut = 0;
     while ((m = eq.exec(S.buf))) {
       const s2 = m[1].split('').reverse().join('');
       const neg = s2.indexOf('-') >= 0;
-      let v = parseFloat(s2.replace('-', ''));
+      const v = parseFloat(s2.replace('-', ''));
       if (isFinite(v)) { out.push(neg ? -v : v); S.lastFrame = m[0]; cut = eq.lastIndex; }
     }
     if (out.length) { S.buf = S.buf.slice(cut); return out; }
     // 3) plain text line: "ST,GS,+  12.50kg" / "wn0012.50kg" / "12.50"
+    //    Same rule as the working PC program: take the LAST number in the line (a trailing
+    //    date or piece number must not win, so a number with a decimal point is preferred).
+    //    A point already in the text is used exactly as sent and is NEVER scaled again.
     const lines = S.buf.split(/[\r\n]+/);
     S.buf = lines.pop();
     lines.forEach(l => {
       if (/\bUS\b|\bMOTION\b/i.test(l)) { S.flag = 'US'; S.flagAt = Date.now(); }
       else if (/\bST\b/i.test(l)) { S.flag = 'ST'; S.flagAt = Date.now(); }
       else S.flag = '';
-      const mm = /([+\-]?)\s*(\d+(?:\.\d+)?)/.exec(l.replace(/^[^\d+\-]*/, ''));
-      if (mm) { const v = parseFloat(mm[2]) * (mm[1] === '-' ? -1 : 1); if (isFinite(v)) { out.push(v); S.lastFrame = l.trim(); } }
+      const nums = l.match(/[-+]?\d+(?:[.,]\d+)?/g);
+      if (!nums || !nums.length) return;
+      let pick = nums[nums.length - 1];
+      for (let j = nums.length - 1; j >= 0; j--) { if (/[.,]\d/.test(nums[j])) { pick = nums[j]; break; } }
+      const v = parseFloat(pick.replace(',', '.'));
+      if (!isFinite(v)) return;
+      const dpTxt = (pick.split(/[.,]/)[1] || '').length;
+      out.push(v);
+      S.lastFrame = 'text "' + l.trim().slice(0, 30) + '" · ' + pick + ' · ' + dpTxt + ' decimals as sent';
     });
     return out;
   }
-  function isStable() {
+  // ---- SETTLE DETECTOR ----------------------------------------------------------
+  // A weight is settled only when EVERY frame inside the last `settle` seconds (default 1.5 s)
+  // sits inside ± tol of the median (default 0.05 kg). One passing frame, a hand on the
+  // platform or a bounce pushes a frame outside that band, so the window never fills and
+  // nothing fires. The value returned is the median of the window, not the newest frame.
+  function settleNow() {
     const c = cfg(), now = Date.now();
-    if (now - S.lastAt > 1500) return false;                   // no fresh frame
-    if (S.flag === 'US') return false;                         // the indicator itself says "unstable"
-    if (S.flag === 'ST' && now - (S.flagAt || 0) < 2000) return true;   // the indicator itself says "stable" - trust it
-    const h = S.hist.filter(x => now - x.t <= 3000);
-    if (h.length < 2) return false;
-    const vals = h.map(x => x.v);
-    return Math.max.apply(null, vals) - Math.min.apply(null, vals) <= c.tol;
+    const dwell = Math.max(300, c.settle * 1000);
+    if (S.w == null || now - S.lastAt > 1200) return null;        // no live frames
+    if (S.flag === 'US') return null;                             // the indicator says "unstable"
+    const win = S.hist.filter(x => now - x.t <= dwell);
+    if (!win.length || win[0].t > now - dwell + 200) return null; // the window is not full yet
+    const vals = win.map(x => x.v).sort((a, b) => a - b);
+    if (vals[vals.length - 1] - vals[0] > c.tol) return null;     // still moving inside the window
+    return Math.round(vals[Math.floor(vals.length / 2)] * 100) / 100;
   }
-  function onWeight(v) {
+  function isStable() { return settleNow() != null; }
+  // the on-screen proof that a settle fired, with the weight it used
+  function settlePill(txt, tone) {
+    const e = $('roScaleSettle'); if (!e) return;
+    const c = tone === 'warn' ? ['#b45309', '#fffbeb', '#fde68a'] : ['#047857', '#ecfdf5', '#a7f3d0'];
+    e.textContent = txt; e.style.display = 'inline-block';
+    e.style.color = c[0]; e.style.background = c[1]; e.style.borderColor = c[2];
+  }
+  function hhmmss() { const d = new Date(); return [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join(':'); }
+  function onWeight(v, rawV) {
+    S.rawVal = (rawV == null) ? v : rawV;      // what the scale sent, before any correction
     S.w = Math.round(v * 100) / 100; S.lastAt = Date.now();
-    S.hist.push({ v: S.w, t: S.lastAt }); if (S.hist.length > 60) S.hist.shift();
-    const raw = $('roScaleRaw'); if (raw) raw.textContent = 'Last frame: ' + S.lastFrame;
+    S.hist.push({ v: S.w, t: S.lastAt }); if (S.hist.length > 240) S.hist.shift();   // 24 s at 10 Hz
+    showRaw();
     showWeight();
     if (S.mode === 'auto') step(); else sendStable();
   }
@@ -27896,7 +27992,8 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
   function step() {
     const c = cfg();
     if (S.state === 'waitLoad') {
-      if (S.w != null && S.w >= c.min && isStable()) capture();
+      const settled = (S.w != null && S.w >= c.min) ? settleNow() : null;
+      if (settled != null) capture(settled);
       else status(S.w != null && S.w >= c.min ? '⚖ Stabilising… · ثبات الوزن' : '📦 Package ' + curPkg() + ': put it on the scale · ضع الطرد على الميزان');
     } else if (S.state === 'waitUnload') {
       if (S.w != null && S.w < c.min) { S.state = 'waitLoad'; markTarget(); step(); }
@@ -27904,11 +28001,25 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     }
   }
   function setVal(r, f, v) { const i = r && r.querySelector(`[data-field="${f}"]`); if (i) { i.value = v; i.classList.remove('ro-scale-filled'); void i.offsetWidth; i.classList.add('ro-scale-filled'); } }
-  function capture() {
-    const c = cfg(), n = curPkg();
+  function capture(settled) {
+    const c = cfg(), n = curPkg(), now = Date.now();
+    const gross = (settled != null && isFinite(settled)) ? settled : S.w;
+    if (gross == null) return;
+    // ---- one settle produces exactly one report ----
+    if (S.reporting) return;                                             // a report is being produced right now
+    if (S.report && Math.abs(S.report.w - gross) <= Math.max(c.tol, 0.01)) {
+      const samePkg = S.report.pkg === n && (now - S.report.at) < 120000;  // same package, same weight
+      const quick = (now - S.report.at) < 8000;                            // a re-read / bounce right after
+      if (samePkg || quick) {
+        S.state = 'waitUnload'; markTarget();
+        status('↺ ' + gross.toFixed(2) + ' KG already reported — no second report · نفس الوزن اتبعت قبل كده');
+        settlePill('↺ ' + gross.toFixed(2) + ' KG — already reported', 'warn');
+        return;
+      }
+    }
     if (typeof roTotalPackages !== 'undefined' && n > roTotalPackages && typeof addRoMorePackages === 'function') addRoMorePackages(n - roTotalPackages + 10);
     const r = row(n); if (!r) return;
-    const gross = S.w, net = Math.max(0, Math.round((gross - plasticKg()) * 100) / 100);
+    const net = Math.max(0, Math.round((gross - plasticKg()) * 100) / 100);
     if (c.copy && n > 1) {                                    // same product as the package before → copy its text fields
       const prev = row(n - 1);
       ['item', 'dim', 'sheets'].forEach(f => { const pi = prev && prev.querySelector(`[data-field="${f}"]`), ci = r.querySelector(`[data-field="${f}"]`); if (pi && ci && !String(ci.value).trim() && String(pi.value).trim()) ci.value = pi.value; });
@@ -27917,20 +28028,26 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     setVal(r, 'net', net.toFixed(2));
     try { onRoCellEdit(n); } catch (e) {}
     try { saveRoLocalDraft(true); } catch (e) {}
-    S.state = 'countdown'; S.countLeft = c.delay;
-    const cnt = $('roScaleCount'); if (cnt) { cnt.style.display = ''; cnt.textContent = S.countLeft; }
-    status('✓ Pkg ' + n + ': Gross ' + gross.toFixed(2) + ' · Net ' + net.toFixed(2) + ' KG — printing in ' + S.countLeft + ' s');
+    S.report = { pkg: n, w: gross, at: now };              // locked the moment we commit to one report
+    S.state = 'countdown'; S.countLeft = Math.max(0, c.delay);
+    const cnt = $('roScaleCount'); if (cnt) { cnt.style.display = S.countLeft > 0 ? '' : 'none'; if (S.countLeft > 0) cnt.textContent = S.countLeft; }
+    if (S.countLeft <= 0) { printAndNext(n, gross); return; }
+    status('✓ Pkg ' + n + ': Gross ' + gross.toFixed(2) + ' · Net ' + net.toFixed(2) + ' KG — report in ' + S.countLeft + ' s');
     clearInterval(S.timer);
     S.timer = setInterval(() => {
       if (S.mode !== 'auto') { clearInterval(S.timer); return; }
       S.countLeft--; if (cnt) cnt.textContent = Math.max(0, S.countLeft);
       status('✓ Pkg ' + n + ': Gross ' + gross.toFixed(2) + ' · Net ' + net.toFixed(2) + ' KG — printing in ' + Math.max(0, S.countLeft) + ' s');
-      if (S.countLeft <= 0) { clearInterval(S.timer); if (cnt) cnt.style.display = 'none'; printAndNext(n); }
+      if (S.countLeft <= 0) { clearInterval(S.timer); if (cnt) cnt.style.display = 'none'; printAndNext(n, gross); }
     }, 1000);
   }
-  function printAndNext(n) {
+  function printAndNext(n, gross) {
     const pi = $('roPrintPkgInput'); if (pi) pi.value = String(n);
+    S.reporting = true;
     try { printRoSelectedPackage(); } catch (e) { showToast('Print failed: ' + e.message, 'error'); }
+    finally { S.reporting = false; }
+    const w = gross != null ? Number(gross) : (S.w || 0);
+    settlePill('✓ SETTLED ' + w.toFixed(2) + ' KG · report ' + hhmmss());
     if (S.mode !== 'auto') return;
     const next = n + 1;
     if (typeof roTotalPackages !== 'undefined' && next > roTotalPackages && typeof addRoMorePackages === 'function') addRoMorePackages(next - roTotalPackages + 10);
@@ -27939,7 +28056,7 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     const nr = row(next); if (nr) nr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     try { scheduleRoAutoSave(); } catch (e) {}
     S.state = 'waitUnload'; markTarget();
-    status('🖨 Package ' + n + ' printed → next: ' + next + ' · remove the package');
+    status('🖨 Pkg ' + n + ' settled at ' + w.toFixed(2) + ' KG → report sent ' + hhmmss() + ' · next: ' + next);
   }
 
   // ---- Web Serial connection ----
@@ -27954,9 +28071,13 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
           if (done) break;
           if (value) {
             S.rx = (S.rx || 0) + value.length;
-            const fr = parseFrames(dec.decode(value));
+            const txt = dec.decode(value);
+            S.chunkHex = Array.prototype.map.call(txt.slice(0, 24), c => c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0')).join(' ');
+            const fr = parseFrames(txt);
             if (fr.length) S.parsed = (S.parsed || 0) + fr.length;
-            fr.forEach(onWeight);
+            const corr = cfg().corr || 1;
+            fr.forEach(v => onWeight(v / corr, v));
+            if (!fr.length) showRaw();     // bytes arrived but nothing parsed: show them anyway
           }
         }
       } catch (e) {
@@ -27986,9 +28107,16 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
         const d = await r.json();
         fails = 0;
         if (!S.bridgeOk) { S.bridgeOk = true; const b = $('roScaleConnBtn'); if (b) b.classList.add('ok'); status('✓ PC bridge connected · ' + (d.port || '')); }
-        S.lastFrame = String(d.raw || '');
+        S.srcLabel = 'PC bridge · ' + (d.port || '?');
+        S.lastFrame = String(d.how || d.raw || '');
+        S.chunkHex = String(d.raw || '');
+        S.rx = Number(d.bytes || 0); S.parsed = Number(d.frames || 0);
         S.flag = d.stable === false ? 'US' : (d.stable === true ? 'ST' : '');
-        if (d.weight != null && isFinite(Number(d.weight)) && Date.now() - Number(d.at || Date.now()) < 3000) onWeight(Number(d.weight));
+        const age = d.age_ms != null ? Number(d.age_ms) : (Date.now() - Number(d.at || Date.now()));
+        S.bridgeCorr = Number(d.correction || 1);
+        if (d.weight != null && isFinite(Number(d.weight)) && age < 3000)
+          onWeight(Number(d.weight), d.raw_weight != null ? Number(d.raw_weight) : Number(d.weight));
+        else showRaw();
       } catch (e) {
         if (++fails === 3) { S.bridgeOk = false; const b = $('roScaleConnBtn'); if (b) b.classList.remove('ok'); status('⚠ PC bridge not running — start scale_bridge.py'); }
       }
@@ -28064,14 +28192,39 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     }
   };
 
+  // A fetch that gives up after `ms` instead of hanging, so a missing bridge cannot freeze the card
+  function fetchJson(url, ms) {
+    return new Promise(resolve => {
+      let done = false;
+      const finish = v => { if (!done) { done = true; clearTimeout(t); resolve(v); } };
+      const t = setTimeout(() => finish(null), ms || 1500);
+      fetch(url, { cache: 'no-store' })
+        .then(r => (r && r.ok ? r.json() : null))
+        .then(finish).catch(() => finish(null));
+    });
+  }
+  function bridgeIsLocal(url) { return /^https?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/i.test(url || ''); }
+
   window.roScaleConnect = async function (ask) {
     if (S.port) return true;
     const c = cfg();
-    if (c.src === 'bridge') {
-      S.port = { bridge: true }; S.bridgeOk = false;
-      status('Connecting to the PC bridge ' + c.bridge + ' …');
-      startBridge(c); showWeight();
-      return true;
+    // 1) the PC bridge first: it reads the cable from a normal program, so the browser never touches the port
+    if (c.src === 'auto' || c.src === 'bridge') {
+      status('Looking for the PC bridge at ' + c.bridge + ' …');
+      const d = await fetchJson(c.bridge + '/weight', 1500);
+      if (d && d.weight !== undefined) {
+        S.port = { bridge: true }; S.bridgeOk = true; S.srcLabel = 'PC bridge · ' + (d.port || '?');
+        startBridge(c); showWeight();
+        status('✓ Scale via the PC bridge · ' + (d.port || '') + ' · ' + c.baud + ' 8N1');
+        return true;
+      }
+      if (c.src === 'bridge') {
+        status(location.protocol === 'https:' && !bridgeIsLocal(c.bridge)
+          ? '⚠ An https page cannot read an http LAN address — put 127.0.0.1 in Bridge URL on the PC, or open the bridge page on the phone'
+          : '⚠ No PC bridge at ' + c.bridge + ' — start scale_bridge.py, or switch Connection to Auto');
+        return false;
+      }
+      status('No PC bridge — using the browser’s own port access · مفيش جسر، بجرب منفذ المتصفح');
     }
     if (!('serial' in navigator)) {
       status('⚠ Use Google Chrome or Microsoft Edge on a computer, or the PC bridge');
@@ -28088,6 +28241,7 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
       port._baud = c.baud; S.port = port;
       try { const kk = portKey(port, 0); if (kk) { const st = JSON.parse(localStorage.getItem(LS) || '{}'); st.port = kk; localStorage.setItem(LS, JSON.stringify(st)); } } catch (e) {}
       const b = $('roScaleConnBtn'); if (b) b.classList.add('ok');
+      S.srcLabel = 'Web Serial · ' + (c.port ? 'saved port' : 'first port');
       status('✓ Scale connected · ' + c.baud + ' ' + c.bits + (c.parity[0] || 'n').toUpperCase() + c.stop + (c.mode === 'poll' ? ' · polling "' + c.cmd + '"' : ' · continuous'));
       showWeight(); readLoop(); startPolling(c); scaleWatchdog();
       try { roScaleRefreshPorts(false); } catch (e) {}
@@ -28167,8 +28321,8 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
       if (!S.port) { clearInterval(S.wdTimer); return; }
       if (S.parsed > 0) { clearInterval(S.wdTimer); return; }
       if (Date.now() - t0 < 4000) return;
-      if (!S.rx) status('✓ Connected · no data yet — set the indicator to continuous send (P3) and check the cable · متصل بس مفيش قراءة');
-      else status('⚠ Receiving data but no readable frame — the baud rate (P1) does not match ' + cfg().baud + ' · راجع سرعة النقل');
+      if (!S.rx) status('✓ Connected · no data yet — set the indicator to continuous output (tF = 0) and check the cable · متصل بس مفيش قراءة');
+      else status('⚠ Receiving data but no readable frame — check baud ' + cfg().baud + ' 8N1 and the D9 checksum · راجع سرعة النقل');
     }, 1000);
   }
 
@@ -28177,7 +28331,7 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
     const set = (id, v) => { const e = $(id); if (e) e.value = String(v); };
     set('roScaleSrc', c.src); set('roScaleBaud', c.baud); set('roScaleBits', c.bits); set('roScaleParity', c.parity); set('roScaleStop', c.stop);
     set('roScaleFlow', c.flow); set('roScaleMode', c.mode); set('roScaleCmd', c.cmd); set('roScalePollMs', c.pollMs); set('roScaleBridge', c.bridge);
-    set('roScaleMin', c.min); set('roScaleTol', c.tol); set('roScaleDelay', c.delay); if ($('roScaleCopy')) $('roScaleCopy').checked = c.copy; if ($('roScaleSend')) $('roScaleSend').checked = c.send;
+    set('roScaleCorr', c.corr); set('roScaleMin', c.min); set('roScaleTol', c.tol); set('roScaleDelay', c.delay); set('roScaleSettle', c.settle); if ($('roScaleCopy')) $('roScaleCopy').checked = c.copy; if ($('roScaleSend')) $('roScaleSend').checked = c.send;
     try { const pk = localStorage.getItem(LSP); if (pk && $('roPlasticKg')) $('roPlasticKg').value = pk; } catch (e) {}
     paintMode();
     if (typeof roScaleRefreshPorts === 'function') { try { roScaleRefreshPorts(false); } catch (e) {} }
@@ -28190,6 +28344,7 @@ setInterval(() => { if (sessionToken) api('ping', {}, true).catch(() => {}); }, 
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.__roScaleParse = parseFrames;   // used by tests
+  window.__roScaleOnWeight = onWeight;   // used by tests
 })();
 
 
