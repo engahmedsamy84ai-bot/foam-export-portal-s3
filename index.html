@@ -16971,7 +16971,6 @@ function hasPageWrite(key) {
    drawn at all (the header and the cells are hidden, so no gap is left behind). */
 function hasOrderCols() {
   if (!myPerms) return false;
-  if (myPerms.admin) return true;
   return String(myPerms.ordcols || '').toLowerCase() === 'yes';
 }
 
@@ -17200,6 +17199,8 @@ function syncAddOrderYearPrefix(forceReset) {
 }
 
 function openAddOrderModal(category = 'Foam') {
+  window.__orderToken = null;
+  window.__orderSaving = false;
   const modal = document.getElementById('addOrderModal');
   if (!modal) { showToast('The New order form is missing from the page.', 'error'); return; }
   const isMat = String(category).toLowerCase() === 'mattress';
@@ -18210,12 +18211,9 @@ function nextPrefixedOrderNumber(prefix, list, serverHint, yearOverride) {
       }
     });
   });
-  const srv = String(serverHint || '').trim();
-  const sm = rx.exec(srv);
-  if (sm && sm[1] === year) {
-    const chosen = Math.max(max + 1, +sm[2]);
-    return `${prefix}-${year}-${String(chosen).padStart(Math.max(width, sm[2].length), '0')}`;
-  }
+  // The orders that exist decide the number. A stored value higher than the real next one is a
+  // start-number override: it is shown for the next order only, and the save rewrites it.
+  // Rows only. The stored counter is a display value and can never raise the number.
   return `${prefix}-${year}-${String(max + 1).padStart(width, '0')}`;
 }
 
@@ -20030,7 +20028,8 @@ async function saveNewOrder() {
     orderFile: fileName,
     driveLink: '',
     reqNo: '',
-    orderSpec
+    orderSpec,
+    itemsJson: ((document.getElementById('noItemsJson') || {}).value || '')
   };
   syncOrderAutoStatus(newOrd);
 
@@ -20051,9 +20050,12 @@ async function saveNewOrder() {
   updateDashboard();
   renderAllTables();
 
+  if (window.__orderSaving) return;                 // a second click while the first save is in flight
+  window.__orderSaving = true;
+  const subToken = window.__orderToken || (window.__orderToken = 'ot-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
   setSyncStatus('saving', `Saving ${targetTable} order…`);
   try {
-    const payload = { table: targetTable, record: newOrd, newOrder: true };
+    const payload = { table: targetTable, record: newOrd, newOrder: true, token: subToken };
     if (fileObj) {
       payload.fileName = fileName;
       payload.fileBase64 = await blobToBase64(fileObj);
@@ -20094,6 +20096,7 @@ async function saveNewOrder() {
     scheduleDashboardAnalyticsSync(500);
     setSyncStatus('ok', 'Live · saved ' + new Date().toLocaleTimeString('en-GB'));
   } catch (e) {
+    window.__orderSaving = false;
     setSyncStatus('error', 'Save failed: ' + e.message);
     showToast('Order not saved: ' + e.message, 'error');
     return;
@@ -20106,6 +20109,8 @@ async function saveNewOrder() {
     `User "${currentLoggedUser}" created ${targetTable.toLowerCase()} order ${ordNo} for client "${client}" (${newOrd.dest}). Status: ${newOrd.progress}% ${newOrd.status}${fileName ? `, File: ${fileName}` : ''}.`
   );
   showToast(`${targetTable} order ${ordNo} saved to Google Sheets & Drive`);
+  window.__orderSaving = false;
+  window.__orderToken = null;                       // the next order gets its own token
 }
 
 async function saveNewUser() {
@@ -31309,6 +31314,14 @@ html[dir="rtl"] #loginPage *{text-align:inherit}
 
   var foCat = 'Foam', foRows = [], plRows = [];
   function blankFo() { return { desc: '', w: '', l: '', t: '', size: '', qty: '', code: '', density: '', colour: '', vol: '', volT: '', wt: '', volE: false, volTE: false, wtE: false, densityE: false }; }
+  // the order window and the rest of the page share these three: read the lines, load them, summarise them
+  window.ogGetRows = function () { return foRows.map(function (r) { return Object.assign({}, r); }); };
+  window.ogSetRows = function (rows) {
+    var src = (Array.isArray(rows) && rows.length) ? rows : [blankFo()];
+    foRows = src.map(function (r) { return Object.assign(blankFo(), r || {}); });
+    try { recalcFo(); paintFo(); } catch (e) { }
+  };
+  window.ogSummary = function () { try { return foSummary(); } catch (e) { return ''; } };
   // The density of a foam line: the number inside the foam code (D28 → 28, HD-35 → 35)
   function codeDensity(code) {
     var m = String(code == null ? '' : code).match(/(\d{1,3}(?:\.\d+)?)/);
@@ -31495,7 +31508,7 @@ html[dir="rtl"] #loginPage *{text-align:inherit}
   function foHasLine() { return foRows.some(function (r) { return String(r.desc || '').trim() || n(r.qty) || String(r.w || '').trim() || String(r.size || '').trim(); }); }
 
   function shims() {
-    ['noMainKg', 'noPlasticKg', 'noOrderSpec'].forEach(function (id) {
+    ['noMainKg', 'noPlasticKg', 'noOrderSpec', 'noItemsJson'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el && el.closest && el.closest('.form-grid')) { el.parentElement.remove(); }
       if (!document.getElementById(id)) {
@@ -31579,6 +31592,10 @@ html[dir="rtl"] #loginPage *{text-align:inherit}
       if (kgInp) kgInp.value = foCat === 'Mattress' ? '0' : String(r2(wt) || 0);
       if (plInp) plInp.value = '0';
       if (spInp) spInp.value = foSummary();
+      var ijInp = document.getElementById('noItemsJson');
+      if (ijInp) ijInp.value = JSON.stringify(foRows.map(function (r) {
+        return { desc: r.desc, w: r.w, l: r.l, t: r.t, size: r.size, qty: r.qty, code: r.code, density: r.density, colour: r.colour, vol: r.vol, volT: r.volT, wt: r.wt };
+      }));
       return orig.apply(this, arguments);
     };
     w.__v4 = true; window.saveNewOrder = w;
@@ -31894,7 +31911,7 @@ html[dir="rtl"] #loginPage *{text-align:inherit}
       var s = String(o.reqDate || o.orderDate || '').trim();
       var m2 = s.match(/^(\d{1,2}) ([A-Za-z]{3,}) (\d{4})(?:,?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?)?/);
       if (m2) {
-        var mi = MONS_L.indexOf(String(m2[2]).toLowerCase().slice(0, 3));
+        var mi = MONS_L.findIndex(function (x) { return x.slice(0, 3) === String(m2[2]).toLowerCase().slice(0, 3); });
         if (mi >= 0) {
           var hh = m2[4] !== undefined ? +m2[4] : 0;
           if (m2[7]) hh = (hh % 12) + (/p/i.test(m2[7]) ? 12 : 0);
@@ -31975,11 +31992,11 @@ html[dir="rtl"] #loginPage *{text-align:inherit}
     if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
     var m = s.match(/^(\d{1,2}) ([A-Za-z]{3,}) (\d{4})/);
     if (!m) return '';
-    var mi = MONS_L.indexOf(String(m[2]).toLowerCase().slice(0, 3));
+    var mi = MONS_L.findIndex(function (x) { return x.slice(0, 3) === String(m[2]).toLowerCase().slice(0, 3); });
     if (mi < 0) return '';
     return m[3] + '-' + p2(mi + 1) + '-' + p2(+m[1]);
   }
-  function setVal(id, v) { var el = document.getElementById(id); if (el) el.value = v == null ? '' : v; }
+  function setVal(id, v) { var el = document.getElementById(id); if (el && v !== '' && v != null) el.value = v; }
 
   window.openEditOrder = function (ordNo, cat) {
     var isMat = String(cat || '').toLowerCase() === 'mattress';
@@ -31996,6 +32013,11 @@ html[dir="rtl"] #loginPage *{text-align:inherit}
     setVal('noMainKg', isMat ? (o.mattressKg || o.foamKg || '') : (o.foamKg || ''));
     setVal('noPlasticKg', o.plasticKg || '');
     setVal('noOrderSpec', o.orderSpec || '');
+    // every line comes back exactly as it was saved: dimensions, quantities, codes, density
+    var savedRows = [];
+    try { savedRows = JSON.parse(String(o.itemsJson || '') || '[]'); } catch (e) { savedRows = []; }
+    if (!savedRows.length && String(o.orderSpec || '').trim()) savedRows = [{ desc: String(o.orderSpec).trim() }];
+    if (window.ogSetRows) window.ogSetRows(savedRows);
     var t = document.getElementById('addOrderModalTitle');
     if (t) t.innerHTML = '<i class="ti ti-pencil"></i><span>' + L('Edit ', 'تعديل ') + (isMat ? 'Mattress' : 'Foam') + ' ' + L('Order', 'أوردر') + ' · ' + o.ordNo + '</span>';
     var lbl = document.getElementById('noNumberLabel'); if (lbl) lbl.textContent = L('Order No.', 'رقم الأوردر');
@@ -32027,6 +32049,15 @@ html[dir="rtl"] #loginPage *{text-align:inherit}
     if (isMat) { rec.mattressKg = kg; } else { rec.foamKg = kg; }
     rec.plasticKg = parseFloat((document.getElementById('noPlasticKg') || {}).value || '0') || 0;
     var spec = ((document.getElementById('noOrderSpec') || {}).value || '').trim();
+    if (window.ogGetRows) {
+      var liveRows = window.ogGetRows().filter(function (x) {
+        return String(x.desc || '').trim() || String(x.qty || '').trim() || String(x.size || '').trim() || String(x.w || '').trim();
+      });
+      if (liveRows.length) {
+        rec.itemsJson = JSON.stringify(liveRows);
+        if (window.ogSummary) spec = window.ogSummary() || spec;
+      }
+    }
     if (spec) rec.orderSpec = spec;
     var fp = String(o._fp || '');
     var btn = document.querySelector('#addOrderModal .btn-blue');
